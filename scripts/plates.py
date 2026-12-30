@@ -404,5 +404,167 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
         path([(78, 51), (78, 262), (640, 262)], white, 1, 0.67)
         for x, t in [(78, "Cold"), (358, "Temperature"), (638, "Hot")]:
             label(x, 298, t, white, 17)
+    elif k == "cusp":
+        for y, stop, caption in [
+            (86, 0.54, "Just past the transition"),
+            (230, 0.82, "Closer to the threshold"),
+        ]:
+            label(360, y - 59, caption, white, 18)
+            for d, c in [(-1, p), (1, q)]:
+                for j in range(34):
+                    t = j / 33
+                    r = 46 / (1 + 3.25 * t * t)
+                    f = 1 / (1 + 2.71828 ** (-29 * (t - stop)))
+                    oval(
+                        360 + d * 298 * t,
+                        y,
+                        8,
+                        r,
+                        c,
+                        a=0.19 + 0.65 * f,
+                        w=1.3,
+                        fill=c if f > 0.6 else "none",
+                    )
+                for a in [-1, 1]:
+                    path(
+                        [
+                            (360 + d * 298 * t / 90, y + a * 46 / (1 + 3.25 * (t / 90) ** 2))
+                            for t in range(91)
+                        ],
+                        c,
+                        1.7,
+                        0.91,
+                    )
+                glint(360 + d * 298 * stop, y, 4.7, c)
+    elif k == "timetable":
+        A = (270, 167)
+        B = (450, 167)
+        path([A, B], q, 2, 0.9)
+        for j, x in enumerate([112, 208, 305, 415, 512, 608]):
+            for y in [72, 262]:
+                if j < 4:
+                    path([(x, y), A], p, 1.8, 0.7)
+                if j >= 2:
+                    path([(x, y), B], p, 1.8, 0.7)
+                point(x, y, 9, p)
+        for x, y in [A, B]:
+            glint(x, y, 12, q)
+        label(360, 36, "Arrival and departure times", white, 18)
+        label(360, 311, "Every rule touches a gold event", q, 17)
+    elif k in ("spectra", "coronagraph"):
+        is_line = k == "spectra"
+        bars = (
+            [
+                ("All eleven lines", 0.983, "0.983 ppm"),
+                ("Without the Werner line", 23.715, "23.715 ppm"),
+            ]
+            if is_line
+            else [
+                ("Correct radius • limiting ratio", 34.26, "34.26×"),
+                ("Star extends 20% farther • edge test", 4.573, "4.57×"),
+            ]
+        )
+        scale = 430 / max(z for _, z, _ in bars)
+        for j, (name, z, sz) in enumerate(bars):
+            col = (p, q)[j]
+            y = 70 + 127 * j
+            label(76, y, name, white, 20, "start")
+            rect(76, y + 20, 430, 35, col, 0.1, 5)
+            rect(76, y + 20, scale * z, 35, col, 0.89, 5)
+            label(648, y + 45, sz, col, 21, "end")
+        label(
+            360,
+            302,
+            "Smaller error is better" if is_line else "Higher means less glare in the new filter",
+            white,
+            17,
+        )
+    elif k == "laminate":
+        word = "0123023011011032123223033210122301033032321012302011011223031032"
+        palette = [p, q, white, "#cd9afa"]
+        for j, a in enumerate(map(int, word)):
+            x = 70 + 9.08 * j
+            rect(x, 96, 7.95, 119, palette[a], 0.93, 2)
+            if j in (5, 48, 49, 60):
+                path([(x - 0.6, 210), (x - 0.6, 230)], q, 1.75)
+                point(x - 0.6, 232, 4, q)
+        for j, tx in enumerate(["0°", "+45°", "90°", "−45°"]):
+            x = 138 + j * 136
+            point(x, 47, 7, palette[j])
+            label(x + 16, 53, tx, palette[j], 18, "start")
+        label(68, 277, "Center", white, 18, "start")
+        label(654, 277, "Face", white, 18, "end")
+        label(360, 277, "64 layers", q, 19)
+    elif k == "twist":
+        start = 81
+        stop = 629
+
+        def xt(t):
+            return stop + 342 * t
+
+        path([(start, 164), (stop, 164)], white, 2, 0.66)
+        for t in (-1.5, -1, -0.5, 0):
+            x = xt(t)
+            path([(x, 156), (x, 172)], white, 1.8)
+            label(x, 199, str(t).replace("-", "−"), white, 17)
+        for x, tx in [(xt(-1.4), "Wave saved"), (xt(-0.1), "Wave lost")]:
+            glint(x, 164, 7, p)
+            label(x, 124, tx, p, 18)
+        u = xt(-0.75)
+        path([(u, 90), (u, 236)], q, 2.4)
+        label(u, 68, "Repair deadline", q, 19)
+        path([(u, 236), (u, 246), (stop, 246), (stop, 236)], q, 1.6)
+        label((u + stop) / 2, 277, "0.75 coupling times", q, 17)
+        label(stop + 14, 68, "Half turn", white, 18, "end")
+        path([(stop, 85), (stop, 235)], white, 1, 0.75, 'stroke-dasharray="4 5"')
+    elif k == "watch":
+        divider()
+        for n, cx in [(9, 188), (10, 533)]:
+
+            def xy(i, j, n=n, cx=cx):
+                return cx + 22 * (i - (n - 1) / 2), 158 + 22 * (j - (n - 1) / 2)
+
+            for i, j in product(range(n), repeat=2):
+                point(*xy(i, j), 2.5, p, 0.66)
+            if n == 9:
+                route = [(i, 3) for i in range(2, 7)] + [(i, 4) for i in reversed(range(2, 7))]
+            else:
+                route = [(i, j if i % 2 == 0 else 1 - j) for i in range(10) for j in [0, 1]]
+            if n == 10:
+                route = [(i, j + 4) for i, j in route]
+            path(
+                [xy(i, j) for i, j in route + route[:1]]
+                if n == 9
+                else [xy(i, j) for i, j in route],
+                q,
+                2.7,
+            )
+            if n == 10:
+                for i, t in [(0, -1), (9, 10)]:
+                    path([xy(i, 4), xy(t, 4)], q, 2.5, 1, 'stroke-dasharray="4 5"')
+            for i, j in route:
+                point(*xy(i, j), 4.5, q)
+            label(
+                cx,
+                299,
+                str(n) + " × " + str(n) + " grid   ·   " + str(len(route)) + " steps",
+                white,
+                18,
+            )
+    elif k == "plasma":
+        for y, x, c, title in [
+            (88, 183, p, "First atmosphere"),
+            (220, 537, q, "Second atmosphere"),
+        ]:
+            label(78, y - 31, title, white, 20, "start")
+            path([(76, y), (644, y)], c, 2.2, 0.7)
+            for i in range(15):
+                a = 76 + i * 568 / 14
+                path([(a, y - 6), (a, y + 6)], c, 1, 0.66)
+            glint(x, y, 8, c)
+            path([(x, y), (x, 154)], c, 1, 0.75, 'stroke-dasharray="4 4"')
+        path([(183, 145), (183, 157), (537, 157), (537, 145)], white, 1.6)
+        label(360, 142, "766 meters", q, 19)
+        label(644, 283, "Increasing height  →", white, 18, "end")
     else:
         raise ValueError(k)

@@ -430,3 +430,70 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Phase transitions on curved surfaces](studies/cusp/README.md)
+
+`cusp` · We checked the reflected waves by two methods at five levels and six numerical runs of the transition profile. For the simplest surface, the predicted energy gain divided by its exponential scale approaches 0.131921. The calculation checks the ingredients of this limit.
+
+```sh
+uv run --python 3.12 --with mpmath==1.3.0 check.py
+```
+
+### [Public transport](studies/timetable/README.md)
+
+`timetable` · Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 crosscheck.py
+```
+
+### [Astronomical spectroscopy](studies/spectra/README.md)
+
+`spectra` · The exact calculation and a direct fit of the full calibration model agree on both error limits across nine redshifts. One published observation lacked a different line from the best trio. Restricting the design to its nine listed transitions gives 1.478 parts per million.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 crosscheck.py
+```
+
+### [Composite structures](studies/laminate/README.md)
+
+`laminate` · The search found 29,505 partitions at 128 layers. Only one can achieve eight right-angle transitions. A direct integration over 97 directions confirmed equal response for the new stack and exposed a difference in the 48-layer comparison.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 crosscheck.py
+```
+
+### [Nonlinear dynamics](studies/twist/README.md)
+
+`twist` · We restored the connection in the original clock equations for four transitions on rings of 64 to 512 clocks. On a 512-clock ring with one turn, the advance was 0.7499877 coupling times. The answer changes on either side of that threshold.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Astronomical optics](studies/coronagraph/README.md)
+
+`coronagraph` · Rational bounds put the limiting ratio between 34.26 and 34.27. In a small finite example, if the actual radius was 20% larger than assumed, the comparison filter passed 4.57 times as much light at that same outer edge.
+
+```sh
+python3 check.py
+```
+
+### [Quantum dynamics](studies/watch/README.md)
+
+`watch` · The code checked 10,328 restrictions on the possible waves. A timing control breaks the guarantee by making different waves look identical. The proof gives eventual detection and leaves open how quickly it happens on a large grid.
+
+```sh
+python3 check.py
+```
+
+### [Ionospheric sounding](studies/plasma/README.md)
+
+`plasma` · The two synthetic atmospheres have identical timing at the reference frequency. For one shallow ray, a one-percent shift gives a first-order difference of about 45 trillionths of a second. We checked the reconstruction with 59 exact examples and integrated the two ray paths directly.
+
+```sh
+python3 check.py
+```

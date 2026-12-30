@@ -1,8 +1,8 @@
-# How the 14 applications connect to gln
+# How the 15 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 14 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 15 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -64,6 +64,19 @@ We use the lower bound of one quarter for certain waves on curved surfaces. Alon
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006)
 
 [Evidence and limitations](../flight/GUIDE.md) · [Full derivation](../../studies/flight/note.md) · [Illustration](https://phyous.github.io/math/#flight)
+
+<a id="cusp"></a>
+
+### 44 · Phase transitions on curved surfaces
+
+**The Selberg bound and the eigenvalue ¼ correspondence**
+
+The family-wide law is equivalent to excluding cusp waves at or below the spectral edge at squarefree levels. We use two separate classical readings of the release. One excludes lower eigenvalues. The second must preserve the determinant and conductor to exclude equality.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+- [`Results.eigenvalue_one_quarter_implies_artin`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648)
+
+[Evidence and limitations](../cusp/GUIDE.md) · [Full derivation](../../studies/cusp/paper.md) · [Illustration](https://phyous.github.io/math/#cusp)
 
 ## Stronger estimates
 

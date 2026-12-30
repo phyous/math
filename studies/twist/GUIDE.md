@@ -1,0 +1,39 @@
+# How long can a ring of clocks remember a wave?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#twist) · [Full paper](../../docs/papers/twist.pdf) · [Source](../../studies/twist/paper.md) · [Lean](../../formal/Twist.lean)
+
+**48 · Nonlinear dynamics** · Research draft awaiting independent review
+
+Imagine a ring of clocks where each one ticks a little later than the last. The delays add up to one full turn. Break a link and the ends start to catch up. Even if you reconnect just before the ends are half a turn apart, the remaining motion can still erase the wave.
+
+## Why it matters
+
+Two repairs made on the same side of the apparent halfway mark can leave different waves. The formula predicts the change and gives a test for simulators of coupled oscillators.
+
+## Connection to the release
+
+Independent. We used heat diffusion, a localized unstable mode and estimates for nonlinear differential equations.
+
+## Proof and calculations
+
+A comparison estimate shows there is exactly one dividing time for each winding change in large rings. Projecting the motion near the broken link onto a growing disturbance reveals the three-quarter correction.
+
+We restored the connection in the original clock equations for four transitions on rings of 64 to 512 clocks. On a 512-clock ring with one turn, the advance was 0.7499877 coupling times. The answer changes on either side of that threshold.
+
+[Read the argument](../../studies/twist/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks the local mode equation, weighted sums, advance coefficient and cone arithmetic. The nonlinear dynamics and limit arguments use written proofs.
+
+* [Twist.lean](../../formal/Twist.lean) — `mode`, `localProfile`, `geometric`, `advance`, `cone`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+The proof concerns sufficiently large rings of identical oscillators with nearest-neighbor sine coupling and a fixed initial winding. It does not give a grid safety limit.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

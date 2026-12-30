@@ -7,5 +7,20 @@
   ],
   "mobius": [
     "Finally, fit"
+  ],
+  "cusp": [
+    "\\section{Numerical checks, comparisons and limits}"
+  ],
+  "timetable": [
+    "\\section{Audit and scope}"
+  ],
+  "watch": [
+    "\\section{Timing failure and independent checks}"
+  ],
+  "spectra": [
+    "\\section{Falsification and scope}"
+  ],
+  "coronagraph": [
+    "\\section{Finite radii and failure modes}"
   ]
 }
