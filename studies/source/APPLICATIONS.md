@@ -1,8 +1,8 @@
-# How the 15 applications connect to gln
+# How the 16 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 15 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 16 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -209,3 +209,15 @@ The proposed equivalence compares a family of rules and all sufficiently large g
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../../studies/paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)
+
+<a id="hall"></a>
+
+### 52 · Quantum Hall physics
+
+**The ordinary Riemann hypothesis**
+
+The sharp error estimate for the limiting density under a specified smooth weight is equivalent to the ordinary Riemann hypothesis. The covering constants and the local profile formula do not require that hypothesis.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../hall/GUIDE.md) · [Full derivation](../../studies/hall/paper.md) · [Illustration](https://phyous.github.io/math/#hall)

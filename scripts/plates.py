@@ -566,5 +566,182 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
         path([(183, 145), (183, 157), (537, 157), (537, 145)], white, 1.6)
         label(360, 142, "766 meters", q, 19)
         label(644, 283, "Increasing height  →", white, 18, "end")
+    elif k == "hall":
+        divider()
+        for i, (x0, t, radius) in enumerate(
+            ((159, 0.8773826753, 0.8773826753), (514, 1.0959618716, 0.7749620713))
+        ):
+            for eps, eta in product([-1, 1], repeat=2):
+                path(
+                    [
+                        (x0 + eps * 58 * v, 152 - eta * 58 / v)
+                        for v in [0.5 + j / 80 for j in range(121)]
+                    ],
+                    p,
+                    2.5,
+                )
+                for _ in range(116):
+                    a, b = rng.uniform(0.5, 2), rng.uniform(0.5, 2)
+                    if a * b > 1:
+                        point(x0 + 58 * eps * a, 152 - 58 * eta * b, 1.4, p, 0.34)
+            if i:
+                path([(x0 - 116, 268), (x0 + 116, 36)], q, 2)
+                for v in range(-8, 9):
+                    point(x0 + v * 7, 152 - v * 7, 2.2, q)
+            glint(x0, 152, 3.8, q)
+            point(x0 + 58 * t, 152, 58 * radius, white, 0.09)
+            oval(x0 + 58 * t, 152, 58 * radius, 58 * radius, white, 0, 2)
+            label(x0 + 58 * t, 158, f"{radius:.3f}", white, 17)
+            label(x0 + 18, 304, ("Large cells only", "All cell sizes")[i], white, 20)
+    elif k == "shearlayers":
+        stops = [0.17, 0.42, 0.88, 1.24, 1.83, 2.89]
+
+        def gap(t):
+            g = sin(t)
+            for a in stops:
+                g *= cos(t) - cos(a)
+            return abs(g)
+
+        peak = 2.3510569386
+
+        def loc(t):
+            return (68 + 592 * t / pi, 247 - 184 * gap(t) / gap(peak))
+
+        for n in range(5):
+            y = 247 - 46 * n
+            path([(68, y), (660, y)], white, 1, 0.24)
+        label(68, 39, "Disagreement", white, 18, "start")
+        label(660, 292, "Frequency →", white, 19, "end")
+        path([loc(i * pi / 800) for i in range(801)], p, 3)
+        for t in stops:
+            x, y = loc(t)
+            glint(x, y, 4.4, q)
+        x, y = loc(peak)
+        glint(x, y, 5.1, white)
+        label(x - 19, y, "Full mismatch", white, 17, "end")
+    elif k == "magnet":
+        divider()
+        for j, w in enumerate(["AABABBAABBAB", "AABABBABAABB"]):
+            x0 = 182 + 355 * j
+            pts = [(x0 + 108 * sin(i * pi / 6), 149 - 108 * cos(i * pi / 6)) for i in range(12)]
+            for i, c in enumerate(w):
+                path([pts[i], pts[(i + 1) % 12]], q if c == "A" else p, 7)
+            for i, (x, y) in enumerate(pts):
+                if i in [0, 3]:
+                    glint(x, y, 8, white)
+                else:
+                    point(x, y, 4, "#173143")
+            path([pts[0], pts[3]], white, 1.5, 0.7, 'stroke-dasharray="5 5"')
+            label(x0, 163, "3 links", white, 19)
+            label(x0, 299, ("First ring", "Second ring")[j], q, 20)
+    elif k == "averaging":
+        for i, (case, n) in enumerate(
+            [("No misses", 10), ("One round missed", 11), ("One pair missed", 20)]
+        ):
+            y = 85 + 80 * i
+            label(224, y + 6, case, white, 19, "end")
+            for j in range(n):
+                rect(250 + 19 * j, y - 17, 15, 34, p if j < 10 else q, 1, 3)
+            label(270 + 19 * n, y + 7, n, white, 22)
+    elif k == "helicity":
+        divider()
+        for n, s in enumerate([-1, 1]):
+            x = 178 + 362 * n
+            for t in range(8):
+                u = t * pi / 4
+                a, b = x + 98 * cos(u), 149 + 98 * sin(u)
+                path(
+                    [(a - 12 * cos(u), b - 12 * sin(u)), (a + 12 * cos(u), b + 12 * sin(u))],
+                    white,
+                    0.9,
+                    0.35,
+                )
+            oval(x, 149, 98, 98, p, 0, 3)
+            for h in [1, -1]:
+                a, b = x + h * 98, 149
+                path([(a - 11, b - 14 * s * h), (a, b + 4 * s * h), (a + 11, b - 14 * s * h)], q, 4)
+            label(x, 163, "+" if s < 0 else "−", q, 48)
+            label(x, 299, ("Counterclockwise", "Clockwise")[n], white, 19)
+    elif k == "faircuts":
+        for j in range(6):
+            x = 97 + j * 105
+            a = j in (1, 5)
+            col = p if a else q
+            rect(x - 41, 108, 82, 106, col, 0.13, 8)
+            rect(x - 41, 108, 82, 9, col, 1, 3)
+            label(x, 178, 1 + 2 * (j % 2), white, 34)
+            if j in (1, 2, 5):
+                path([(x - 52, 71), (x - 52, 248)], white, 2, 0.84, 'stroke-dasharray="5 5"')
+            label(x, 250, "A" if a else "B", col, 19)
+        label(360, 55, "6 units each", white, 20)
+    elif k == "collapse":
+        for j in range(4):
+            x = 114 + j * 164
+            point(x, 108, 44, p, 0.13)
+            oval(x, 108, 44, 44, p, 0, 2.2)
+            point(x - 16, 92, 6, white, 0.52)
+            if j < 3:
+                path([(x + 52, 108), (x + 112, 108)], q, 1.5)
+                label(x + 82, 92, "ABC"[j], q, 22)
+        path([(47, 154), (673, 154)], white, 1, 0.45)
+        for j, t in enumerate("ABABCBCB"):
+            x = 111 + j * 71
+            rect(x - 26, 208, 52, 50, p if j < 4 else q, 0.14, 7)
+            label(x, 241, t, p if j < 4 else q, 24)
+        label(360, 296, "One cycle", white, 18)
+    elif k == "supports":
+        divider()
+        for n, r in enumerate([0.35355339, 0.27781593]):
+            x = 182 + 355 * n
+            oval(x, 149, 112, 112, white, 0, 1, 0.6)
+            for j in range(8):
+                a = j * pi / 4
+                if n:
+                    path(
+                        [
+                            (x + 112 * cos(a + b * pi / 180), 149 + 112 * sin(a + b * pi / 180))
+                            for b in range(-5, 6)
+                        ],
+                        q,
+                        7,
+                        0.68,
+                    )
+                point(x + 112 * cos(a), 149 + 112 * sin(a), 5, q)
+            point(x, 149, 112 * r, p, 0.21)
+            oval(x, 149, 112 * r, 112 * r, p, 0, 2)
+            label(x, 155, f"{r:.1%}", white, 16)
+            label(x, 301, ("Exact placement", "±5° allowed")[n], white, 20)
+    elif k == "origami":
+        for j in range(12):
+            a = (j - 3) * pi / 6
+            col = q if j <= 3 else p
+            x, y = 332 + 135 * cos(a), 162 + 135 * sin(a)
+            path([(332, 162), (x, y)], col, 2.1)
+            if j in (0, 1, 2, 4, 6, 8, 10):
+                b = a + pi / 12
+                glint(332 + 99 * cos(b), 162 + 99 * sin(b), 5.3, col)
+                path(
+                    [
+                        (332 + 131 * cos(a + t * pi / 120), 162 + 131 * sin(a + t * pi / 120))
+                        for t in range(21)
+                    ],
+                    col,
+                    4,
+                    0.87,
+                )
+        label(509, 93, "4 creases", q, 20, "start")
+        label(509, 120, "3 switches", white, 18, "start")
+        path([(454, 112), (494, 112)], q, 1.2, 0.72)
+        label(150, 211, "4 pairs", p, 20, "end")
+        label(150, 238, "4 switches", white, 18, "end")
+        path([(170, 215), (206, 215)], p, 1.2, 0.72)
+    elif k == "rockloss":
+        for i, (limit, n) in enumerate([("1%", 4), ("0.1%", 6), ("0.01%", 7), ("0.001%", 8)]):
+            x = 145 + 144 * i
+            y = 244 - n * 23
+            rect(x - 34, y, 68, 244 - y, q if i == 1 else p, 0.9, 4)
+            label(x, y - 13, n, white, 21)
+            label(x, 283, limit, white, 19)
+        path([(69, 245), (651, 245)], white, 1, 0.56)
     else:
         raise ValueError(k)

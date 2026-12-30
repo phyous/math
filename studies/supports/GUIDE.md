@@ -1,0 +1,39 @@
+# How far off center can a load sit if two supports fail?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#supports) · [Full paper](../../docs/papers/supports.pdf) · [Source](../../studies/supports/paper.md) · [Lean](../../formal/Supports.lean)
+
+**59 · Mechanical design** · Research draft awaiting independent review
+
+To hold a load off center, the supports on that side have to push harder. Once those hit their limits, moving the load another inch can make balance impossible. We can now work out the safe region for every pair of missing supports at once.
+
+## Why it matters
+
+We can calculate how much room remains for a shifting load and how accurately to position each support. Even the weakest direction can change when we change the force limit.
+
+## Connection to the release
+
+Independent of the proposed math release. We use convex geometry and trigonometry.
+
+## Proof and calculations
+
+We look in every direction and work out which failures hurt most. Averaging the resulting constraints gives a sharp upper bound and a penalty for uneven spacing.
+
+A separate calculation builds the possible force combinations for each failure set. It checks exact distances on a hexagon, two different limiting directions for sixteen supports and an error test on 128 uneven layouts.
+
+[Read the argument](../../studies/supports/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks projection bounds for any rational list with reciprocal integer force caps and an algebraic identity for the eight-contact example. The placement theorems use written proofs.
+
+* [Supports.lean](../../formal/Supports.lean) — `front`, `back`, `cap`, `octagon`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+A rigid circular platform with independently adjustable vertical forces in static balance. The general formula for other force limits requires a density condition.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

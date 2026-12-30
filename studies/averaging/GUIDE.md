@@ -1,0 +1,39 @@
+# Can one missed conversation cost more than a lost round?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#averaging) · [Full paper](../../docs/papers/averaging.pdf) · [Source](../../studies/averaging/paper.md) · [Lean](../../formal/Averaging.lean)
+
+**55 · Distributed computation** · Research draft awaiting independent review
+
+Everyone starts with one number. Two people meet, replace both numbers by their average, and move on. We want exactly the same final number for everyone without knowing which meeting failed. A missed pair can leave two people out of step. Skipping an entire round keeps everyone in sync.
+
+## Why it matters
+
+The two failure patterns need different schedules. A system that guarantees a whole round runs or skips together could use much less time to obtain the exact mean.
+
+## Connection to the release
+
+Independent. The argument uses linear maps and counting.
+
+## Proof and calculations
+
+We prove a deletion rule for updates that alter only one direction at a time. Any schedule that survives one missed pair can be split into two schedules that would each succeed on their own. For a missed whole round a different construction suffices.
+
+Of 1,679,616 eight-call schedules on four people, 888 give the exact average even after any one call is skipped. We tested the splitting rule on every one and checked larger protocols against one and two losses.
+
+[Read the argument](../../studies/averaging/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Proves the arbitrary-length deletion bound from a redundancy condition and derives that condition from a rank-one response over rational coordinates. The round constructions are in the paper.
+
+* [Averaging.lean](../../formal/Averaging.lean) — `extra`, `intact`, `sizes`, `first`, `residual`, `lower`, `rankOne`, `linearRule`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+Every pair may meet in the numerical example. Schedules are fixed, each participant keeps a single value, and a missed call changes neither value. Retries and approximate answers are outside the model.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

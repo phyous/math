@@ -497,3 +497,84 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Quantum Hall physics](studies/hall/README.md)
+
+`hall` · We calculated 40 Hall labels directly from the quantum states and certified six bounds by covering the whole map in small squares. With cell sizes through 1,024 the scaled radius lies between 0.778921 and 0.780782. Its limit is about 0.774962.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Seismology](studies/shearlayers/README.md)
+
+`shearlayers` · Exact arithmetic recovered four stacks from seven measurements. We tried two irregular sets of six, including a tight cluster. At the six selected channels both stacks agreed to within 4 parts in 100 trillion. At another frequency their lines were orthogonal.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 placement.py
+```
+
+### [Statistical physics](studies/magnet/README.md)
+
+`magnet` · The code checked 8,184 bond words and 8,192 spin configurations for the last pair. At one setting the three-step correlations were about −0.0283 and +0.0258. A separate exact calculation repeated the pattern four times.
+
+```sh
+python3 check.py
+```
+
+### [Distributed computation](studies/averaging/README.md)
+
+`averaging` · Of 1,679,616 eight-call schedules on four people, 888 give the exact average even after any one call is skipped. We tested the splitting rule on every one and checked larger protocols against one and two losses.
+
+```sh
+python3 check.py
+```
+
+### [Radio astronomy](studies/helicity/README.md)
+
+`helicity` · Reversing the loop gave the same polarized signal at nine directions and five frequencies to better than one part in 100 billion in normalized units. A small added field that opened the curve gave a clear difference. A separate example preserves even the field at both faces.
+
+```sh
+python3 check.py
+```
+
+### [Fair division](studies/faircuts/README.md)
+
+`faircuts` · We tested 18,414 ordered cases and separately minimized the cut count over all divisions in 7,154 cases. Both tests include ratios between whole numbers. The paper also covers division of goods with the corresponding fairness condition.
+
+```sh
+python3 check.py
+```
+
+### [Granular mechanics](studies/collapse/README.md)
+
+`collapse` · Integer powers bracket both edges for block lengths 2 through 125. A separate simulation recovers 1,280 successive collisions for length 20 by always selecting the first pair to meet.
+
+```sh
+python3 check.py
+```
+
+### [Mechanical design](studies/supports/README.md)
+
+`supports` · A separate calculation builds the possible force combinations for each failure set. It checks exact distances on a hexagon, two different limiting directions for sixteen supports and an error test on 128 uneven layouts.
+
+```sh
+python3 check.py
+```
+
+### [Mathematical origami](studies/origami/README.md)
+
+`origami` · The checker ignores the face labels and counts the cubes directly for six through twelve creases. A four-crease sheet has 24 three-dimensional cubes, showing why the general formula starts at six.
+
+```sh
+python3 check.py
+```
+
+### [Computational geophysics](studies/rockloss/README.md)
+
+`rockloss` · Exact fractions enclose all the peaks for three through eight variables. A separate calculation plugs the mechanical parameters back into the model at 2,001 frequencies for three loss strengths.
+
+```sh
+python3 check.py
+```
