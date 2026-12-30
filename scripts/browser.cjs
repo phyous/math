@@ -1,0 +1,128 @@
+// Regression checks for the static collection. Requires Playwright with Chromium and WebKit.
+const pw = require('playwright');
+const assert = require('node:assert/strict');
+const base = process.env.PREVIEW || 'http://127.0.0.1:8000/';
+const studies = require('../catalog.json');
+const {mkdirSync}=require('node:fs');
+const shots=process.env.SCREENSHOTS;
+if(shots)mkdirSync(shots,{recursive:true});
+
+async function run(engine){
+  const browser=await pw[engine].launch();
+  const errors=[];
+  try {
+    const page=await browser.newPage({viewport:{width:1366,height:880},reducedMotion:'reduce'});
+    page.setDefaultTimeout(8500);
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+    const see=s=>page.locator(s).textContent();
+    const count=()=>page.locator('.card:visible').count();
+    const go=async k=>{
+      await page.evaluate(k=>{location.hash=k},k);
+      await page.waitForSelector(k==='studies'||k==='release'?'#'+k:'.reader.current#'+k);
+    };
+    const slide=(id,val)=>page.locator('#'+id).evaluate((s,v)=>{s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))},String(val));
+    async function dimensions(k){
+      const failures=await page.evaluate(()=>{
+        const inside=el=>{
+          const r=el.getBoundingClientRect();
+          return r.width>0&&(r.right>innerWidth+1||r.left < -1 || (['H1','H2','H3'].includes(el.tagName)&&el.scrollWidth>el.clientWidth+5));
+        };
+        return [document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('h1,h2,h3,button,select,input,.reader p,.reader figure,.art,.intro .links,.brand,canvas')].filter(inside).map(e=>[e.id||e.tagName,e.className,e.clientWidth,e.scrollWidth])];
+      });
+      if(failures.length>1||failures[0]>0)errors.push([k,failures]);
+    }
+    await page.goto(base,{waitUntil:'networkidle'});
+    await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await count(),19);
+    assert.equal(await page.locator('#motion').getAttribute('aria-label'),'Play orbit');
+    await page.click('#motion');
+    assert.equal(await page.locator('#motion').getAttribute('aria-label'),'Pause orbit');
+    const canvas=()=>page.locator('#orbit').evaluate(c=>c.toDataURL().slice(-100000).length+'|'+c.toDataURL().length);
+    const a=await canvas();await page.waitForTimeout(340);
+    assert.notEqual(a,await canvas());
+    await page.click('#motion');
+    await page.click('.intro a[href="#studies"]');
+    for(const [topic,n] of [['Astronomy',4],['Engineering',3],['Mathematics',3],['Physics',9],['',19]]){
+      await page.click('[data-topic="'+topic+'"]');
+      assert.equal(await count(),n,topic);
+    }
+    for(const [relation,n] of [['input',4],['extension',4],['equivalence',4],['independent',6],['observations',1],['',19]]){
+      await page.selectOption('#relation',relation);assert.equal(await count(),n,relation);
+    }
+    await page.fill('#search','Kerr');
+    assert.equal(await count(),1);
+    await page.click('.card:visible .primary');
+    await page.waitForSelector('.reader.current#kerr');
+    assert.equal(await see('#ke-result'),'-1,446.490');
+    await slide('ke',0);assert.equal(await see('#ke-result'),'0.000');
+    await page.goBack();
+    await page.waitForSelector('#studies');
+    assert.equal(await count(),1);
+    await page.fill('#search','something unlisted');assert.equal(await count(),0);
+    await page.click('#reset');assert.equal(await count(),19);
+    await go('release');
+    await page.click('[data-rel="input"]');
+    assert.equal(await count(),4);
+    await page.click('#reset');
+    await go('echo');
+    assert.equal(await see('#ec-count'),'1');
+    await page.click('#ec-pair');assert.equal(await see('#ec-count'),'1,024');
+    await slide('ec-angle',1);assert.equal(await see('#ec-count'),'512');
+    await go('billiards');await page.click('#bl-zero');
+    assert.match(await see('#bl-score'),/Same/);
+    await page.click('#bl-best');assert.match(await see('#bl-score'),/12\.73/);
+    await page.click('#sg-single');assert.match(await see('#sg-total'),/11 of 22/);
+    await page.click('#sg-mix');assert.match(await see('#sg-total'),/22 of 22/);
+    await slide('sg-pick',22);
+    await go('cadence');await slide('cd-count',32);assert.match(await see('#cd-win'),/^Uneven/);
+    await slide('cd-count',33);assert.match(await see('#cd-win'),/^Even/);
+    await go('antennas');
+    for(let j=0;j<4;j++){
+      await page.selectOption('#ar-layout',{index:j});
+      for(let i=1;i<=18;i++){
+        await slide('ar',i);
+        assert.equal(await see('#ar-count'),'72 of 72');
+      }
+    }
+    await go('photon');await slide('ph-rate',100);assert.equal(await see('#ph-p'),'50.00%');
+    await go('cell');await slide('cell-ratio',1);await slide('cell-angle',90);
+    await page.waitForFunction(()=>document.getElementById('cell-all').textContent.includes('418 units'));
+    await go('geodesic');await slide('ge',1);assert.equal(await see('#ge-result'),'+0.347');
+    for(const d of studies){
+      await go(d.id);
+      const options=await page.locator('.reader.current .choices select:not(#ar-layout)').all();
+      for(const select of options){
+        const n=await select.locator('option').count();
+        for(let i=n-1;i>=0;i--){
+          await select.selectOption({index:i});
+          assert.equal(await select.evaluate(s=>s.nextElementSibling.children[s.selectedIndex].hidden),false,d.id);
+        }
+      }
+    }
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900});
+      await go('studies');
+      await page.evaluate(()=>scrollTo(0,0));
+      await dimensions(width+' home');
+      if(shots&&width===390)await page.screenshot({path:shots+'/'+engine+'-home.png'});
+      for(const d of studies){
+        await go(d.id);
+        await dimensions(width+' '+d.id);
+        assert.equal(await page.locator('.reader:visible').count(),1);
+        assert.equal(await page.locator('.reader.current .read-intro .button').getAttribute('href'),'papers/'+d.id+'.pdf');
+        if(shots&&width===390){
+          await page.locator('.reader.current figure').first().screenshot({path:shots+'/'+engine+'-'+d.id+'.png'});
+        }
+      }
+    }
+    for(const k of ['kerr','roman']){
+      await page.goto(base+'#'+k);await page.reload({waitUntil:'domcontentloaded'});
+      await page.waitForSelector('#'+k+'.current');
+      assert.equal(await page.locator('#home').isVisible(),false);
+    }
+    console.log(engine, '19 deep links, 72 failures, controls, search and five screen widths checked');
+    assert.deepEqual(errors,[]);
+  } finally {await browser.close()}
+}
+(async()=>{for(const e of (process.argv.length>2?process.argv.slice(2):['chromium','webkit']))await run(e)})().catch(e=>{console.error(e);process.exitCode=1});

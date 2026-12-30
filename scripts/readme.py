@@ -1,0 +1,212 @@
+"""Render the collection and proof indexes from catalog.json."""
+from library import *
+import sys
+from replay import tests
+
+def put(p,body):
+    f=root/p
+    body=body.rstrip()+'\n'
+    if '--check' in sys.argv:
+        assert f.read_text()==body,'Regenerate '+p
+    else:f.write_text(body)
+
+def anchor(g):return groups[g][0].lower().replace(' ','-')
+def entry(i,d):
+    k=d['id']
+    asset='Evidence' if k=='roman' else 'Proof'
+    heading=f"**[{i:02} · {d['field']}]({site}#{k})**"
+    files=f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
+    claim=f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
+    link=f"<br><br>[Statement]({d['statement']})" if 'statement' in d else ''
+    return f"| {heading}<br><br>{files} | {claim} | {d['connection']}{link} |"
+
+def main_index():
+    a=f"""# Math in the Wild
+
+**[Browse the illustrated collection]({site})** · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Reproduce the results](#reproduce-the-results)
+
+When should a telescope look for a planet? How far apart can you put antennas if one might break? What do gravitational waves carry away from a black hole’s orbit?
+
+These **18 mathematical studies and one observing report** bring together work by Philip Youssef with AI assistance. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
+
+> **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
+
+## What came from the math release?
+
+The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
+
+We asked what would follow **if specific statements hold**. We have [traced six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
+
+## Table of contents
+
+Choose a field to open its explanation. The study numbers match the [printed collection](docs/papers/collection.pdf). This index groups the same studies by their connection to the release.
+
+"""
+    a+=' · '.join(f'[{groups[g][0]} ({sum(d["relation"]==g for d in records)})](#{anchor(g)})' for g in groups)+'\n'
+    for g,(name,_,explain) in groups.items():
+        a+=f'\n### {name}\n\n{explain}\n\n| Study and files | What we found and why it matters | How the release enters |\n|:---|:---|:---|\n'
+        a+='\n'.join(entry(i,d) for i,d in enumerate(records,1) if d['relation']==g)+'\n'
+    a+="""
+## Reproduce the results
+
+Lean uses the [pinned version](lean-toolchain) and its standard library. Install [Elan](https://github.com/leanprover/elan) and Python 3.11 or later. From the repository root, run
+
+```sh
+lake build
+python3 scripts/check.py --lean
+```
+
+The second command checks archive hashes and selected inputs, runs each certificate afresh and inspects its axiom report. For example, `lean formal/Antennas.lean` verifies the four candidate antenna layouts directly. The full search establishing the upper bound uses separate software.
+
+To replay one study or the full set of selected calculations, use
+
+```sh
+python3 scripts/replay.py kerr
+python3 scripts/replay.py
+```
+
+The [replay guide](REPRODUCE.md) gives the dependencies, scope and exact commands. The scripts work on temporary copies. Several studies use saved data to avoid expensive searches. The individual study directories include the longer protocols.
+
+## Inside this repository
+
+* [Studies](studies) contains the manuscripts, proofs, experiments and archived data. The [Kerr review package](studies/kerr/publication) also includes the forecasts, tests and reconstruction bounds.
+* [Formal checks](formal/README.md) lists the exact coverage of each Lean certificate, including both original Kerr files.
+* [Sources](sources.json) records the Git commits used for earlier public projects. [The release audit](studies/source/README.md) links the statement export and its checksums.
+* [Publishing guide](REPRODUCE.md#rebuild-the-collection) explains how to update the [catalogue](catalog.json), the book and the [static site](docs). This index and the study guides are generated from that catalogue.
+
+The original manuscripts keep their bylines. Philip Youssef directed the research. AI systems helped derive arguments, write code, run checks and draft text. A second computation within this project can expose a mistake, but independent replication and review are still needed. Please [open an issue](https://github.com/phyous/math/issues/new) with a counterexample, a reference to earlier work or a reproduction report.
+"""
+    put('README.md',a)
+
+def guides():
+    total=sum(count(d['id']) for d in records)
+    a=f"""# What Lean verifies
+
+[Collection](../README.md) · [Illustrated explanations]({site}) · [All imports](../Collection.lean)
+
+The 20 files below contain **{total} theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+
+Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
+
+| Study | File and theorem count | What it proves and where the argument continues |
+|:---|:---|:---|
+"""
+    for i,d in enumerate(records,1):
+        k=d['id']
+        files=formal_files(k)
+        links=' · '.join(f'[{p.name}](../{p.relative_to(root)})' for p in files)
+        a+=f"| [{i:02} · {d['field']}](../studies/{k}/GUIDE.md) | {links} ({count(k)}) | {d['lean']} |\n"
+        kind='Evidence' if k=='roman' else 'Proof and calculations'
+        lines=f"""# {d['title']}
+
+[Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
+
+**{i:02} · {d['field']}** · Research draft awaiting independent review
+
+{d['detail']}
+
+## Why it matters
+
+{d['why']}
+
+## Connection to the release
+
+{d['connection']}
+"""
+        if 'statement' in d:
+            lines+=f"\n[Relevant statement]({d['statement']}) · [What the statement audit checks](../source/README.md)\n"
+        lines+=f"""
+## {kind}
+
+{d['proof']}
+
+{d['test']}
+
+[Read the argument](../../{proof(k)}) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+{d['lean']}
+
+"""
+        for p in files:
+            names=re.findall(r'(?m)^theorem (\w+)',p.read_text())
+            lines+=f"* [{p.name}](../../{p.relative_to(root)}) — "+', '.join(f'`{t}`' for t in names)+'\n'
+        lines+=f"""
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+{d['limit']}
+
+Independent review of the argument, evidence and priority is pending.
+"""
+        if k=='kerr':
+            lines+="""
+## Both Kerr results
+
+1. [The proposed B9 formula](README.md#the-missing-angular-coefficient) predicts the spin-nine term as a function of orbital shape. Compare the [later forecasts](publication/forecast.json) to the [verification log](publication/tests.log).
+2. [The spin-order rule](family/combined.md) predicts when the orbit’s slow turn changes the leading power. See the [earlier review](output/pdf/Kerr-review.pdf) for the development of the argument and the [latest paper](output/pdf/Kerr-verification.pdf) for the updated tests.
+"""
+        if k in sources:
+            lines+=f"\n[Original explainer]({d['original']}) · [Source snapshot]({snapshot(k)})\n"
+        put(f'studies/{k}/GUIDE.md',lines)
+    put('formal/README.md',a)
+
+def replay():
+    scope={
+    'kerr':'Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.',
+    'antennas':'Stored optimal layouts, failure checks and signal simulation controls. The two full enumerations are separate.',
+    'pulses':'Rational certificates, block identities and a numerical benchmark.',
+    'rossby':'Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.',
+    'crystal':'Saved raw aggregates, identities and transport checks. Full sampling is separate.',
+    'geodesic':'Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.',
+    'flight':'Simulated motion on the covering plane, different tail regimes and a coarse-observation control.',
+    'echo':'Geometry and classification checks, the rank certificate and numerical sensing experiments.',
+    'cell':'Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.',
+    'waves':'Moment and infeasibility witnesses, a second verifier and numerical checks.',
+    'paths':'Small examples and interval bounds using two quadrature methods.',
+    'ring':'Curve data, group tests and statistics on the stored prime survey.',
+    'cavity':'Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.',
+    'sky':'Likelihood identities, mixed wavelengths, direct integration and counterexamples.',
+    'spin':'Polynomial recurrence, stored prime results and spin dynamics.',
+    'photon':'Harmonic bounds, limiting cases, inversion, calibration and finite examples.',
+    'cadence':'Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.',
+    'billiards':'Finite placement bounds, profiles, sign checks, rational rates and precision tests.',
+    'roman':'Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.'}
+    a="""# Reproducing the research
+
+[Collection](README.md) · [Lean index](formal/README.md) · [Source statements](studies/source/README.md)
+
+## Three ways to check a result
+
+1. Run `python3 scripts/check.py` with Python 3.11 or later. This verifies study manifests where supplied, checks the theorem registry and compares selected certificate inputs against the tables. Keep assertions enabled.
+2. With [Elan](https://github.com/leanprover/elan) installed, `lake build` builds the collection. Then `python3 scripts/check.py --lean` rechecks each Lean file separately, including axiom reports. The allowable standard axioms are `propext`, `Classical.choice` and `Quot.sound`.
+3. Install [uv](https://docs.astral.sh/uv/), a C++17 compiler, Node.js, [Tectonic](https://tectonic-typesetting.github.io/) and the tools above. Use a Unix shell with `shasum`. Run `python3 scripts/replay.py echo` for a single study, or `python3 scripts/replay.py` for the selected checks across all studies. By default the runner handles two studies at a time. Set `JOBS=1` for sequential execution. Logs go to `tmp/replay/`. The first run can download toolchains and Python packages.
+
+The commands below run inside temporary copies of the indicated study folders. The longer instructions linked in each heading include additional computations, such as the full array search and raw-data analysis. Some computations need substantial time or memory. The script tests the archived work. Its success establishes that the listed commands completed with their assertions enabled. Independent verification of the proofs and priority requires further work.
+
+## Rebuild the collection
+
+- `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
+- `uv run --python 3.12 press/build.py` typesets the 12 recent applications and the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
+- `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
+- `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
+- For browser tests install Playwright for Node.js with Chromium and WebKit, then serve the site as above. Run `node scripts/browser.cjs` to test the catalogue, navigation, calculators and layouts. Run `node scripts/preview.cjs` to refresh the sharing card from the local preview.
+
+The papers and guide files document which assumptions are required. The [release audit](studies/source/README.md) is a separate check on the form of six exported statements.
+
+## Checks by study
+"""
+    assert set(tests)==set(scope)==set(d['id'] for d in records)
+    for d in records:
+        k=d['id']
+        a+=f"\n### [{d['field']}](studies/{k}/README.md)\n\n`{k}` · {scope[k]}\n\n```sh\n"+tests[k].replace(' && ',' &&\n')+"\n```\n"
+    put('REPRODUCE.md',a)
+
+if __name__=='__main__':
+    check()
+    main_index()
+    guides()
+    replay()

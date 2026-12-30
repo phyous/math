@@ -1,0 +1,45 @@
+# How fast does an orbit lose angular momentum?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kerr) · [Full paper](../../docs/papers/kerr.pdf) · [Source](../../studies/kerr/paper/verification.tex) · [Lean](../../studies/kerr/formal)
+
+**04 · Gravitational waves** · Research draft awaiting independent review
+
+A small object circling a spinning black hole loses angular momentum as it sends out gravitational waves. A paper calculated the first ten numbers in one part of that prediction. We think we found the formula behind those numbers. It matches all ten and predicts what comes next.
+
+## Why it matters
+
+A formula can tell us how this small correction changes as an orbit stretches, without having to calculate every term from scratch.
+
+## Connection to the release
+
+The release inspired the search. Both arguments use general relativity, series expansions and separate wave calculations.
+
+## Proof and calculations
+
+The main paper covers the B9 formula and the spin-order rule. Earlier derivations, interpolation bounds, and blind-test instructions accompany it.
+
+A separate calculation at fixed black-hole spin agreed with ten further coefficients through the fortieth power of eccentricity, subject to the stated reconstruction bounds.
+
+[Read the argument](../../studies/kerr/publication/README.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+The two original files check series coefficients, uniqueness within the assumed formula class and selected precession identities. The physical identification and all-order rule remain open to review.
+
+* [Certificate.lean](../../studies/kerr/formal/Certificate.lean) — `series`, `unique`, `branchStep`, `linearShift`, `resonances`
+* [Publication.lean](../../studies/kerr/formal/Publication.lean) — `b9Extension`, `angular`, `energy`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+This concerns a particular term for eccentric equatorial orbits. Both methods use the same physics. It is a classical calculation with no claim of a new observation or a complete model of a merger.
+
+Independent review of the argument, evidence and priority is pending.
+
+## Both Kerr results
+
+1. [The proposed B9 formula](README.md#the-missing-angular-coefficient) predicts the spin-nine term as a function of orbital shape. Compare the [later forecasts](publication/forecast.json) to the [verification log](publication/tests.log).
+2. [The spin-order rule](family/combined.md) predicts when the orbit’s slow turn changes the leading power. See the [earlier review](output/pdf/Kerr-review.pdf) for the development of the argument and the [latest paper](output/pdf/Kerr-verification.pdf) for the updated tests.
+
+[Original explainer](https://phyous.github.io/kerr-flux/) · [Source snapshot](https://github.com/phyous/kerr-flux/tree/834da38d4c2fb8aad06f9496041355d9424e2ea6)

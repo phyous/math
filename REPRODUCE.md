@@ -1,0 +1,236 @@
+# Reproducing the research
+
+[Collection](README.md) · [Lean index](formal/README.md) · [Source statements](studies/source/README.md)
+
+## Three ways to check a result
+
+1. Run `python3 scripts/check.py` with Python 3.11 or later. This verifies study manifests where supplied, checks the theorem registry and compares selected certificate inputs against the tables. Keep assertions enabled.
+2. With [Elan](https://github.com/leanprover/elan) installed, `lake build` builds the collection. Then `python3 scripts/check.py --lean` rechecks each Lean file separately, including axiom reports. The allowable standard axioms are `propext`, `Classical.choice` and `Quot.sound`.
+3. Install [uv](https://docs.astral.sh/uv/), a C++17 compiler, Node.js, [Tectonic](https://tectonic-typesetting.github.io/) and the tools above. Use a Unix shell with `shasum`. Run `python3 scripts/replay.py echo` for a single study, or `python3 scripts/replay.py` for the selected checks across all studies. By default the runner handles two studies at a time. Set `JOBS=1` for sequential execution. Logs go to `tmp/replay/`. The first run can download toolchains and Python packages.
+
+The commands below run inside temporary copies of the indicated study folders. The longer instructions linked in each heading include additional computations, such as the full array search and raw-data analysis. Some computations need substantial time or memory. The script tests the archived work. Its success establishes that the listed commands completed with their assertions enabled. Independent verification of the proofs and priority requires further work.
+
+## Rebuild the collection
+
+- `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
+- `uv run --python 3.12 press/build.py` typesets the 12 recent applications and the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
+- `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
+- `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
+- For browser tests install Playwright for Node.js with Chromium and WebKit, then serve the site as above. Run `node scripts/browser.cjs` to test the catalogue, navigation, calculators and layouts. Run `node scripts/preview.cjs` to refresh the sharing card from the local preview.
+
+The papers and guide files document which assumptions are required. The [release audit](studies/source/README.md) is a separate check on the form of six exported statements.
+
+## Checks by study
+
+### [Wave sensing](studies/echo/README.md)
+
+`echo` · Geometry and classification checks, the rank certificate and numerical sensing experiments.
+
+```sh
+python3 geometry.py &&
+uv run --python 3.12 classify.py &&
+uv run --python 3.12 ramification.py &&
+uv run --python 3.12 independent.py &&
+uv run --python 3.12 certify.py &&
+uv run --python 3.12 experiment.py &&
+uv run --python 3.12 counter.py &&
+uv run --python 3.12 steer.py
+```
+
+### [Classical mechanics](studies/billiards/README.md)
+
+`billiards` · Finite placement bounds, profiles, sign checks, rational rates and precision tests.
+
+```sh
+python3 exact.py &&
+uv run --python 3.12 certify.py &&
+uv run --python 3.12 finite_bound.py &&
+python3 profiles.py &&
+uv run --python 3.12 cross_window.py &&
+uv run --python 3.12 signs.py &&
+python3 rational_rate.py &&
+python3 precision.py
+```
+
+### [Exoplanet surveys](studies/cadence/README.md)
+
+`cadence` · Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.
+
+```sh
+python3 survey.py &&
+uv run --python 3.12 compare.py &&
+uv run --python 3.12 second.py &&
+uv run --python 3.12 blocks.py &&
+uv run --python 3.12 catalogue.py &&
+uv run --python 3.12 popcheck.py &&
+uv run --python 3.12 ranges.py &&
+uv run --python 3.12 ranges.py --check &&
+python3 threshold.py
+```
+
+### [Gravitational waves](studies/kerr/README.md)
+
+`kerr` · Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.
+
+```sh
+sh publication/run.sh
+```
+
+### [Signal processing](studies/antennas/README.md)
+
+`antennas` · Stored optimal layouts, failure checks and signal simulation controls. The two full enumerations are separate.
+
+```sh
+python3 verify.py &&
+(cd census &&
+python3 reliability.py) &&
+(cd experiment &&
+uv run --python 3.12 validate.py)
+```
+
+### [Quantum dynamics](studies/spin/README.md)
+
+`spin` · Polynomial recurrence, stored prime results and spin dynamics.
+
+```sh
+uv run --python 3.12 polynomial.py &&
+python3 check.py &&
+uv run --python 3.12 motion.py
+```
+
+### [Cosmology](studies/sky/README.md)
+
+`sky` · Likelihood identities, mixed wavelengths, direct integration and counterexamples.
+
+```sh
+python3 exact.py &&
+uv run --python 3.12 broad.py &&
+uv run --python 3.12 direct.py &&
+uv run --python 3.12 attack.py
+```
+
+### [Particle physics](studies/waves/README.md)
+
+`waves` · Moment and infeasibility witnesses, a second verifier and numerical checks.
+
+```sh
+uv run --python 3.12 proof.py &&
+uv run --python 3.12 independent.py &&
+uv run --python 3.12 numeric.py &&
+python3 shells.py &&
+uv run --python 3.12 scan.py
+```
+
+### [Quantum optics](studies/photon/README.md)
+
+`photon` · Harmonic bounds, limiting cases, inversion, calibration and finite examples.
+
+```sh
+uv run --python 3.12 pair.py &&
+uv run --python 3.12 bounded.py &&
+uv run --python 3.12 essential.py &&
+uv run --python 3.12 inverse.py &&
+python3 calibration.py &&
+python3 quickcheck.py
+```
+
+### [Combinatorics](studies/ring/README.md)
+
+`ring` · Curve data, group tests and statistics on the stored prime survey.
+
+```sh
+python3 frob.py &&
+uv run --python 3.12 check.py &&
+python3 stats.py
+```
+
+### [Oceanography](studies/rossby/README.md)
+
+`rossby` · Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.
+
+```sh
+python3 compare.py &&
+python3 signed.py &&
+python3 arithmetic.py &&
+python3 demo/reproduce.py
+```
+
+### [Materials science](studies/cell/README.md)
+
+`cell` · Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.
+
+```sh
+python3 certificate.py &&
+python3 test_exact.py &&
+node verifywidget.cjs
+```
+
+### [Quantum chaos](studies/cavity/README.md)
+
+`cavity` · Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.
+
+```sh
+c++ -O3 -std=c++17 -shared -fPIC bessel.cpp -o bessel.so &&
+uv run --python 3.12 controls.py &&
+uv run --python 3.12 detector.py &&
+uv run --python 3.12 detector.py --holdout
+```
+
+### [Discrete geometry](studies/paths/README.md)
+
+`paths` · Small examples and interval bounds using two quadrature methods.
+
+```sh
+python3 compare.py &&
+uv run --python 3.12 bounds.py &&
+uv run --python 3.12 gauss.py
+```
+
+### [Quantum computing](studies/pulses/README.md)
+
+`pulses` · Rational certificates, block identities and a numerical benchmark.
+
+```sh
+python3 verify.py &&
+python3 blocks.py &&
+uv run --python 3.12 benchmark.py
+```
+
+### [Condensed matter](studies/crystal/README.md)
+
+`crystal` · Saved raw aggregates, identities and transport checks. Full sampling is separate.
+
+```sh
+(cd crystal/direct &&
+python3 aggregate.py) &&
+(cd crystal/study &&
+for f in verify center filling cusp; do uv run --python 3.12 "$f.py" || exit 1; done)
+```
+
+### [Statistical physics](studies/flight/README.md)
+
+`flight` · Simulated motion on the covering plane, different tail regimes and a coarse-observation control.
+
+```sh
+uv run --python 3.12 test.py &&
+uv run --python 3.12 regimes.py &&
+uv run --python 3.12 adversary.py
+```
+
+### [Geometry](studies/geodesic/README.md)
+
+`geodesic` · Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.
+
+```sh
+cd paper &&
+tectonic paper.tex
+```
+
+### [Observational astronomy](studies/roman/README.md)
+
+`roman` · Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.
+
+```sh
+python3 check.py
+```
