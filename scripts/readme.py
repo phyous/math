@@ -9,6 +9,7 @@ from library import (
     formal_files,
     groups,
     lean,
+    linked,
     manuscript,
     proof,
     records,
@@ -17,6 +18,7 @@ from library import (
     site,
     snapshot,
     sources,
+    studies,
     tracker,
 )
 from replay import tests
@@ -52,7 +54,7 @@ def main_index():
 
 When should a telescope look for a planet? How far apart can you put antennas if one might break? What do gravitational waves carry away from a black hole’s orbit?
 
-These **18 mathematical studies and one observing report** bring together work by Philip Youssef with AI assistance. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
+These **{studies} mathematical studies and one observing report** bring together work by Philip Youssef with AI assistance. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each mathematical study once, regardless of the number of results it contains. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
 
 > **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
 
@@ -60,7 +62,7 @@ These **18 mathematical studies and one observing report** bring together work b
 
 The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
 
-We asked what would follow **if specific statements hold**. The [guide to the twelve connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
+We asked what would follow **if specific statements hold**. The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
 
 ## Table of contents
 
@@ -116,7 +118,7 @@ def guides():
 
 [Collection](../README.md) · [Illustrated explanations]({site}) · [All imports](../Collection.lean)
 
-The 20 files below contain **{total} theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The {sum(len(formal_files(d["id"])) for d in records)} files below contain **{total} theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -184,6 +186,31 @@ Independent review of the argument, evidence and priority is pending.
 1. [The proposed B9 formula](README.md#the-missing-angular-coefficient) predicts the spin-nine term as a function of orbital shape. Compare the [later forecasts](publication/forecast.json) to the [verification log](publication/tests.log).
 2. [The spin-order rule](family/combined.md) predicts when the orbit’s slow turn changes the leading power. See the [earlier review](output/pdf/Kerr-review.pdf) for the development of the argument and the [latest paper](output/pdf/Kerr-verification.pdf) for the updated tests.
 """
+        if "replay" in d:
+            lines += "\n[Read the adversarial review](review.md)\n"
+            see = f"""# {d["paper"]}
+
+[Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/{k}.pdf) · [Review](review.md) · [Lean](../../{lean(k)})
+
+{d["finding"]}
+
+## Reproduce the checks
+
+From the repository root, run `python3 scripts/replay.py {k}` and `lean {lean(k)}`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
+
+```sh
+{d["replay"]}
+```
+
+{d["test"]}
+
+{d["limit"]}
+
+{d["lean"]}
+
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+"""
+            put(f"studies/{k}/README.md", see)
         if k in sources:
             lines += f"\n[Original explainer]({d['original']}) · [Source snapshot]({snapshot(k)})\n"
         put(f"studies/{k}/GUIDE.md", lines)
@@ -198,11 +225,11 @@ def source_map():
         "riemann_hypothesis_automorphic_and_sato_tate": (37664, 37670),
         "p_curvature_theorem": (37725, 37728),
     }
-    s = f"""# How the twelve applications connect to gln
+    s = f"""# How the {linked} applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker]({tracker})
 
-A research question can come from a release even when its answer needs no new theorem. Here we list just the twelve studies with a concrete mathematical connection. The six independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the {linked} studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -227,7 +254,7 @@ A research question can come from a release even when its answer needs no new th
                 f"{line_numbers[n][0]}-L{line_numbers[n][1]}" for n in d["clauses"]
             ]:
                 s += f"- [Related specification lines]({d['statement']})\n"
-            s += f"\n[Evidence and limitations](../{k}/GUIDE.md) · [Full derivation](../{k}/note.md) · [Illustration]({site}#{k})\n\n"
+            s += f"\n[Evidence and limitations](../{k}/GUIDE.md) · [Full derivation](../../{proof(k)}) · [Illustration]({site}#{k})\n\n"
     put("studies/source/APPLICATIONS.md", s)
 
 
@@ -268,7 +295,7 @@ The commands below run inside temporary copies of the indicated study folders. T
 ## Rebuild the collection
 
 - `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
-- `uv run --python 3.12 press/build.py` typesets the 12 recent applications and the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection including the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
 - Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
 - `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
 - `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
@@ -278,6 +305,7 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 """
+    scope.update({d["id"]: d["test"] for d in records if "replay" in d})
     assert set(tests) == set(scope) == {d["id"] for d in records}
     for d in records:
         k = d["id"]

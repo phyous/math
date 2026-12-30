@@ -1594,3 +1594,32 @@ html:not(.js) .visual {
 .origin .ext {
   font-size: 0.88rem;
 }
+
+.plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 10px auto;
+}
+.sort {
+  display: none;
+}
+.js .sort {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.96rem;
+  margin: 8px 0 18px;
+  color: #40545a;
+}
+.sort select {
+  appearance: auto;
+  font: inherit;
+  font-weight: 600;
+  color: #075f53;
+  padding: 7px 4px;
+  background: transparent;
+  border: 0;
+}

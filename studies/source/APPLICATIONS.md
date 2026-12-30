@@ -1,8 +1,8 @@
-# How the twelve applications connect to gln
+# How the 12 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list just the twelve studies with a concrete mathematical connection. The six independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 12 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -25,7 +25,7 @@ We need the statement relating certain waves to finite representations, includin
 
 - [`Results.eigenvalue_one_quarter_implies_artin`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648)
 
-[Evidence and limitations](../echo/GUIDE.md) · [Full derivation](../echo/note.md) · [Illustration](https://phyous.github.io/math/#echo)
+[Evidence and limitations](../echo/GUIDE.md) · [Full derivation](../../studies/echo/note.md) · [Illustration](https://phyous.github.io/math/#echo)
 
 <a id="spin"></a>
 
@@ -38,7 +38,7 @@ The statement concerns solutions of differential equations. We use its contrapos
 - [`Results.p_curvature_theorem`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37725-L37728)
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36044-L36058)
 
-[Evidence and limitations](../spin/GUIDE.md) · [Full derivation](../spin/note.md) · [Illustration](https://phyous.github.io/math/#spin)
+[Evidence and limitations](../spin/GUIDE.md) · [Full derivation](../../studies/spin/note.md) · [Illustration](https://phyous.github.io/math/#spin)
 
 <a id="ring"></a>
 
@@ -50,7 +50,7 @@ Each count is tied to a curve. Knowing the distribution for each curve separatel
 
 - [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
 
-[Evidence and limitations](../ring/GUIDE.md) · [Full derivation](../ring/note.md) · [Illustration](https://phyous.github.io/math/#ring)
+[Evidence and limitations](../ring/GUIDE.md) · [Full derivation](../../studies/ring/note.md) · [Illustration](https://phyous.github.io/math/#ring)
 
 <a id="flight"></a>
 
@@ -63,7 +63,7 @@ We use the lower bound of one quarter for certain waves on curved surfaces. Alon
 - [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006)
 
-[Evidence and limitations](../flight/GUIDE.md) · [Full derivation](../flight/note.md) · [Illustration](https://phyous.github.io/math/#flight)
+[Evidence and limitations](../flight/GUIDE.md) · [Full derivation](../../studies/flight/note.md) · [Illustration](https://phyous.github.io/math/#flight)
 
 ## Stronger estimates
 
@@ -79,7 +79,7 @@ The link runs through earlier work on how evenly integer points spread over a sp
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../sky/GUIDE.md) · [Full derivation](../sky/note.md) · [Illustration](https://phyous.github.io/math/#sky)
+[Evidence and limitations](../sky/GUIDE.md) · [Full derivation](../../studies/sky/note.md) · [Illustration](https://phyous.github.io/math/#sky)
 
 <a id="waves"></a>
 
@@ -91,7 +91,7 @@ We use a conditional estimate of Shubin for the variation in the number of integ
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../waves/GUIDE.md) · [Full derivation](../waves/note.md) · [Illustration](https://phyous.github.io/math/#waves)
+[Evidence and limitations](../waves/GUIDE.md) · [Full derivation](../../studies/waves/note.md) · [Illustration](https://phyous.github.io/math/#waves)
 
 <a id="cell"></a>
 
@@ -105,7 +105,7 @@ We restrict the large-scale question to prime cell sizes. The bound needs contro
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37637)
 
-[Evidence and limitations](../cell/GUIDE.md) · [Full derivation](../cell/note.md) · [Illustration](https://phyous.github.io/math/#cell)
+[Evidence and limitations](../cell/GUIDE.md) · [Full derivation](../../studies/cell/note.md) · [Illustration](https://phyous.github.io/math/#cell)
 
 <a id="cavity"></a>
 
@@ -119,7 +119,7 @@ The paper assumes uniform estimates for L-functions of pairs and triples of wave
 - [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073)
 
-[Evidence and limitations](../cavity/GUIDE.md) · [Full derivation](../cavity/note.md) · [Illustration](https://phyous.github.io/math/#cavity)
+[Evidence and limitations](../cavity/GUIDE.md) · [Full derivation](../../studies/cavity/note.md) · [Illustration](https://phyous.github.io/math/#cavity)
 
 ## Proposed equivalences
 
@@ -135,7 +135,7 @@ For the proposed test we move an opening by exactly three eighths of its width. 
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../billiards/GUIDE.md) · [Full derivation](../billiards/note.md) · [Illustration](https://phyous.github.io/math/#billiards)
+[Evidence and limitations](../billiards/GUIDE.md) · [Full derivation](../../studies/billiards/note.md) · [Illustration](https://phyous.github.io/math/#billiards)
 
 <a id="cadence"></a>
 
@@ -147,7 +147,7 @@ The number-theory test compares two visits every five days and then generalizes 
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../cadence/GUIDE.md) · [Full derivation](../cadence/note.md) · [Illustration](https://phyous.github.io/math/#cadence)
+[Evidence and limitations](../cadence/GUIDE.md) · [Full derivation](../../studies/cadence/note.md) · [Illustration](https://phyous.github.io/math/#cadence)
 
 <a id="photon"></a>
 
@@ -159,7 +159,7 @@ The proposed equivalence concerns the speed of convergence of an inversion formu
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../photon/GUIDE.md) · [Full derivation](../photon/note.md) · [Illustration](https://phyous.github.io/math/#photon)
+[Evidence and limitations](../photon/GUIDE.md) · [Full derivation](../../studies/photon/note.md) · [Illustration](https://phyous.github.io/math/#photon)
 
 <a id="paths"></a>
 
@@ -171,4 +171,4 @@ The proposed equivalence compares a family of rules and all sufficiently large g
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)
+[Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../../studies/paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)

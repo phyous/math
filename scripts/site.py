@@ -8,12 +8,15 @@ from library import (
     check,
     groups,
     lean,
+    linked,
     proof,
     records,
     release,
     repo,
     root,
     site,
+    studies,
+    tallies,
     tracker,
     url,
 )
@@ -85,14 +88,14 @@ def guide():
       <div><div class="kicker">The source</div>
         <h2 id="release-title">What did the new math change?</h2>
         <p>The Langlands program connects questions about numbers with patterns in functions. A public project called {xlink(release, "gln")} posted proposed solutions to several long-standing problems, including some in that program.</p>
-        <p>We asked what would follow if specific claims held. In twelve studies we found a connection. The strength of that connection varies. Our Lean files check selected steps in our work. The release has its own verification process.</p>
-        <div class="links">{xlink(url("studies/source/APPLICATIONS.md"), "See all twelve connections")}{xlink(tracker, "Release verification status")}</div>
+        <p>We asked what would follow if specific claims held. In {linked} studies we found a connection. The strength of that connection varies. Our Lean files check selected steps in our work. The release has its own verification process.</p>
+        <div class="links">{xlink(url("studies/source/APPLICATIONS.md"), "See all {linked} connections")}{xlink(tracker, "Release verification status")}</div>
       </div>
       <div class="glossary">
-      <div><b>4<small>studies</small></b><div><h3>A question the release could settle</h3><p>We can tell 1,024 wave patterns apart. To say those are <em>all</em> the patterns at that frequency, we need a further result from number theory.</p><button data-rel="input">Conditional claims {ico("go")}</button></div></div>
-      <div><b>4<small>studies</small></b><div><h3>A prediction on a much larger scale</h3><p>We checked which five sizes fit most model crystals. Extra assumptions help predict what happens when the fit has to be much tighter.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
-      <div><b>4<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>We propose that certain error bounds would imply a form of the Riemann hypothesis, and vice versa. Testing examples still leaves the infinite case open.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
-      <div><b>6<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>The release inspired six studies that use existing mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
+      <div><b>{tallies["input"]}<small>studies</small></b><div><h3>A question the release could settle</h3><p>We can tell 1,024 wave patterns apart. To say those are <em>all</em> the patterns at that frequency, we need a further result from number theory.</p><button data-rel="input">Conditional claims {ico("go")}</button></div></div>
+      <div><b>{tallies["extension"]}<small>studies</small></b><div><h3>A prediction on a much larger scale</h3><p>We checked which five sizes fit most model crystals. Extra assumptions help predict what happens when the fit has to be much tighter.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
+      <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>We propose that certain error bounds would imply a form of the Riemann hypothesis, and vice versa. Testing examples still leaves the infinite case open.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
+      <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These studies use established mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
       <div><b>1<small>report</small></b><div><h3>A separate look at the sky</h3><p>We also included earlier work on images from the Roman Space Telescope. These observations have no mathematical dependence on the release.</p><a href="#roman">Telescope observations {ico("go")}</a></div></div>
       </div>
     </div></section>"""
@@ -100,7 +103,10 @@ def guide():
 
 def reader(i, d):
     k = d["id"]
-    if k in examples:
+    if "replay" in d:
+        title, caption = d["chart"], d["caption"]
+        graph = f'<img class="plate" src="assets/{k}.svg" width="720" height="330" loading="lazy" alt="{e(d["alt"])}">'
+    elif k in examples:
         f, title, caption = examples[k]
         graph = f()
     else:
@@ -116,6 +122,8 @@ def reader(i, d):
     nextd = records[i % len(records)]
     link_source = url(f"studies/{k}/GUIDE.md")
     extra = ""
+    if "replay" in d:
+        extra = f'<div class="links">{xlink(url("studies/" + k + "/review.md"), "Read the adversarial review")}</div>'
     if k == "kerr":
         extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. We found that this turning motion can make one effect of spin show up a whole step earlier in the calculation. The paper tests both predictions.</p>
         <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
@@ -149,7 +157,7 @@ def reader(i, d):
 
 
 def make():
-    desc = "What we found, why it matters and how to check it. Explore 18 mathematical studies and a report from the Roman Space Telescope."
+    desc = f"What we found, why it matters and how to check it. Explore {studies} mathematical studies and a report from the Roman Space Telescope."
     headline = "Math in the Wild · Philip Youssef"
     fields = ["Physics", "Astronomy", "Engineering", "Mathematics"]
     buttons = "".join(
@@ -202,7 +210,7 @@ def make():
 <div class="intro">
 <div class="kicker">Open research <span>·</span> December 2026</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
-<p>When should a telescope look for a planet? What do gravitational waves carry away from an orbit? Explore 18 mathematical studies and one report from the Roman Space Telescope.</p>
+<p>When should a telescope look for a planet? What do gravitational waves carry away from an orbit? Explore {studies} mathematical studies and one report from the Roman Space Telescope.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>
 <div class="status">AI-assisted drafts · Independent review pending</div>
 </div>
@@ -224,8 +232,9 @@ def make():
      <label class="select"><select id="relation" aria-label="Connection to the math release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
    </div>
  </div>
- <div class="tabs" role="group" aria-label="Filter studies by subject"><button data-topic="" aria-pressed="true">All <small>19</small></button>{buttons}</div>
- <div id="summary" aria-live="polite"><span class="sr">19 studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
+ <div class="tabs" role="group" aria-label="Filter studies by subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button>{buttons}</div>
+ <div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
+ <div class="sort"><label for="order">Order</label><select id="order"><option value="recent">Newest first</option><option value="book">Book order</option><option value="subject">Field A–Z</option></select></div>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}
  </div>

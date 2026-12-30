@@ -1,0 +1,82 @@
+"""Turn an admitted study's public Markdown source into a typeset research draft."""
+
+import re
+import subprocess
+from pathlib import Path
+
+base = Path(__file__).resolve().parents[1]
+github = "https://github.com/phyous/math/"
+
+
+def latex(s):
+    for a, b in [
+        ("‑", "-"),
+        ("−", "-"),
+        ("\u2009", " "),
+        (" ", " "),
+        ("≥", r"$\geq$"),
+        ("≤", r"$\leq$"),
+        ("≈", r"$\approx$"),
+        ("→", r"$\to$"),
+        ("×", r"$\times$"),
+    ]:
+        s = s.replace(a, b)
+    return subprocess.run(
+        [
+            "pandoc",
+            "-f",
+            "markdown+tex_math_dollars",
+            "-t",
+            "latex",
+            "--shift-heading-level-by=-1",
+            "--wrap=none",
+        ],
+        input=s,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def render(work, d):
+    k = d["id"]
+    preamble = (base / "press/article.tex").read_text()
+    src = (base / "studies" / k / "paper.md").read_text().strip()
+    assert src.startswith("## Abstract"), k
+    src = re.sub(r"^(##+)\s+\d+(?:\.\d+)*\.?\s+", r"\1 ", src, flags=re.MULTILINE)
+    abstract, body = re.split(
+        r"(?=^##\s+)", src[len("## Abstract") :].strip(), maxsplit=1, flags=re.MULTILINE
+    )
+    tex = latex(body)
+    tex = re.sub(
+        r"\\section\{(References|Sources|Literature|Bibliography)\}", r"\\section*{\1}\\small", tex
+    )
+    if k in {"shadow", "talbot"}:
+        tex = tex.replace(r"\section*{References}",r"\clearpage\section*{References}")
+    extra = ""
+    if d.get("statement"):
+        extra = r"\quad\href{" + d["statement"] + "}{Release statement}"
+    end = rf"""
+\section*{{Reproduction and scope}}
+\small
+{latex(d["lean"])}
+
+\noindent\href{{{github}tree/main/studies/{k}}}{{Paper, data and code}}\quad
+\href{{{github}blob/main/studies/{k}/review.md}}{{Adversarial review}}\quad
+\href{{{github}blob/main/formal/{k.capitalize()}.lean}}{{Lean certificate}}{extra}
+
+\end{{document}}"""
+    start = rf"""
+\begin{{center}}
+{{\fontsize{{21}}{{24}}\selectfont\bfseries\color{{blackgreen}}{latex(d["paper"])}\par}}
+\vspace{{10pt}}
+{{\large Philip Youssef\enspace $\cdot$\enspace OpenAI Codex\par}}
+\vspace{{2pt}}
+{{\small Research direction \enspace $\cdot$\enspace AI-assisted analysis and manuscript\par}}
+\end{{center}}
+\vspace{{2pt}}
+\begin{{list}}{{}}{{\leftmargin=18pt\rightmargin=18pt}}\item\small
+\textbf{{Abstract.}} {latex(abstract)}
+\end{{list}}
+"""
+    (work / "paper.tex").write_text(preamble + start + "\n" + tex + "\n" + end + "\n")

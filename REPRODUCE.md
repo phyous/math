@@ -13,7 +13,7 @@ The commands below run inside temporary copies of the indicated study folders. T
 ## Rebuild the collection
 
 - `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
-- `uv run --python 3.12 press/build.py` typesets the 12 recent applications and the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection including the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
 - Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
 - `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
 - `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
@@ -230,6 +230,49 @@ tectonic paper.tex
 ### [Observational astronomy](studies/roman/README.md)
 
 `roman` · Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.
+
+```sh
+python3 check.py
+```
+
+### [Geometry and gas simulations](studies/shells/README.md)
+
+`shells` · Two coefficient calculations agreed at a million starting indices and 78,497 odd primes. We also checked 1,992 instances by directly counting grid points.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 products.py
+```
+
+### [Exoplanets](studies/shadow/README.md)
+
+`shadow` · Across a patch of the star the masks differ in opacity by 48% of the full scale on average. Their missing light differs by less than 54 parts per trillion of the first mask’s signal. Exact bounds cover the whole interval. We checked 2,417 positions by a second integration method.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 recheck.py
+```
+
+### [Wireless scheduling](studies/updates/README.md)
+
+`updates` · We checked 4,016 schedules with two wait lengths and made 49,128 comparisons allowing other waits. We found a counterexample for strict deadlines. The best average can still mean more readings that arrive too late.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 recheck.py
+```
+
+### [Optical interferometry](studies/triangle/README.md)
+
+`triangle` · We compared every pair and triple of points in the two images, including 512 ordered triples per image. With one unequal triangle the real parts of the signals differ by exactly 5/162.
+
+```sh
+python3 check.py
+```
+
+### [Wave optics](studies/talbot/README.md)
+
+`talbot` · The exact search considered 1,142,245 extensions of partial phase sequences. A second method reproduced the first nine bandwidths. Increasing the phase tolerance to 9° can bring the shortcut back.
 
 ```sh
 python3 check.py

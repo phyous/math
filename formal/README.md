@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Illustrated explanations](https://phyous.github.io/math/) · [All imports](../Collection.lean)
 
-The 20 files below contain **64 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The 25 files below contain **86 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -27,3 +27,8 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | [17 · Statistical physics](../studies/flight/GUIDE.md) | [Flight.lean](../formal/Flight.lean) (4) | Checks the step and angular identities and bounds a product of loss factors. The probability limits and spectral assumptions are separate. |
 | [18 · Geometry](../studies/geodesic/GUIDE.md) | [Geodesic.lean](../formal/Geodesic.lean) (3) | Checks the balance at the proposed transition time and bounds the dyadic sum. The spectral estimates in the paper are analytic inputs. |
 | [19 · Observational astronomy](../studies/roman/GUIDE.md) | [Roman.lean](../formal/Roman.lean) (2) | Recomputes the nine-object shortlist and two detector counts from compact copies of the published tables. It cannot establish a new object or an orbit. |
+| [20 · Geometry and gas simulations](../studies/shells/GUIDE.md) | [Shells.lean](../formal/Shells.lean) (4) | Proves the doubling identities and both nonvanishing cases for the recurrence at all exponents. Counting the rotated grids and checking the coefficient table are separate steps. |
+| [21 · Exoplanets](../studies/shadow/GUIDE.md) | [Shadow.lean](../formal/Shadow.lean) (3) | Verifies the crucial polynomial factorization, brightness coefficient margins through order seven and an algebraic rescaling. The analytic uniqueness argument and error bound are separate. |
+| [22 · Wireless scheduling](../studies/updates/GUIDE.md) | [Updates.lean](../formal/Updates.lean) (6) | Verifies the finite-list identity for accumulated age, a residual square and inequality, and the rational identities for the displayed schedule and the order-independent channel. The infinite series and optimization proofs are in the paper. |
+| [23 · Optical interferometry](../studies/triangle/GUIDE.md) | [Triangle.lean](../formal/Triangle.lean) (3) | Proves the bounded rotation sequence obstruction, the equilateral product identity and exact separation of the example on an unequal triangle. The complex analysis of image recovery is on paper. |
+| [24 · Wave optics](../studies/talbot/GUIDE.md) | [Talbot.lean](../formal/Talbot.lean) (6) | Checks the four exact feasible designs at 9, 11, 13 and 15 orders, including their active boundaries, and two polynomial identities. The optimality search and analytic extension are separate. |

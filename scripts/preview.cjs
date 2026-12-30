@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ headless: true });
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
-  await p.goto('http://127.0.0.1:8000/', { waitUntil: 'networkidle' });
+  await p.goto(process.env.PREVIEW || 'http://127.0.0.1:8000/', { waitUntil: 'networkidle' });
   await p.addStyleTag({
     content: `header,#studies,#release,.feature figcaption,.feature button,.links,.status,footer{display:none!important}
  .wrap{width:90%;height:630px;grid-template-columns:50% 50%}
@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
   });
   await p.evaluate(async () => {
     document.querySelector('.intro p').textContent =
-      '18 mathematical studies and a report from the Roman Space Telescope.';
+      'From black hole orbits to planet shadows. Read the papers and explore the evidence.';
     document
       .querySelector('.intro')
       .insertAdjacentHTML(

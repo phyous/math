@@ -1,4 +1,4 @@
-"""Draw original illustrative covers for the nineteen studies, without remote assets."""
+"""Draw original illustrative covers for the studies, without remote assets."""
 
 import csv
 import itertools
@@ -489,7 +489,9 @@ def generate(k, study_number):
                         0.76,
                     )
     else:
-        raise ValueError(k)
+        from plates import draw_plate
+
+        draw_plate(k, p, q, rng, elem, point, glint, path, oval)
     elem("</svg>")
     (out / (k + ".svg")).write_text("\n".join(part) + "\n")
 

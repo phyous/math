@@ -41,6 +41,11 @@ groups = {
 }
 
 
+tallies = Counter(d["relation"] for d in records)
+linked = sum("statement" in d for d in records)
+studies = len(records) - tallies["observations"]
+
+
 def lean(k):
     return "studies/kerr/formal" if k == "kerr" else f"formal/{k.capitalize()}.lean"
 
@@ -48,12 +53,16 @@ def lean(k):
 def proof(k):
     if k == "kerr":
         return "studies/kerr/publication/README.md"
+    if (root / f"studies/{k}/paper.md").exists():
+        return f"studies/{k}/paper.md"
     if (root / f"studies/{k}/note.md").is_file():
         return f"studies/{k}/note.md"
     return f"studies/{k}/paper/paper.tex"
 
 
 def manuscript(k):
+    if (root / f"studies/{k}/paper.md").exists():
+        return f"studies/{k}/paper.md"
     return f"studies/{k}/paper/" + ("verification.tex" if k == "kerr" else "paper.tex")
 
 
@@ -75,8 +84,14 @@ def count(k):
 
 
 def check():
-    assert len(records) == len({d["id"] for d in records}) == 19
-    assert Counter(d["relation"] for d in records) == dict(zip(groups, (4, 4, 4, 6, 1)))
+    assert len(records) == len({d["id"] for d in records}) >= 19
+    assert set(tallies) == set(groups) and tallies["observations"] == 1
+    assert {d["id"] for d in records} == {
+        p.name for p in (root / "studies").iterdir() if p.is_dir() and p.name != "source"
+    }
+    assert {d["id"] for d in records} | {"collection"} == {
+        p.stem for p in (root / "docs/papers").glob("*.pdf")
+    }
     for d in records:
         k = d["id"]
         assert (d["relation"] in ("input", "equivalence", "extension")) == ("statement" in d)
@@ -86,8 +101,13 @@ def check():
             proof(k),
             manuscript(k),
             f"docs/papers/{k}.pdf",
-            f"studies/{k}/README.md",
+            f"studies/{k}/README.md" if "replay" not in d else f"studies/{k}/paper.md",
         ]:
             assert (root / p).exists(), p
+        assert d["topic"] in {"Mathematics", "Physics", "Engineering", "Astronomy"}
         assert count(k) > 0
+        if "replay" in d:
+            for f in ["review.md", "paper.md", "check.py", "SHA256SUMS"]:
+                assert (root / "studies" / k / f).is_file(), (k, f)
+            assert len(d["test"]) > 40 and len(d["proof"]) > 40 and d["replay"]
     assert (root / "docs/papers/collection.pdf").exists()

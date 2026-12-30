@@ -59,7 +59,7 @@ async function run(engine) {
     }
     await page.goto(base, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    assert.equal(await count(), 19);
+    assert.equal(await count(), studies.length);
     assert.equal(await page.locator('#motion').getAttribute('aria-label'), 'Play orbit');
     await page.click('#motion');
     assert.equal(await page.locator('#motion').getAttribute('aria-label'), 'Pause orbit');
@@ -72,26 +72,22 @@ async function run(engine) {
     assert.notEqual(a, await canvas());
     await page.click('#motion');
     await page.click('.intro a[href="#studies"]');
-    for (const [topic, n] of [
-      ['Astronomy', 4],
-      ['Engineering', 3],
-      ['Mathematics', 3],
-      ['Physics', 9],
-      ['', 19],
-    ]) {
+    const firstKey = () => page.locator('.card').first().getAttribute('data-key');
+    assert.equal(await firstKey(), studies.at(-1).id);
+    await page.selectOption('#order', 'subject');
+    await page.selectOption('#order', 'book');
+    assert.equal(await firstKey(), studies[0].id);
+    for (const topic of [...new Set(studies.map((d) => d.topic)), '']) {
       await page.click('[data-topic="' + topic + '"]');
-      assert.equal(await count(), n, topic);
+      assert.equal(await count(), studies.filter((d) => !topic || d.topic === topic).length, topic);
     }
-    for (const [relation, n] of [
-      ['input', 4],
-      ['extension', 4],
-      ['equivalence', 4],
-      ['independent', 6],
-      ['observations', 1],
-      ['', 19],
-    ]) {
+    for (const relation of [...new Set(studies.map((d) => d.relation)), '']) {
       await page.selectOption('#relation', relation);
-      assert.equal(await count(), n, relation);
+      assert.equal(
+        await count(),
+        studies.filter((d) => !relation || d.relation === relation).length,
+        relation,
+      );
     }
     await page.fill('#search', 'Kerr');
     assert.equal(await count(), 1);
@@ -106,10 +102,10 @@ async function run(engine) {
     await page.fill('#search', 'something unlisted');
     assert.equal(await count(), 0);
     await page.click('#reset');
-    assert.equal(await count(), 19);
+    assert.equal(await count(), studies.length);
     await go('release');
     await page.click('[data-rel="input"]');
-    assert.equal(await count(), 4);
+    assert.equal(await count(), studies.filter((d) => d.relation === 'input').length);
     await page.click('#reset');
     await go('echo');
     assert.equal(await see('#ec-count'), '1');
@@ -202,7 +198,11 @@ async function run(engine) {
       await page.waitForSelector('#' + k + '.current');
       assert.equal(await page.locator('#home').isVisible(), false);
     }
-    console.log(engine, '19 deep links, 72 antenna outage scenarios, controls, search and five screen widths checked');
+    console.log(
+      engine,
+      studies.length +
+        ' deep links, 72 antenna outage scenarios, controls, search and five screen widths checked',
+    );
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

@@ -13,8 +13,13 @@ import formal.Pulses
 import formal.Ring
 import formal.Roman
 import formal.Rossby
+import formal.Shadow
+import formal.Shells
 import formal.Sky
 import formal.Spin
+import formal.Talbot
+import formal.Triangle
+import formal.Updates
 import formal.Waves
 import studies.kerr.formal.Certificate
 import studies.kerr.formal.Publication

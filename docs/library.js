@@ -48,6 +48,22 @@
   let topic = '',
     reading = null,
     anchor = null;
+  const order = $('#order'),
+    shelf = $('.cards');
+  function arrange() {
+    let visible = cards.map(({ el }) => el);
+    if (order.value === 'recent') visible.reverse();
+    if (order.value === 'subject') {
+      visible.sort((a, b) =>
+        a
+          .querySelector('.tag')
+          .lastChild.textContent.localeCompare(b.querySelector('.tag').lastChild.textContent),
+      );
+    }
+    shelf.append(...visible);
+  }
+  order.addEventListener('change', arrange);
+  arrange();
   function apply() {
     const words = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;

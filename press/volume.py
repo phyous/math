@@ -27,7 +27,6 @@ tints = {
     "independent": "Independent",
     "observations": "Observations",
 }
-front = 6
 
 
 def serif(c, x, y, t, size=20, col=ink, italic=False):
@@ -60,7 +59,7 @@ def frame(c, i, tag):
     text(c, 557, 35, f"{i:03}", 8.7, ink, 2, True)
 
 
-def cover(c):
+def cover(c, total):
     c.setFillColor(color(navy))
     c.rect(0, 0, 612, 792, stroke=0, fill=1)
     rng = random.Random(53)
@@ -122,7 +121,7 @@ def cover(c):
     line(c, 52, 724, 560, 724, "#436067")
     serif(c, 50, 640, "Math in the", 64, ivory)
     serif(c, 358, 640, "Wild", 64, gold, True)
-    text(c, 54, 599, "Eighteen mathematical studies and an observational report", 15, ivory)
+    text(c, 54, 599, f"{total} mathematical studies and an observational report", 15, ivory)
     text(c, 54, 575, "Philip Youssef     /     AI-assisted research", 11.2, "#BCDBD6")
     line(c, 52, 117, 560, 117, "#436067")
     text(c, 52, 92, "RESEARCH DRAFTS", 9.2, mint, 0, True)
@@ -155,7 +154,7 @@ def guide(c):
         ),
         (
             "A proposed equivalence",
-            "Four papers argue that a bound on an error or a difference would be as strong as a version of the Riemann hypothesis. A successful experiment at finite precision leaves the infinite claim open.",
+            "Some papers argue that a bound on an error or a difference would be as strong as a version of the Riemann hypothesis. A successful experiment at finite precision leaves the infinite claim open.",
         ),
         (
             "An independent calculation",
@@ -189,10 +188,11 @@ def guide(c):
 
 def contents(c, records, positions):
     clicks = []
-    for part in range(4):
+    parts = (len(records) + 4) // 5
+    for part in range(parts):
         frame(c, 3 + part, "CONTENTS")
         serif(c, 55, 682, "Questions and findings", 29)
-        text(c, 557, 685, f"{part + 1}     /     4", 10, muted, 2, True)
+        text(c, 557, 685, f"{part + 1}     /     {parts}", 10, muted, 2, True)
         for j, d in enumerate(records[5 * part : 5 * part + 5]):
             i = part * 5 + j
             y = 635 - j * 117
@@ -201,12 +201,18 @@ def contents(c, records, positions):
             link(c, 87, y, d["field"], site + "#" + d["id"])
             text(c, 490, y, tints[d["relation"]].upper(), 8.4, muted, 2)
             text(c, 557, y, f"{positions[i] + 1:03}", 10.6, green, 2, True)
-            serif(c, 87, y - 24, d["title"], 15.8)
-            b = draw(c, 87, y - 44, d["finding"], 10.45, 453, 14, muted)
+            serif(
+                c,
+                87,
+                y - 24,
+                d["title"],
+                min(15.8, 15.8 * 465 / c.stringWidth(d["title"], "Times-Roman", 15.8)),
+            )
+            b = draw(c, 87, y - 44, d.get("short", d["finding"]), 10.45, 453, 14, muted)
             assert b >= y - 97, (i, b - y)
             clicks.append((part + 2, (83, y - 32, 558, y - 7), positions[i]))
             clicks.append((part + 2, (510, y - 5, 560, y + 13), positions[i]))
-        if part == 3:
+        if part == parts - 1 and 0 < len(records) % 5 <= 4:
             line(c, 55, 185, 557, 185)
             serif(c, 55, 150, "Reproduce the work", 17.5)
             draw(
@@ -226,12 +232,13 @@ def contents(c, records, positions):
 
 def bind(records, output, edition):
     sources = [PdfReader(output / (d["id"] + ".pdf")) for d in records]
+    front = 2 + (len(records) + 4) // 5
     positions = [front]
     for src in sources:
         positions.append(positions[-1] + len(src.pages))
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792), invariant=1)
-    cover(c)
+    cover(c, len(records) - 1)
     guide(c)
     jumps = contents(c, records, positions)
     c.save()
@@ -284,7 +291,7 @@ def bind(records, output, edition):
         {
             "/Title": "Math in the Wild | Collected studies",
             "/Author": "Philip Youssef with AI assistance",
-            "/Subject": "18 mathematical studies and an observational report. Research drafts, December 2026.",
+            "/Subject": f"{len(records) - 1} mathematical studies and an observational report. Research drafts, December 2026.",
             "/Creator": "ReportLab, Tectonic and pypdf",
         }
     )

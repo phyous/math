@@ -30,8 +30,15 @@ def typeset(d):
     if work.exists():
         shutil.rmtree(work)
     study = root / "studies" / k / "paper"
-    shutil.copytree(study, work)
-    for n in [k] + (["signs"] if k == "billiards" else []):
+    markdown = "replay" in d
+    if markdown:
+        from manuscript import render
+
+        work.mkdir(parents=True)
+        render(work, d)
+    else:
+        shutil.copytree(study, work)
+    for n in [] if markdown else [k] + (["signs"] if k == "billiards" else []):
         fig = tmp / (n + "-fig.pdf")
         shutil.copyfile(fig, work / fig.name)
         # Keep the TeX source directly compilable in a standalone checkout.
@@ -54,9 +61,9 @@ def typeset(d):
     ]
     assert not bad, (k, bad)
     src = PdfReader(work / "paper.pdf")
-    title = re.search(r"\\color\{blackgreen\}(.*?)\\par\}", (work / "paper.tex").read_text())[
-        1
-    ].replace(r"\\[2pt]", " ")
+    title = d.get("paper") or re.search(
+        r"\\color\{blackgreen\}(.*?)\\par\}", (work / "paper.tex").read_text()
+    )[1].replace(r"\\[2pt]", " ")
     writer = PdfWriter(clone_from=src)
     n = len(src.pages)
     for i, p in enumerate(writer.pages, 1):
@@ -65,7 +72,15 @@ def typeset(d):
         c = Canvas(buf, pagesize=(w, h), invariant=1)
         m = 1.06 * 72
         text(c, m, h - 43, d["field"].upper(), 8.6, green, 0, True)
-        text(c, w - m, h - 43, "MATH IN THE WILD    /    30 DECEMBER 2026", 8, muted, 2)
+        text(
+            c,
+            w - m,
+            h - 43,
+            "MATH IN THE WILD    /    " + d.get("date", "30 December 2026").upper(),
+            8,
+            muted,
+            2,
+        )
         line(c, m, h - 50, w - m, h - 50, "#9BB5AC", 0.55)
         line(c, m, 51, w - m, 51, "#B9CAC5", 0.55)
         text(c, m, 36, "Research draft   /   Awaiting independent review", 8, muted)
@@ -85,7 +100,7 @@ def typeset(d):
     target = output / (k + ".pdf")
     writer.write(target)
     check = PdfReader(target)
-    assert len(check.pages) == n and len(check.outline) > 4
+    assert len(check.pages) == n and len(check.outline) >= 3
     urls = set()
     for p in check.pages:
         for a in p.get("/Annots", []):
@@ -102,10 +117,13 @@ def typeset(d):
 
 if __name__ == "__main__":
     chosen = [k for k in sys.argv[1:] if not k.startswith("--")]
-    new = [d for d in research if (root / "studies" / d["id"] / "note.md").exists()]
+    new = [
+        d for d in research if "replay" in d or (root / "studies" / d["id"] / "note.md").exists()
+    ]
     assert not set(chosen) - {d["id"] for d in new}
     if "--bind-only" not in sys.argv:
-        all_figures()
+        if not chosen or any(d["id"] in chosen and "replay" not in d for d in new):
+            all_figures()
         for d in new:
             if not chosen or d["id"] in chosen:
                 typeset(d)

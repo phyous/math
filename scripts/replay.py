@@ -1,5 +1,6 @@
 """Run selected internal checks on disposable copies. See each README for the full protocol."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -31,6 +32,12 @@ tests = {
     "billiards": "python3 exact.py && uv run --python 3.12 certify.py && uv run --python 3.12 finite_bound.py && python3 profiles.py && uv run --python 3.12 cross_window.py && uv run --python 3.12 signs.py && python3 rational_rate.py && python3 precision.py",
     "roman": "python3 check.py",
 }
+
+
+for record in json.loads((root / "catalog.json").read_text()):
+    if "replay" in record:
+        assert record["id"] not in tests
+        tests[record["id"]] = record["replay"]
 
 
 def run(key):
