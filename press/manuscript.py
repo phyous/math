@@ -1,5 +1,6 @@
 """Turn an admitted study's public Markdown source into a typeset research draft."""
 
+import json
 import re
 import subprocess
 from pathlib import Path
@@ -52,7 +53,16 @@ def render(work, d):
         r"\\section\{(References|Sources|Literature|Bibliography)\}", r"\\section*{\1}\\small", tex
     )
     if k in {"shadow", "talbot"}:
-        tex = tex.replace(r"\section*{References}",r"\clearpage\section*{References}")
+        tex = tex.replace(r"\section*{References}", r"\clearpage\section*{References}")
+    if k == "ripples":
+        # Equal sevenths rounded up by Pandoc and narrow numerical columns.
+        tex = (
+            r"\setlength{\tabcolsep}{4pt}" + "\n" + tex.replace(r"\real{0.1429}", r"\real{0.1428}")
+        )
+    # Keep long tables and final bibliographies with their headings in print.
+    for phrase in json.loads((base / "press/breaks.json").read_text()).get(k, []):
+        assert phrase in tex, (k, phrase)
+        tex = tex.replace(phrase, r"\clearpage" + "\n" + phrase, 1)
     extra = ""
     if d.get("statement"):
         extra = r"\quad\href{" + d["statement"] + "}{Release statement}"

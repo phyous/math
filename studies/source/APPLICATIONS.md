@@ -1,8 +1,8 @@
-# How the 12 applications connect to gln
+# How the 13 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 12 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 13 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -120,6 +120,18 @@ The paper assumes uniform estimates for L-functions of pairs and triples of wave
 - [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073)
 
 [Evidence and limitations](../cavity/GUIDE.md) · [Full derivation](../../studies/cavity/note.md) · [Illustration](https://phyous.github.io/math/#cavity)
+
+<a id="powder"></a>
+
+### 32 · Materials science
+
+**Riemann hypotheses for two Dirichlet functions**
+
+The sharp measurement ranges and the full-pattern uniqueness proof are unconditional. The upper growth bound for false peaks assumes the degree-one zero statement for the primitive character modulo 4, or modulo 3 when the crystal types are reversed. Those hypotheses predate the release.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../powder/GUIDE.md) · [Full derivation](../../studies/powder/paper.md) · [Illustration](https://phyous.github.io/math/#powder)
 
 ## Proposed equivalences
 

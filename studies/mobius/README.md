@@ -1,0 +1,21 @@
+# A reflected transfer formula for Möbius percolation and a conditional winding law
+
+[Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/mobius.pdf) · [Review](review.md) · [Lean](../../formal/Mobius.lean)
+
+Join the ends of a square mesh after randomly cutting half the wires on average. We predict a 33.7% chance of a loop around a half-twisted band, compared with 36.4% for a plain cylinder.
+
+## Reproduce the checks
+
+From the repository root, run `python3 scripts/replay.py mobius` and `lean formal/Mobius.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
+
+```sh
+python3 check.py --sample
+```
+
+All 54,792 small configurations agree with direct path counts. A separate 400,000 simulations across four aspect ratios and two resolutions test the limiting predictions.
+
+The finite formula is exact for this model. The percentages are large-mesh predictions using a reflection assumption. Simulations support them but leave that assumption open.
+
+Proves the reflecting recurrence transform at arbitrary width. The geometry of the loops and the scaling hypothesis are outside the formal proof.
+
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.

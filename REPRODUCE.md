@@ -277,3 +277,76 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Gravitational lensing](studies/lensmap/README.md)
+
+`lensmap` · Twelve travel-time histograms match exactly. Changing one sign spoils all twelve. Off the selected tracks two numerical grids give a nonzero integral of about 0.00012683.
+
+```sh
+python3 check.py
+```
+
+### [Computer networks](studies/polarfly/README.md)
+
+`polarfly` · The pair census covers 492,528 pairs. We checked every one of 512 link patterns on the smallest graph and compared the exact rational calculation with the integer certificate in Lean.
+
+```sh
+python3 check.py
+```
+
+### [Power engineering](studies/radial/README.md)
+
+`radial` · All 4,096 small systems of pair constraints give the expected solution counts. The separate electrical test computes losses for every one of 3,723 spanning trees on two small grids.
+
+```sh
+python3 check.py
+```
+
+### [Statistical physics](studies/mobius/README.md)
+
+`mobius` · All 54,792 small configurations agree with direct path counts. A separate 400,000 simulations across four aspect ratios and two resolutions test the limiting predictions.
+
+```sh
+python3 check.py --sample
+```
+
+### [Neutrino astrophysics](studies/neutrinos/README.md)
+
+`neutrinos` · The formula and a separate disk-intersection method agree on 420 flux pairs. The higher-moment example allows at most 12.237973% common mass. An explicit arrangement of beams reaches the bound.
+
+```sh
+python3 check.py
+```
+
+### [Radio astronomy](studies/radiopair/README.md)
+
+`radiopair` · At a central frequency of 1 GHz the predicted changes for one full cycle are 2.235 MHz down and 2.247 MHz up. Direct wave integration and the two-ray approximation agree to within 0.000019 in normalized field.
+
+```sh
+python3 check.py
+```
+
+### [Sports scheduling](studies/fixture/README.md)
+
+`fixture` · The four saved seasons improve the published comparison at 14, 16, 18 and 20 teams. Two counting programs agree and a separate enumeration checks 117,600 pairs of transitions. Lean checks the complete 20-team season.
+
+```sh
+python3 check.py
+```
+
+### [Materials science](studies/powder/README.md)
+
+`powder` · Direct counts of lattice points reproduce 156 indistinguishable pairs up to the final reading and recover 780 signed mixtures exactly. Two independent methods also agree on the first 50,000 coefficients produced by fitting the wrong lattice.
+
+```sh
+python3 check.py
+```
+
+### [Fluid dynamics](studies/ripples/README.md)
+
+`ripples` · The limiting height is −0.350784 times the first wave. In the published geometry, doubling the cutoff in the nonlinear solver takes the off-grid residual from 2.32 × 10⁻⁹ to 9.25 × 10⁻¹⁵.
+
+```sh
+python3 check.py &&
+PYTHONDONTWRITEBYTECODE=1 uv run --python 3.12 branches.py
+```

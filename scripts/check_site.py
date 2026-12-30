@@ -59,6 +59,7 @@ if __name__ == "__main__":
     check()
     page = Parser()
     page.feed((docs / "index.html").read_text())
+    assert "{linked}" not in (docs / "index.html").read_text()
     page.close()
     assert page.cards == page.readers == [d["id"] for d in records]
     for s in page.links:

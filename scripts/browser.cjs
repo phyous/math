@@ -11,15 +11,26 @@ async function run(engine) {
   const browser = await pw[engine].launch();
   const errors = [];
   try {
-    const page = await browser.newPage({
+    const context = await browser.newContext({
       viewport: { width: 1366, height: 880 },
       reducedMotion: 'reduce',
     });
-    page.setDefaultTimeout(8500);
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('response', (r) => {
-      if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
+    context.setDefaultTimeout(12000);
+    context.on('page', (tab) => {
+      tab.on('pageerror', (e) => errors.push(e.message));
+      tab.on('response', (r) => {
+        if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
+      });
     });
+    let page = await context.newPage();
+    // Isolate layouts and avoid hitting rapid navigation limits in long catalogues.
+    async function sample(width) {
+      await page.close();
+      page = await context.newPage();
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(base, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+    }
     const see = (s) => page.locator(s).textContent();
     const count = () => page.locator('.card:visible').count();
     const go = async (k) => {
@@ -148,7 +159,8 @@ async function run(engine) {
     await go('geodesic');
     await slide('ge', 1);
     assert.equal(await see('#ge-result'), '+0.347');
-    for (const d of studies) {
+    for (const [i, d] of studies.entries()) {
+      if (i && i % 50 === 0) await sample(1366);
       await go(d.id);
       const options = await page.locator('.reader.current .choices select:not(#ar-layout)').all();
       for (const select of options) {
@@ -164,12 +176,13 @@ async function run(engine) {
       }
     }
     for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
+      await sample(width);
       await go('studies');
       await page.evaluate(() => scrollTo(0, 0));
       await dimensions(width + ' home');
       if (shots && width === 390) await page.screenshot({ path: shots + '/' + engine + '-home.png' });
-      for (const d of studies) {
+      for (const [i, d] of studies.entries()) {
+        if (i && i % 50 === 0) await sample(width);
         await go(d.id);
         if (d.theorem) {
           const trace = page.locator('.reader.current .origin');
