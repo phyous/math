@@ -1,17 +1,20 @@
-import math
-
 def gain(a):
-    if a<=.5:return a*(2-3*a)/(3*(1-a*a))
-    return (1-a)**2*(3*a-1)/(3*(1+a)*a*a)
+    if a <= 0.5:
+        return a * (2 - 3 * a) / (3 * (1 - a * a))
+    return (1 - a) ** 2 * (3 * a - 1) / (3 * (1 + a) * a * a)
+
 
 def billiard_chart(data):
-    for row in data('billiards','profiles')[:201]:
-        assert abs((1-gain(float(row['offset'])))/2-float(row['near_half']))<1e-12
+    for row in data("billiards", "profiles")[:201]:
+        assert abs((1 - gain(float(row["offset"]))) / 2 - float(row["near_half"])) < 1e-12
+
     def pos(a):
-        return (156+a*178,135-650*gain(a))
-    p='M'+'L'.join('%.2f %.2f'%pos(i/400) for i in range(401))
-    x,y=pos(.382)
-    return f'''<div class="billiard"><svg viewBox="0 0 350 178" role="img" aria-label="The top exit is fixed. Moving the bottom exit by 0.382 of an exit width gives the biggest reduction in late survivors.">
+        return (156 + a * 178, 135 - 650 * gain(a))
+
+    p = "M" + "L".join(f"{u:.2f} {v:.2f}" for u, v in (pos(i / 400) for i in range(401)))
+    x, y = pos(0.382)
+    return (
+        f'''<div class="billiard"><svg viewBox="0 0 350 178" role="img" aria-label="The top exit is fixed. Moving the bottom exit by 0.382 of an exit width gives the biggest reduction in late survivors.">
     <g fill="#2c4942" font-size="13">
     <text x="65" y="19" text-anchor="middle">Fixed exit</text>
     <g fill="none" stroke-width="6"><circle cx="65" cy="87" r="52" fill="#ffffff" stroke="#24524b"/>
@@ -34,7 +37,8 @@ def billiard_chart(data):
     <div class="echo"><div class="filters"><button type="button" id="bl-zero" aria-pressed="false">Opposite</button>
     <button type="button" id="bl-best" aria-pressed="true">Best shift</button></div></div>
     <div id="bl-score" aria-live="polite" style="font-variant-numeric:tabular-nums;font-size:1.08rem;color:#005747;line-height:1.32;font-weight:600">12.73% fewer late survivors</div></div>
-    '''+'''<script>
+    '''
+        + """<script>
     (()=>{
       const item=x=>document.getElementById('bl-'+x), slider=item('shift');
       function display(v){
@@ -53,4 +57,5 @@ def billiard_chart(data):
       item('zero').onclick=()=>display(0);item('best').onclick=()=>display(382);
       display(+slider.value);
     })()
-    </script>'''
+    </script>"""
+    )

@@ -14,7 +14,11 @@ The shift can help the last particles escape without widening the openings. It c
 
 The placement rule works independently. We propose that a sharper prediction for how many remain is equivalent to the Riemann hypothesis.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+For the proposed test we move an opening by exactly three eighths of its width. We ask how quickly the error in the survival prediction shrinks. The optimum offset of about 0.382 widths is a different result.
+
+[Full source map](../source/APPLICATIONS.md#billiards) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

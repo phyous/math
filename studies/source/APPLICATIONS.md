@@ -1,0 +1,174 @@
+# How the twelve applications connect to gln
+
+[All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
+
+A research question can come from a release even when its answer needs no new theorem. Here we list just the twelve studies with a concrete mathematical connection. The six independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+
+## How to read the links
+
+1. Each link opens a pinned section of the [specification](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean) at revision `2e2c0bfdd88e`. The specification describes the targets. It contains placeholders. The separate proof exports have their own checks.
+2. The [audit scripts](README.md) inspect six declarations. Five contain results relevant to these studies. A sixth, [Results.words](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
+3. Reading an exported expression as an ordinary theorem in number theory takes additional work. Each study explains what it assumes. The finite checks use the [Lean files in this collection](../../formal/README.md). They are separate from the upstream verification.
+4. For a proposed equivalence, both directions require review. A finite experiment cannot establish the infinite bound.
+
+## Conditional claims
+
+A specific hypothesis is needed for part of the result. The concrete examples and numerical checks can still be examined separately.
+
+<a id="echo"></a>
+
+### 01 · Wave sensing
+
+**The eigenvalue ¼ correspondence**
+
+We need the statement relating certain waves to finite representations, including the conductor condition. That would let us classify the patterns that could be missing from the sensor test.
+
+- [`Results.eigenvalue_one_quarter_implies_artin`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648)
+
+[Evidence and limitations](../echo/GUIDE.md) · [Full derivation](../echo/note.md) · [Illustration](https://phyous.github.io/math/#echo)
+
+<a id="spin"></a>
+
+### 06 · Quantum dynamics
+
+**Grothendieck’s p-curvature conjecture**
+
+The statement concerns solutions of differential equations. We use its contrapositive, then give an additional argument explaining how a property of the full spin evolution reaches one measured probability.
+
+- [`Results.p_curvature_theorem`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37725-L37728)
+- [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36044-L36058)
+
+[Evidence and limitations](../spin/GUIDE.md) · [Full derivation](../spin/note.md) · [Illustration](https://phyous.github.io/math/#spin)
+
+<a id="ring"></a>
+
+### 10 · Combinatorics
+
+**Joint Sato–Tate distribution**
+
+Each count is tied to a curve. Knowing the distribution for each curve separately would leave the correlations open. We need a law for the six curves together, plus the paper’s argument about their joint symmetry group.
+
+- [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
+
+[Evidence and limitations](../ring/GUIDE.md) · [Full derivation](../ring/note.md) · [Illustration](https://phyous.github.io/math/#ring)
+
+<a id="flight"></a>
+
+### 17 · Statistical physics
+
+**Selberg’s eigenvalue conjecture**
+
+We use the lower bound of one quarter for certain waves on curved surfaces. Along with a separate check of the rest of the spectrum, this lets us relate distance traveled on the infinite plane to spreading on the finite surface.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+- [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006)
+
+[Evidence and limitations](../flight/GUIDE.md) · [Full derivation](../flight/note.md) · [Illustration](https://phyous.github.io/math/#flight)
+
+## Stronger estimates
+
+The example works on its own. Additional assumptions help predict what happens at a much larger scale.
+
+<a id="sky"></a>
+
+### 07 · Cosmology
+
+**Riemann hypotheses for automorphic functions**
+
+The link runs through earlier work on how evenly integer points spread over a sphere. We need its hypotheses for families of functions, including twists. They would limit how much information survives at short wavelengths.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../sky/GUIDE.md) · [Full derivation](../sky/note.md) · [Illustration](https://phyous.github.io/math/#sky)
+
+<a id="waves"></a>
+
+### 08 · Particle physics
+
+**Riemann hypotheses for automorphic functions**
+
+We use a conditional estimate of Shubin for the variation in the number of integer points in a spherical cap. The prediction applies to sufficiently large shells with a squarefree index. The 102-direction example uses index 81, outside that family.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../waves/GUIDE.md) · [Full derivation](../waves/note.md) · [Illustration](https://phyous.github.io/math/#waves)
+
+<a id="cell"></a>
+
+### 12 · Materials science
+
+**Ramanujan bounds and Riemann hypotheses**
+
+We restrict the large-scale question to prime cell sizes. The bound needs control of Hecke eigenvalues and zeros of certain L-functions. The finite test covering 400 to 450 allows both prime and composite sizes.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+- [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37637)
+
+[Evidence and limitations](../cell/GUIDE.md) · [Full derivation](../cell/note.md) · [Illustration](https://phyous.github.io/math/#cell)
+
+<a id="cavity"></a>
+
+### 13 · Quantum chaos
+
+**Bounds for products of waves**
+
+The paper assumes uniform estimates for L-functions of pairs and triples of waves. We would need to derive these estimates from the tensor-product and spectral claims in the release. This is an indirect connection with an extra analytic step.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+- [Related specification lines](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073)
+
+[Evidence and limitations](../cavity/GUIDE.md) · [Full derivation](../cavity/note.md) · [Illustration](https://phyous.github.io/math/#cavity)
+
+## Proposed equivalences
+
+We argue that a particular error bound would imply a version of the Riemann hypothesis and vice versa. Testing finite cases leaves the infinite question open.
+
+<a id="billiards"></a>
+
+### 02 · Classical mechanics
+
+**Riemann hypothesis**
+
+For the proposed test we move an opening by exactly three eighths of its width. We ask how quickly the error in the survival prediction shrinks. The optimum offset of about 0.382 widths is a different result.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../billiards/GUIDE.md) · [Full derivation](../billiards/note.md) · [Illustration](https://phyous.github.io/math/#billiards)
+
+<a id="cadence"></a>
+
+### 03 · Exoplanet surveys
+
+**Riemann hypotheses for even Dirichlet characters**
+
+The number-theory test compares two visits every five days and then generalizes to other repeating schedules. It uses a fixed distribution of planet frequencies. The three-visit schedule and the catalogue comparison are separate calculations.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../cadence/GUIDE.md) · [Full derivation](../cadence/note.md) · [Illustration](https://phyous.github.io/math/#cadence)
+
+<a id="photon"></a>
+
+### 09 · Quantum optics
+
+**Riemann hypothesis**
+
+The proposed equivalence concerns the speed of convergence of an inversion formula with exact readings at more and more frequencies. It does not govern the calibration guarantee for the two-frequency design.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../photon/GUIDE.md) · [Full derivation](../photon/note.md) · [Illustration](https://phyous.github.io/math/#photon)
+
+<a id="paths"></a>
+
+### 14 · Discrete geometry
+
+**Riemann hypotheses for Dirichlet functions**
+
+The proposed equivalence compares a family of rules and all sufficiently large grids. A reversal in one particular game does not answer that question.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)

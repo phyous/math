@@ -14,7 +14,11 @@ With each average accurate to 0.001 photon, the predicted click rate is within 2
 
 The frequency choice stands alone. We propose that how fast an older formula improves with perfect readings can express the Riemann hypothesis.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+The proposed equivalence concerns the speed of convergence of an inversion formula with exact readings at more and more frequencies. It does not govern the calibration guarantee for the two-frequency design.
+
+[Full source map](../source/APPLICATIONS.md#photon) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

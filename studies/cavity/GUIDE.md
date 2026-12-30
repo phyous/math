@@ -14,7 +14,11 @@ Testing one wave at a time can miss a detector’s blind spots.
 
 The simulation stands alone. The high-frequency prediction needs uniform bounds on products of mathematical functions. Its link to the release is indirect.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073) · [What the statement audit checks](../source/README.md)
+**[Bounds for products of waves](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073)**
+
+The paper assumes uniform estimates for L-functions of pairs and triples of waves. We would need to derive these estimates from the tensor-product and spectral claims in the release. This is an indirect connection with an extra analytic step.
+
+[Full source map](../source/APPLICATIONS.md#cavity) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

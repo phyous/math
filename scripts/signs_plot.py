@@ -1,12 +1,23 @@
+import csv
+import json
 from pathlib import Path
-import csv,json
+
+
 def signpanel():
-    source=Path(__file__).resolve().parent.parent/'studies/billiards/signs.csv'
-    records=list(csv.DictReader(source.open()))
-    by=[[dict(n=int(r['N']),p=float(r['pair']),l=float(r['low']),h=float(r['high'])) for r in records if r['series']==s] for s in ['difference','raw']]
-    assert all(len(a)==22 and all(v['l']*v['h']>0 for v in a) for a in by)
-    assert [sum(r['p']*r['l']>0 for r in a) for a in by]==[22,11]
-    return '''<section id="signs" class="grid signpanel" aria-labelledby="sg-heading"><div>
+    source = Path(__file__).resolve().parent.parent / "studies/billiards/signs.csv"
+    records = list(csv.DictReader(source.open()))
+    by = [
+        [
+            {"n": int(r["N"]), "p": float(r["pair"]), "l": float(r["low"]), "h": float(r["high"])}
+            for r in records
+            if r["series"] == s
+        ]
+        for s in ["difference", "raw"]
+    ]
+    assert all(len(a) == 22 and all(v["l"] * v["h"] > 0 for v in a) for a in by)
+    assert [sum(r["p"] * r["l"] > 0 for r in a) for a in by] == [22, 11]
+    return (
+        """<section id="signs" class="grid signpanel" aria-labelledby="sg-heading"><div>
     <div class="key">A closer look · 44 tests</div>
     <h3 id="sg-heading">Can we predict which way the count will miss?</h3>
     <p>Even a very good estimate can leave you with a few more or fewer particles than expected. A number from the Riemann zeta function predicts that the error should alternate between positive and negative at particular exit sizes.</p>
@@ -26,7 +37,9 @@ def signpanel():
     <strong id="sg-status"></strong><span id="sg-size"></span>
     </div><figcaption>The bars show the calculated error after scaling. Orange dots show the prediction from the first zeta zero. A match means both lie on the same side of zero.</figcaption>
     </figure>
-    <script>(()=>{const series='''+json.dumps(by,separators=(',',':'))+''',q=s=>document.getElementById('sg-'+s),sel=q('pick'),chart=q('plot');
+    <script>(()=>{const series="""
+        + json.dumps(by, separators=(",", ":"))
+        + """,q=s=>document.getElementById('sg-'+s),sel=q('pick'),chart=q('plot');
     let mode=0;
     const pretty=v=>v.toLocaleString('en-US'),label=v=>(v<0?'Negative':'Positive')+' ('+(v<0?'−':'+')+Math.abs(v).toFixed(3)+')';
     const render=()=>{
@@ -50,4 +63,5 @@ def signpanel():
         q('size').textContent='Divide the wall into '+pretty(f.n)+' equal arcs.'+(mode?' Each exit is one arc wide.':' Test exits of 1, ½, ¼ and ⅛ of an arc.');
     };
     sel.oninput=render;q('mix').onclick=()=>{mode=0;render()};q('single').onclick=()=>{mode=1;render()};render()
-    })()</script></section>'''
+    })()</script></section>"""
+    )

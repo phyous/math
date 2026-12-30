@@ -14,7 +14,11 @@ Counting points on curves gives a second way to check huge counts without listin
 
 The joint Sato–Tate claim would imply that all 64 sign patterns for six counts occur equally often in the long run.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670) · [What the statement audit checks](../source/README.md)
+**[Joint Sato–Tate distribution](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)**
+
+Each count is tied to a curve. Knowing the distribution for each curve separately would leave the correlations open. We need a law for the six curves together, plus the paper’s argument about their joint symmetry group.
+
+[Full source map](../source/APPLICATIONS.md#ring) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

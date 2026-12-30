@@ -14,7 +14,11 @@ That score puts a ceiling on what an algorithm can learn from this single sky pa
 
 The scores and cancellation use established math. Stronger Riemann hypotheses would bound how fast clues disappear at shorter wavelengths.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypotheses for automorphic functions](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+The link runs through earlier work on how evenly integer points spread over a sphere. We need its hypotheses for families of functions, including twists. They would limit how much information survives at short wavelengths.
+
+[Full source map](../source/APPLICATIONS.md#sky) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

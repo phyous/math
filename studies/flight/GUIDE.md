@@ -14,7 +14,11 @@ The delay tells researchers when a snapshot of a simulation can still reveal the
 
 Selberg’s proposed bound rules out slow patterns on these surfaces. We use it to predict the whole transition as the surfaces grow.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006) · [What the statement audit checks](../source/README.md)
+**[Selberg’s eigenvalue conjecture](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006)**
+
+We use the lower bound of one quarter for certain waves on curved surfaces. Along with a separate check of the rest of the spectrum, this lets us relate distance traveled on the infinite plane to spreading on the finite surface.
+
+[Full source map](../source/APPLICATIONS.md#flight) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

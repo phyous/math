@@ -14,7 +14,11 @@ Engineers can use this test case to catch a sensor layout that loses information
 
 The proposed link between waves and number theory would let us rule out any extra pattern at that frequency. The test on the 1,024 known patterns stands on its own.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648) · [What the statement audit checks](../source/README.md)
+**[The eigenvalue ¼ correspondence](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648)**
+
+We need the statement relating certain waves to finite representations, including the conductor condition. That would let us classify the patterns that could be missing from the sensor test.
+
+[Full source map](../source/APPLICATIONS.md#echo) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

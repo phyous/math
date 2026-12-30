@@ -1,5 +1,5 @@
 def photon_chart():
-    return '''<div id="ph-interactive"><p class="minor" style="margin-bottom:16px">The source always averages one photon per trial at 5 GHz. Make it shine less often and each burst gets brighter.</p>
+    return """<div id="ph-interactive"><p class="minor" style="margin-bottom:16px">The source always averages one photon per trial at 5 GHz. Make it shine less often and each burst gets brighter.</p>
     <div class="celltool"><label for="ph-rate">How often the source is on <output id="ph-duty" for="ph-rate">10%</output></label>
     <input id="ph-rate" type="range" min="1" max="100" value="10" step="1"/>
     </div>
@@ -27,4 +27,4 @@ def photon_chart():
     ph('err').textContent='Off by '+(100*Math.abs(p-q)).toFixed(2)+' percentage points';
     ph('plot').setAttribute('aria-label','Clicks on '+pct(p)+' of trials. Estimate '+pct(q)+'.')};
     s.oninput()})()</script>
-    </div>'''
+    </div>"""

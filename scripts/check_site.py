@@ -1,65 +1,90 @@
 """Offline document, link and asset checks on the published tree."""
-from pathlib import Path
-import re
-from urllib.parse import unquote,urlsplit
-from html.parser import HTMLParser
-from xml.etree import ElementTree as ET
-from library import root, records, site, repo, check
 
-docs=root/'docs'
+import re
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
+
+from library import check, records, repo, root, site
+
+docs = root / "docs"
+
+
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.names=set()
-        self.links=[]
-        self.cards=[]
-        self.readers=[]
-    def handle_starttag(self,name,attributes):
-        a=dict(attributes)
-        if 'id' in a:
-            assert a['id'] not in self.names, a['id']
-            self.names.add(a['id'])
-        for key in ['href','src']:
-            if key in a: self.links.append(a[key])
-        if a.get('class')=='reader':self.readers.append(a['id'])
-        if a.get('class')=='card':self.cards.append(a['data-key'])
-        if name=='img':assert 'alt' in a
-        if name=='meta' and (a.get('name')=='twitter:image' or a.get('property')=='og:image'):
-            self.links.append(a['content'])
+        self.names = set()
+        self.links = []
+        self.cards = []
+        self.readers = []
 
-def validate(href,source):
-    obj=urlsplit(href)
-    path=unquote(obj.path)
-    frag=unquote(obj.fragment)
+    def handle_starttag(self, name, attributes):
+        a = dict(attributes)
+        if "id" in a:
+            assert a["id"] not in self.names, a["id"]
+            self.names.add(a["id"])
+        for key in ["href", "src"]:
+            if key in a:
+                self.links.append(a[key])
+        if a.get("class") == "reader":
+            self.readers.append(a["id"])
+        if a.get("class") == "card":
+            self.cards.append(a["data-key"])
+        if name == "img":
+            assert "alt" in a
+        if name == "meta" and (a.get("name") == "twitter:image" or a.get("property") == "og:image"):
+            self.links.append(a["content"])
+
+
+def validate(href, source):
+    obj = urlsplit(href)
+    path = unquote(obj.path)
+    frag = unquote(obj.fragment)
     if href.startswith(site):
-        path=path[len(urlsplit(site).path):]
-        source=docs/'index.html'
-    elif href.startswith(repo+'/tree/main/') or href.startswith(repo+'/blob/main/'):
-        source=root/'README.md'
-        path=path.split('/main/',1)[1]
+        path = path[len(urlsplit(site).path) :]
+        source = docs / "index.html"
+    elif href.startswith((repo + "/tree/main/", repo + "/blob/main/")):
+        source = root / "README.md"
+        path = path.split("/main/", 1)[1]
     elif obj.scheme or obj.netloc:
-        assert obj.scheme=='https' or obj.hostname=='127.0.0.1', href
+        assert obj.scheme == "https" or obj.hostname == "127.0.0.1", href
         return
-    if not path and frag and source==docs/'index.html':
-        assert frag in page.names,frag
-    target=(source.parent/path).resolve() if path else source
-    assert target.is_relative_to(root) and target.exists(),(source,href)
+    if not path and frag and source == docs / "index.html":
+        assert frag in page.names, frag
+    target = (source.parent / path).resolve() if path else source
+    assert target.is_relative_to(root) and target.exists(), (source, href)
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     check()
-    page=Parser()
-    page.feed((docs/'index.html').read_text())
+    page = Parser()
+    page.feed((docs / "index.html").read_text())
     page.close()
-    assert page.cards==page.readers==[d['id'] for d in records]
-    for s in page.links:validate(s,docs/'index.html')
-    for f in [root/'README.md',root/'REPRODUCE.md',root/'formal/README.md',*(root/'studies').glob('*/GUIDE.md')]:
-        for s in re.findall(r'\]\(([^)\s]+)\)',f.read_text()):validate(s,f)
-    for f in docs.glob('*.css'):
-        for url in re.findall(r'url\(["\x27]?([^"\x27\)]+)',f.read_text()):validate(url,f)
-    for f in (docs/'assets').glob('*.svg'): ET.parse(f)
-    for f in (docs/'papers').glob('*.pdf'):
-        x=f.read_bytes()
-        assert x.startswith(b'%PDF-') and b'%%EOF' in x[-64:]
-    dims=(docs/'assets/preview.png').read_bytes()
-    assert (int.from_bytes(dims[16:20],'big'),int.from_bytes(dims[20:24],'big'))==(1200,630)
-    print(len(page.cards),'readers and cards,',len(page.links),'HTML references. Internal files, SVGs, social preview and generated Markdown links checked.')
+    assert page.cards == page.readers == [d["id"] for d in records]
+    for s in page.links:
+        validate(s, docs / "index.html")
+    for f in [
+        root / "README.md",
+        root / "REPRODUCE.md",
+        root / "formal/README.md",
+        root / "studies/source/APPLICATIONS.md",
+        *(root / "studies").glob("*/GUIDE.md"),
+    ]:
+        for s in re.findall(r"\]\(([^)\s]+)\)", f.read_text()):
+            validate(s, f)
+    for f in docs.glob("*.css"):
+        for url in re.findall(r'url\(["\x27]?([^"\x27\)]+)', f.read_text()):
+            validate(url, f)
+    for f in (docs / "assets").glob("*.svg"):
+        ET.parse(f)
+    for f in (docs / "papers").glob("*.pdf"):
+        x = f.read_bytes()
+        assert x.startswith(b"%PDF-") and b"%%EOF" in x[-64:]
+    dims = (docs / "assets/preview.png").read_bytes()
+    assert (int.from_bytes(dims[16:20], "big"), int.from_bytes(dims[20:24], "big")) == (1200, 630)
+    print(
+        len(page.cards),
+        "readers and cards,",
+        len(page.links),
+        "HTML references. Internal files, SVGs, social preview and generated Markdown links checked.",
+    )

@@ -13,10 +13,14 @@
     "detail": "We built a model where 1,024 different wave patterns all give the same reading at 1,024 separate spots. Mix the waves together and the sensors still agree. We found a way to tell the patterns apart by comparing readings just to either side of each spot.",
     "test": "We verified over a million site and wave combinations. With noise set to 1% of one wave’s center reading, diagonal reconstruction gave 1.66% root mean square error. Using different directions at different sites could make it much worse.",
     "limit": "This is a special mathematical surface. The sensors measure signed wave amplitude and share a precise local orientation. Using both readings costs twice as many measurements as reading each center once.",
-    "theorem": "Waves at eigenvalue ¼",
+    "theorem": "The eigenvalue ¼ correspondence",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648",
     "chart": "Change how the sensors listen",
-    "caption": "Each column shows one wave, each row one site. Green and orange mean opposite signs. The graphic shows a 16-by-16 sample. The count uses all 1,024 sites and waves."
+    "caption": "Each column shows one wave, each row one site. Green and orange mean opposite signs. The graphic shows a 16-by-16 sample. The count uses all 1,024 sites and waves.",
+    "assumption": "We need the statement relating certain waves to finite representations, including the conductor condition. That would let us classify the patterns that could be missing from the sensor test.",
+    "clauses": [
+      "eigenvalue_one_quarter_implies_artin"
+    ]
   },
   {
     "id": "billiards",
@@ -32,10 +36,14 @@
     "detail": "Imagine particles bouncing around a perfectly round room with two tiny exits. Putting the exits directly opposite each other lets some particles bounce back and forth for ages. Move one exit sideways by 38% of its width and, very late in the experiment, about 13% fewer particles are still inside.",
     "test": "We compared every possible separation at five exit sizes and simulated 16.8 million paired trajectories. Two separate programs agreed on the results of all 44 sign tests. In the toughest case, changing the inputs by just three parts in 100 billion in opposite directions can reverse the sign.",
     "limit": "Equal openings, point particles and mirror-like reflections only. The percentage is relative to the small number still inside with opposite exits. We make no prediction for actual buildings or crowds. The proposed equivalence leaves the Riemann hypothesis open.",
-    "theorem": "Riemann and Dirichlet hypotheses",
+    "theorem": "Riemann hypothesis",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "Slide one exit along the wall",
-    "caption": "The graph shows the predicted reduction in very late survivors as the openings shrink. The circle exaggerates their width so you can see the shift."
+    "caption": "The graph shows the predicted reduction in very late survivors as the openings shrink. The circle exaggerates their width so you can see the shift.",
+    "assumption": "For the proposed test we move an opening by exactly three eighths of its width. We ask how quickly the error in the survival prediction shrinks. The optimum offset of about 0.382 widths is a different result.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "cadence",
@@ -51,10 +59,14 @@
     "detail": "A planet can pass in front of its star between photos, day after day. We found that if you have to reuse the same three times every day, leaving gaps of 4, 8 and 12 hours can beat spacing them evenly. In a long survey with very short transits, it ties for the best possible schedule in our model.",
     "test": "Most planets tied. The uneven plan helped 75 and hurt 124. Removing the nine biggest gains erased the average improvement. Changing the period and duration inputs within their reported error ranges for just 33 planets also flipped the result. We proved 32 changes cannot do that under the same assumptions.",
     "limit": "We simulated instantaneous visits, ideal visibility and random starting phases using NASA Exoplanet Archive data. The error test deliberately picks the unluckiest combination for each planet. It measures sensitivity. Actual detections also depend on weather, visibility and signal strength.",
-    "theorem": "Riemann and Dirichlet hypotheses",
+    "theorem": "Riemann hypotheses for even Dirichlet characters",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "How often do we miss the target?",
-    "caption": "A miss means observing fewer than the required number of distinct transits. Each planet gets the same weight. The random schedule uses one fixed draw of times for the whole survey."
+    "caption": "A miss means observing fewer than the required number of distinct transits. Each planet gets the same weight. The random schedule uses one fixed draw of times for the whole survey.",
+    "assumption": "The number-theory test compares two visits every five days and then generalizes to other repeating schedules. It uses a fixed distribution of planet frequencies. The three-visit schedule and the catalogue comparison are separate calculations.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "kerr",
@@ -105,7 +117,11 @@
     "theorem": "Grothendieck’s p-curvature conjecture",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36044-L36058",
     "chart": "Which term needs this prime?",
-    "caption": "The terms are numbered by the power of time in the formula. A colored mark shows where the prime first divides the bottom of a fraction. The graph below shows the probability over time. Both pulses reach their peak at time zero."
+    "caption": "The terms are numbered by the power of time in the formula. A colored mark shows where the prime first divides the bottom of a fraction. The graph below shows the probability over time. Both pulses reach their peak at time zero.",
+    "assumption": "The statement concerns solutions of differential equations. We use its contrapositive, then give an additional argument explaining how a property of the full spin evolution reaches one measured probability.",
+    "clauses": [
+      "p_curvature_theorem"
+    ]
   },
   {
     "id": "sky",
@@ -121,10 +137,14 @@
     "detail": "Imagine two simulated skies. In one, space repeats like a cube in a video game. In the other, every direction is alike on average. From the shape of one big hot-and-cold pattern, the best possible guess scores 56.73% if you know which way the cube faces. Hide that clue and it scores 50.03%. A coin flip scores 50%.",
     "test": "We gave the observer a second independent pattern lined up with the first. The stronger suppression broke down. We also checked the calculation by rotating the sky directly and by mixing many wavelengths.",
     "limit": "We kept one sky pattern, called the quadrupole, and discarded its strength. The test assumes equal odds, a Gaussian sky and a uniformly random hidden orientation. Real maps contain much more information.",
-    "theorem": "Automorphic Riemann hypothesis",
+    "theorem": "Riemann hypotheses for automorphic functions",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "How often can we pick the right sky?",
-    "caption": "The first example uses waves of one length traveling in 24 directions. Try a mix of wavelengths to see how the prediction changes. The cube sizes are relative to the diameter of the surface that emitted the light."
+    "caption": "The first example uses waves of one length traveling in 24 directions. Try a mix of wavelengths to see how the prediction changes. The cube sizes are relative to the diameter of the surface that emitted the light.",
+    "assumption": "The link runs through earlier work on how evenly integer points spread over a sphere. We need its hypotheses for families of functions, including twists. They would limit how much information survives at short wavelengths.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "waves",
@@ -140,10 +160,14 @@
     "detail": "A particle in a simulated box can travel in only certain directions at a given momentum. That can make different patterns of motion look alike. We found 102 directions and a way to weight them that separates 25 patterns exactly. We also found the first usable sets for 19 other levels of detail.",
     "test": "We tried a finer pattern and saw some of it leak into the answer. The correction also adds 16% to the variance of a simple average under independent, equally noisy measurements. A separate program verified the exact minimum for all 20 levels.",
     "limit": "This corrects an angular measurement of a signal that contains only the specified patterns. It doesn’t change the physical equations of a box or guarantee an exact scattering measurement.",
-    "theorem": "Automorphic Riemann hypothesis",
+    "theorem": "Riemann hypotheses for automorphic functions",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "Same 102 directions, different weights",
-    "caption": "Each square compares two of the 25 patterns. A perfect result has a dark diagonal and no color elsewhere. Orange shows the errors you get by giving every direction equal weight."
+    "caption": "Each square compares two of the 25 patterns. A perfect result has a dark diagonal and no color elsewhere. Orange shows the errors you get by giving every direction equal weight.",
+    "assumption": "We use a conditional estimate of Shubin for the variation in the number of integer points in a spherical cap. The prediction applies to sufficiently large shells with a squarefree index. The 102-direction example uses index 81, outside that family.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "photon",
@@ -162,7 +186,11 @@
     "theorem": "Riemann hypothesis",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "Steady glow or brief bursts?",
-    "caption": "Here the instrument gives exact averages. The detector clicks once if it sees any photons in a trial, however many arrive together."
+    "caption": "Here the instrument gives exact averages. The detector clicks once if it sees any photons in a trial, however many arrive together.",
+    "assumption": "The proposed equivalence concerns the speed of convergence of an inversion formula with exact readings at more and more frequencies. It does not govern the calibration guarantee for the two-frequency design.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "ring",
@@ -181,7 +209,11 @@
     "theorem": "Joint Sato–Tate distribution",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670",
     "chart": "How often did each pattern appear?",
-    "caption": "Each dot is one combination of six signs. Among 78,461 eligible primes up to one million, 393 gave at least one zero. The dots show the shares among the other 78,068."
+    "caption": "Each dot is one combination of six signs. Among 78,461 eligible primes up to one million, 393 gave at least one zero. The dots show the shares among the other 78,068.",
+    "assumption": "Each count is tied to a curve. Knowing the distribution for each curve separately would leave the correlations open. We need a law for the six curves together, plus the paper’s argument about their joint symmetry group.",
+    "clauses": [
+      "riemann_hypothesis_automorphic_and_sato_tate"
+    ]
   },
   {
     "id": "rossby",
@@ -213,10 +245,15 @@
     "detail": "A simulation repeats one patch of a crystal. Suppose we want the copies to line up in a triangular grid without stretching the crystal by more than 1%. Of the sizes from 400 to 450 building blocks, the best single choice fits 40% of our model shapes. Five fit 92%. We checked every smaller list.",
     "test": "We tried all 2,349,060 five-size lists, plus every shorter list. The best four cover about 87.3%. Two independently coded searches agreed on 5,100 individual tests. A square starting cell works at 418 with just 0.138% stretch.",
     "limit": "We allow the grid to rotate and match its area to the cell. The percentage describes a mathematical distribution of shapes. Real crystals may require a fixed orientation, atom count or composition.",
-    "theorem": "Ramanujan and automorphic RH",
+    "theorem": "Ramanujan bounds and Riemann hypotheses",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37637",
     "chart": "Try your own crystal shape",
-    "caption": "The sliders describe the two sides of the starting cell. For a square, set the length ratio to 1 and the angle to 90°. Stretch is the largest increase in length with the area held fixed."
+    "caption": "The sliders describe the two sides of the starting cell. For a square, set the length ratio to 1 and the angle to 90°. Stretch is the largest increase in length with the area held fixed.",
+    "assumption": "We restrict the large-scale question to prime cell sizes. The bound needs control of Hecke eigenvalues and zeros of certain L-functions. The finite test covering 400 to 450 allows both prime and composite sizes.",
+    "clauses": [
+      "ramanujan_selberg",
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "cavity",
@@ -235,7 +272,12 @@
     "theorem": "Bounds for products of waves",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L22069-L22073",
     "chart": "How often did solo tests miss a problem?",
-    "caption": "We kept only locations where all six waves passed the solo test. A failure here means that some mixture with the same total energy gave a local reading below half the global average."
+    "caption": "We kept only locations where all six waves passed the solo test. A failure here means that some mixture with the same total energy gave a local reading below half the global average.",
+    "assumption": "The paper assumes uniform estimates for L-functions of pairs and triples of waves. We would need to derive these estimates from the tensor-product and spectral claims in the release. This is an indirect connection with an extra analytic step.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs",
+      "ramanujan_selberg"
+    ]
   },
   {
     "id": "paths",
@@ -251,10 +293,14 @@
     "detail": "Draw a path across a square grid, making each line steeper than the last. We compared two rules for when you have to turn. Rule 3 gives more paths on every grid we counted from size 2 to 1,024. We found much larger grids where Rule 1 wins by a factor of more than 10¹⁵⁰. Then Rule 3 wins again.",
     "test": "We counted short paths three ways. The estimates for the enormous grids use two integration methods and an explicit allowance for paths ending in the wrong place. Even after that correction, the winner at each highlighted size was clear.",
     "limit": "Grid size means the number of squares along one side. For the huge grids we bounded the ratio of two counts. We have not determined the first grid where the lead changes. Every segment moves right, up or both.",
-    "theorem": "Dirichlet RH",
+    "theorem": "Riemann hypotheses for Dirichlet functions",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637",
     "chart": "Where do you have to turn?",
-    "caption": "Count right and up to the first dot on a straight line. Rule 1 makes you stop there for totals of 1, 5, 9, … Rule 3 does so for 3, 7, 11, … Nearby dots off the line don’t count."
+    "caption": "Count right and up to the first dot on a straight line. Rule 1 makes you stop there for totals of 1, 5, 9, … Rule 3 does so for 3, 7, 11, … Nearby dots off the line don’t count.",
+    "assumption": "The proposed equivalence compares a family of rules and all sufficiently large grids. A reversal in one particular game does not answer that question.",
+    "clauses": [
+      "riemann_hypothesis_standard_and_pairs"
+    ]
   },
   {
     "id": "pulses",
@@ -305,7 +351,11 @@
     "theorem": "Selberg’s eigenvalue conjecture",
     "statement": "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L30998-L31006",
     "chart": "Does the simulation match the prediction?",
-    "caption": "A distance check on the infinite covering plane. Each point comes from 80,000 paths. The theoretical curve describes the large-area limit. We can’t directly measure that full limit on a finite surface."
+    "caption": "A distance check on the infinite covering plane. Each point comes from 80,000 paths. The theoretical curve describes the large-area limit. We can’t directly measure that full limit on a finite surface.",
+    "assumption": "We use the lower bound of one quarter for certain waves on curved surfaces. Along with a separate check of the rest of the spectrum, this lets us relate distance traveled on the infinite plane to spreading on the finite surface.",
+    "clauses": [
+      "ramanujan_selberg"
+    ]
   },
   {
     "id": "geodesic",

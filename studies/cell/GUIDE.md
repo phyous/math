@@ -14,7 +14,11 @@ A team can prepare five reusable simulation sizes to cover most of this set of s
 
 The list was checked directly. Ramanujan and Riemann bounds would tell us how many prime sizes are needed as the tolerance tightens.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37637) · [What the statement audit checks](../source/README.md)
+**[Ramanujan bounds and Riemann hypotheses](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37637)**
+
+We restrict the large-scale question to prime cell sizes. The bound needs control of Hecke eigenvalues and zeros of certain L-functions. The finite test covering 400 to 450 allows both prime and composite sizes.
+
+[Full source map](../source/APPLICATIONS.md#cell) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

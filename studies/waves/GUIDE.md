@@ -14,7 +14,11 @@ The weights let researchers check whether their simulation is confusing two patt
 
 The concrete weights are exact arithmetic. Stronger Riemann hypotheses, through earlier work on points on spheres, give estimates for larger sets.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypotheses for automorphic functions](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+We use a conditional estimate of Shubin for the variation in the number of integer points in a spherical cap. The prediction applies to sufficiently large shells with a squarefree index. The 102-direction example uses index 81, outside that family.
+
+[Full source map](../source/APPLICATIONS.md#waves) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

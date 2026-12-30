@@ -14,7 +14,11 @@ Uneven visits can catch planets that keep passing between photos. In a simulated
 
 The schedule stands on its own. A separate comparison between two repeating plans gives a proposed way to express a generalized Riemann hypothesis.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypotheses for even Dirichlet characters](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+The number-theory test compares two visits every five days and then generalizes to other repeating schedules. It uses a fixed distribution of planet frequencies. The three-visit schedule and the catalogue comparison are separate calculations.
+
+[Full source map](../source/APPLICATIONS.md#cadence) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

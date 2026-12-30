@@ -14,7 +14,11 @@ It is a concrete test of whether an apparently perfect numerical trend survives 
 
 The reversals stand alone. A bound on the size of the lead across a family of games would be equivalent to generalized Riemann hypotheses.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637) · [What the statement audit checks](../source/README.md)
+**[Riemann hypotheses for Dirichlet functions](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+The proposed equivalence compares a family of rules and all sufficiently large grids. A reversal in one particular game does not answer that question.
+
+[Full source map](../source/APPLICATIONS.md#paths) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 

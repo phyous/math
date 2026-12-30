@@ -1,27 +1,52 @@
 """Render the collection and proof indexes from catalog.json."""
-from library import *
+
+import re
 import sys
+
+from library import (
+    check,
+    count,
+    formal_files,
+    groups,
+    lean,
+    manuscript,
+    proof,
+    records,
+    release,
+    root,
+    site,
+    snapshot,
+    sources,
+    tracker,
+)
 from replay import tests
 
-def put(p,body):
-    f=root/p
-    body=body.rstrip()+'\n'
-    if '--check' in sys.argv:
-        assert f.read_text()==body,'Regenerate '+p
-    else:f.write_text(body)
 
-def anchor(g):return groups[g][0].lower().replace(' ','-')
-def entry(i,d):
-    k=d['id']
-    asset='Evidence' if k=='roman' else 'Proof'
-    heading=f"**[{i:02} · {d['field']}]({site}#{k})**"
-    files=f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
-    claim=f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
-    link=f"<br><br>[Statement]({d['statement']})" if 'statement' in d else ''
+def put(p, body):
+    f = root / p
+    body = body.rstrip() + "\n"
+    if "--check" in sys.argv:
+        assert f.read_text() == body, "Regenerate " + p
+    else:
+        f.write_text(body)
+
+
+def anchor(g):
+    return groups[g][0].lower().replace(" ", "-")
+
+
+def entry(i, d):
+    k = d["id"]
+    asset = "Evidence" if k == "roman" else "Proof"
+    heading = f"**[{i:02} · {d['field']}]({site}#{k})**"
+    files = f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
+    claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
+    link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
     return f"| {heading}<br><br>{files} | {claim} | {d['connection']}{link} |"
 
+
 def main_index():
-    a=f"""# Math in the Wild
+    a = f"""# Math in the Wild
 
 **[Browse the illustrated collection]({site})** · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Reproduce the results](#reproduce-the-results)
 
@@ -35,18 +60,24 @@ These **18 mathematical studies and one observing report** bring together work b
 
 The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
 
-We asked what would follow **if specific statements hold**. We have [traced six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
+We asked what would follow **if specific statements hold**. The [guide to the twelve connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
 
 ## Table of contents
 
 Choose a field to open its explanation. The study numbers match the [printed collection](docs/papers/collection.pdf). This index groups the same studies by their connection to the release.
 
 """
-    a+=' · '.join(f'[{groups[g][0]} ({sum(d["relation"]==g for d in records)})](#{anchor(g)})' for g in groups)+'\n'
-    for g,(name,_,explain) in groups.items():
-        a+=f'\n### {name}\n\n{explain}\n\n| Study and files | What we found and why it matters | How the release enters |\n|:---|:---|:---|\n'
-        a+='\n'.join(entry(i,d) for i,d in enumerate(records,1) if d['relation']==g)+'\n'
-    a+="""
+    a += (
+        " · ".join(
+            f"[{groups[g][0]} ({sum(d['relation'] == g for d in records)})](#{anchor(g)})"
+            for g in groups
+        )
+        + "\n"
+    )
+    for g, (name, _, explain) in groups.items():
+        a += f"\n### {name}\n\n{explain}\n\n| Study and files | What we found and why it matters | How the release enters |\n|:---|:---|:---|\n"
+        a += "\n".join(entry(i, d) for i, d in enumerate(records, 1) if d["relation"] == g) + "\n"
+    a += """
 ## Reproduce the results
 
 Lean uses the [pinned version](lean-toolchain) and its standard library. Install [Elan](https://github.com/leanprover/elan) and Python 3.11 or later. From the repository root, run
@@ -76,11 +107,12 @@ The [replay guide](REPRODUCE.md) gives the dependencies, scope and exact command
 
 The original manuscripts keep their bylines. Philip Youssef directed the research. AI systems helped derive arguments, write code, run checks and draft text. A second computation within this project can expose a mistake, but independent replication and review are still needed. Please [open an issue](https://github.com/phyous/math/issues/new) with a counterexample, a reference to earlier work or a reproduction report.
 """
-    put('README.md',a)
+    put("README.md", a)
+
 
 def guides():
-    total=sum(count(d['id']) for d in records)
-    a=f"""# What Lean verifies
+    total = sum(count(d["id"]) for d in records)
+    a = f"""# What Lean verifies
 
 [Collection](../README.md) · [Illustrated explanations]({site}) · [All imports](../Collection.lean)
 
@@ -91,90 +123,137 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | Study | File and theorem count | What it proves and where the argument continues |
 |:---|:---|:---|
 """
-    for i,d in enumerate(records,1):
-        k=d['id']
-        files=formal_files(k)
-        links=' · '.join(f'[{p.name}](../{p.relative_to(root)})' for p in files)
-        a+=f"| [{i:02} · {d['field']}](../studies/{k}/GUIDE.md) | {links} ({count(k)}) | {d['lean']} |\n"
-        kind='Evidence' if k=='roman' else 'Proof and calculations'
-        lines=f"""# {d['title']}
+    for i, d in enumerate(records, 1):
+        k = d["id"]
+        files = formal_files(k)
+        links = " · ".join(f"[{p.name}](../{p.relative_to(root)})" for p in files)
+        a += f"| [{i:02} · {d['field']}](../studies/{k}/GUIDE.md) | {links} ({count(k)}) | {d['lean']} |\n"
+        kind = "Evidence" if k == "roman" else "Proof and calculations"
+        lines = f"""# {d["title"]}
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
-**{i:02} · {d['field']}** · Research draft awaiting independent review
+**{i:02} · {d["field"]}** · Research draft awaiting independent review
 
-{d['detail']}
+{d["detail"]}
 
 ## Why it matters
 
-{d['why']}
+{d["why"]}
 
 ## Connection to the release
 
-{d['connection']}
+{d["connection"]}
 """
-        if 'statement' in d:
-            lines+=f"\n[Relevant statement]({d['statement']}) · [What the statement audit checks](../source/README.md)\n"
-        lines+=f"""
+        if "statement" in d:
+            lines += f"\n**[{d['theorem']}]({d['statement']})**\n\n{d['assumption']}\n\n[Full source map](../source/APPLICATIONS.md#{k}) · [What the statement audit checks](../source/README.md)\n"
+        lines += f"""
 ## {kind}
 
-{d['proof']}
+{d["proof"]}
 
-{d['test']}
+{d["test"]}
 
 [Read the argument](../../{proof(k)}) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-{d['lean']}
+{d["lean"]}
 
 """
         for p in files:
-            names=re.findall(r'(?m)^theorem (\w+)',p.read_text())
-            lines+=f"* [{p.name}](../../{p.relative_to(root)}) — "+', '.join(f'`{t}`' for t in names)+'\n'
-        lines+=f"""
+            names = re.findall(r"(?m)^theorem (\w+)", p.read_text())
+            lines += (
+                f"* [{p.name}](../../{p.relative_to(root)}) — "
+                + ", ".join(f"`{t}`" for t in names)
+                + "\n"
+            )
+        lines += f"""
 [All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
 
 ## What remains open
 
-{d['limit']}
+{d["limit"]}
 
 Independent review of the argument, evidence and priority is pending.
 """
-        if k=='kerr':
-            lines+="""
+        if k == "kerr":
+            lines += """
 ## Both Kerr results
 
 1. [The proposed B9 formula](README.md#the-missing-angular-coefficient) predicts the spin-nine term as a function of orbital shape. Compare the [later forecasts](publication/forecast.json) to the [verification log](publication/tests.log).
 2. [The spin-order rule](family/combined.md) predicts when the orbit’s slow turn changes the leading power. See the [earlier review](output/pdf/Kerr-review.pdf) for the development of the argument and the [latest paper](output/pdf/Kerr-verification.pdf) for the updated tests.
 """
         if k in sources:
-            lines+=f"\n[Original explainer]({d['original']}) · [Source snapshot]({snapshot(k)})\n"
-        put(f'studies/{k}/GUIDE.md',lines)
-    put('formal/README.md',a)
+            lines += f"\n[Original explainer]({d['original']}) · [Source snapshot]({snapshot(k)})\n"
+        put(f"studies/{k}/GUIDE.md", lines)
+    put("formal/README.md", a)
+
+
+def source_map():
+    line_numbers = {
+        "eigenvalue_one_quarter_implies_artin": (37647, 37648),
+        "riemann_hypothesis_standard_and_pairs": (37634, 37637),
+        "ramanujan_selberg": (37630, 37632),
+        "riemann_hypothesis_automorphic_and_sato_tate": (37664, 37670),
+        "p_curvature_theorem": (37725, 37728),
+    }
+    s = f"""# How the twelve applications connect to gln
+
+[All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker]({tracker})
+
+A research question can come from a release even when its answer needs no new theorem. Here we list just the twelve studies with a concrete mathematical connection. The six independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+
+## How to read the links
+
+1. Each link opens a pinned section of the [specification]({release}) at revision `2e2c0bfdd88e`. The specification describes the targets. It contains placeholders. The separate proof exports have their own checks.
+2. The [audit scripts](README.md) inspect six declarations. Five contain results relevant to these studies. A sixth, [Results.words]({release}#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
+3. Reading an exported expression as an ordinary theorem in number theory takes additional work. Each study explains what it assumes. The finite checks use the [Lean files in this collection](../../formal/README.md). They are separate from the upstream verification.
+4. For a proposed equivalence, both directions require review. A finite experiment cannot establish the infinite bound.
+
+"""
+    for group in ("input", "extension", "equivalence"):
+        s += f"## {groups[group][0]}\n\n{groups[group][2]}\n\n"
+        for i, d in enumerate(records, 1):
+            if d["relation"] != group:
+                continue
+            k = d["id"]
+            s += f'<a id="{k}"></a>\n\n'
+            s += f"### {i:02} · {d['field']}\n\n**{d['theorem']}**\n\n{d['assumption']}\n\n"
+            for name in d["clauses"]:
+                x, y = line_numbers[name]
+                s += f"- [`Results.{name}`]({release}#L{x}-L{y})\n"
+            if d["statement"].split("#L")[-1] not in [
+                f"{line_numbers[n][0]}-L{line_numbers[n][1]}" for n in d["clauses"]
+            ]:
+                s += f"- [Related specification lines]({d['statement']})\n"
+            s += f"\n[Evidence and limitations](../{k}/GUIDE.md) · [Full derivation](../{k}/note.md) · [Illustration]({site}#{k})\n\n"
+    put("studies/source/APPLICATIONS.md", s)
+
 
 def replay():
-    scope={
-    'kerr':'Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.',
-    'antennas':'Stored optimal layouts, failure checks and signal simulation controls. The two full enumerations are separate.',
-    'pulses':'Rational certificates, block identities and a numerical benchmark.',
-    'rossby':'Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.',
-    'crystal':'Saved raw aggregates, identities and transport checks. Full sampling is separate.',
-    'geodesic':'Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.',
-    'flight':'Simulated motion on the covering plane, different tail regimes and a coarse-observation control.',
-    'echo':'Geometry and classification checks, the rank certificate and numerical sensing experiments.',
-    'cell':'Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.',
-    'waves':'Moment and infeasibility witnesses, a second verifier and numerical checks.',
-    'paths':'Small examples and interval bounds using two quadrature methods.',
-    'ring':'Curve data, group tests and statistics on the stored prime survey.',
-    'cavity':'Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.',
-    'sky':'Likelihood identities, mixed wavelengths, direct integration and counterexamples.',
-    'spin':'Polynomial recurrence, stored prime results and spin dynamics.',
-    'photon':'Harmonic bounds, limiting cases, inversion, calibration and finite examples.',
-    'cadence':'Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.',
-    'billiards':'Finite placement bounds, profiles, sign checks, rational rates and precision tests.',
-    'roman':'Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.'}
-    a="""# Reproducing the research
+    scope = {
+        "kerr": "Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.",
+        "antennas": "Stored optimal layouts, failure checks and signal simulation controls. The two full enumerations are separate.",
+        "pulses": "Rational certificates, block identities and a numerical benchmark.",
+        "rossby": "Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.",
+        "crystal": "Saved raw aggregates, identities and transport checks. Full sampling is separate.",
+        "geodesic": "Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.",
+        "flight": "Simulated motion on the covering plane, different tail regimes and a coarse-observation control.",
+        "echo": "Geometry and classification checks, the rank certificate and numerical sensing experiments.",
+        "cell": "Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.",
+        "waves": "Moment and infeasibility witnesses, a second verifier and numerical checks.",
+        "paths": "Small examples and interval bounds using two quadrature methods.",
+        "ring": "Curve data, group tests and statistics on the stored prime survey.",
+        "cavity": "Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.",
+        "sky": "Likelihood identities, mixed wavelengths, direct integration and counterexamples.",
+        "spin": "Polynomial recurrence, stored prime results and spin dynamics.",
+        "photon": "Harmonic bounds, limiting cases, inversion, calibration and finite examples.",
+        "cadence": "Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.",
+        "billiards": "Finite placement bounds, profiles, sign checks, rational rates and precision tests.",
+        "roman": "Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.",
+    }
+    a = """# Reproducing the research
 
 [Collection](README.md) · [Lean index](formal/README.md) · [Source statements](studies/source/README.md)
 
@@ -199,14 +278,20 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 """
-    assert set(tests)==set(scope)==set(d['id'] for d in records)
+    assert set(tests) == set(scope) == {d["id"] for d in records}
     for d in records:
-        k=d['id']
-        a+=f"\n### [{d['field']}](studies/{k}/README.md)\n\n`{k}` · {scope[k]}\n\n```sh\n"+tests[k].replace(' && ',' &&\n')+"\n```\n"
-    put('REPRODUCE.md',a)
+        k = d["id"]
+        a += (
+            f"\n### [{d['field']}](studies/{k}/README.md)\n\n`{k}` · {scope[k]}\n\n```sh\n"
+            + tests[k].replace(" && ", " &&\n")
+            + "\n```\n"
+        )
+    put("REPRODUCE.md", a)
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     check()
     main_index()
     guides()
+    source_map()
     replay()

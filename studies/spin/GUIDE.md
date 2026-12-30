@@ -14,7 +14,11 @@ The exact calculation tells software authors where to look for a prime that firs
 
 The release’s separate claim about differential equations would imply that new primes keep appearing forever. It is distinct from Langlands reciprocity.
 
-[Relevant statement](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36044-L36058) · [What the statement audit checks](../source/README.md)
+**[Grothendieck’s p-curvature conjecture](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L36044-L36058)**
+
+The statement concerns solutions of differential equations. We use its contrapositive, then give an additional argument explaining how a property of the full spin evolution reaches one measured probability.
+
+[Full source map](../source/APPLICATIONS.md#spin) · [What the statement audit checks](../source/README.md)
 
 ## Proof and calculations
 
