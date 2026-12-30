@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=0.97in,bottom=0.97in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,caption}
+\definecolor{forest}{HTML}{075F53}
+\definecolor{blackgreen}{HTML}{112F2D}
+\usepackage[colorlinks=true,linkcolor=forest,urlcolor=forest,citecolor=forest,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\newcommand{\tightlist}{\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\setlength{\parindent}{1.26em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\skip\footins}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+ {-2.3ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\large\bfseries\color{blackgreen}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+ {-2.2ex plus -.5ex minus -.2ex}{1.05ex plus .1ex}{\normalfont\normalsize\bfseries\color{blackgreen}}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\hspace{.5em}}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\fontsize{22}{25}\selectfont\bfseries\color{blackgreen}Positive angular quadrature on individual\\[2pt]momentum shells of a periodic cube\par}
+\vspace{10pt}
+{\large Philip Youssef\enspace $\cdot$\enspace OpenAI Codex\par}
+\vspace{2pt}
+{\small Research direction \enspace $\cdot$\enspace AI-assisted analysis and manuscript\par}
+\end{center}
+\vspace{2pt}
+\begin{list}{}{\leftmargin=18pt\rightmargin=18pt}\item\small
+\textbf{Abstract.} For integer directions of fixed squared length we seek nonnegative weights that reproduce spherical harmonic inner products. We give finite certificates for the first admissible shell at each angular cutoff through 20. At cutoff four, 102 directions on shell 81 suffice for 25 modes. We also give an estimate for growing cutoffs under a stated arithmetic hypothesis. The quadrature recovers continuous angular averages for the prescribed band of functions.
+\end{list}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.95\linewidth]{waves-fig.pdf}
+\caption{First shell index with a feasible rule at each harmonic cutoff. The highlighted result at $L=4$ is the 102-direction construction. Small positive indices are compressed by the linear scale.}
+\end{figure}
+A periodic cubic box only allows certain directions of motion at any one momentum magnitude. This can make distinct angular patterns look alike. How early in the list of allowed momenta can we take an exact angular average using positive weights? How many angular patterns can large shells handle?
+
+We obtain a finite answer for twenty angular cutoffs and a separate conditional bound for a growing cutoff. Both concern sampling. They do not change a finite-volume Hamiltonian or remove the physical interactions with periodic copies.
+
+\section{A concrete rule}\label{a-concrete-rule}
+
+Use the 102 directions obtained from the following four integer triples by permuting coordinates and choosing signs. Remove duplicates and divide each vector by nine. All four triples have squared length 81. Assign the stated weight to \textbf{each} distinct direction.
+
+\begin{center}\small\setlength{\tabcolsep}{4.7pt}\begin{tabular}{@{}lrr@{}}
+\toprule
+Triple & Directions & Individual weight \\
+\midrule
+(0, 0, 9) & 6 & 1693 / 107520 \\
+(1, 4, 8) & 48 & 2187 / 200704 \\
+(3, 6, 6) & 24 & 4041 / 313600 \\
+(4, 4, 7) & 24 & 2187 / 716800 \\
+\bottomrule\end{tabular}\end{center}
+
+These positive weights integrate every polynomial of degree at most nine on the unit sphere against probability area. In particular they reproduce all pairwise inner products of the 25 spherical harmonics through degree four. No smaller positive squared length supports this with nonnegative weights, even if some directions may be omitted. This is a minimum \textbf{shell index}, not a minimum number of points among all possible spherical designs.
+
+For equal weights on this same shell the largest relative error in the mean square of an angular pattern through degree four is 25.8663\%. The table makes it zero in exact arithmetic. The price is 16.23\% extra variance in a simple mean of independent equal-variance samples, calculated as \(N\sum w_i^2-1\). Any other exact rule on this shell has at least as much variance for that noise model. Averaging its weights over the cubic group preserves exactness and can only reduce squared norm. The four orbit masses above solve a nonsingular four-by-four system uniquely.
+
+\section{Why this is a particle-physics question}\label{why-this-is-a-particle-physics-question}
+
+For a box of side \(a\) the allowed momenta are \(2\pi k/a\) with \(k\in\mathbb Z^3\). At positive squared index \(n=\|k\|^2\) there are \(N\) signed directions \(k/\sqrt n\). Write \(Y_L\) for the matrix of real spherical harmonics through degree \(L\) evaluated at those directions, normalized for probability area. There are \(d_L=(L+1)^2\) columns. In \href{https://arxiv.org/abs/1910.04973}{Li et al., Eq. (3.9) and Appendix B}, the normalized overlap matrix is equivalent up to unitary basis choice to
+
+\[G_L=\frac1N Y_L^T Y_L.\]
+
+Its distance from the identity in operator norm is the worst relative error in \textbf{squared} pattern norm. At \(L=4\) the two larger examples illustrated in that paper have errors 47.12\% at 581 and 8.39\% at 941. A scan gives 4.25\% at 531 with only 216 directions. These are comparisons of angular accuracy at different physical momenta. Choosing a lower index changes the energy if the box is fixed.
+
+If an observable has a known expansion through \(L\), weighted projection recovers its coefficients by \(Y_L^T W\) whenever \(Y_L^T W Y_L=I\). This is useful for selecting box sizes and checking angular reconstruction software. In contrast, the physical overlap matrix in that paper has specified equal weights. Replacing those in a Hamiltonian without a separate derivation would change the calculation. We have not tested interacting gauge configurations.
+
+\section{Finite minimum search}\label{finite-minimum-search}
+
+Every polynomial restricted to the sphere of degree at most \(2L\) is a linear combination of products of two polynomials of degrees at most \(L\). Restricted polynomials of degree at most \(L\) are precisely the span of these spherical harmonics. So the matrix condition is equivalent to integration through degree \(2L\). If a nonnegative rule exists, average it under signed permutations. This gives equal weights within each orbit and automatically integrates the odd degrees, including \(2L+1\).
+
+Put \(u=x^2\), \(v=y^2\), \(w=z^2\) on the unit sphere. The invariant polynomials are generated by the elementary symmetric functions of \(u,v,w\). The first is one. Thus it suffices to match the uniform moments of
+
+\[(uv+vw+wu)^i(uvw)^j,\qquad 2i+3j\le L.\]
+
+For \(L=4\) the four target values in increasing degree are \(1,1/5,1/105,1/21\). All entries are rational. With \((-1)!!=1\), use
+
+\[\mathbb E u^a v^b w^c=\frac{(2a-1)!!(2b-1)!!(2c-1)!!}{(2a+2b+2c+1)!!}.\]
+
+\begin{center}\small\setlength{\tabcolsep}{4.7pt}\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Cutoff & Patterns & First index & Directions & Extra mean variance for supplied rule \\
+\midrule
+2 & 9 & 9 & 30 & 9.77\% \\
+3 & 16 & 41 & 96 & 0.57\% \\
+4 & 25 & 81 & 102 & 16.23\% \\
+5 & 36 & 146 & 192 & 47.17\% \\
+6 & 49 & 425 & 336 & 44.63\% \\
+8 & 81 & 801 & 432 & 44.32\% \\
+12 & 169 & 3,926 & 1,200 & 60.13\% \\
+20 & 441 & 21,089 & 3,264 & 97.23\% \\
+\bottomrule\end{tabular}\end{center}
+
+The full table and exact weights are in optima.csv and rules.csv. We searched the lowest unmet cutoff at each shell. Failure at one cutoff rules out all higher ones. Every shell at \(4n\) is obtained by doubling the coordinates at \(n\), by considering squares modulo four. Empty shells cannot support a rule.
+
+The 20 positive witnesses and 13,180 exclusions use rational arithmetic. For 11,703 exclusions, adding the target column increases the matrix rank beyond the number of available orbits, certified by a nonzero minor modulo a prime. For the other 1,477, an integer linear combination of invariant moments, centered to have zero spherical mean, is strictly positive on every available orbit. No nonnegative weights of total mass one can reproduce zero. Floating point optimization only suggested witnesses.
+
+A second program independently enumerates nonnegative integer triples, checks counts by the two-square divisor formula and uses homogeneous symmetrized monomials of total degree \(L\) in \(u,v,w\). It rechecks the ranks with a different modulus, the separating polynomials after expansion and all positive equalities. A numerical test then evaluates real harmonics directly. The supplied 441-pattern rule has worst residual below \(4\times10^{-14}\) in that floating-point test.
+
+\section{What the new math would imply at high resolution}\label{what-the-new-math-would-imply-at-high-resolution}
+
+Now require \(n\) to be squarefree and represented. The finite search above included nonsquarefree levels. The following claim is different. It concerns \textbf{every sufficiently large} shell in this restricted family. We use classical Grand RH for standard GL(2) and Dirichlet functions over the rationals, through \href{https://arxiv.org/abs/2108.00726}{Shubin's Theorem 1}. Compare the \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean\#L22055-L22069}{critical-line statement} and \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean\#L37634-L37637}{the release}. We assume the intended classical interpretation. This entry and the sky entry share this mathematical input.
+
+\textbf{Most combinations remain distinguishable.} For fixed \(0<\beta<1/2\) and \(L=\lfloor N^\beta\rfloor\),
+
+\[\frac{1}{d_L}\sum_j(\lambda_j(G_L)-1)^2\ll_\beta\frac{L^2}{N}.\]
+
+Consequently the fraction of eigenvalues outside \([1-\tau,1+\tau]\) is \(O_\beta(L^2/(N\tau^2))\). This permits almost as many angular combinations as samples in the exponent. The stable combinations are eigenvectors, which can mix several angular momenta. The result does not guarantee every channel.
+
+\textbf{All combinations can be corrected at lower resolution.} If \(0<\beta<1/4\) and \(L=\lfloor N^\beta/2\rfloor\), eventually the original shell supports exact, strictly positive weights for the full band with
+
+\[\max_i |Nw_i-1|\ll_\beta L^2/\sqrt N,\qquad
+ N\sum_i w_i^2=1+O_\beta(L^2/N).\]
+
+This also bounds the minimum index \(n_*(L)\) between \(L^{4-o(1)}\) and \(L^{8+o(1)}\). For the lower bound use \(N\ge d_L\) and \(N\ll_\epsilon n^{1/2+\epsilon}\) by the two-square divisor bound. For the upper bound take a represented squarefree index of size \(L^{8+\epsilon}\), for example a prime congruent to one modulo four in a dyadic interval. The classical class number estimate gives \(N=n^{1/2+o(1)}\). Choose \(\beta\) just below one quarter so the available cutoff exceeds \(L\). No effective onset threshold is claimed.
+
+\subsection{Proof}\label{proof}
+
+Let \(g_J\) be the projection through degree \(J\) of empirical probability minus uniform probability, viewed as a harmonic density. Write \(B_J=\|g_J\|_2\). Use a spherical cap of area \(N^{-2\beta}\) and fractional area \(p=N^{-2\beta}/(4\pi)\). The cap variance estimate gives \(O_\beta(p/N)\) for the variance of the empirical mass under uniform rotation. The convolution multiplier of the cap on degree \(j\) is \(\frac12\int_{1-2p}^1 P_j(t)\,dt\). Markov's inequality for polynomial derivatives gives \(|P_j'|\le j^2\) on this interval. For \(j\le2N^\beta\), \(P_j\ge1-2/\pi>0\) throughout. Orthogonality therefore gives
+
+\[B_{\lfloor 2N^\beta\rfloor}^2\ll_\beta \frac{1}{Np}\ll_\beta N^{2\beta-1}.\]
+
+Matrix entries of \(G_L-I\) are the inner products of \(g_{2L}Y_i\) with the band basis functions \(Y_j\), since the product has degree at most \(2L\). Bessel's inequality and the addition formula give
+
+\[\|G_L-I\|_F^2\le \sum_i\|g_{2L}Y_i\|_2^2=d_L B_{2L}^2.\]
+
+For the smaller cutoff apply this also at \(2L\). This gives
+
+\[\|G_{2L}-I\|_{\rm op}\le\sqrt{d_{2L}} B_{4L}=O_\beta(L^2/\sqrt N)=o(1).\]
+
+Put \(V=Y_{2L}\), \(M=V^T V/N\), and \(s=V^T\mathbf1/N-e_0\) where \(e_0\) selects the constant. We have \(\|s\|_2=B_{2L}\). Set
+
+\[Nw=\mathbf1-V M^{-1}s.\]
+
+This gives \(V^Tw=e_0\) exactly. Each row of \(V\) has norm \(\sqrt{d_{2L}}\) by the addition formula. Therefore the correction is uniformly \(O_\beta(L^2/\sqrt N)\), proving positivity. Its mean is zero and its mean square is \(s^T M^{-1}s\ll_\beta L^2/N\). This proves the noise bound.
+
+\newpage
+\section{Attempts to disprove it}\label{attempts-to-disprove-it}
+
+\textbf{Wrong shell family.} For \(n=4^j\) there are always just six axial directions. A blanket claim that all large levels approach the identity would fail. In particular the qualitative large-index statement following Eq. (3.9) of the motivating paper needs a qualification when read literally. This observation does not refute the paper's scattering fits.
+
+\textbf{Extra angular detail.} At 81, degree-six input leaks into the degree-four reconstruction, with operator norm about 0.1201. The rule guarantees the stated band only. For equal independent noise, 500,000 simulated averages gave variance ratio 1.1611 against 1.1623 predicted. Noise that is correlated across directions has a different cost.
+
+\textbf{Prior work.} Cubic symmetrization, spherical designs, numerical harmonic projection and positive cubature are established subjects. Compare \href{https://arxiv.org/abs/2501.11437}{corner-vector formulas} and \href{https://arxiv.org/abs/2611.25516}{rational design existence}. Our optimization requires a single integer shell and allows unequal weights. We do not claim the invention of spherical quadrature. The exact minimum-index sequence and the growing-band bounds for this model are the proposed contributions. Priority is unresolved.
+\section*{Reproduction and review}
+The \href{https://github.com/phyous/math/tree/main/studies/waves}{study archive} includes code, tables and instructions to repeat the checks. The \href{https://github.com/phyous/math/blob/main/formal/Waves.lean}{Lean certificate} checks all 35 even monomial moments through degree eight using four symmetry classes. Sign symmetry supplies the odd terms. The search over smaller shells is separate. The remaining arguments and computations have undergone internal review only. Independent review of correctness and priority is pending.
+\section*{Selected references}
+\small\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\item Y. Li et al. \emph{Partial-wave mixing in Hamiltonian effective field theory}. \href{https://arxiv.org/abs/1910.04973}{arXiv 1910.04973}.
+\item K. Tanino, T. Tamaru, M. Hirao and M. Sawa. \emph{More on the corner-vector construction for spherical designs}. \href{https://arxiv.org/abs/2501.11437}{arXiv 2501.11437}.
+\item A. Shubin. \emph{Variance estimates in Linnik's problem}. \href{https://arxiv.org/abs/2108.00726}{arXiv 2108.00726}.
+\item Anonymous. \emph{gln, statement specification}. \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637}{Challenge.lean, revision 2e2c0bfdd88e}. See the \href{https://github.com/phyous/math/tree/main/studies/source}{statement audit} for the assumptions in interpreting the export.
+\end{enumerate}
+\end{document}
