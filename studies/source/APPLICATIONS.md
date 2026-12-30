@@ -1,8 +1,8 @@
-# How the 13 applications connect to gln
+# How the 14 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 13 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 14 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -132,6 +132,18 @@ The sharp measurement ranges and the full-pattern uniqueness proof are unconditi
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../powder/GUIDE.md) · [Full derivation](../../studies/powder/paper.md) · [Illustration](https://phyous.github.io/math/#powder)
+
+<a id="compass"></a>
+
+### 39 · Geometry and number theory
+
+**Riemann hypotheses for ring class fields**
+
+The density theorem, the discrepancy estimate and the existence of suitable new levels are unconditional. For an explicit bound on how large the chosen primes must be, we use the degree-one Riemann hypothesis for the zeta functions of the relevant ring class fields.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../compass/GUIDE.md) · [Full derivation](../../studies/compass/paper.md) · [Illustration](https://phyous.github.io/math/#compass)
 
 ## Proposed equivalences
 

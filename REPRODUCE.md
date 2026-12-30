@@ -350,3 +350,83 @@ python3 check.py
 python3 check.py &&
 PYTHONDONTWRITEBYTECODE=1 uv run --python 3.12 branches.py
 ```
+
+### [Robotics](studies/pose/README.md)
+
+`pose` · All 126 ways of keeping five of nine pairs recover three test poses exactly. The replay also recovers a pose for all 36 ways of placing two wrong readings. With eight pairs it builds an ambiguity.
+
+```sh
+python3 check.py
+```
+
+### [Gravitational-wave astronomy](studies/pulsars/README.md)
+
+`pulsars` · For three pulsars, two positive model skies give exactly the same pair signals yet differ in total power by a factor of 8/7. Direct polarization calculations at 8,192 directions check the response formula.
+
+```sh
+python3 check.py
+```
+
+### [Energy storage](studies/leakage/README.md)
+
+`leakage` · The replay compares the rule with 16,502 checks of the corners of feasible regions and tests 726 decisions against deliberately conflicting futures. A four-bit forecast always suffices with the stated 6.25% reserve.
+
+```sh
+python3 check.py
+```
+
+### [Vibration control](studies/shaping/README.md)
+
+`shaping` · For four harmonics the optimal command takes 1.6 fundamental periods, compared with 2.083 for four filters in series. A second numerical integration checks 72 values and the sign rule passes 810 progression cases.
+
+```sh
+python3 check.py
+```
+
+### [Statistical physics](studies/alias/README.md)
+
+`alias` · An independent calculation combines two Poisson jump counts. It gives a probability distance of about 2.27 × 10⁻⁸ at the first interval. The second produces a measurable sine average of about 0.001418.
+
+```sh
+python3 check.py
+```
+
+### [Geometry and number theory](studies/compass/README.md)
+
+`compass` · Five angular tests on 126,931 occupied rings across 512 forms gave 634,655 nonzero sums. Changing to a lower frequency produced 1,822 exact zeros where the field symmetry permits them.
+
+```sh
+python3 check.py
+```
+
+### [Planetary science](studies/albedo/README.md)
+
+`albedo` · All 40,320 permutations of eight latitude ranks reproduce the small-grid optimum. Exact bounds enclose the continuous optimum. A second pair that reflects between 10% and 90% locally still differs by more than nine percentage points.
+
+```sh
+python3 check.py
+```
+
+### [Cosmology](studies/horizons/README.md)
+
+`horizons` · CAMB calculations at three table resolutions match all three target reductions to within one part in a million. In that example the predicted angle of the sound pattern is 6.95% too small compared with the reference. The example fails that extra test.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Random walks](studies/traps/README.md)
+
+`traps` · All 35,960 placements on an 8-by-4 grid were checked. There are eight winners. On a 5-by-5 grid with the same four sensors the preferred layout changes with jump length, as confirmed by all 12,650 choices.
+
+```sh
+python3 check.py
+```
+
+### [Heat transfer](studies/diode/README.md)
+
+`diode` · The four-layer ratio lies between 21.402 and 21.403. All 23 different orders of the same layers give less than 8.339 in the designated direction. The paper supplies bounds for other numbers of materials.
+
+```sh
+python3 check.py
+```

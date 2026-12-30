@@ -260,5 +260,149 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             label(x + 65, 303, title, white, 18)
         label(639, 262, "−0.351", q, 18)
         label(67, 198, "0", white, 17)
+    elif k == "pose":
+        # Semiaxes 1.7 and 3.6 in units of the tag-circle radius.
+        oval(360, 164, 254, 120, p, 0, 1.7, 0.76)
+        oval(399, 158, 70, 70, q, 0, 1.6, 0.85)
+        for i in range(5):
+            t = 2 * pi * i / 5 + 0.14
+            x, y = 360 + 254 * cos(t), 164 + 120 * sin(t)
+            u, v = 399 + 70 * cos(t - 0.59), 158 + 70 * sin(t - 0.59)
+            path([(x, y), (u, v)], white, 1.7, 0.84, 'stroke-dasharray="4 4"')
+            glint(x, y, 5, p)
+            point(u, v, 5.5, q)
+        path([(399, 158), (439, 131), (424, 132), (439, 131), (433, 145)], q, 3)
+        label(118, 44, "Fixed anchors", p, 19)
+        label(583, 294, "Robot tags", q, 19)
+    elif k == "pulsars":
+        divider()
+        for n in range(2):
+            x = 182 + 357 * n
+            for i in range(3):
+                a = 2 * pi * i / 3 - pi / 2 + (pi if n and i == 0 else 0)
+                col = p if i or not n else q
+                dx, dy = cos(a), sin(a)
+                at = (x + 80 * dx, 148 + 80 * dy)
+                path([(x, 148), at], col, 3.5)
+                for t in [-0.44, 0.44]:
+                    path([at, (at[0] - 15 * cos(a + t), at[1] - 15 * sin(a + t))], col, 3.5)
+            point(x, 148, 6, white)
+            label(x, 268, ("Balanced", "One reversed")[n], white, 18)
+            label(x, 300, ("Below 0.052%", "1.76% in test")[n], (p, q)[n], 22)
+    elif k == "leakage":
+        path([(63, 241), (658, 241)], white, 1, 0.48)
+        for i in range(5):
+            energy = 100 / 2**i
+            x = 114 + 123 * i
+            rect(x - 34, 241 - 1.70 * energy, 68, 1.7 * energy, [q, p, p, p, p][i], 0.91, 4)
+            label(x, 228 - 1.7 * energy, f"{energy:g}%", white, 19)
+            label(x, 270, 2**i, p, 19)
+        label(355, 308, "Possible forecast messages", white, 18)
+    elif k == "shaping":
+        label(361, 38, "Fraction of the full command", white, 20)
+        path([(66, 251), (654, 251)], white, 1.1, 0.61)
+        for i in range(9):
+            x = 92 + 67 * i
+            a = 5 - abs(4 - i)
+            y = 251 - 33 * a
+            path([(x, 251), (x, y)], p, 4)
+            glint(x, y, 5, q)
+            label(x, y - 16, f"{a}/25", q, 17)
+            if i % 2 == 0:
+                label(x, 277, f"{i / 5:g}", white, 16)
+        label(360, 311, "Time in fundamental periods", white, 17)
+    elif k == "alias":
+        from math import log10
+
+        def horizon(lg):
+            return 96 + 88 * (lg - 8)
+
+        path([(96, 158), (624, 158)], white, 1, 0.75)
+        for i in range(8, 15):
+            x = horizon(i)
+            path([(x, 149), (x, 166)], white, 1.2, 0.82)
+            label(x, 189, ["100M", "1B", "10B", "100B", "1T", "10T", "100T"][i - 8], white, 16)
+        for i, (v, t, r, c) in enumerate(
+            [
+                (3.6e8, "Two delays", "360 million suffice", p),
+                (6e13, "One delay", "60 trillion fall short", q),
+            ]
+        ):
+            x = horizon(log10(v))
+            a = 158 + 394 * i
+            path([(x, 158), (x, 102 + 110 * i), (a, 102 + 110 * i)], c, 2)
+            glint(x, 158, 6, c)
+            label(a, 56 + 193 * i, t, c, 18)
+            label(a, 84 + 193 * i, r, white, 21)
+    elif k == "compass":
+        divider()
+        for i in range(2):
+            x, y = 182 + i * 358, 147
+            oval(x, y, 108, 108, p, 0, 1.5, 0.7)
+            path([(x - 122, y), (x + 122, y)], white, 1, 0.27)
+            path([(x, y - 122), (x, y + 122)], white, 1, 0.27)
+            for s in [-1, 1]:
+                for t in [-1, 1]:
+                    dx, dy = s / sqrt(24), t * sqrt(23 / 24)
+                    if i:
+                        if s < 0:
+                            continue
+                        dx, dy = dx * dx - dy * dy, 2 * dx * dy
+                    u, v = x + 108 * dx, y + 108 * dy
+                    path([(x, y), (u, v)], q, 2 + 2 * i, 0.91)
+                    glint(u, v, 5, q)
+                    if i:
+                        label(u - 23, v + 6, "×2", q, 17)
+            point(x, y, 4, white)
+            label(x, 296, ["Four points", "Doubled angles"][i], white, 20)
+    elif k in ("albedo", "horizons"):
+        if k == "albedo":
+            rows = [("Planet A", 0.54, "54%"), ("Planet B", 0.41, "≈41%")]
+            msg = "Share of sunlight absorbed"
+            maxbar = 1
+        else:
+            rows = [("Ionization fixed", 0.22305, "22.3%"), ("Gas responds", 0.1435, "14.35%")]
+            msg = "Added share of total energy"
+            maxbar = 0.30
+        label(360, 51, msg, white, 21)
+        for i, (tag, nm, show) in enumerate(rows):
+            y = 97 + 103 * i
+            col = [q, p][i]
+            label(90, y, tag, white, 20, "start")
+            rect(90, y + 17, 539, 28, white, 0.17, 5)
+            rect(90, y + 17, 539 * nm / maxbar, 28, col, 0.9, 5)
+            label(628, y, show, col, 21, "end")
+        for x, s in [(90, "0%"), (360, f"{50 * maxbar:g}%"), (628, f"{100 * maxbar:g}%")]:
+            label(x, 282, s, white, 16)
+    elif k == "traps":
+        for x in range(8):
+            for y in range(4):
+                a, b = 144 + x * 55, 50 + y * 55
+                pale = (x + y) % 2
+                rect(a, b, 53, 53, p, 0.12 + 0.45 * pale, 4)
+                if x % 2 == 0 and y == x % 4:
+                    glint(a + 26, b + 26, 8, q)
+                    oval(a + 26, b + 26, 17, 17, q, 0, 1.4, 0.9)
+        for x in (103, 620):
+            path([(x, 73), (x, 245)], p, 1, 0.55, 'stroke-dasharray="4 6"')
+        label(360, 308, "Opposite edges connect", white, 18)
+    elif k == "diode":
+        for i, col in enumerate((p, q, white, "#d6a0db")):
+            u = 78 + 140 * i
+            rect(u, 58, 138, 197, col, 0.085, 2)
+            label(u + 70, 40, "Layer " + str(i + 1), col, 18)
+            path(
+                [
+                    (78 + 560 * t, 255 - 244 * ((t - (i + 0.5) / 4) ** 2 + 1 / 192))
+                    for t in [j / 160 for j in range(161)]
+                ],
+                col,
+                2.5,
+                0.87,
+            )
+            glint(u + 70, 255 - 244 / 192, 4, col)
+        path([(78, 51), (78, 262), (640, 262)], white, 1, 0.67)
+        for x, t in [(78, "Cold"), (358, "Temperature"), (638, "Hot")]:
+            label(x, 298, t, white, 17)
     else:
         raise ValueError(k)

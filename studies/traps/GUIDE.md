@@ -1,0 +1,39 @@
+# Where should four detectors go if the particle sometimes takes long jumps?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traps) · [Full paper](../../docs/papers/traps.pdf) · [Source](../../studies/traps/paper.md) · [Lean](../../formal/Traps.lean)
+
+**42 · Random walks** · Research draft awaiting independent review
+
+Four sensors monitor a grid where a particle moves randomly. Some steps can jump over a sensor, and the particle can also restart somewhere new. One layout minimizes average waiting time for all those possibilities at once in this model.
+
+## Why it matters
+
+The same layout works even if the search keeps restarting or the detectors respond slowly. For ordinary steps it cuts the average wait from 9.73 time units for random placement to 6.5.
+
+## Connection to the release
+
+Independent. We combined graph spectra, positive hitting probabilities and an entropy bound on walk counts.
+
+## Proof and calculations
+
+Rewrite the average waiting time as an energy and bound it with a quadratic polynomial. To reach equality, the detectors must cover one side of the grid exactly once. A separate count of ordinary walks shows that this placement also wins at every deadline for short steps.
+
+All 35,960 placements on an 8-by-4 grid were checked. There are eight winners. On a 5-by-5 grid with the same four sensors the preferred layout changes with jump length, as confirmed by all 12,650 choices.
+
+[Read the argument](../../studies/traps/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Verifies the polynomial gap and degree-count identities. The energy bound, coverage argument and interval comparisons are separate.
+
+* [Traps.lean](../../formal/Traps.lean) — `remainder`, `residual`, `interpolation`, `degree`, `aggregate`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+The theorem needs a uniform start, a regular graph and one detector per twice the degree. At a different density on a five-by-five grid the best layout changes with jump length.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)
