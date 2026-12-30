@@ -1,0 +1,5 @@
+# Original evidence digests apply to the exact line endings in git.
+studies/** -text
+*.pdf binary
+*.png binary
+*.woff2 binary

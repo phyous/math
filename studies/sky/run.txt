@@ -1,0 +1,14 @@
+5 Euler 32 blind 0.5003145422986243 abs_diff 7.281242275780642e-10
+5 Euler 64 blind 0.5003145415705891 abs_diff 8.903988657493755e-14
+13 Euler 32 blind 0.5000120578549763 abs_diff 7.237543897531395e-13
+13 Euler 64 blind 0.5000120578557874 abs_diff 8.737455203799982e-14
+17 Euler 32 blind 0.5000407001374902 abs_diff 8.99025298650713e-12
+17 Euler 64 blind 0.5000407001285474 abs_diff 4.7406523151494184e-14
+101 Euler 32 blind 0.5000002080788382 abs_diff 3.8191672047105385e-14
+101 Euler 64 blind 0.5000002080788382 abs_diff 3.8191672047105385e-14
+rank 2 (n=1), rank 3 (n=3), doubling controls passed
+direct tests, two million skies [602124, 532503] 0.5673135 shape second moments [np.float64(0.3337634610427765), np.float64(0.3340308344223702)]
+half-integral Hecke relations checked 20151
+checks passed
+two-pattern check 2000000 second moment 0.02038126482847373 mean absolute over four 0.028032506303417533 Monte Carlo SE 1.562062166062005e-05
+independent Fourier check passed

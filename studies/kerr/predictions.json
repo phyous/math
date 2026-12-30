@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-29",
+  "target": "Castillo et al. arXiv:2611.30437 (B9), explicit q^9 v^19 in the angular momentum flux bracket, v=p^(-1/2), including the sign",
+  "status": "Predicted from the local model. Awaiting a full Kerr calculation.",
+  "coefficients_by_power_of_e": {
+    "22": "107157425/16777216",
+    "24": "494399533/100663296",
+    "26": "520057741/134217728"
+  }
+}

@@ -1,0 +1,29 @@
+offset Counter({'full': 9581, 'zero': 5, 'nil': 2})
+nil [109, 829]
+zero [17, 23, 29, 139, 91331]
+column and consistency tests passed 9588
+center Counter({'full': 9585, 'nil': 2, 'zero': 1})
+nil [17, 53]
+zero [5351]
+column and consistency tests passed 9588
+probability first offset Counter({'0': 9585, '2': 2, '-1': 1})
+delayed two [1009, 36269]
+parallel controls 1225
+parallel controls 9588
+whole polynomial checks 331
+unreduced integer propagator, through 10000 0 1225
+unreduced integer propagator, through 10000 1 1225
+1 -1/7
+3 209/16464
+5 -247363/64538880
+7 431649241/212513624064
+9 -1966308949055/1499496131395584
+11 60147758188969091/64658273185777582080
+13 -1383713671780871138867/1976991360928335349678080
+first hit in [p,2p) 11 11
+first hit in [p,2p) 17 17
+first hit in [p,2p) 53 53
+first hit in [p,2p) 1009 1011
+first hit in [p,2p) 5351 None
+four terms needed (3, -2, 1, 0) [0, 0, 0, 6] [(0, 3, 6, 2), (5, 5, 6, 2), (3, 7, 5, 1), (5, 1, 4, 1)]
+all checks passed

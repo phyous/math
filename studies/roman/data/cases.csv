@@ -1,0 +1,157 @@
+kind,ref,title,identifier,ra,dec,status,verdict,reason,tip
+pairs,P01,Close pair P01,Gaia DR3 2492898627479957248,34.6275073,-3.8571883,Strong shared motion,Strong shared-motion candidate,UKIDSS DXS and Legacy DR11 already resolve both sources. Motion favors two co-moving objects. Blended Gaia colors and conflicting classifiers leave both stellar types open.,1.224″
+pairs,P02,Close pair P02,Gaia DR3 2492792838141113984,34.1951447,-4.1387348,Plausible motion,Shared motion plausible,"The archival pair fits in all three filters. Gaia also saw multiple peaks in 6% of scans. Common motion survives the elliptical-PSF test, although the r-band preference is weak.",0.615″
+pairs,P03,Close pair P03,Gaia DR3 2489767768119926528,34.6706753,-4.4103725,Plausible motion,Shared motion plausible,The archival vector agrees in all three filters. Gaia RUWE 1.65 and a negative parallax weaken the single-source astrometric solution.,0.736″
+pairs,P04,Close pair P04,Gaia DR3 2493326921618761984,35.0861395,-3.2582027,Motion inconclusive,Motion inconclusive,Legacy DR11 already splits this source. With an elliptical point-spread function a stationary companion fits two archival filters slightly better.,0.736″
+pairs,P05,Close pair P05,Gaia DR3 2487947908872718592,34.2166478,-5.5882322,Motion inconclusive,Motion inconclusive,Legacy DR11 already splits this source. One archival filter gives a 0.12″ relative-position discrepancy and can favor a stationary source.,0.773″
+pairs,P06,Close pair P06,Gaia DR3 2489866071331654784,34.9831473,-4.3261679,Motion inconclusive,Motion inconclusive,Legacy DR11 already resolves both points. Allowing an elliptical profile weakens the motion test and the median vector mismatch exceeds 0.05″.,0.787″
+pairs,P07,Close pair P07,Gaia DR3 2490025397438175872,36.2715785,-4.0898942,Motion inconclusive,Motion inconclusive,The best stationary model nearly ties the common-motion model. The median archival vector mismatch exceeds 0.05″.,0.877″
+pairs,P08,Close pair P08,Gaia DR3 2489581710136618112,35.3765407,-4.9152565,Plausible motion,Shared motion plausible,Legacy DR11 already resolves both points. The common-motion model fits better in all three archival filters. The modest Gaia parallax significance leaves distance uncertain.,0.880″
+pairs,P09,Close pair P09,Gaia DR3 2489642599888289024,35.7968118,-4.3352649,Resolved only,Resolved only,Closest pair. Gaia already saw multiple peaks in 18% of scans and gives no proper motion here. A single elongated archival source comes close in one band.,0.417″
+pairs,P10,Close pair P10,Gaia DR3 2488671864266879488,36.7323257,-5.7082877,Resolved only,Resolved only,No Gaia proper motion. One historical filter barely distinguishes the pair from a single elongated source.,0.436″
+pairs,P11,Close pair P11,Gaia DR3 2489170909400403712,37.0580633,-4.677871,Resolved only,Resolved only,Archival fits reproduce the vector but Gaia has no proper motion. The other Legacy DR8 entry in the cone is 3.74″ away.,0.443″
+pairs,P12,Close pair P12,Gaia DR3 2487939898758463104,34.3007185,-5.7916951,Resolved only,Resolved only,Gaia saw multiple peaks in 11% of scans but reports no proper motion. The other Legacy DR8 entry is too distant to be this secondary.,0.498″
+pairs,P13,Close pair P13,Gaia DR3 2490007328511552512,36.3848907,-4.2639259,Resolved only,Resolved only,Gaia already saw multiple peaks in 19% of scans. The two historical motion models are nearly tied.,0.519″
+pairs,P14,Close pair P14,Gaia DR3 2493341185205882112,35.5532173,-3.2177872,Resolved only,Resolved only,Gaia already saw multiple peaks in 18% of scans. A stationary companion fits two archival bands slightly better.,0.531″
+pairs,P15,Close pair P15,Gaia DR3 2487939280283193728,34.6371558,-5.5769135,Resolved only,Resolved only,The historical motion models are nearly tied. One freely fitted band gives a 0.10″ vector mismatch.,0.538″
+pairs,P16,Close pair P16,Gaia DR3 2489583982174946176,35.452429,-4.8314156,Resolved only,Resolved only,Gaia already saw multiple peaks in 33% of scans. The vector repeats well but the motion lever arm is small and the stationary alternative remains competitive.,0.556″
+pairs,P17,Close pair P17,Gaia DR3 2489883182481217792,34.6272936,-4.0886364,Resolved only,Resolved only,"The pair fits in the older data, but the motion models are nearly tied. The extra Legacy DR8 detection is 3.68″ away.",0.581″
+pairs,P18,Close pair P18,Gaia DR3 2487932717573027712,34.6464336,-5.7308487,Resolved only,Resolved only,One archival fit misses the relative vector by 0.20″. The median motion models are nearly tied.,0.602″
+pairs,P19,Close pair P19,Gaia DR3 2492886502787914496,34.4795955,-4.0487282,Resolved only,Resolved only,Gaia already saw multiple peaks in 39% of scans. The low proper motion cannot distinguish a background component in the archival fits.,0.640″
+pairs,P20,Close pair P20,Gaia DR3 2489493405609280896,34.8385624,-5.0939403,Resolved only,Resolved only,The measured relative position is repeatable. The motion models are nearly tied. Gaia parallax alone cannot put both objects at the same distance.,0.756″
+variables,V01,A 3.43-hour cycle,Gaia DR3 2490288008918895488,35.4896221,-3.6324119,Periodic,Strong periodic candidate,Independent ZTF and Roman searches agree on a 3.43-hour photometric cycle. The Roman signal survives detector and filter checks. Older Pan-STARRS data do not clearly support a single stable period. Physical type and priority remain open.,3.43 h
+variables,V02,A recurring dip,Gaia DR3 2489954891255267712,36.5908608,-4.4048911,Recurrent dip,Recurrent dip with prior alert,"The ZTF light curve predicts the Roman dip window. A 2020 negative alert already flagged this source. Alternating minima favor a 1.09847-day fold, with a 0.54923-day alternative. An eclipsing binary is plausible.",1.09847 d
+variables,V03,A relative fade,PS1 101820357762176719,35.7763875,-5.1447268,Unconfirmed,Unconfirmed brightness change,"The eastern source fades relative to its neighbor in two F106 visits. A same-detector comparison survives a quality cut. Other filters do not show a repeat, and archival optical measurements blend the pair. Cause and recurrence remain unknown.",0.085 mag
+moving,X001,Track X001,,35.7821181,-3.8609761,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 482.4″ across 88.1 hours.,11.8″/h
+moving,X002,Track X002,,35.5742902,-3.8638744,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 521.8″ across 87.6 hours.,3.6″/h
+moving,X003,Track X003,,34.9834117,-4.2553671,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 459.4″ across 87.3 hours.,14.5″/h
+moving,X004,Track X004,,34.988731,-4.5367465,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 484.2″ across 87.4 hours.,7.5″/h
+moving,X005,Track X005,,35.9618591,-5.5896067,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 107.8″ across 75.2 hours.,14.3″/h
+moving,X006,Track X006,,34.5213057,-4.1946859,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 652.7″ across 87.8 hours.,9.3″/h
+moving,X007,Track X007,,34.5025025,-4.3760841,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 195.2″ across 87.4 hours.,14.6″/h
+moving,X008,Track X008,,36.7882082,-4.6858335,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 661.0″ across 70.7 hours.,14.1″/h
+moving,X009,Track X009,,35.3830639,-5.6270466,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 569.3″ across 87.1 hours.,13.0″/h
+moving,X010,Track X010,,35.2262901,-4.3612568,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 355.5″ across 87.4 hours.,14.1″/h
+moving,X011,Track X011,,34.5261395,-3.5944126,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 91.6″ across 87.8 hours. No consistent fit emerged from 2 wider historical comparisons.,14.2″/h
+moving,X012,Track X012,,35.3574091,-5.2994707,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 677.7″ across 87.3 hours.,12.2″/h
+moving,X013,Track X013,,34.2416052,-4.9180552,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 90.6″ across 87.8 hours. No consistent fit emerged from 1 wider historical comparison.,13.0″/h
+moving,X014,Track X014,,34.3953723,-5.0001754,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 224.9″ across 87.3 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,5.8″/h
+moving,X015,Track X015,,36.1942492,-4.0335999,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 336.4″ across 77.1 hours.,7.3″/h
+moving,X016,Track X016,,35.3835563,-4.5569799,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 176.9″ across 87.3 hours.,9.3″/h
+moving,X017,Track X017,,36.3265523,-5.9313237,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 665.7″ across 73.4 hours.,8.7″/h
+moving,X018,Track X018,,36.1219568,-6.1563985,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 256.4″ across 73.9 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,17.0″/h
+moving,X019,Track X019,,34.9553176,-5.8103391,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 467.7″ across 87.1 hours.,20.5″/h
+moving,X020,Track X020,,36.053968,-4.7977136,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 323.3″ across 75.8 hours.,6.4″/h
+moving,X021,Track X021,,36.9862835,-4.4130223,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 267.8″ across 70.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,6.4″/h
+moving,X022,Track X022,,36.2664121,-4.003688,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 432.9″ across 77.5 hours. No consistent fit emerged from 1 wider historical comparison.,9.2″/h
+moving,X023,Track X023,,34.9023957,-4.3956812,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 727.7″ across 90.5 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,11.2″/h
+moving,X024,Track X024,,36.640858,-5.042927,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 643.3″ across 71.1 hours.,12.7″/h
+moving,X025,Track X025,,35.6530626,-3.9067789,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 505.6″ across 88.3 hours.,8.1″/h
+moving,X026,Track X026,,34.8860985,-5.2878356,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 271.6″ across 87.1 hours.,18.7″/h
+moving,X027,Track X027,,35.3050201,-4.2390421,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 143.4″ across 87.2 hours.,14.2″/h
+moving,X028,Track X028,,35.3807945,-3.4127686,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 178.6″ across 87.4 hours.,11.0″/h
+moving,X029,Track X029,,34.6705667,-5.1644857,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 331.2″ across 87.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,17.7″/h
+moving,X030,Track X030,,35.1795896,-3.3516418,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 191.1″ across 91.7 hours.,6.5″/h
+moving,X031,Track X031,,35.9066471,-6.1581308,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 275.4″ across 74.4 hours.,16.1″/h
+moving,X032,Track X032,,36.8702141,-6.1505512,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 190.1″ across 72.4 hours.,9.1″/h
+moving,X033,Track X033,,34.8648259,-3.8411064,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 256.1″ across 87.3 hours. No consistent fit emerged from 3 wider historical comparisons.,12.9″/h
+moving,X034,Track X034,,37.2126793,-4.3831234,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 261.7″ across 70.3 hours.,3.5″/h
+moving,X035,Track X035,,36.3087699,-5.2818949,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 573.6″ across 75.6 hours. No consistent fit emerged from 1 wider historical comparison.,11.8″/h
+moving,X036,Track X036,,34.1724699,-5.0330934,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 156.3″ across 87.4 hours.,10.7″/h
+moving,X037,Track X037,,36.456212,-4.5072247,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 254.9″ across 76.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,19.6″/h
+moving,X038,Track X038,,35.7816056,-6.2670187,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 526.5″ across 74.1 hours.,16.2″/h
+moving,X039,Track X039,,36.0438441,-3.4669125,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 312.9″ across 88.0 hours. No consistent fit emerged from 1 wider historical comparison.,8.1″/h
+moving,X040,Track X040,,35.654927,-4.1254251,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 320.4″ across 87.5 hours.,10.0″/h
+moving,X041,Track X041,,34.8908636,-3.8710928,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 265.5″ across 90.7 hours.,8.9″/h
+moving,X042,Track X042,,34.6854125,-5.344351,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 99.3″ across 88.0 hours.,21.4″/h
+moving,X043,Track X043,,35.5018044,-6.144057,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 314.1″ across 83.5 hours. No consistent fit emerged from 1 wider historical comparison.,16.7″/h
+moving,X044,Track X044,2015 PE159,34.2999067,-4.6351899,Likely recovery,Likely recovery,2015 PE159 fits 62 historical positions and 19 Roman positions in one orbit. RMS errors are 0.088″ and 0.114″ respectively. It also predicts three Dec 23 positions within 0.078″.,19.4″/h
+moving,X045,Track X045,,34.344897,-5.0500384,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 193.2″ across 87.3 hours.,9.9″/h
+moving,X046,Track X046,,34.6679058,-3.9010436,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 614.9″ across 87.8 hours.,13.9″/h
+moving,X047,Track X047,,35.3376216,-4.9998146,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 305.1″ across 87.3 hours.,8.4″/h
+moving,X048,Track X048,,37.2220226,-4.1922121,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 313.9″ across 70.1 hours.,11.9″/h
+moving,X049,Track X049,,35.049306,-4.6064341,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 500.5″ across 47.2 hours.,3.7″/h
+moving,X050,Track X050,,35.8785603,-4.2244688,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 575.7″ across 77.7 hours. No consistent fit emerged from 1 wider historical comparison.,16.7″/h
+moving,X051,Track X051,,35.3374433,-5.5816409,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 278.3″ across 87.1 hours.,17.0″/h
+moving,X052,Track X052,,34.3534957,-4.9377586,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 272.4″ across 87.8 hours.,9.3″/h
+moving,X053,Track X053,,34.9390812,-3.6930787,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 215.3″ across 91.4 hours.,5.5″/h
+moving,X054,Track X054,,35.219171,-5.5913429,One test passed,Unmatched,The nearest catalog track had a mean position offset of 229.9″ across 87.5 hours.,7.3″/h
+moving,X055,Track X055,,34.3234915,-4.6755224,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 186.7″ across 87.8 hours.,9.7″/h
+moving,X056,Track X056,,34.8446224,-5.0484309,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 152.0″ across 89.3 hours.,7.9″/h
+moving,X057,Track X057,,36.4104488,-4.8728672,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 197.2″ across 75.7 hours.,17.0″/h
+moving,X058,Track X058,,34.2576403,-4.8265711,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 208.6″ across 87.5 hours.,8.6″/h
+moving,X059,Track X059,,35.3023603,-3.3385278,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 275.9″ across 87.3 hours.,11.3″/h
+moving,X060,Track X060,,36.9633413,-4.464618,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 331.2″ across 70.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,11.3″/h
+moving,X061,Track X061,,36.3685719,-4.8566392,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 220.3″ across 76.4 hours.,10.5″/h
+moving,X062,Track X062,,34.9443875,-3.6046494,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 235.2″ across 87.8 hours. No consistent fit emerged from 4 wider historical comparisons. At least one fit was inconclusive.,14.8″/h
+moving,X063,Track X063,,35.0938584,-4.3638614,Three tests passed,Unmatched,The nearest catalog track had a mean position offset of 661.4″ across 90.1 hours.,16.2″/h
+moving,X064,Track X064,,36.0613004,-3.7421045,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 279.9″ across 87.7 hours.,13.9″/h
+moving,X065,Track X065,,36.3618664,-4.79272,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 304.7″ across 76.0 hours.,15.7″/h
+moving,X066,Track X066,,36.757601,-3.7655317,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 358.7″ across 69.6 hours.,4.6″/h
+moving,X067,Track X067,,36.7890738,-3.976726,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 99.0″ across 69.7 hours.,14.2″/h
+moving,X068,Track X068,,35.6410985,-3.5585017,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 188.6″ across 87.4 hours.,3.3″/h
+moving,X069,Track X069,,34.531832,-5.5298058,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 273.1″ across 87.6 hours.,12.9″/h
+moving,X070,Track X070,,35.1929999,-6.0131874,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 205.5″ across 87.4 hours.,11.0″/h
+moving,X071,Track X071,,34.1665267,-4.9369544,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 283.4″ across 87.8 hours.,12.8″/h
+moving,X072,Track X072,,35.3218405,-4.3213872,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 161.4″ across 87.5 hours.,3.9″/h
+moving,X073,Track X073,,34.6661733,-5.1241374,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 530.7″ across 66.4 hours. No consistent fit emerged from 1 wider historical comparison.,13.8″/h
+moving,X074,Track X074,,36.3641093,-3.8828951,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 187.9″ across 87.7 hours.,10.7″/h
+moving,X075,Track X075,,35.8995356,-5.06455,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 310.4″ across 75.8 hours.,20.3″/h
+moving,X076,Track X076,,35.0760187,-4.4845181,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 792.3″ across 87.3 hours.,9.8″/h
+moving,X077,Track X077,,35.4376237,-3.3157336,One test passed,Unmatched,The nearest catalog track had a mean position offset of 157.8″ across 87.3 hours.,6.9″/h
+moving,X078,Track X078,,35.9874774,-4.2789628,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 341.5″ across 76.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,11.0″/h
+moving,X079,Track X079,,35.3845858,-5.852943,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 96.1″ across 87.2 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,14.3″/h
+moving,X080,Track X080,,36.7305475,-5.8408638,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 242.5″ across 72.3 hours.,4.8″/h
+moving,X081,Track X081,,34.5711721,-6.2033577,One test passed,Unmatched,The nearest catalog track had a mean position offset of 257.2″ across 65.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,12.8″/h
+moving,X082,Track X082,,34.4624552,-4.7304111,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 261.5″ across 87.3 hours.,12.6″/h
+moving,X083,Track X083,,34.7037631,-5.3319174,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 100.4″ across 87.7 hours. No consistent fit emerged from 2 wider historical comparisons.,17.4″/h
+moving,X084,Track X084,,34.3592856,-5.1758358,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 298.2″ across 87.4 hours.,3.8″/h
+moving,X085,Track X085,,34.1964131,-4.8014657,One test passed,Unmatched,The nearest catalog track had a mean position offset of 303.2″ across 87.5 hours.,4.8″/h
+moving,X086,Track X086,,34.9852589,-3.3217512,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 127.6″ across 87.4 hours.,5.3″/h
+moving,X087,Track X087,,34.3985555,-3.9793743,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 196.9″ across 87.5 hours.,5.1″/h
+moving,X088,Track X088,,36.5449963,-4.953381,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 255.2″ across 71.4 hours.,7.4″/h
+moving,X089,Track X089,,34.8262574,-5.4794133,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 352.1″ across 45.0 hours.,9.0″/h
+moving,X090,Track X090,,34.5407326,-4.7706075,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 299.9″ across 87.8 hours.,10.3″/h
+moving,X091,Track X091,,35.4841576,-5.8533159,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 151.1″ across 83.9 hours.,13.0″/h
+moving,X092,Track X092,,36.1831,-5.0070634,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 390.5″ across 76.1 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,19.4″/h
+moving,X093,Track X093,,34.3855851,-3.9082502,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 478.3″ across 87.8 hours.,11.1″/h
+moving,X094,Track X094,,36.2016818,-4.266291,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 224.2″ across 76.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,9.3″/h
+moving,X095,Track X095,,35.5552736,-4.1715132,One test passed,Unmatched,The nearest catalog track had a mean position offset of 539.5″ across 57.6 hours.,28.3″/h
+moving,X096,Track X096,,36.7239841,-4.1613821,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 538.0″ across 73.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,11.8″/h
+moving,X097,Track X097,,36.1582824,-3.7218421,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 339.0″ across 87.3 hours.,5.6″/h
+moving,X098,Track X098,,34.8103813,-3.6982504,One test passed,Unmatched,The nearest catalog track had a mean position offset of 163.3″ across 87.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,12.2″/h
+moving,X099,Track X099,,36.5991683,-5.6961248,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 430.3″ across 71.8 hours.,16.2″/h
+moving,X100,Track X100,,35.6667819,-5.4439959,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 164.2″ across 75.1 hours.,4.2″/h
+moving,X101,Track X101,,36.8478394,-5.7155814,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 297.4″ across 72.2 hours.,9.0″/h
+moving,X102,Track X102,,36.1368691,-6.4205795,One test passed,Unmatched,The nearest catalog track had a mean position offset of 87.1″ across 52.0 hours.,10.2″/h
+moving,X103,Track X103,,34.1886916,-5.1135463,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 278.6″ across 87.3 hours.,8.1″/h
+moving,X104,Track X104,,37.0325006,-5.6468452,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 439.6″ across 71.9 hours. No consistent fit emerged from 1 wider historical comparison.,13.0″/h
+moving,X105,Track X105,,35.7874658,-5.6387539,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 135.3″ across 74.9 hours.,15.1″/h
+moving,X106,Track X106,,34.6555739,-5.9548374,One test passed,Unmatched,The nearest catalog track had a mean position offset of 466.2″ across 87.0 hours.,8.1″/h
+moving,X107,Track X107,,35.1519248,-4.4975857,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 773.7″ across 87.0 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,17.1″/h
+moving,X108,Track X108,,34.7991646,-4.4798082,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 403.7″ across 87.8 hours.,10.1″/h
+moving,X109,Track X109,,36.6203555,-5.1171415,One test passed,Unmatched,The nearest catalog track had a mean position offset of 357.9″ across 21.8 hours.,14.0″/h
+moving,X110,Track X110,,35.784783,-5.0627247,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 274.5″ across 75.9 hours.,10.7″/h
+moving,X111,Track X111,,36.2010885,-4.2377309,Two tests passed,Unmatched,The nearest catalog track had a mean position offset of 113.7″ across 66.7 hours.,18.0″/h
+moving,X112,Track X112,,37.2001265,-4.6801206,One test passed,Unmatched,The nearest catalog track had a mean position offset of 404.6″ across 70.8 hours.,8.7″/h
+moving,X113,Track X113,,35.8235753,-5.0119618,One test passed,Unmatched,The nearest catalog track had a mean position offset of 154.1″ across 65.9 hours.,18.0″/h
+moving,X114,Track X114,,36.7999111,-5.95655,One test passed,Unmatched,The nearest catalog track had a mean position offset of 114.9″ across 72.9 hours.,8.4″/h
+moving,X115,Track X115,,35.9083488,-6.2786752,One test passed,Unmatched,The nearest catalog track had a mean position offset of 373.1″ across 74.1 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,11.8″/h
+moving,X116,Track X116,,34.1297772,-5.5905311,No test passed,Unmatched,The nearest catalog track had a mean position offset of 213.4″ across 87.3 hours.,11.6″/h
+moving,X117,Track X117,,34.3947285,-5.2749718,No test passed,Unmatched,The nearest catalog track had a mean position offset of 238.6″ across 66.0 hours.,17.5″/h
+moving,X118,Track X118,,36.1517349,-4.74345,One test passed,Unmatched,The nearest catalog track had a mean position offset of 286.9″ across 66.6 hours.,22.6″/h
+moving,X119,Track X119,,34.0998469,-5.8392622,No test passed,Unmatched,The nearest catalog track had a mean position offset of 323.0″ across 65.6 hours. No consistent fit emerged from 1 wider historical comparison.,16.5″/h
+moving,X120,Track X120,,36.9914951,-4.3132752,One test passed,Unmatched,The nearest catalog track had a mean position offset of 179.0″ across 70.3 hours.,9.4″/h
+moving,X121,Track X121,,36.6878083,-6.2404412,No test passed,Unmatched,The nearest catalog track had a mean position offset of 367.1″ across 72.9 hours.,17.4″/h
+moving,X122,Track X122,,35.6658576,-6.3553868,One test passed,Unmatched,The nearest catalog track had a mean position offset of 406.6″ across 57.1 hours.,13.3″/h
+moving,X123,Track X123,,34.335965,-4.3900985,No test passed,Unmatched,The nearest catalog track had a mean position offset of 144.3″ across 20.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,11.4″/h
+moving,X124,Track X124,,37.1709765,-4.3493482,No test passed,Unmatched,The nearest catalog track had a mean position offset of 428.7″ across 48.6 hours.,10.3″/h
+moving,X125,Track X125,,36.5725357,-3.4648986,One test passed,Unmatched,The nearest catalog track had a mean position offset of 646.9″ across 52.2 hours. No consistent fit emerged from 1 wider historical comparison.,7.5″/h
+moving,X126,Track X126,,34.1055949,-4.7944567,No test passed,Unmatched,The nearest catalog track had a mean position offset of 273.0″ across 47.9 hours.,5.8″/h
+moving,X127,Track X127,,34.0175373,-5.3406403,No test passed,Unmatched,The nearest catalog track had a mean position offset of 135.3″ across 47.5 hours.,10.7″/h
+moving,X128,Track X128,2025 PO59,33.9678259,-5.376288,Likely recovery,Likely recovery,2025 PO59 fits 27 historical positions and 8 Roman positions in one orbit. RMS errors are 0.221″ and 0.068″ respectively.,9.7″/h
+moving,X129,Track X129,,35.2357048,-3.2686651,No test passed,Unmatched,The nearest catalog track had a mean position offset of 164.6″ across 18.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,19.7″/h
+moving,X130,Track X130,,34.1990119,-4.4047717,No test passed,Unmatched,The nearest catalog track had a mean position offset of 301.4″ across 20.7 hours. No consistent fit emerged from 1 wider historical comparison.,14.2″/h
+moving,X131,Track X131,,36.8512839,-6.6054341,No test passed,Unmatched,The nearest catalog track had a mean position offset of 122.7″ across 47.4 hours.,12.1″/h
+moving,X132,Track X132,,37.3549843,-4.2902206,No test passed,Unmatched,The nearest catalog track had a mean position offset of 173.2″ across 47.5 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,6.6″/h
+moving,X133,Track X133,,36.7358977,-4.8307313,No test passed,Unmatched,The nearest catalog track had a mean position offset of 71.8″ across 49.8 hours.,13.0″/h

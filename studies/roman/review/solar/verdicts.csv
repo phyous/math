@@ -1,0 +1,134 @@
+ref,verdict,reason,designation,cnd_positions,positions,hours,comet_min_deg,MPC_nearest,MPC_separation_arcsec,MPC_drift_arcsec_h,Lowell_nearest,Lowell_separation_arcsec,Lowell_drift_arcsec_h
+X001,Unmatched,The nearest catalog track had a mean position offset of 482.4″ across 88.1 hours.,,29,24,88.10546,8.81606,593956,482.41848,11.85523,593956,482.53880,11.85522
+X002,Unmatched,The nearest catalog track had a mean position offset of 521.8″ across 87.6 hours.,,29,23,87.61503,8.74066,99416,521.86483,16.76211,99416,521.77365,16.76211
+X003,Unmatched,The nearest catalog track had a mean position offset of 459.4″ across 87.3 hours.,,24,21,87.32268,8.18298,222298,459.42483,5.32985,222298,459.39607,5.32984
+X004,Unmatched,The nearest catalog track had a mean position offset of 484.2″ across 87.4 hours.,,26,20,87.41668,7.98158,2020 HS58,484.21121,6.33007,2020 HS58,484.23709,6.33008
+X005,Unmatched,The nearest catalog track had a mean position offset of 107.8″ across 75.2 hours.,,25,20,75.18292,8.02770,2015 FJ307,107.78619,9.36553,2015 FJ307,107.79449,9.36557
+X006,Unmatched,The nearest catalog track had a mean position offset of 652.7″ across 87.8 hours.,,26,22,87.78844,7.63835,534841,652.65280,17.89780,534841,652.69657,17.89784
+X007,Unmatched,The nearest catalog track had a mean position offset of 195.2″ across 87.4 hours.,,22,22,87.40426,7.73348,2025 PT56,195.17493,8.64498,2025 PT56,195.26808,8.64498
+X008,Unmatched,The nearest catalog track had a mean position offset of 661.0″ across 70.7 hours.,,29,22,70.66420,7.60924,129054,661.01049,9.89585,129054,661.07851,9.89585
+X009,Unmatched,The nearest catalog track had a mean position offset of 569.3″ across 87.1 hours.,,23,21,87.12973,8.16919,2021 NP15,569.30212,30.40454,2021 NP15,610.35188,30.46518
+X010,Unmatched,The nearest catalog track had a mean position offset of 355.5″ across 87.4 hours.,,22,20,87.41774,8.40712,579188,355.52087,17.08286,579188,355.52693,17.08286
+X011,Unmatched,The nearest catalog track had a mean position offset of 91.6″ across 87.8 hours. No consistent fit emerged from 2 wider historical comparisons.,,26,20,87.78441,7.92574,2014 WM289,91.73091,21.03070,2014 WM289,91.64003,21.03054
+X012,Unmatched,The nearest catalog track had a mean position offset of 677.7″ across 87.3 hours.,,22,19,87.31975,8.15172,222735,677.72436,21.57845,222735,677.75502,21.57849
+X013,Unmatched,The nearest catalog track had a mean position offset of 90.6″ across 87.8 hours. No consistent fit emerged from 1 wider historical comparison.,,29,24,87.79221,7.14323,451838,90.58056,2.72421,451838,90.58518,2.72421
+X014,Unmatched,The nearest catalog track had a mean position offset of 224.9″ across 87.3 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,,27,22,87.31127,7.14749,539844,224.85194,15.66262,539844,224.85042,15.66264
+X015,Unmatched,The nearest catalog track had a mean position offset of 336.4″ across 77.1 hours.,,28,22,77.10160,8.41598,2015 XF89,336.40435,27.07222,2015 XF89,336.40509,27.07222
+X016,Unmatched,The nearest catalog track had a mean position offset of 176.9″ across 87.3 hours.,,26,22,87.32253,8.33972,332951,176.93516,4.71848,332951,177.12836,4.71854
+X017,Unmatched,The nearest catalog track had a mean position offset of 665.7″ across 73.4 hours.,,27,21,73.44804,7.66360,2018 VB171,665.95197,19.85856,2018 VB171,665.69495,19.85850
+X018,Unmatched,The nearest catalog track had a mean position offset of 256.4″ across 73.9 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,24,21,73.93393,7.80730,2024 JL46,279.59214,6.21992,2017 QK212,256.43010,1.26887
+X019,Unmatched,The nearest catalog track had a mean position offset of 467.7″ across 87.1 hours.,,24,21,87.12075,7.76654,2022 UT109,467.72769,15.93115,2022 UT109,467.72451,15.93115
+X020,Unmatched,The nearest catalog track had a mean position offset of 323.3″ across 75.8 hours.,,23,20,75.75828,8.29669,726113,323.36414,6.65697,726113,323.30496,6.65698
+X021,Unmatched,The nearest catalog track had a mean position offset of 267.8″ across 70.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,27,20,70.66522,7.63747,580377,267.79775,26.59903,580377,267.77408,26.59905
+X022,Unmatched,The nearest catalog track had a mean position offset of 432.9″ across 77.5 hours. No consistent fit emerged from 1 wider historical comparison.,,19,19,77.48778,8.46834,2015 RO199,432.89309,6.12062,2016 GZ307,496.89074,10.78209
+X023,Unmatched,The nearest catalog track had a mean position offset of 727.7″ across 90.5 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,25,19,90.48676,7.92407,2021 PY46,727.75294,4.39226,2021 PY46,727.74990,4.39226
+X024,Unmatched,The nearest catalog track had a mean position offset of 643.3″ across 71.1 hours.,,25,18,71.14505,7.63487,2025 MW380,643.31220,12.67802,2025 MW380,643.31366,12.67802
+X025,Unmatched,The nearest catalog track had a mean position offset of 505.6″ across 88.3 hours.,,31,26,88.29466,8.70373,593956,505.62875,5.37167,593956,505.63168,5.37169
+X026,Unmatched,The nearest catalog track had a mean position offset of 271.6″ across 87.1 hours.,,26,20,87.12973,7.83868,799477,271.68526,6.87877,799477,271.59867,6.87880
+X027,Unmatched,The nearest catalog track had a mean position offset of 143.4″ across 87.2 hours.,,25,20,87.22679,8.41590,440848,143.43407,7.64607,440848,143.44217,7.64607
+X028,Unmatched,The nearest catalog track had a mean position offset of 178.6″ across 87.4 hours.,,24,20,87.42234,8.81754,2020 QB64,178.61451,5.56654,2020 QB64,178.61112,5.56654
+X029,Unmatched,The nearest catalog track had a mean position offset of 331.2″ across 87.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,25,20,87.69639,7.61820,47870,331.23760,10.35352,47870,331.21968,10.35351
+X030,Unmatched,The nearest catalog track had a mean position offset of 191.1″ across 91.7 hours.,,25,19,91.73866,8.53947,2020 HA32,192.39095,7.26798,2020 HA32,191.10355,7.26784
+X031,Unmatched,The nearest catalog track had a mean position offset of 275.4″ across 74.4 hours.,,24,19,74.41484,7.96032,735366,275.51675,5.37537,735366,275.42170,5.37535
+X032,Unmatched,The nearest catalog track had a mean position offset of 190.1″ across 72.4 hours.,,20,17,72.39078,7.15409,2013 RE111,190.09270,9.10798,2013 RE111,190.06124,9.10797
+X033,Unmatched,The nearest catalog track had a mean position offset of 256.1″ across 87.3 hours. No consistent fit emerged from 3 wider historical comparisons.,,24,22,87.30516,8.10088,45687,256.06843,6.25803,45687,256.05860,6.25804
+X034,Unmatched,The nearest catalog track had a mean position offset of 261.7″ across 70.3 hours.,,24,19,70.27915,7.40092,2019 BG10,261.65198,11.89988,2019 BG10,268.06688,11.90055
+X035,Unmatched,The nearest catalog track had a mean position offset of 573.6″ across 75.6 hours. No consistent fit emerged from 1 wider historical comparison.,,25,18,75.56891,7.93507,2025 MD109,573.90080,4.89670,2025 MD109,573.57841,4.89673
+X036,Unmatched,The nearest catalog track had a mean position offset of 156.3″ across 87.4 hours.,,21,18,87.40541,7.10484,2014 DW67,157.68850,7.80299,2014 DW67,156.32560,7.80324
+X037,Unmatched,The nearest catalog track had a mean position offset of 254.9″ across 76.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,24,18,76.81556,8.06769,329872,254.93836,4.40924,329872,255.03575,4.40922
+X038,Unmatched,The nearest catalog track had a mean position offset of 526.5″ across 74.1 hours.,,17,17,74.12475,8.13839,2025 NH90,526.46107,5.67407,2025 NH90,526.46196,5.67407
+X039,Unmatched,The nearest catalog track had a mean position offset of 312.9″ across 88.0 hours. No consistent fit emerged from 1 wider historical comparison.,,29,24,88.00606,8.41302,2015 DD91,312.89676,3.76792,2015 DD91,313.99468,3.76822
+X040,Unmatched,The nearest catalog track had a mean position offset of 320.4″ across 87.5 hours.,,28,23,87.51892,8.72890,2024 JT21,325.48430,7.03000,2024 JT21,320.40760,7.02918
+X041,Unmatched,The nearest catalog track had a mean position offset of 265.5″ across 90.7 hours.,,26,22,90.68306,8.02719,2008 KO35,265.46891,8.87676,2008 KO35,265.52475,8.87674
+X042,Unmatched,The nearest catalog track had a mean position offset of 99.3″ across 88.0 hours.,,26,22,87.98750,7.58224,270533,99.39171,9.16198,270533,99.34997,9.16197
+X043,Unmatched,The nearest catalog track had a mean position offset of 314.1″ across 83.5 hours. No consistent fit emerged from 1 wider historical comparison.,,24,20,83.46726,8.16028,840932,314.19202,10.02428,840932,314.07429,10.02431
+X044,Likely recovery,2015 PE159 fits 62 historical positions and 19 Roman positions in one orbit. RMS errors are 0.088″ and 0.114″ respectively. It also predicts three Dec 23 positions within 0.078″.,2015 PE159,22,19,87.79121,7.36980,2015 PE159,14.56079,0.00277,2015 PE159,14.55998,0.00277
+X045,Unmatched,The nearest catalog track had a mean position offset of 193.2″ across 87.3 hours.,,22,18,87.31121,7.20410,539844,193.16741,11.20387,539844,193.17774,11.20389
+X046,Unmatched,The nearest catalog track had a mean position offset of 614.9″ across 87.8 hours.,,24,18,87.78545,8.00145,252801,614.86371,10.16092,252801,614.86025,10.16092
+X047,Unmatched,The nearest catalog track had a mean position offset of 305.1″ across 87.3 hours.,,22,17,87.32159,8.24140,2019 JJ61,306.47155,11.72372,2019 JJ61,305.09032,11.72344
+X048,Unmatched,The nearest catalog track had a mean position offset of 313.9″ across 70.1 hours.,,22,16,70.08998,7.46525,2019 KD38,313.85964,9.62614,2019 KD38,338.04392,9.63203
+X049,Unmatched,The nearest catalog track had a mean position offset of 500.5″ across 47.2 hours.,,19,15,47.23165,8.14884,2020 HS58,500.53398,10.05113,2020 HS58,500.56153,10.05113
+X050,Unmatched,The nearest catalog track had a mean position offset of 575.7″ across 77.7 hours. No consistent fit emerged from 1 wider historical comparison.,,22,15,77.68981,8.70847,2024 JT21,575.69681,9.36378,2024 JT21,579.10149,9.36290
+X051,Unmatched,The nearest catalog track had a mean position offset of 278.3″ across 87.1 hours.,,19,14,87.12973,8.11213,222735,278.34290,16.81852,222735,278.37986,16.81855
+X052,Unmatched,The nearest catalog track had a mean position offset of 272.4″ across 87.8 hours.,,28,24,87.79221,7.14129,539844,272.42524,11.69047,539844,272.41002,11.69048
+X053,Unmatched,The nearest catalog track had a mean position offset of 215.3″ across 91.4 hours.,,28,23,91.35352,8.16480,45687,215.30408,6.31107,45687,215.36078,6.31109
+X054,Unmatched,The nearest catalog track had a mean position offset of 229.9″ across 87.5 hours.,,22,20,87.50717,7.95918,2025 OO561,229.86147,12.79563,2025 OO561,229.86150,12.79563
+X055,Unmatched,The nearest catalog track had a mean position offset of 186.7″ across 87.8 hours.,,20,20,87.79121,7.33083,2024 GC6,186.72180,31.90355,2024 GC6,186.72599,31.90354
+X056,Unmatched,The nearest catalog track had a mean position offset of 152.0″ across 89.3 hours.,,24,20,89.33618,7.60318,2022 SO44,151.95135,22.04818,2022 SO44,152.15167,22.04809
+X057,Unmatched,The nearest catalog track had a mean position offset of 197.2″ across 75.7 hours.,,25,19,75.66410,7.85638,2021 JX89,197.16775,16.11764,2021 JX89,197.17195,16.11764
+X058,Unmatched,The nearest catalog track had a mean position offset of 208.6″ across 87.5 hours.,,23,18,87.50112,7.10789,451838,208.59008,7.68962,451838,208.60560,7.68962
+X059,Unmatched,The nearest catalog track had a mean position offset of 275.9″ across 87.3 hours.,,21,17,87.32825,8.80889,2025 KW23,275.94653,19.64008,2025 KW23,277.43048,19.64001
+X060,Unmatched,The nearest catalog track had a mean position offset of 331.2″ across 70.7 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,22,15,70.66522,7.61609,580377,331.22596,18.93393,580377,331.19373,18.93396
+X061,Unmatched,The nearest catalog track had a mean position offset of 220.3″ across 76.4 hours.,,20,15,76.42936,8.05809,429555,220.30711,10.21943,429555,220.30581,10.21943
+X062,Unmatched,The nearest catalog track had a mean position offset of 235.2″ across 87.8 hours. No consistent fit emerged from 4 wider historical comparisons. At least one fit was inconclusive.,,19,15,87.78441,8.25328,99250,235.22533,3.61857,99250,235.27877,3.61858
+X063,Unmatched,The nearest catalog track had a mean position offset of 661.4″ across 90.1 hours.,,19,15,90.10830,8.11252,2022 SQ224,697.49479,16.56131,2022 SQ224,661.39028,16.57306
+X064,Unmatched,The nearest catalog track had a mean position offset of 279.9″ across 87.7 hours.,,19,14,87.71423,8.59867,627759,279.86945,16.49388,627759,279.86105,16.49387
+X065,Unmatched,The nearest catalog track had a mean position offset of 304.7″ across 76.0 hours.,,25,21,76.04347,8.13614,2021 JX89,304.66304,19.83787,2021 JX89,304.65862,19.83787
+X066,Unmatched,The nearest catalog track had a mean position offset of 358.7″ across 69.6 hours.,,27,20,69.60922,8.03668,789249,358.75982,14.76796,789249,358.69974,14.76794
+X067,Unmatched,The nearest catalog track had a mean position offset of 99.0″ across 69.7 hours.,,26,20,69.71163,7.98604,823685,99.05379,24.29384,823685,99.04742,24.29389
+X068,Unmatched,The nearest catalog track had a mean position offset of 188.6″ across 87.4 hours.,,22,18,87.42234,8.67911,846743,188.55631,10.21312,846743,188.55399,10.21313
+X069,Unmatched,The nearest catalog track had a mean position offset of 273.1″ across 87.6 hours.,,22,16,87.60230,7.36455,315854,273.09218,10.19609,315854,273.09578,10.19609
+X070,Unmatched,The nearest catalog track had a mean position offset of 205.5″ across 87.4 hours.,,22,16,87.40764,7.82123,2023 BQ16,205.49372,4.61354,2023 BQ16,205.52911,4.61353
+X071,Unmatched,The nearest catalog track had a mean position offset of 283.4″ across 87.8 hours.,,20,16,87.79221,7.10099,451838,283.41274,4.02963,451838,283.36155,4.02963
+X072,Unmatched,The nearest catalog track had a mean position offset of 161.4″ across 87.5 hours.,,18,15,87.51190,8.24774,579188,161.36376,17.90572,579188,161.36796,17.90572
+X073,Unmatched,The nearest catalog track had a mean position offset of 530.7″ across 66.4 hours. No consistent fit emerged from 1 wider historical comparison.,,21,15,66.41758,7.41884,47870,530.77023,1.30207,47870,530.73754,1.30209
+X074,Unmatched,The nearest catalog track had a mean position offset of 187.9″ across 87.7 hours.,,19,15,87.71681,8.30777,2015 RO199,187.90149,3.57205,2015 TP362,249.18397,11.11439
+X075,Unmatched,The nearest catalog track had a mean position offset of 310.4″ across 75.8 hours.,,19,15,75.75828,8.43325,2025 OE634,310.41354,2.63326,2025 OE634,310.41012,2.63326
+X076,Unmatched,The nearest catalog track had a mean position offset of 792.3″ across 87.3 hours.,,18,14,87.32253,7.98653,2020 HS58,792.25204,4.70427,2020 HS58,792.27894,4.70428
+X077,Unmatched,The nearest catalog track had a mean position offset of 157.8″ across 87.3 hours.,,15,13,87.32651,8.67921,2017 JY8,157.80985,17.55779,2017 JY8,157.80269,17.55776
+X078,Unmatched,The nearest catalog track had a mean position offset of 341.5″ across 76.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,19,13,76.62047,8.57356,2020 QC72,341.45557,12.82246,2020 QC72,341.45682,12.82246
+X079,Unmatched,The nearest catalog track had a mean position offset of 96.1″ across 87.2 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,,16,13,87.21673,7.97669,2021 NP15,231.98579,31.50262,2021 NP15,96.13207,31.58798
+X080,Unmatched,The nearest catalog track had a mean position offset of 242.5″ across 72.3 hours.,,18,12,72.29658,7.36740,583101,242.52903,19.15462,583101,242.54193,19.15466
+X081,Unmatched,The nearest catalog track had a mean position offset of 257.2″ across 65.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,20,18,65.83679,7.15440,2014 OO443,257.21984,5.79976,2014 OO443,257.24432,5.79976
+X082,Unmatched,The nearest catalog track had a mean position offset of 261.5″ across 87.3 hours.,,22,18,87.31108,7.46689,495762,261.66982,12.84313,495762,261.52261,12.84318
+X083,Unmatched,The nearest catalog track had a mean position offset of 100.4″ across 87.7 hours. No consistent fit emerged from 2 wider historical comparisons.,,22,18,87.69652,7.50495,270533,100.46408,3.39055,270533,100.37386,3.39054
+X084,Unmatched,The nearest catalog track had a mean position offset of 298.2″ across 87.4 hours.,,21,17,87.40703,7.12891,2017 QU177,298.16506,12.91970,2017 SN403,397.89502,3.44619
+X085,Unmatched,The nearest catalog track had a mean position offset of 303.2″ across 87.5 hours.,,17,15,87.50112,7.04318,451838,303.22104,11.45749,451838,303.19339,11.45749
+X086,Unmatched,The nearest catalog track had a mean position offset of 127.6″ across 87.4 hours.,,18,14,87.39780,8.40156,664400,127.61983,5.43224,664400,127.62859,5.43224
+X087,Unmatched,The nearest catalog track had a mean position offset of 196.9″ across 87.5 hours.,,19,13,87.49620,7.54167,104862,196.89754,13.41295,104862,196.95252,13.41298
+X088,Unmatched,The nearest catalog track had a mean position offset of 255.2″ across 71.4 hours.,,20,13,71.42925,7.73772,2025 MW380,255.24141,30.72113,2025 MW380,255.24251,30.72113
+X089,Unmatched,The nearest catalog track had a mean position offset of 352.1″ across 45.0 hours.,,16,13,45.01542,7.71219,2025 OA885,352.06467,5.98968,2025 OA885,352.06490,5.98968
+X090,Unmatched,The nearest catalog track had a mean position offset of 299.9″ across 87.8 hours.,,17,13,87.79121,7.57191,86029,417.34992,21.13728,2022 GE2,299.85082,26.74674
+X091,Unmatched,The nearest catalog track had a mean position offset of 151.1″ across 83.9 hours.,,18,13,83.94917,8.16037,2021 NP15,151.07084,30.21076,2021 NP15,344.47373,30.28543
+X092,Unmatched,The nearest catalog track had a mean position offset of 390.5″ across 76.1 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,17,12,76.14415,8.10230,236629,390.50389,3.15612,236629,390.53899,3.15612
+X093,Unmatched,The nearest catalog track had a mean position offset of 478.3″ across 87.8 hours.,,15,12,87.78545,7.66891,104862,478.26080,8.62159,104862,478.34221,8.62161
+X094,Unmatched,The nearest catalog track had a mean position offset of 224.2″ across 76.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,18,12,76.62047,8.37625,2015 XF89,224.17997,24.36033,2015 XF89,224.18376,24.36033
+X095,Unmatched,The nearest catalog track had a mean position offset of 539.5″ across 57.6 hours.,,11,11,57.57818,8.75683,2015 FY475,541.11701,29.38799,2015 FY475,539.54560,29.38799
+X096,Unmatched,The nearest catalog track had a mean position offset of 538.0″ across 73.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,27,21,73.64286,7.96267,325017,538.02272,1.23533,325017,537.96131,1.23535
+X097,Unmatched,The nearest catalog track had a mean position offset of 339.0″ across 87.3 hours.,,24,18,87.32905,8.54797,627759,339.03621,20.50344,627759,339.04763,20.50343
+X098,Unmatched,The nearest catalog track had a mean position offset of 163.3″ across 87.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,19,17,87.78441,8.05872,466161,163.25044,1.67082,466161,163.26090,1.67084
+X099,Unmatched,The nearest catalog track had a mean position offset of 430.3″ across 71.8 hours.,,20,16,71.81549,7.40705,2025 NA275,430.28019,13.24574,2025 NA275,430.28257,13.24573
+X100,Unmatched,The nearest catalog track had a mean position offset of 164.2″ across 75.1 hours.,,23,14,75.07843,8.29162,405791,164.21834,14.93268,405791,164.20156,14.93269
+X101,Unmatched,The nearest catalog track had a mean position offset of 297.4″ across 72.2 hours.,,21,14,72.20141,7.29555,400727,297.43684,6.48486,400727,297.45137,6.48486
+X102,Unmatched,The nearest catalog track had a mean position offset of 87.1″ across 52.0 hours.,,13,13,51.98815,7.79365,2015 TL427,87.10708,5.48101,2015 TL427,87.68540,5.48135
+X103,Unmatched,The nearest catalog track had a mean position offset of 278.6″ across 87.3 hours.,,17,13,87.31019,6.98158,612858,278.64297,29.51316,612858,278.69896,29.51317
+X104,Unmatched,The nearest catalog track had a mean position offset of 439.6″ across 71.9 hours. No consistent fit emerged from 1 wider historical comparison.,,17,13,71.91140,7.19113,400727,439.58463,7.39274,400727,439.58660,7.39275
+X105,Unmatched,The nearest catalog track had a mean position offset of 135.3″ across 74.9 hours.,,19,13,74.88930,8.37672,272660,135.52828,28.24177,272660,135.31473,28.24183
+X106,Unmatched,The nearest catalog track had a mean position offset of 466.2″ across 87.0 hours.,,14,12,87.01984,7.37353,2015 RE357,466.16750,16.66751,2015 RE357,466.29961,16.66751
+X107,Unmatched,The nearest catalog track had a mean position offset of 773.7″ across 87.0 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,16,12,87.03647,8.07967,2015 DA119,792.59351,3.11734,2022 SQ224,773.68910,19.00111
+X108,Unmatched,The nearest catalog track had a mean position offset of 403.7″ across 87.8 hours.,,15,12,87.78844,7.86385,2025 OC893,403.72292,8.05616,2025 OC893,403.72409,8.05616
+X109,Unmatched,The nearest catalog track had a mean position offset of 357.9″ across 21.8 hours.,,11,11,21.75032,7.66156,603444,357.88894,20.58156,603444,357.94231,20.58157
+X110,Unmatched,The nearest catalog track had a mean position offset of 274.5″ across 75.9 hours.,,18,11,75.94827,8.37727,190363,274.48376,9.54149,190363,274.47611,9.54149
+X111,Unmatched,The nearest catalog track had a mean position offset of 113.7″ across 66.7 hours.,,13,10,66.71257,8.37905,2015 XF89,113.68516,16.18460,2015 XF89,113.68977,16.18460
+X112,Unmatched,The nearest catalog track had a mean position offset of 404.6″ across 70.8 hours.,,18,14,70.76016,7.34698,2025 OF140,404.57573,14.73179,2025 OF140,404.57218,14.73179
+X113,Unmatched,The nearest catalog track had a mean position offset of 154.1″ across 65.9 hours.,,21,14,65.93787,8.38065,2019 GH94,154.12013,14.36612,2019 GH94,154.55312,14.36603
+X114,Unmatched,The nearest catalog track had a mean position offset of 114.9″ across 72.9 hours.,,18,12,72.87094,7.10025,2021 KC9,114.92291,26.97961,2021 KC9,115.01622,26.97963
+X115,Unmatched,The nearest catalog track had a mean position offset of 373.1″ across 74.1 hours. No consistent fit emerged from 2 wider historical comparisons. At least one fit was inconclusive.,,15,12,74.12475,8.04250,2025 NH90,373.06404,2.49078,2025 NH90,373.06523,2.49077
+X116,Unmatched,The nearest catalog track had a mean position offset of 213.4″ across 87.3 hours.,,12,12,87.31134,6.87194,399044,213.37842,4.88888,399044,213.38512,4.88888
+X117,Unmatched,The nearest catalog track had a mean position offset of 238.6″ across 66.0 hours.,,12,12,66.03077,7.15546,2017 QU177,238.57979,10.15969,2017 SN403,317.74882,16.01619
+X118,Unmatched,The nearest catalog track had a mean position offset of 286.9″ across 66.6 hours.,,17,12,66.61657,8.21293,726113,286.94684,10.82862,726113,287.00783,10.82861
+X119,Unmatched,The nearest catalog track had a mean position offset of 323.0″ across 65.6 hours. No consistent fit emerged from 1 wider historical comparison.,,11,11,65.55328,6.77564,730463,323.01633,11.47070,730463,323.06861,11.47074
+X120,Unmatched,The nearest catalog track had a mean position offset of 179.0″ across 70.3 hours.,,14,10,70.27915,7.70840,2024 JL47,179.00831,5.37030,2024 JL47,179.04342,5.37030
+X121,Unmatched,The nearest catalog track had a mean position offset of 367.1″ across 72.9 hours.,,12,10,72.87094,7.26331,135055,367.10994,4.76053,135055,367.12957,4.76052
+X122,Unmatched,The nearest catalog track had a mean position offset of 406.6″ across 57.1 hours.,,16,13,57.09848,8.17555,198315,406.62751,12.22740,198315,406.63562,12.22740
+X123,Unmatched,The nearest catalog track had a mean position offset of 144.3″ across 20.8 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,12,12,20.75751,7.63861,2020 MJ64,144.27122,13.77326,2020 MJ64,144.31931,13.77327
+X124,Unmatched,The nearest catalog track had a mean position offset of 428.7″ across 48.6 hours.,,11,9,48.62657,7.46596,2019 BG10,428.71352,5.90800,2019 BG10,435.90691,5.91075
+X125,Unmatched,The nearest catalog track had a mean position offset of 646.9″ across 52.2 hours. No consistent fit emerged from 1 wider historical comparison.,,13,9,52.17156,8.23395,2020 OA65,650.06426,15.67246,2020 OA65,646.90465,15.67283
+X126,Unmatched,The nearest catalog track had a mean position offset of 273.0″ across 47.9 hours.,,8,8,47.86997,7.04147,2017 OS14,272.97827,40.87784,2017 OS14,272.98044,40.87785
+X127,Unmatched,The nearest catalog track had a mean position offset of 135.3″ across 47.5 hours.,,8,8,47.48314,6.85792,2026 RS184,135.28606,36.03020,2026 RS184,135.28389,36.03022
+X128,Likely recovery,2025 PO59 fits 27 historical positions and 8 Roman positions in one orbit. RMS errors are 0.221″ and 0.068″ respectively.,2025 PO59,8,8,47.48314,6.68199,2025 PO59,0.92967,0.00151,2025 PO59,0.92582,0.00149
+X129,Unmatched,The nearest catalog track had a mean position offset of 164.6″ across 18.6 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,8,8,18.63537,8.85212,2024 FR14,164.55715,9.84287,2024 FR14,164.57134,9.84288
+X130,Unmatched,The nearest catalog track had a mean position offset of 301.4″ across 20.7 hours. No consistent fit emerged from 1 wider historical comparison.,,7,7,20.66253,7.49067,2016 PF199,306.98653,4.40673,2016 PF199,301.42883,4.40810
+X131,Unmatched,The nearest catalog track had a mean position offset of 122.7″ across 47.4 hours.,,7,7,47.38957,7.11894,42785,122.74077,29.62034,42785,122.72290,29.62032
+X132,Unmatched,The nearest catalog track had a mean position offset of 173.2″ across 47.5 hours. No consistent fit emerged from 1 wider historical comparison. At least one fit was inconclusive.,,7,7,47.49290,7.36311,2025 WX46,173.20755,5.53296,2025 WX46,173.20355,5.53296
+X133,Unmatched,The nearest catalog track had a mean position offset of 71.8″ across 49.8 hours.,,7,7,49.77877,7.70128,129054,71.78239,4.06675,129054,71.85376,4.06677

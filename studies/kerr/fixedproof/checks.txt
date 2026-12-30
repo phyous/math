@@ -1,0 +1,15 @@
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 2
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 3
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 4
+exact first-order far Kummer recurrence and incoming coefficient pass
+horizon quadrature q=0.6 m=2, relative derivative and finite-part errors 1.342e-93 3.937e-79
+horizon quadrature q=-0.8 m=1, relative derivative and finite-part errors 1.334e-93 5.487e-79
+horizon quadrature q=0.98 m=2, relative derivative and finite-part errors 1.343e-93 6.905e-83
+ell=2 m=2 q=0.6 delta=0.002 relative paired-vs-hyp2f1 error 2.294e-70
+ell=2 m=2 q=0.6 delta=-1.0e-26 relative paired-vs-hyp2f1 error 2.306e-70
+ell=2 m=1 q=-0.8 delta=0.002 relative paired-vs-hyp2f1 error 3.906e-76
+ell=2 m=1 q=-0.8 delta=-1.0e-26 relative paired-vs-hyp2f1 error 3.929e-76
+ell=3 m=3 q=0.98 delta=0.002 relative paired-vs-hyp2f1 error 5.88e-88
+ell=3 m=3 q=0.98 delta=-1.0e-26 relative paired-vs-hyp2f1 error 1.276e-82
+ell=4 m=2 q=0.999999 delta=0.002 relative paired-vs-hyp2f1 error 4.887e-93
+ell=4 m=2 q=0.999999 delta=-1.0e-26 relative paired-vs-hyp2f1 error 1.631e-89

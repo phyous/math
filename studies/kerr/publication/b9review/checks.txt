@@ -1,0 +1,14 @@
+PASS ST horizon, incident prefactor -2/15, relative shift 2iX/3 - 5ibt/9
+PASS radial equation at both retained orders
+PASS geodesic, angular equation, final ST source operators, moment reduction and normalization
+P = -15*X**6/1024 + 134193*X**5/4096 + 569857*X**4/4096 - 83933*X**3/192 - 887113*X**2/256 - 162765*X/32 - 45115/48
+Q = 18573*X**4/2048 + 37851*X**3/512 + 82303*X**2/128 + 34535*X/16 + 45115/48
+PASS signed Eq. (B9) through e^20
+PASS both proposed polynomials identically
+e^22   107157425/16777216
+e^24   494399533/100663296
+e^26   520057741/134217728
+e^28   1675911495/536870912
+e^30   16488031825/6442450944
+e^32   73172046935/34359738368
+e^34   123335169889/68719476736

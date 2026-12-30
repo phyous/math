@@ -1,0 +1,158 @@
+\input{style.tex}
+\newcommand{\running}{Bounded windows on hyperbolic three-manifolds}
+\hypersetup{pdftitle={Bounded windows for geodesic spreading on hyperbolic three-manifolds}}
+\newcommand{\hyp}{\mathbb H^3}
+\newcommand{\inj}{\operatorname{inj}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{d_{\mathrm{TV}}}
+\begin{document}
+\byline{Bounded windows for geodesic spreading\\on hyperbolic three-manifolds}
+\begin{abstract}
+Start a unit-speed geodesic uniformly in a ball of radius $\delta$, with isotropic initial direction. On compact hyperbolic three-manifolds of increasing volume $V$, we give sufficient conditions for the position law to have a bounded total variation cutoff window about $\tfrac12\log(V/\delta)$. The first criterion allows spectral defects of order $(\log V)^{-2}$ and requires injectivity radius of order at least $(\log V)^{2/3}$ only at the center. An appendix extends this criterion to all real hyperbolic dimensions at least two. The second uses spherical density on normal covers. It gives an unconditional application to compact arithmetic congruence towers for every $\delta\le V^{-\beta}$ with fixed $\beta>0$.
+\end{abstract}
+
+\section{Statements and context}
+All manifolds are closed and connected, of sectional curvature $-1$. Write $\lambda_j$ for the eigenvalues of the nonnegative scalar Laplacian, including multiplicities, with $\lambda_0=0$. The initial position is uniform on $B(x,\delta)$ and the initial velocity is uniform on the unit tangent sphere there. The path follows a single geodesic. Let $d(t)$ be the total variation distance of its position at time $t$ to uniform volume. We study the position marginal throughout. A point source at $\delta=0$ would remain singular at each finite time.
+
+Let $V\to\infty$, $0<\delta\le1$, and set $T=\tfrac12\log(V/\delta)$. By a bounded window we mean that for each tolerance $\eta>0$ there is $C_\eta$ independent of $V,x,\delta$ in the stated family such that $d(t)\ge1-\eta$ at all $0\le t\le T-C_\eta$ and $d(t)\le\eta$ at all $t\ge T+C_\eta$, for all sufficiently large volumes.
+
+\begin{theorem}\label{edge}
+For fixed $c>0$ and $K\ge0$, suppose
+\[
+ \inj(x)\ge c(\log V)^{2/3},\qquad
+ \lambda_1\ge 1-K^2/(\log V)^2 .
+\]
+Then there is a bounded window uniformly in the stated centers and radii. For $u\ge0$ the late bound is $d(T+u)\ll_{c,K}(1+u)e^{-u/2}$. For $K=0$ one can replace the exponential by $e^{-u}$.
+\end{theorem}
+
+\begin{theorem}\label{tower}
+Let the manifolds be finite normal covers of one compact base. Suppose $\lambda_1\ge1-\theta^2$ for fixed $0\le\theta<1$. For $\sigma_j=\sqrt{1-\lambda_j}$ suppose
+\begin{equation}
+ \sum_{0<\lambda_j<1} V^{\sigma_j-1}\ll_\epsilon V^\epsilon
+ \qquad(\epsilon>0). \label{density}
+\end{equation}
+For each fixed $\beta>0$ and $0<\delta\le V^{-\beta}$ there is a bounded window uniformly in all centers. This holds in particular for the principal congruence tower in Section~\ref{example}.
+\end{theorem}
+
+\newpage
+Bordenave and Mathien \cite[Theorems 1.2--1.4]{bm} prove a bounded window on a fixed manifold as the source shrinks, and relative cutoff in growing families under spectral assumptions. They explicitly anticipate joint limits. Our questions are the absolute width in a growing family and uniformity over the center. A close graph counterpart is the large-girth argument of Nestoridi and Sarnak \cite{ns}. We give a local bound at the spectral edge to avoid a loss growing with time, and a separate normal-cover argument for the shrinking-source regime.
+
+\section{Geometric and spectral estimates}
+By the triangle inequality, the support at time $t$ lies in the projection of a spherical shell of radii $(t-\delta)_+$ and $t+\delta$ in $\hyp$. Its volume is at most $C\delta e^{2t}$ by the radial density $4\pi\sinh^2 s$. Consequently
+\[
+ d(T-u)\ge 1-Ce^{-2u}\qquad (0\le u\le T).
+\]
+For the upper bounds work in unnormalized volume. Let $\phi_j$ be orthonormal eigenfunctions and $f$ the initial probability density, $f_j=\langle f,\phi_j\rangle$. The spherical mean $A_t$ is self-adjoint and gives the position density, by invariance and time reversal of Liouville measure. Its multiplier at $\lambda=1+r^2$ is
+\[
+ m_t(r)=\frac{\sin(rt)}{r\sinh t}.
+\]
+Use continuity at zero and $r=i\sigma$ below the edge. This follows by solving the radial equation $m''+2\coth(t)m'+\lambda m=0$ with $m(0)=1$ and $m'(0)=0$, as in the corrected preprint \cite[Prop.~2.3]{bm}. Parseval and Cauchy--Schwarz yield
+\begin{equation}
+ 4d(t)^2\le V\sum_{j>0}|m_t(r_j)|^2 |f_j|^2 .\label{tv}
+\end{equation}
+For $\delta<\inj(x)$, as holds eventually here, $|f_j|\le|\phi_j(x)|$ since the ball multiplier averages spherical multipliers of absolute value at most one.
+
+\begin{lemma}\label{high}
+Suppose $\delta<s$ and $s+\delta<\inj(x)$ throughout a fixed closed interval $I\subset(0,\infty)$ of positive length. Then $\sum_{r_j\ge1}|f_j|^2/r_j^2\ll_I1/\delta$, with the sum over real parameters.
+\end{lemma}
+\begin{proof}
+Let $b=\pi(\sinh(2\delta)-2\delta)$ be the ball volume. At distance $a$ from the center, the hyperbolic cosine rule for the angular cap gives
+\[
+ A_s f(a)=\frac{[\cosh\delta-\cosh(a-s)]_+}{2b\sinh a\sinh s}.
+\]
+The cover calculation projects without overlaps because the radius-$s+\delta$ ball embeds. Integrating its square gives
+\[
+ \sinh^2 s\|A_s f\|_2^2
+ =\frac{\pi}{b^2}\int_{-\delta}^{\delta}(\cosh\delta-\cosh v)^2\,\dd v\ll\delta^{-1}.
+\]
+Integrate over $I$. On retaining only the real frequencies $r_j\ge1$, the factors $\int_I\sin^2(rs)\,\dd s$ are uniformly bounded below by continuity, strict positivity and their limit $|I|/2$ as $r\to\infty$.
+\end{proof}
+
+\newpage
+\section{A pointwise estimate at the spectral edge}
+\begin{lemma}\label{local}
+If $1\le A<\inj(x)$ then
+\[
+ \sum_{|\lambda_j-1|\le A^{-2}}|\phi_j(x)|^2\ll A^{-3}.
+\]
+The implicit constant is absolute.
+\end{lemma}
+\begin{proof}
+Use the radial test function $g_x(y)=\mathbf{1}_{s<A}\,s/\sinh s$ where $s$ is distance from $x$ and the quotient takes value one at zero. Its squared norm is $4\pi A^3/3$. The scalar multiplying $\overline{\phi_j(x)}$ in its coefficient is
+\[
+ 4\pi\int_0^A \frac{s}{\sinh s}\,m_s(r_j)\sinh^2s\,\dd s
+ =4\pi\int_0^A s^2\frac{\sin(r_js)}{r_js}\,\dd s .
+\]
+For $|r_j|A\le1$ the ratio is at least $\sin(1)$ for real $r_j$, and at least one for purely imaginary $r_j$. Bessel's inequality gives the claim.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{edge}]
+Set $R=c(\log V)^{2/3}/2$. Eventually $R>4$ and $K/\log V\le1/R$. Apply Lemma~\ref{high} on $[2,3]$ to get a bound $C\delta^{-1}e^{-2t}$ on the high-frequency sum in \eqref{tv} before multiplication by $V$, for $t\ge T$.
+
+For $1/R<r_j<1$, group the parameters in dyadic intervals $(b/2,b]$ with $b=2^{-k}\ge1/R$. Lemma~\ref{local} with $A=1/b$ and the ball multiplier bound give mass at most $Cb^3$ in each. The multiplier squared is at most $Ce^{-2t}b^{-2}$. Summing $b$ over the intervals costs an absolute constant.
+
+All remaining nonconstant parameters, including the exceptional ones, have total mass at most $CR^{-3}$ and multiplier bounded by $Ct e^{-t}e^{Kt/\log V}$. This proves
+\begin{equation}
+ d(t)^2\ll V e^{-2t}\big(\delta^{-1}+1+t^2 R^{-3}e^{2Kt/\log V}\big). \label{late}
+\end{equation}
+Set $t=T+u$ and $L=\log V$. Then $Ve^{-2t}=\delta e^{-2u}$ and
+\[
+ \delta e^{2Kt/L}=e^K\delta^{1-K/L}e^{2Ku/L}.
+\]
+For $L\ge 2K$ the power of $\delta$ is at least $1/2$, and $R^3\asymp_c L^2$. The factor $\delta^{1/2}\log^2(1/\delta)$ is bounded. Substitution in \eqref{late} gives the assertion including the improved bound when $K=0$.
+\end{proof}
+
+The power $2/3$ is sufficient here. We make no necessity claim. It results from compensating the squared multiplier loss $t^2$ with spectral mass $R^{-3}$. No monotonicity of total variation is used.
+
+\newpage
+\section{Normal covers and an arithmetic application}\label{example}
+\begin{proof}[Proof of Theorem~\ref{tower}]
+Take $h$ below both $1/4$ and one quarter of the base injectivity radius. Eventually $\delta<h$. At $t=T+u$, Lemma~\ref{high} with $I=[h,2h]$ bounds the contribution of $r_j\ge1$ in \eqref{tv} by $Ce^{-2u}$. For $0\le r_j<1$ the radius-$h$ ball multiplier is bounded away from zero uniformly, so Bessel's inequality on the normalized ball indicator gives $\sum_{0\le r_j<1}|\phi_j(x)|^2\ll_h1$. These terms contribute $O(\delta t^2e^{-2u})$.
+
+For the remaining eigenvalues let $D(x)=\sum_{0<\lambda_j<1} V^{\sigma_j}|\phi_j(x)|^2$. Full eigenspaces occur, so the deck group preserves $D$. Since $m_s(i\sigma)\ge s/\sinh s$, Cauchy--Schwarz on radius-$h$ ball averages gives $D(x)\ll_h\int_{B(x,h)} D$. The translates of this ball by the $V/V_{\rm base}$ deck transformations are disjoint. Thus
+\[
+ \sum_{0<\lambda_j<1} V^{\sigma_j}|f_j|^2\le D(x)
+ \ll V^{-1}\sum_{0<\lambda_j<1}V^{\sigma_j}
+ \ll_\epsilon V^\epsilon.
+\]
+Using $|m_t(i\sigma)|\ll t e^{-(1-\sigma)t}$, the exceptional contribution to \eqref{tv} is at most $C_\epsilon t^2 V^\epsilon \delta^{1-\theta} e^{-2(1-\theta)u}$. Choose $0<\epsilon<\beta(1-\theta)$. Since $V^\epsilon\le\delta^{-\epsilon/\beta}$ and $T\le(1+1/\beta)\log(1/\delta)/2$, the sum of all three bounds is $O_\beta((1+u)^2 e^{-2(1-\theta)u})$ with constants also depending on the base and spectral hypotheses.
+\end{proof}
+
+\paragraph{A concrete tower.}
+Take the quaternion division algebra over $\mathbb Q(i)$ ramified precisely at $(2+i)$ and $(2-i)$, and a maximal order $\mathcal O$. Project the kernels $x\equiv1\bmod 3^m\mathcal O$ in the norm-one units to $\mathrm{PSL}_2(\mathbb C)$, $m\ge1$. The lattice is cocompact by the division condition \cite{voight}. The kernels act freely by the torsion-free level-three subgroup of the integral left regular representation. They give normal covers with volume tending to infinity, since the intersection is trivial. Agol \cite[Thm.~5.2]{agol} gives $\lambda_1\ge3/4$. For the spherical complementary series $p=2/(1-\sigma)$ by radial Haar growth and the spherical multiplier. Golubev and Kamber \cite[\S2.4, Thm.~1.9 and Lemma~7.1(2)]{gk} therefore give \eqref{density} for these principal congruence groups. Theorem~\ref{tower} applies. At fixed source radius this density argument loses $V^\epsilon$. The conjectural gap $\lambda_1\ge1$, together with the systole bound of \cite[Thm.~6.3]{ksv}, would instead give Theorem~\ref{edge} for all $0<\delta\le1$ on this tower.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength\itemsep{0pt}\setlength\parskip{0pt}
+\bibitem{bm} C. Bordenave and J. Mathien, Cutoff for geodesic paths on hyperbolic manifolds, \emph{Commun. Math. Phys.} 407, 111 (2026). Corrected multiplier in \arx{2502.06325v2}.
+\bibitem{ns} E. Nestoridi and P. Sarnak, Bounded cutoff window for the non-backtracking random walk on Ramanujan graphs, \arx{2103.15176}.
+\bibitem{voight} J. Voight, \emph{Quaternion Algebras}, Springer (2021), Thms.~14.6.1 and 38.4.3.
+\bibitem{agol} I. Agol, Finiteness of arithmetic Kleinian reflection groups, \arx{math/0512560}.
+\bibitem{gk} K. Golubev and A. Kamber, On Sarnak's density conjecture and its applications, \arx{2004.00373}.
+\bibitem{ksv} M. Katz, M. Schaps and U. Vishne, Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups, \arx{math/0505007}.
+\end{thebibliography}
+\endgroup
+\newpage
+\appendix
+\section{The edge criterion in other dimensions}
+The argument for Theorem~\ref{edge} extends to real hyperbolic dimension $d\ge2$. Write $\rho=(d-1)/2$ and $\lambda=\rho^2+r^2$. Use the same initial law, $0<\delta\le1$, and the same injectivity hypothesis. If $\lambda_1\ge\rho^2-K^2/\log^2 V$, there is a bounded window about $T=\log(V/\delta)/(2\rho)$. Here are details to make the dependence on dimension explicit.
+
+\paragraph{Local spectral mass.}
+For the spherical multiplier use the probability integral in \cite[Prop.~2.3]{bm},
+\[
+ m_r(s)=c_d\int_{-1}^1(\cosh s+x\sinh s)^{ir-\rho}
+                       (1-x^2)^{\rho-1}\,\dd x .
+\]
+Here the subscript labels frequency. For $|r|A\le1$ and $0\le s\le A$, $m_r(s)\ge e^{-1}m_0(s)$ by taking the real part for real $r$ and the positive integrand for imaginary $r$. The logarithm of the base has absolute value at most $s$. Moreover $m_0(s)\asymp(1+s)e^{-\rho s}$. For $s\ge1$, on $0\le y=1+x\le1$ the integral after removing $e^{-\rho s}$ is comparable to $\int_0^1 (e^{-2s}+y)^{-\rho}y^{\rho-1}\,\dd y\asymp 1+s$, and the other half is bounded.
+
+Test as in Lemma~\ref{local} with $m_0(s)$ restricted to $s<A<\inj(x)$. Its squared norm is comparable to $A^3$ for $A\ge1$ and $A^d$ for $A\le1$. Consequently, the sum of $|f_j|^2$ over $|r_j|\le L$ is $O(L^3)$ for $1/R\le L\le1$ and $O(L^d)$ for $L\ge1$, where $R=c(\log V)^{2/3}/2$. Here $|f_j|\le|\phi_j(x)|$ by contractivity of the mean.
+
+\paragraph{Multiplier estimates.}
+Set $y(s)=(\sinh s)^\rho m_r(s)$. For real $r$ the radial equation becomes
+\[
+ y''+r^2y=\rho(\rho-1)(\sinh s)^{-2}y.
+\]
+For $0\le r\le1$ the data at $s=1$ are bounded. In variation of constants divide by $b(s)=\min(s,1/r)$ with $1/0=\infty$. The free solution divided by $b$ is bounded, and $|\sin(r(s-v))/r|\le b(s)$ for $1\le v\le s$. Gronwall with $\int_1^\infty v(\sinh v)^{-2}\dd v<\infty$ gives $|y(s)|\ll b(s)$. For $r\ge1$ start at $a=1/r$. The bound $|m_r|\le1$ and integration of the radial equation in divergence form give $|m'_r(a)|\ll(\rho^2+r^2)a$, hence $|y(a)|+|y'(a)|/r\ll r^{-\rho}$. The same argument with kernel bounded by $1/r$ gives $|y(s)|\ll r^{-\rho}$ since $r^{-1}\int_a^\infty(\sinh v)^{-2}\dd v\le1$.
+
+\paragraph{Summation.}
+Below $1/R$ in absolute frequency, including exceptional terms, the integral formula gives $|m_r(t)|\ll(1+t)e^{-\rho t+Kt/\log V}$. From $1/R$ to 1 sum $r^{-2}$ against the cubic mass bound as before. Between 1 and $1/\delta$ each dyadic band at scale $L$ costs $O(L^{d-2\rho})=O(L)$ after removing $e^{-2\rho t}$. Above $1/\delta$, Parseval gives $O(\delta^{2\rho}\|f\|_2^2)=O(1/\delta)$. This yields \eqref{late} with $e^{-2\rho t}$ in place of $e^{-2t}$. Thus for sufficiently large $V$ and $u\ge0$, $d(T+u)\ll_{d,c,K}(1+u)e^{-\rho u/2}$, with $e^{-\rho u}$ replacing $e^{-\rho u/2}$ when $K=0$. The projected shell volume bound is $O(\delta e^{2\rho t})$, giving the other side.
+
+\end{document}

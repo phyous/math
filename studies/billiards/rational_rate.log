@@ -1,0 +1,3 @@
+Built 1593651 independent integer weights
+Counter({('difference', 'match'): 22, ('raw', 'match'): 11, ('raw', 'miss'): 11})
+All 44 finite signs agree. Every pair of enclosures overlaps.

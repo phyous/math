@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.99in,right=0.99in,top=1.05in,bottom=0.98in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{142E44}
+\definecolor{sea}{HTML}{00726F}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ang}[1]{\left\langle#1\right\rangle}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\hw}{\widehat}
+\newcommand{\Om}{\Omega}
+\begin{document}
+\color{ink}
+{\fontsize{23}{26}\selectfont\bfseries Angular momentum loss at order $q^9$\\ for eccentric equatorial Kerr orbits\par}
+\vspace{5pt}
+A test body on an eccentric equatorial orbit radiates angular momentum to infinity. Castillo et al.\ [1] give series or closed forms for the leading spin terms through 10PN. One function at 9.5PN in Appendix B, Eq.\ (B9), remains a series. We propose an exact expression in eccentricity and give a derivation within the formal post-Newtonian expansion.
+
+\sub{The proposed identity}
+Let $q=a/M$ be the signed black-hole spin, $p$ the dimensionless semi-latus rectum, $v=p^{-1/2}$, $e$ the Darwin eccentricity and $\mu$ the mass of a nonspinning test body. At fixed $0\le e<1$ the term in the outgoing, orbit-averaged axial angular momentum flux is
+\[
+ \left.\ang{\frac{\dd L_z}{\dd t}}_{\!\infty}\right|_{\rm B9}
+ =\frac{32}{5}\frac{\mu^2}{M}(1-e^2)^{3/2}p^{-13}q^9 F(e).
+\]
+The prediction for the coefficient inside the brackets in [1] is $\sC_{19/2}^{S9}=q^9F(e)$. Set $x=e^2$. Including the outer minus sign of (B9) in $F$, we obtain
+\[
+\boxed{\displaystyle F(e)=P(x)+(1-x)^{3/2} Q(x)}
+\]
+\[
+\begin{aligned}
+P(x)={}&-\frac{45115}{48}-\frac{162765}{32}x-\frac{887113}{256}x^2
+-\frac{83933}{192}x^3\\
+&+\frac{569857}{4096}x^4+\frac{134193}{4096}x^5-\frac{15}{1024}x^6,\\[2pt]
+Q(x)={}&\frac{45115}{48}+\frac{34535}{16}x+\frac{82303}{128}x^2+
+\frac{37851}{512}x^3+\frac{18573}{2048}x^4.
+\end{aligned}
+\]
+For example $F(0)=0$ and $F(1/2)\simeq -1446.490420904451$. The overall factor $(1-e^2)^{3/2}$ outside $F$ stays in the flux.
+
+\sub{Evidence and scope}
+An exact orbit average and a separate frequency-domain sum starting from the projected spin $-2$ source agree through $e^{32}$. The result reproduces every known term in (B9) and yields six further coefficients. The first three were recorded before computing the mode sum. The fractional power of $1-e^2$ comes from the orbital period.
+
+\textbf{Review status.} This is a proposed proof. The central question for expert review is the extraction of the highest explicit spin power from the two radial solutions at integer multipole order. The numerical and symbolic checks share that projection. Lean checks the finite algebra described on page 6. The full perturbation-theory argument remains subject to independent review.
+\newpage
+\head{1. Isolating the spin dependence}
+A factor $q^j v^k$ becomes $A^j v^{k-2j}$ with $A=qv^2$. Call $k-2j$ its grade. We need grade one at $A^9$. This is bookkeeping within the weak-field expansion at physical spin. All occurrences of $\log\kappa$ and the unshifted polygammas of [1] are kept separate, with $\kappa=\sqrt{1-q^2}$. Reduce positive pairs of $\kappa$ using $\kappa^2=1-q^2$. For inverse powers, separate the polynomial part from proper remainders. A ninth derivative of the full flux at $q=0$ would mix in terms such as $q^5\log\kappa$.
+
+\sub{Controlling the two radial solutions}
+We use the Mano--Suzuki--Takasugi (MST) representation in Sasaki and Tagoshi [2]. Temporarily $r,a,M$ are physical lengths. Put
+\[
+ D=M\kappa,\quad y=D/r,\quad X=\omega r,\quad b=D\omega=yX,\quad
+ d=M/D,\quad h=a/D,\quad t=\ii m h,\quad c=a\omega .
+\]
+After removing $X^{\ell+2}$, a monomial $y^N b^K X^P d^J h^j$ has order $2N+3K+P$ in $v$ and spin dependence $q^j\kappa^{N+K-J-j}$. The key bounds are
+\[
+ j\le N+K,\qquad J>0\ \Longrightarrow\ j<N+K. \tag{1}
+\]
+Consequently only $d^0$ and $K+P\le1$ can contribute at the two lowest grades. Keeping both signs of $D=\pm\ii a$ in this projection separates the two parities of $\kappa$.
+
+To see (1), continue $\ell$ to $L$ on a small circle around the integer, with $\lambda=L(L+1)-2-2mc[1+4/(L(L+1))]+O(c^2)$. On the circle the MST recurrence has diagonal $n(n+2L+1)$ at zero frequency and nonzero $n$. The minimal coefficients satisfy $f_0=1$, $f_n=O(b^{|n|})$, $\nu=L+O(b^2)$. Each power of $b$ in the recurrence pays for at most one $h$, strictly less in terms containing $d$.
+
+For $\eta=\nu,-\nu-1$ and $n>0$, successive recurrence steps supply the factor $(\eta+1+T)_n$, $T=t-2\ii b d^2$, cancelling the apparent spin denominators in the matching sums. The sole remaining spin gamma ratio is
+\[
+ \frac{\Gamma(\nu+1+T)}{\Gamma(-\nu+T)}=
+ \prod_{j=1}^{\ell}(j+T+\delta)\prod_{j=-\ell}^{0}(j+T-\delta)
+ \frac{\Gamma(1+T+\delta)}{\Gamma(1+T-\delta)},\qquad \delta=\nu-\ell .
+\]
+The cost of the product is paid by $b^{2\ell+1}$ in the incident denominator or by $y^{2\ell+1}$ in the second wave in the numerator. The latter must be retained. The companion \code{matching.md} details the recurrence, the contour limit, and why no pole promotes a polygamma or logarithm into the retained grades.
+
+\sub{Integer multipole limit}
+The circle avoids the exceptional recurrence indices at $L=\ell$. On its boundary the rescaled incoming amplitude has a uniform zero-free leading limit. The horizon solution and its incoming coefficient depend analytically on the separation constant. Applying the argument principle to the latter and Cauchy's formula to the ratio recovers the physical kernel at the integer. The residue procedure can produce logs, so page 3 checks the relevant singular terms before setting $t=\pm m$.
+\newpage
+\head{2. Cancellation in the radial kernel}
+Here is a direct check of the subtle step for $\ell=2$. Work at $d=0$, put $z=X+b$, and leave $t$ indeterminate. In the Coulomb solution with index $\eta=L$ or $-L-1$, positive indices cost at least $bz$. Relative to the leading term, the negative index $-k$, $k\ge0$, contributes
+\[
+ (2b/z)^k G_{\eta k}
+  \left[1+\ii b B_{\eta k}+\ii z Z_{\eta k}\right],\qquad
+ G_{\eta k}=\frac{(2-\eta)_k(t-\eta)_k}{k!\,(-2\eta)_k},
+\]
+\[
+ B_{\eta k}=\frac{8t}{\eta(\eta+1)}
+       \left(\frac1{\eta-k}-\frac1\eta\right),\qquad
+ Z_{\eta k}=\frac{\eta+3-k}{\eta+1-k}.
+\]
+These expressions follow from [2] by iterating the off-diagonal coefficient, inserting the linear diagonal correction once, and expanding the confluent hypergeometric function. The common exponential and wave prefactors have been removed. Take limits on the products before substituting integers.
+
+\sub{The second wave}
+After multiplication by its matching constant, the ratio of the second bare wave to the first at $L=2$ is
+\[
+ -\frac{(2b/z)^5}{240}\prod_{j=-2}^{2}(t+j)
+ \left(1-\frac{10}{9}\ii bt\right).
+\]
+The factor $-1/240$ comes from $\Gamma(-2L-1)/\Gamma(2-L)$. The linear coefficient comes from the difference of the two normalized matching sums. For $k\ge5$, $G_{2k}=G_{25}G_{-3,k-5}$, where $G_{25}=\prod_{j=-2}^2(t+j)/240$. Also
+\[
+ Z_{2k}=Z_{-3,k-5},\qquad B_{2k}-B_{-3,k-5}=-10t/9 .
+\]
+Thus the two tails cancel term by term. Below index five, only $k=0,2,3$ contribute. The last two terms are proportional to
+\[
+ -(2b/z)^2\ii b/18+(2b/z)^3\ii z/36=0.
+\]
+The $k=0$ term gives $1+5\ii z/3$. Restoring the phase $e^{-\ii X}$ and dividing by the incoming sum $1+5\ii b(3+t)/9$ gives $1+2\ii X/3+5mc/9$. Both choices of $D$ yield the same incident-normalized kernel through the retained orders,
+\[
+ \frac{R^{\rm in}}{\mathcal W}=-\frac{2X^4}{15}
+ (1+a^2/r^2)^2\left(\frac{r-\ii a}{r+\ii a}\right)^{m/2}
+ \left(1+\frac{2\ii X}{3}+\frac{5mc}{9}\right).
+\]
+
+\sub{Connection to the recurrence}
+For $u=\eta-k$, the leading diagonal is $u(u+1)-\eta(\eta+1)$. Its linear perturbation divided by $\ii b$ is $8t[1/(u(u+1))-1/(\eta(\eta+1))]$. Inserting it at each of the $k$ steps telescopes to $B_{\eta k}$. At this order only one insertion is possible. The two-branch calculation in \code{mst.py} checks the step ratios with a symbolic $k$ and evaluates the resonant limits separately.
+\newpage
+\head{3. From the separated source to two moments}
+Use $pM$ as length unit. Now $r=1/(1+e\cos\chi)$ is the scaled radius, $T=v^3 t_{\rm phys}/M$ is time and a dot means $\dd/\dd T$. Write $D_r=r^2+A^2$, $L=D_r\dot\phi$, $U=\dot r$. The scaled frequency is $w=m\Omega_\phi+n\Omega_r$ so that $c=Avw$. The kernel leaves at least $w^{2\ell+1}$ in the angular flux after division by frequency cubed. Each multipole above $\ell=2$ costs at least two grades in the diagonal sum. The $m=0$ flux vanishes and reflection doubles $m=1,2$.
+
+\sub{Source at the equator}
+For the normalized angular function at $z_\theta=\cos\theta$, the first-order correction to the spin $-2$ spherical harmonic is the multiplier $1+2c(z_\theta-m/3)/3$. The separation constant is $4-10mc/3$. Use the two point-particle source operators of [2], integrate the radial and angular derivatives by parts, and substitute the incident-normalized radial kernel. The script \code{source\_checks.py} checks the projection before restricting the test functions.
+
+Remove the phase $e^{-\ii m\phi}$. With $s_r=\sqrt{D_r}$, write the result as $f_0+v(U f_U+L f_L+w f_w)$. The common normalization is given below.
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{c cc}
+\toprule
+& $m=2$ & $m=1$\\
+\midrule
+$f_0$ & $D_r$ & $2\ii A s_r$\\
+$f_U$ & $2(r-\ii A)(3r+\ii A)/3$ & $4\ii A s_r(2r+\ii A)/[3(r+\ii A)]$\\
+$f_L$ & $-4\ii(r-\ii A)/3$ & $-4\ii s_r(r+2\ii A)/[3(r+\ii A)]$\\
+$f_w$ & $2\ii D_r(r-\ii A)/3$ & $-2A s_r(2r-\ii A)/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The phase $e^{\ii wT-\ii m\phi}$ repeats after a radial period. Integration by parts therefore replaces $w f_w$ by $\ii U\partial_r f_w+mL f_w/D_r$. Restoring the orbital phase and putting $Y=s_r e^{-\ii\phi}$ gives
+\[
+ F_2=Y^2,\qquad F_1=2\ii A Y+v\left(\tfrac23 A^2\dot Y-\tfrac{4\ii}3 L Y\right).
+\]
+The outgoing amplitude is $\sqrt{\pi/5}\,\mu\omega_{\rm phys}^4(pM)^2\widehat F_{mn}$ up to a common phase. Here $\widehat F_{mn}$ denotes the time average of $F_m e^{\ii wT}$. The angular flux divided by $(32/5)(\mu^2/M)v^7$ is
+\[
+ \frac1{64}\sum_{m=1,2}\sum_{n\in\mathbb Z} m w^5|\widehat F_{mn}|^2
+ =\frac1{64}\sum_{m=1,2}m\ang{\operatorname{Re}
+  \left(\ii\,\overline{\ddot F_m}\,\dddot F_m\right)}_T.
+\]
+This is Parseval's identity after removal of the mean azimuthal phase.
+\newpage
+\head{4. Keeping eccentricity exact}
+Put $u=1+e\cos\chi$, $s=1-e^2$ and use the positive root
+\[
+ H=\sqrt{(1-sA^2)^2+4A^2},\qquad
+ K=A^2-2vAH,\qquad J=H+vA(s-4-s^2 A^2).
+\]
+The equatorial Kerr geodesic equations in [1] give, modulo $v^2$,
+\[
+ B^2=1-(s+2u)K,\qquad
+ \dot\chi=u^2B,\qquad \dot\phi=\frac{u^2(J+2vAu)}{1+A^2u^2}.
+\]
+Indeed the scaled energy is $1+v^2(-s+s^2 K)/2$ through order $v^3$. The radial potential divided by $r^4$ is $v^2(2u-u^2-s)B^2+O(v^4)$, with zeros at $1\pm e$. The time component of four-velocity equals one through order $v$. These statements are checked directly in \code{geodesic.py}.
+
+\sub{A finite calculation in two formal variables}
+Let $G$ denote the instantaneous real contraction on the previous page, including its factor $1/64$. Write $[f]_\chi$ for the uniform average in $\chi$. The required function is exactly the following coefficient in the projected problem,
+\[
+ F(e)=[vA^9]\,
+ \frac{[G/(u^2B)]_\chi}{s^{3/2}[1/(u^2B)]_\chi}.
+\]
+Compute modulo $(v^2,A^{11})$. The rules for differentiating a term $g e^{-\ii m\phi}$ are $\dot g-\ii m\dot\phi\,g$ after dropping the phase, $\dot g=u^2 B\partial_\chi g$ and $(e\sin\chi)^2=2u-u^2-s$. The odd powers of $\sin\chi$ integrate to zero. The only remaining moments are
+\[
+ [u^j]_\chi=\sum_{k=0}^{\lfloor j/2\rfloor}
+ {j\choose 2k}{2k\choose k}(e^2/4)^k,\quad
+ [u^{-1}]_\chi=s^{-1/2},\quad [u^{-2}]_\chi=s^{-3/2}.
+\]
+After expansion of $B^{-1}$ the denominator starts at one and is invertible. Performing this finite division gives the polynomials on page 1. The calculation uses no fitted series coefficients.
+
+\sub{Why the infinite mode sum is legitimate here}
+At each fixed $e<1$ the periodic orbit functions are smooth with $u\ge1-e>0$. Each finite-order coefficient has rapidly decaying Fourier coefficients, even after multiplying by fixed powers of $n$. Parseval applies coefficient by coefficient. This argument concerns the formal PN series at fixed eccentricity. It gives no uniform estimate as $e$ approaches one or near plunge.
+
+\sub{Near-static modes}
+For $n=-m$, $w$ starts at $3mv^2$ times the Newtonian radial frequency. Expanding $\log|w|$ prematurely can spoil the counting. The common incident phase cancels in the flux. A remaining frequency logarithm first costs $(M\omega_{\rm phys})^2$ from the exponent shift $\nu-L$ or higher order from the second wave in the denominator. Thus $w^5 (M\omega_{\rm phys})^2=O(v^{20})$ for these modes, beyond B9. The companion notes give the low-index check.
+\newpage
+\head{5. Tests, limitations and reproducibility}
+The December 28 dataset [3] leaves (B9) at $e^{20}$. The proposed function agrees with all ten nonzero published terms and the zero at $e=0$. The first three predictions below were saved before the mode calculation. The last three came from extending it. All six agree exactly with expansion of the proposed closed form.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l r l}
+\toprule
+Power & Coefficient of $F$ & Check\\
+\midrule
+$e^{22}$ & $107157425/16777216$ & Recorded prediction\\
+$e^{24}$ & $494399533/100663296$ & Recorded prediction\\
+$e^{26}$ & $520057741/134217728$ & Recorded prediction\\
+$e^{28}$ & $1675911495/536870912$ & Extended mode sum\\
+$e^{30}$ & $16488031825/6442450944$ & Extended mode sum\\
+$e^{32}$ & $73172046935/34359738368$ & Extended mode sum\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mode code integrates the source on page 4 before removing its frequency term. It keeps $h=e\exp(\ii\chi)$ and $k=e\exp(-\ii\chi)$ as separate variables. Terms with powers $i,j$ and $j-i=n$ contribute to mode $n$. Multiplying by the conjugate interchanges $h,k$. The flux through $e^{32}$ requires only $i,j\le16$ and $|n|\le16$. All 54 modes through $e^{26}$ agreed individually on rerun at the higher cutoff. The 66-mode sum at that cutoff agrees with 187 rational coefficients across spin powers zero through ten.
+
+\sub{What remains open to challenge}
+The orbit calculation and the separated modes share the spin projection. A fresh fixed-spin calculation keeping the full radial functions to 9.5PN through $e^{22}$ would be the strongest external check. The companion notes discuss the integer-index regulator and the exceptional modes with $m+n=0$. No claim of priority or detectable waveform improvement is made.
+
+The Lean certificate proves the displayed series through $e^{32}$, uniqueness in the stated rational polynomial family through $e^{22}$, and three algebraic cancellations. It does not formalize the perturbation equations or their asymptotic analysis. Source, derivations, rational outputs and a repeatable test script accompany this draft.
+
+\sub{References}
+{\small
+[1] J. C. Castillo, C. Munna, Z. Nasipak, J. D. Brown and C. R. Evans, eccentric-equatorial fluxes at infinity, arXiv:2611.30437 (2026), Secs. II--III and App. B.\par
+[2] M. Sasaki and H. Tagoshi, \emph{Analytic black hole perturbation approach to gravitational radiation}, arXiv:gr-qc/0306120, Secs. 2 and 4.\par
+[3] UNC Gravitational Physics, data for [1], angular momentum v3 and energy v2, CC BY 4.0. The exact release and file digests are in the accompanying package.\par
+[4] N. Siemonsen, J. Steinhoff and J. Vines, arXiv:1712.08603, Eqs. 47 and 68. Q. Henry and M. Khalil, arXiv:2308.13606, Eq. 2.8. These informed the separate source-moment check.}
+\end{document}

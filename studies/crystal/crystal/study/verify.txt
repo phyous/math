@@ -1,0 +1,13 @@
+Exact Laurent determinant verified, nonzero coefficients 210
+Residues and endpoint factors verified, exp(2 integral) = 64/27
+E=0 recovered 400 roots by Fourier interpolation, max distance 3.1e-13
+E=2 recovered 400 roots by Fourier interpolation, max distance 3.5e-13
+predicted 0.007287072023374
+E=0  order 6  0.007287103619827  abs err 3.16e-08
+E=0  order 10  0.007287072029017  abs err 5.64e-12
+E=0  order 16  0.007287072023374  abs err 9.54e-18
+E=0  order 24  0.007287072023374  abs err 4.34e-18
+E=2  order 6  0.007287103619827  abs err 3.16e-08
+E=2  order 10  0.007287072029017  abs err 5.64e-12
+E=2  order 16  0.007287072023374  abs err 9.54e-18
+E=2  order 24  0.007287072023374  abs err 4.34e-18

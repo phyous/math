@@ -1,0 +1,127 @@
+m=1 n=-13 e^32 2.369s 69.4MiB
+m=1 n=-16 e^32 2.394s 69.2MiB
+m=1 n=-15 e^32 2.409s 70.7MiB
+m=1 n=-14 e^32 2.450s 70.6MiB
+m=1 n=-11 e^32 2.284s 70.0MiB
+m=1 n=-12 e^32 2.309s 70.8MiB
+m=1 n=-10 e^32 2.285s 71.2MiB
+m=1 n=-9 e^32 2.330s 71.1MiB
+m=1 n=-7 e^32 2.310s 71.0MiB
+m=1 n=-8 e^32 2.328s 70.2MiB
+m=1 n=-6 e^32 2.348s 71.2MiB
+m=1 n=-5 e^32 2.357s 71.1MiB
+m=1 n=-1 e^32 0.792s 71.1MiB
+m=1 n=-4 e^32 2.392s 71.0MiB
+m=1 n=-3 e^32 2.404s 70.8MiB
+m=1 n=-2 e^32 2.374s 71.2MiB
+m=1 n=+0 e^32 2.148s 71.2MiB
+m=1 n=+1 e^32 2.166s 71.1MiB
+m=1 n=+2 e^32 2.206s 70.8MiB
+m=1 n=+3 e^32 2.229s 71.3MiB
+m=1 n=+4 e^32 2.277s 71.2MiB
+m=1 n=+5 e^32 2.265s 71.5MiB
+m=1 n=+6 e^32 2.279s 71.0MiB
+m=1 n=+7 e^32 2.324s 71.5MiB
+m=1 n=+8 e^32 2.304s 71.2MiB
+m=1 n=+9 e^32 2.329s 71.6MiB
+m=1 n=+10 e^32 2.344s 71.9MiB
+m=1 n=+11 e^32 2.325s 71.6MiB
+m=1 n=+12 e^32 2.349s 72.1MiB
+m=1 n=+13 e^32 2.345s 72.0MiB
+m=1 n=+14 e^32 2.295s 72.3MiB
+m=1 n=+15 e^32 2.365s 72.2MiB
+m=1 n=+16 e^32 2.380s 72.9MiB
+m=2 n=-16 e^32 2.249s 72.1MiB
+m=2 n=-15 e^32 2.274s 72.6MiB
+m=2 n=-14 e^32 2.224s 72.5MiB
+m=2 n=-13 e^32 2.282s 73.0MiB
+m=2 n=-12 e^32 2.215s 72.4MiB
+m=2 n=-11 e^32 2.254s 73.0MiB
+m=2 n=-10 e^32 2.244s 72.5MiB
+m=2 n=-9 e^32 2.255s 73.5MiB
+m=2 n=-8 e^32 2.250s 72.4MiB
+m=2 n=-7 e^32 2.252s 73.0MiB
+m=2 n=-6 e^32 2.278s 72.5MiB
+m=2 n=-2 e^32 0.635s 72.5MiB
+m=2 n=-5 e^32 2.231s 73.6MiB
+m=2 n=-4 e^32 2.200s 72.5MiB
+m=2 n=-3 e^32 2.211s 73.1MiB
+m=2 n=-1 e^32 2.000s 72.5MiB
+m=2 n=+0 e^32 1.953s 74.2MiB
+m=2 n=+1 e^32 1.986s 72.5MiB
+m=2 n=+2 e^32 2.031s 73.1MiB
+m=2 n=+3 e^32 2.080s 72.6MiB
+m=2 n=+4 e^32 2.079s 74.2MiB
+m=2 n=+5 e^32 2.125s 72.5MiB
+m=2 n=+6 e^32 2.099s 73.1MiB
+m=2 n=+7 e^32 2.137s 72.6MiB
+m=2 n=+8 e^32 2.136s 74.2MiB
+m=2 n=+9 e^32 2.162s 72.5MiB
+m=2 n=+10 e^32 2.145s 73.1MiB
+m=2 n=+11 e^32 2.140s 72.6MiB
+m=2 n=+12 e^32 2.138s 74.2MiB
+m=2 n=+13 e^32 2.121s 72.5MiB
+m=2 n=+14 e^32 2.178s 73.1MiB
+m=2 n=+16 e^32 2.123s 74.2MiB
+m=2 n=+15 e^32 2.189s 72.6MiB
+finished 66 modes in 36.6674 seconds
+PASS all 66 modes exactly reproduce the stored fleet calculations
+PASS 9th spin order, all terms e^0 through e^20, and truncation-invariant through e^26.
+PASS all closed forms at spin orders 0 through 8 and 10.
+PASS Kerr time, azimuth and both radial turning points at the retained orders
+PASS negative-index recurrence, both resonances, two-branch tail cancellation for all k, incident normalization
+Radial equation, incoming wave, and matching verified.
+Angular equation, normalization, and L1,L2 identities verified.
+All four formal adjoint source terms verified.
+m= 2 coefficients (1, v*u, v*L, v*w) = (A**2 + r**2, 2*A**2/3 - 4*I*A*r/3 + 2*r**2, -4*A/3 - 4*I*r/3, -2*I*(A**2 + r**2)*(I*A - r)/3)
+m= 1 coefficients (1, v*u, v*L, v*w) = (2*A*sqrt(-A**2 - r**2), 4*A*(-A + 2*I*r)*sqrt(A**2 + r**2)/(3*(I*A + r)), 4*(2*A - I*r)*sqrt(A**2 + r**2)/(3*(I*A + r)), 2*A*sqrt(A**2 + r**2)*(I*A - 2*r)/3)
+Both effective sources verified after integration by parts.
+Normalization and circular limit verified.
+OK radial-angular map for arbitrary separation constant
+OK static flat quadrupole
+OK linear frequency correction
+OK inhomogeneous perturbation of unit-incident wave
+OK +5/9 normalization from the far solution
+OK +5/9 normalization from MST
+PASS C0, B1-B8, B10 as exact functions and B9 through e^20
+B9 divided by q^9, x=e^2, convention P+(1-x)^(3/2)Q
+P = -15*x**6/1024 + 134193*x**5/4096 + 569857*x**4/4096 - 83933*x**3/192 - 887113*x**2/256 - 162765*x/32 - 45115/48
+Q = 18573*x**4/2048 + 37851*x**3/512 + 82303*x**2/128 + 34535*x/16 + 45115/48
+At e=1/2: -1446.490420904450849999693
+Predicted e^22: 107157425/16777216
+Predicted e^24: 494399533/100663296
+Predicted e^26: 520057741/134217728
+PASS two implementations agree at every spin order 0 through 10
+PASS 10 nonzero B9 coefficients from the v3 data file
+PASS predictions.json matches model (no new full Kerr coefficients tested)
+PASS 40 nonzero energy coefficients from the v2 data file
+PASS ranks through e^20 and e^22 in the proposed function class: 11, 12
+12 by 12 determinant: 3/18446744073709551616
+Formal spin-degree audit on the published angular momentum series at 9.5PN
+explicit terms 1538 max grade 9
+kappa terms 38 max grade 4
+log(kappa) terms 204 max grade 5
+polygamma terms 418 max grade 7
+PASS 8 local pilot modes and 54 modes through e^26 agree with higher truncation.
+PASS all three recorded predictions, blinded multipoles and separated mode sums.
+PASS C0, B1-B8, B10 as exact functions and B9 through e^20
+B9 divided by q^9, x=e^2, convention P+(1-x)^(3/2)Q
+P = -15*x**6/1024 + 134193*x**5/4096 + 569857*x**4/4096 - 83933*x**3/192 - 887113*x**2/256 - 162765*x/32 - 45115/48
+Q = 18573*x**4/2048 + 37851*x**3/512 + 82303*x**2/128 + 34535*x/16 + 45115/48
+At e=1/2: -1446.490420904450849999693
+Predicted e^22: 107157425/16777216
+Predicted e^24: 494399533/100663296
+Predicted e^26: 520057741/134217728
+PASS 187 signed coefficients at spin orders 0 through 10 and e^0 through e^32.
+q^9 e^22 107157425/16777216
+q^9 e^24 494399533/100663296
+q^9 e^26 520057741/134217728
+q^9 e^28 1675911495/536870912
+q^9 e^30 16488031825/6442450944
+q^9 e^32 73172046935/34359738368
+'B9.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.branchStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.linearShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS symbolic checks, coefficients, mode comparisons and Lean certificate

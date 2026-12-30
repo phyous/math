@@ -1,0 +1,244 @@
+\input{style.tex}
+\newcommand{\running}{Hyperkagome transport at the van Hove energies}
+\hypersetup{pdftitle={Intraband transport at the van Hove energies of the hyperkagome lattice}}
+\newcommand{\kb}{\mathbf k}
+\newcommand{\velVec}{\mathbf v}
+\newcommand{\dirVec}{\mathbf b}
+\newcommand{\levelav}[1]{\left\langle#1\right\rangle}
+\newcommand{\Trmat}{\mathcal T}
+\newcommand{\Absfl}{\mathcal F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Indfun}{\mathbf 1}
+\begin{document}
+\byline{Intraband transport at the van Hove energies\\of the hyperkagome lattice}
+\begin{abstract}
+We evaluate the velocity-squared transport density of the nearest-neighbor hyperkagome tight-binding model at its two principal van Hove energies. In units of positive hopping, cubic cell length and $\hbar$ equal to one, the answer per site, per spin and per axis is $\log(4/3)/(4\pi^2)$ at both $E=0$ and $E=2$. At either energy the regular level set consists of pieces of four planes. The absolute velocity projected onto a direction has a simple angular law, despite the isotropy of the second moment. We derive the logarithmic term in the density of states and the weaker singularity in transport. We check the formulas by exact determinant expansion, quadrature on the energy sheets and numerical integration throughout the Brillouin zone.
+\end{abstract}
+
+\section{What the velocity weighting changes}
+A large density of one-particle states can coexist with slow motion. The hyperkagome lattice gives an explicit example. The density of states diverges logarithmically at two energies. The second moment of velocity at the same energies stays finite, and its derivative retains a logarithmic singularity.
+
+We use the dispersive band polynomial of Varma and Monien \cite{vm} in the half-angle factorization of Nasr and Maillard \cite{nm}. Tsuchiizu \cite{k4} discusses the related density-of-states enhancement on the $K_4$ net. Nasr and Maillard \cite[\S10]{nm} reported numerical evidence for a logarithmic divergence of the unweighted density. We calculate its coefficient. We focus on the velocity-weighted level measures, which distinguish stationary states from states contributing to intraband motion.
+
+Let $H(\kb)$ be the twelve-site Bloch adjacency matrix with hopping $+1$ and no on-site term. Each component of $\kb$ has period $2\pi$. Let $\varepsilon_j$ be the band energies and $\velVec_j=\nabla_{\kb}\varepsilon_j$ their velocities, defined almost everywhere. Write
+\[
+ \levelav{g}_E=\frac{1}{12}\sum_{j=1}^{12}
+ \int_{\mathbb T^3}g(\velVec_j)\,\delta(E-\varepsilon_j(\kb))
+ \frac{\dd^3\kb}{(2\pi)^3}.
+\]
+This defines a pushforward measure in energy. At a critical energy we use the continuous representative where one exists, equivalently the limit of normalized, compactly supported smooth energy windows. Define
+\[
+ \rho(E)=\levelav{1}_E,\qquad
+ \Trmat_{ij}(E)=\levelav{v_i v_j}_E,\qquad
+ \Absfl_{\dirVec}(E)=\levelav{|\dirVec\cdot\velVec|}_E,\quad |\dirVec|=1 .
+\]
+Our absolute flux counts motion in both senses. A one-way flux would be half as large. Cubic symmetry gives $\Trmat_{ij}=T\delta_{ij}$. This band quantity is an input to transport calculations \cite{at}. Actual electrical conductivity also depends on occupations, scattering and possibly interband processes.
+
+\newpage
+\section{Exact values and angular law}
+\begin{theorem}\label{main}
+At $E_*\in\{0,2\}$ the continuous velocity-weighted densities satisfy
+\begin{equation}
+ T(E_*)=\frac{\log(4/3)}{4\pi^2},\qquad
+ \Absfl_{\dirVec}(E_*)=\frac{1}{24\pi}\sum_{\sigma,\tau=\pm1}
+    |b_z+\sigma b_x+\tau b_y| .
+ \label{answer}
+\end{equation}
+In particular the ratios of absolute fluxes along $[100]$, $[110]$ and $[111]$ are $1:1/\sqrt2:\sqrt3/2$.
+\end{theorem}
+\begin{figure}[h]
+\centering\includegraphics[width=.91\linewidth]{flux.pdf}
+\caption{The four planar sheets in a fixed-momentum slice and their consequence for the absolute flux. Opposite edges of the slice are identified. The equation for $\Absfl$ has a cusp along $[110]$ even though the second moment is isotropic.}
+\end{figure}
+
+\subsection{The regular sheets}
+Set $s=E-1$ and $(A,B,C)=(k_x,k_y,k_z)/2$. Abbreviate $a=\cos A$, $b=\cos B$, $c=\cos C$. In these variables the known polynomial \cite[Eq.~(35) and following paragraph]{nm} reads
+\begin{align}
+ \det(EI-H)&=(E+2)^4D_+(s)D_-(s), \label{det}\\
+ D_\pm(s)&=(s^2-3)^2-4(a^2+b^2+c^2)\pm 8sabc . \nonumber
+\end{align}
+Our sign subscript follows the sign of $8sabc$, so $D_-$ corresponds to the polynomial in Eq.~(35) of \cite{nm}. The two factors exchange under shifts of a single momentum by $2\pi$. The dispersive spectrum is invariant under $E\mapsto 2-E$ with velocities reversed, so we work at $s=1$. The four flat bands at $-2$ do not enter.
+
+At $s=1$, solving for $c$ gives $c=\pm\cos(A\pm B)$ with the two signs independent. For a generic transverse pair there are four distinct simple roots,
+\begin{equation}
+ k_z=\sigma k_x+\tau k_y\pmod{2\pi},\qquad \sigma,\tau=\pm1 .
+\end{equation}
+The velocity is normal to its sheet. Its component magnitudes are equal, and implicit differentiation gives
+\begin{equation}
+ |v_z|=\frac{|\sin A\sin B\sin C|}
+ {\sin^2 A+\sin^2 B+\sin^2 C} .
+ \label{speed}
+\end{equation}
+Indeed $|\partial_sD_\pm|$ is four times the denominator and $|\partial_{k_z}D_\pm|$ is four times the numerator.
+
+\newpage
+\subsection{The limit at a singular energy}
+The factor $1/|v_z|$ in a transverse integral deserves care near sheet intersections. For a continuous velocity observable $g$ with $|g(\velVec)|\le C|\velVec|$ on the bounded velocity range, split it into three parts $g_i=g v_i^2/|\velVec|^2$, taking zero at rest. Then $|g_i|\le C|v_i|$. Integrate $g_i$ first in $k_i$ by one-dimensional change of variables on the regular intervals of the bands. The resulting sum consists of $g_i/|v_i|$ at the roots. For a generic transverse pair there are at most four roots counting multiplicity for almost every energy close to the target, by the Laurent degree two in $e^{ik_i}$ of the dispersive determinant. Velocities are uniformly bounded by the matrix derivative norms. At $E=2$ all four roots are simple for almost every transverse pair, so the nearby sums converge pointwise there. Dominated convergence proves the asserted limiting prescription. The same reasoning with a compactly supported energy window avoids choosing values at exceptional energies.
+
+At the limit we can combine the three surface integrals on the regular sheets. Intersections are null for their area measure. Each sheet gives $(24\pi)^{-1}$ times the uniform transverse average of $g(\velVec)/|v_z|$. For $g=|\dirVec\cdot\velVec|$ the velocity magnitude cancels. The four normals give exactly the sum in \eqref{answer}. For $g=v_z^2$ we must instead average $|v_z|$.
+
+\subsection{An elementary integral}
+By reflections all four sheet averages agree. On the sheet with $\sin^2 C=\sin^2(A+B)$ take $A,B$ uniform in $[0,\pi]$, then reflect the upper triangle onto $A+B<\pi$. Write $C'=\pi-A-B$ there. Equation~\eqref{speed} is
+\[
+ V(A,B)=\frac{1}{2(\cot A+\cot B+\cot C')},\qquad
+ T(2)=\frac{1}{6\pi}\mathbb E V .
+\]
+Here the expectation uses uniform area on this angle triangle. Put $x=\cot A$, $y=\cot B$, $p=x+y>0$, $q=x-y$. Then
+\[
+ V=\frac{x+y}{2(1+x^2+xy+y^2)},\qquad
+ \mathbb E V=\frac{32}{\pi^2}\int_0^\infty p\,\dd p\int_{\mathbb R}
+ \frac{\dd q}{((q+p)^2+4)((q-p)^2+4)(q^2+4+3p^2)}.
+\]
+The inner integral, by the poles $q=\pm p+2i,i\sqrt{4+3p^2}$, is
+\[
+ \frac{\pi}{16p^2(1+p^2)}
+ \left(\frac{p^2-2}{p^2+4}+\frac{1}{\sqrt{4+3p^2}}\right).
+\]
+Substitute $t=p^2$, $u=\sqrt{4+3t}$. The integral for $\pi\mathbb E V$ now has integrand $[(t-2)/(t+4)+1/u]/[t(t+1)]$. A primitive is
+\[
+ \log\frac{t+1}{\sqrt{t(t+4)}}+\frac12\log\frac{u-2}{u+2}
+       -\log\frac{u-1}{u+1}.
+\]
+At infinity it is zero. At $0^+$ the combined expression tends to $\frac12\log(27/64)$. This yields $\mathbb E V=3\log(4/3)/(2\pi)$ and proves Theorem~\ref{main}.
+
+\newpage
+\section{The singular terms}
+\begin{theorem}\label{logs}
+For $e\to0$ on either side of $E=2$,
+\begin{align}
+ \rho(2+e)&=\frac{1}{\pi^2}\log\frac{1}{|e|}+O(1),\\
+ T(2+e)&=T(2)-\frac{e}{12\pi^2}\log\frac{1}{|e|}+O(|e|).
+\end{align}
+At $E=0$ replace $e$ by $-e$ on the right.
+\end{theorem}
+
+\subsection{Line saddles}
+Away from the zone center, the band branches of the individual factors in \eqref{det} at $s=1$ are smooth, since $\partial_sD_\pm$ is nonzero on each such sheet. At crossings of different factors they can be treated separately. Equation~\eqref{speed} locates the stationary lines
+\[
+ k_i=0,\quad k_j=\pm k_\ell\pmod{2\pi},
+ \qquad\{i,j,\ell\}=\{x,y,z\}.
+\]
+For each of these six lines take coordinates $u=k_i$, $v=k_j\mp k_\ell$, $w=k_\ell$ of unit absolute Jacobian. Expansion in a lift of \eqref{det} gives
+\[
+ \varepsilon-2=(u^2-v^2)/8+O_w((|u|+|v|)^3),\qquad
+ \Delta_{\kb}\varepsilon=-1/4\quad\text{on the line}.
+\]
+In fact the relevant factor at $s=1$ has quadratic term $\sin^2(w/2)(u^2-v^2)$ and $s$ derivative $-8\sin^2(w/2)$. The Laplacian uses $|\nabla v|^2=2$.
+
+For a smooth cutoff and weight, the transverse saddle contributes $8\log(1/|e|)$ times the weight on the line, up to bounded terms. To see the constant, use the Morse lemma with parameter $w$ and linear parts $u+v,u-v$. Their inverse Jacobian at the origin is $1/2$ and the energy is their product divided by eight. The two signs of the first coordinate give the logarithm. A weight vanishing at the origin is $O(|u|+|v|)$ and contributes a bounded remainder.
+
+\subsection{Control at the common crossing}
+At $\kb=0$, write $\kb=r\omega$ and $s=1+rz$. Only $D_+$ vanishes. Its expansion after division by $r^3$ is
+\[
+ 4z^3-z+r\bigg(z^4+\frac{1-2\sum_i\omega_i^4}{16}\bigg)+O(r^2).
+\]
+At $r=0$ the roots $0,\pm1/2$ are simple uniformly on the unit sphere. Two branches have nonzero radial slope and contribute $O(e^2)$ to the state density. The middle branch has $\varepsilon-2=r^2 g(r,\omega)$, with $g$ smooth and $g(0,\omega)=(1-2\sum\omega_i^4)/16$. Its Laplacian is bounded and smooth in polar coordinates down to $r=0$. The conical branches have Laplacian $O(1/r)$, giving a bounded weighted density.
+
+\newpage
+The critical zeros of $g(0,\cdot)$ are the twelve signed permutations of $(1,1,0)/\sqrt2$. Indeed the nonzero coordinates at a constrained critical point of $\sum\omega_i^4$ have equal absolute value, and the zero condition forces exactly two. The two angular Hessian signs are opposite. These saddles persist at exactly the same angular positions and height zero by the straight stationary lines and local uniqueness. Thus the angular pushforward of a smooth polar weight near level zero has the form
+\[
+ A(r)\log(1/|h|)+O(1),\qquad h=e/r^2 ,
+\]
+uniformly for small $r$ and $0<|h|<h_0$, by the same parameterized saddle calculation on finitely many charts. The coefficient $A$ is bounded. The volume factor $r^2$ cancels the delta scaling. Integrating from $\sqrt{|e|/h_0}$ to a fixed small radius adds a bounded remainder since $\int_0^1|\log r|\,\dd r<\infty$. The omitted interval contributes $O(\sqrt{|e|})$ by radial integration on $|g|\ge h_0$, where $|\partial_r(r^2g)|\gtrsim r$. This also shows that no extra logarithmic coefficient is concentrated at the crossing. On every punctured segment the coefficient agrees by change of coordinates with the line calculation. These statements apply to a smooth localization and to the weight $\Delta_{\kb}\varepsilon$ of the middle branch.
+
+\subsection{Summing and differentiating}
+The line lengths in the parameter $w$ are $2\pi$. Summing the six contributions and restoring the normalization gives $6(2\pi)8/[12(2\pi)^3]=1/\pi^2$. Away from the stationary set all remaining terms are bounded by regular change of variables.
+
+For transport the integration-by-parts identity is
+\begin{equation}
+ T'(E)=\frac{1}{36}\sum_j\int_{\mathbb T^3}
+ (\Delta_{\kb}\varepsilon_j)\,\delta(E-\varepsilon_j)
+ \frac{\dd^3\kb}{(2\pi)^3}. \label{ibp}
+\end{equation}
+To verify it, test in energy with a smooth function supported close to 2 and integrate the divergence of $\nabla\varepsilon_j$ times that function of $\varepsilon_j$. Local branches can be summed across intersections because the two factors are smooth there, up to a permutation. One can use a partition of unity with the cutoff derivative terms canceling in the sum. Excising a radius-$r$ ball about the common crossing costs $O(r^2)$ in boundary flux since velocities are bounded. This proves \eqref{ibp} in distributions, the multiband form of a familiar transport identity \cite{at}. The line weight is $-1/4$ and the isotropic trace contributes another factor $1/3$. Thus
+\[
+ T'(2+e)=-\frac{1}{12\pi^2}\log\frac1{|e|}+O(1).
+\]
+Integrating from the continuous value in Theorem~\ref{main} proves Theorem~\ref{logs}.
+
+\paragraph{Physical implication.}
+The mean square velocity per axis $T/\rho$ decays as $\log(4/3)/[4\log(1/|e|)]$. Slow states dominate the local density. Scattering lifetimes and vertex corrections are outside this calculation.
+
+\newpage
+\section{Fillings and a low-temperature consequence}
+\paragraph{Integrated state count.}
+The fillings, counting all states per spin including the flat bands, are $5/9$ at zero and $7/9$ at two. For each monic dispersive quartic in $s$, the four real roots sum to zero and their squares sum to twelve. Generically one or two roots exceed one. Indeed, three roots above one force the remaining root below $-3$ and the sum of squares above twelve. If all roots are at most one, convexity on the simplex with zero sum bounds the squared sum by twelve, with equality only at a permutation of $(1,1,1,-3)$. Thus the number above one is $1+\Indfun_{\{D_\pm(1)>0\}}$ almost everywhere.
+
+For $D_+$ the positive interval in $c$ lies between $\cos(A+B)$ and $\cos(A-B)$. Its width in $C\in[0,\pi]$ is $2\min(A,B,\pi-A,\pi-B)$, of mean $\pi/3$ for independent uniform $A,B$. Reflection of $C$ covers the other sign. The fraction above two is consequently $2(1+1/3)/12=2/9$. The dispersive symmetry and the flat weight $1/3$ give the stated lower filling. These counts correspond to the special fillings of the underlying four-site net discussed in \cite{k4} after accounting for band folding, spin and the line-graph shift.
+
+\paragraph{Thermopower at pinned chemical potential.}
+For a specific model prediction, impose a positive smooth energy-only relaxation time $\tau$ near the critical energy, bounded on the band. Set $k_B=|q_{\rm e}|=1$, use $\vartheta$ for temperature, and take the electron sign convention
+\[
+ L_j=\int_{\mathbb R} x^j \tau(\mu+x) T(\mu+x)
+ \frac{\mathrm{sech}^2(x/2\vartheta)}{4\vartheta}\,\dd x,
+ \qquad S=-\frac{L_1}{\vartheta L_0}.
+\]
+At fixed $\mu=2$, Theorem~\ref{logs}, parity and the change of variables $x=\vartheta u$ give
+\[
+ L_0=\tau(2)T(2)+O(\vartheta),\qquad
+ L_1=-\frac{\tau(2)}{36}\vartheta^2\log(1/\vartheta)+O(\vartheta^2).
+\]
+Here $\int u^2\mathrm{sech}^2(u/2)\,\dd u/4=\pi^2/3$ over the real line. Exponential tails localize the expansion. Thus
+\begin{equation}
+ S(2,\vartheta)=\frac{\pi^2}{9\log(4/3)}
+ \,\vartheta\log(1/\vartheta)+O(\vartheta).
+\end{equation}
+The leading sign reverses at fixed $\mu=0$. In particular $S$ tends to zero even though $S/\vartheta$ grows in magnitude. This corollary assumes a pinned chemical potential and the stated scattering model. A lifetime singular at the same energy could change it.
+
+\paragraph{Scope.}
+No real compound is assumed to realize these fillings or this Hamiltonian. The level polynomial $D_+(1)$ also equals $-2$ minus the body-centered cubic dispersion $-8abc+2\sum_i\cos k_i$, whose saddle lines occur in \cite{ii}. Its energy dependence differs from \eqref{det}. Further-neighbor hopping, spin-orbit coupling, disorder and interactions may change both the planar geometry and the critical lines. Even at the one-particle level the simple angular law need not survive a generic perturbation. The derivation gives special values and leading singular terms. The all-energy transport function remains a separate question.
+
+\newpage
+\section{Numerical and algebraic checks}
+\begin{figure}[h]
+\centering\includegraphics[width=.91\linewidth]{zone.pdf}
+\caption{Direct diagonalization with Gaussian widths $0.2/2^j$ at $E=2$. Bars give one standard error across 24 scrambled Sobol nets and are generally smaller than the markers. Dashed guides show the predicted logarithmic increment anchored to the final point in (a), and the exact limit in (b). Finite-width bias is separate from sampling error.}
+\end{figure}
+\noindent
+\textbf{Band polynomial and sheets.} We used the 24 translated bonds of the published lattice \cite{data}. Expanding $\det(EI-H)$ over the Laurent ring by a subset recurrence reproduced all 210 nonzero coefficients of \eqref{det}. Interpolation in $k_z$ recovered four roots at each of 100 generic transverse pairs per energy, with maximum complex-plane discrepancy below $4\times10^{-13}$. On the sheets we computed velocities using eigenvectors and derivatives of the full matrix. Gauss quadrature on triangles gave $T=0.007287072023374$ at both energies at orders 16 and 24.
+
+\medskip\noindent
+\textbf{Off the sheets.} For $h>0$ define $\bar\rho(h)=[\rho(2+h)+\rho(2-h)]/2$ and $B(h)=[T(2+h)-T(2-h)]/(2h)$. For either function $F$, compute $[F(h/2)-F(h)]/\log2$ by solving the polynomial for the transverse cosine. At $h=0.000625$ we obtained $0.100605$ and $-0.008453$, respectively, versus the leading logarithmic coefficients $0.101321$ and $-0.008443$. These are finite-offset diagnostics.
+
+\medskip\noindent
+\textbf{Whole-zone test.} A separate implementation used the original matrix without the sheet equation. At $24\times 2^{20}$ momenta we evaluated all eigenvectors and edge-current velocities and replaced the energy delta by a Gaussian. At width $0.0015625$ the pooled mean was $T=0.0072845$ with sampling standard error $0.0000087$. Meanwhile $\rho$ rose from $0.1817$ to $0.6509$ over the width sweep. The two energies are paired by symmetry and do not constitute independent samples.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength\itemsep{0pt}\setlength\parskip{0pt}
+\bibitem{vm} V. K. Varma and H. Monien, Lattice Green's functions for kagome, diced, and hyperkagome lattices, \emph{Phys. Rev. E} \textbf{87}, 032109 (2013). \arx{1211.5666}.
+\bibitem{nm} B. Nasr and J.-M. Maillard, Lattice Green's function of the hyperkagome lattice, \S9, \arx{2608.28141v3} (2026).
+\bibitem{k4} M. Tsuchiizu, Three-dimensional higher-spin Dirac and Weyl dispersions in the strongly isotropic $K_4$ crystal, Fig.~3, \arx{1609.09762}.
+\bibitem{at} L.-F. Arsenault and A.-M. S. Tremblay, Transport functions for hypercubic and Bethe lattices, \arx{1305.6999}.
+\bibitem{data} B. Nasr and J.-M. Maillard, \href{https://github.com/bryannasr4-gif/hyperkagome-lgf}{hyperkagome-lgf} data, \texttt{numerics/lattice.pkl}. The supplement includes the bond list, provenance, verification code and numerical tables.
+\bibitem{ii} P. A. Igoshev and V. Yu. Irkhin, Electron spectrum topology and giant density-of-states singularities in cubic lattices, \arx{2202.02133}.
+\end{thebibliography}
+\endgroup
+\newpage
+\appendix
+\section{The dispersive center and a constraint on the resolvent}
+\subsection{A third exact value}
+At $s=0$ both quartics in \eqref{det} vanish on the same surface. Their separate roots are simple there. Put $x_i=2\cos(k_i/2)$ and $a_i=4-x_i^2$. The common equation is $\sum_i a_i=3$ and $x_i^2\ge 1$ on the surface. Thus $|\partial_sD_\pm|=|x_1x_2x_3|$ never vanishes. The momentum gradient of the surface equation is also nonzero there.
+
+The $a_i$ have independent densities $1/(\pi\sqrt{a_i(4-a_i)})$ on $(0,4)$. In each branch the factor $|\partial_sD_\pm|$ from transforming the energy delta cancels all three square roots of $4-a_i$. Including both branches gives
+\[
+ \rho(1)=\frac1{6\pi^3}\int_{a_i>0}\delta\bigg(\sum_i a_i-3\bigg)
+ \prod_i \frac{\dd a_i}{\sqrt{a_i}}
+ =\frac{\sqrt3}{3\pi^2}.
+\]
+For example, integrating over $a_1+a_2=3-a_3$ gives $\pi$ and the remaining integral is $2\sqrt3$. The boundary value of the per-site resolvent is $G(1+i0)=1/9-i\sqrt3/(3\pi)$. The real part comes from the flat band by symmetry, as in \cite[\S10]{nm}.
+
+Now $v_3^2=a_3/[(4-a_1)(4-a_2)]$ by implicit differentiation. At fixed $t=a_3$ write
+\[
+ \frac{1}{(4-a_1)(4-a_2)}
+ =\frac{(4-a_1)^{-1}+(4-a_2)^{-1}}{5+t}.
+\]
+With $a_1=(3-t)\sin^2\psi$, either numerator term integrates against $\dd a_1/\sqrt{a_1a_2}$ to $\pi/(2\sqrt{1+t})$. Consequently
+\begin{align*}
+ T(1)&=\frac1{6\pi^2}\int_0^3\frac{\sqrt{t/(1+t)}}{5+t}\,\dd t\\
+ &=\frac{2\operatorname{artanh}(\sqrt3/2)-\sqrt5\operatorname{artanh}(\sqrt{3/5})}{6\pi^2}.
+\end{align*}
+The substitution $u=\sqrt{t/(1+t)}$ gives the last identity. Numerically we obtain $T(1)=0.005520704510065$. As a check, we projected $\partial_{k_3}H$ onto the degenerate two-dimensional eigenspace before diagonalizing that restriction. This avoids dependence on an arbitrary choice of eigenvectors inside the doublet.
+
+\subsection{Why the original scalar equation does not transfer directly}
+Let $G_v(z)=\int T(E)/(z-E)\,\dd E$ and $F(t)=sG_v(1+s)$, $t=s^{-2}$, near the positive branch $s=1$. If $M F'=0$ for the unmodified operator $M$ in \cite[Eqs.~(6)--(8)]{nm}, the derivative of the boundary jump would solve $M$ on either adjacent regular interval. The jump is, up to sign, $2\pi i\,s T(1+s)$. By \eqref{ibp} its derivative has a nonzero leading logarithm with bounded remainder. But the regular singular exponents of $M$ at 1 are $-1,-1/2,1/2$. No solution has leading term a logarithm at power zero. This excludes direct substitution, leaving possible transformations or a different equation open.
+\end{document}

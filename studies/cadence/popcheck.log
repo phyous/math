@@ -1,0 +1,14 @@
+Installed 1 package in 9ms
+integer checks 45834 largest error 1.7945991914736226e-12
+strict signs Counter({0: 3278, -1: 124, 1: 75})
+first 8 contributions [('Kepler-215 c', 0.49181), ('Kepler-27 b', 0.48095), ('Kepler-252 b', 0.45984), ('LHS 1140 c', 0.45711), ('Kepler-417 b', 0.44587), ('Kepler-170 c', 0.43423), ('Kepler-365 b', 0.43368), ('TOI-3353.01', 0.42862)]
+drop strongest 0 percentage point advantage 0.11276679217316633
+drop strongest 1 percentage point advantage 0.09865047806210898
+drop strongest 3 percentage point advantage 0.07162639558116272
+drop strongest 5 percentage point advantage 0.045660107499974956
+drop strongest 7 percentage point advantage 0.020674557835297442
+drop strongest 8 percentage point advantage 0.00832478067481854
+drop strongest 9 percentage point advantage -0.003715365647409743
+drop strongest 10 percentage point advantage -0.015585716234039964
+drop strongest 20 percentage point advantage -0.12867532489121972
+comparison of jittered values 388 largest error 5.815070647230414e-13

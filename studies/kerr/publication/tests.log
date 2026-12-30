@@ -1,0 +1,221 @@
+publication/forecast.json: OK
+publication/protocol.md: OK
+PASS 9th spin order, all terms e^0 through e^20, and truncation-invariant through e^26.
+PASS all closed forms at spin orders 0 through 8 and 10.
+PASS Kerr time, azimuth and both radial turning points at the retained orders
+PASS negative-index recurrence, both resonances, two-branch tail cancellation for all k, incident normalization
+Radial equation, incoming wave, and matching verified.
+Angular equation, normalization, and L1,L2 identities verified.
+All four formal adjoint source terms verified.
+m= 2 coefficients (1, v*u, v*L, v*w) = (A**2 + r**2, 2*A**2/3 - 4*I*A*r/3 + 2*r**2, -4*A/3 - 4*I*r/3, -2*I*(A**2 + r**2)*(I*A - r)/3)
+m= 1 coefficients (1, v*u, v*L, v*w) = (2*A*sqrt(-A**2 - r**2), 4*A*(-A + 2*I*r)*sqrt(A**2 + r**2)/(3*(I*A + r)), 4*(2*A - I*r)*sqrt(A**2 + r**2)/(3*(I*A + r)), 2*A*sqrt(A**2 + r**2)*(I*A - 2*r)/3)
+Both effective sources verified after integration by parts.
+Normalization and circular limit verified.
+OK radial-angular map for arbitrary separation constant
+OK static flat quadrupole
+OK linear frequency correction
+OK inhomogeneous perturbation of unit-incident wave
+OK +5/9 normalization from the far solution
+OK +5/9 normalization from MST
+PASS C0, B1-B8, B10 as exact functions and B9 through e^20
+B9 divided by q^9, x=e^2, convention P+(1-x)^(3/2)Q
+P = -15*x**6/1024 + 134193*x**5/4096 + 569857*x**4/4096 - 83933*x**3/192 - 887113*x**2/256 - 162765*x/32 - 45115/48
+Q = 18573*x**4/2048 + 37851*x**3/512 + 82303*x**2/128 + 34535*x/16 + 45115/48
+At e=1/2: -1446.490420904450849999693
+Predicted e^22: 107157425/16777216
+Predicted e^24: 494399533/100663296
+Predicted e^26: 520057741/134217728
+PASS two implementations agree at every spin order 0 through 10
+PASS 10 nonzero B9 coefficients from the v3 data file
+PASS predictions.json matches model (no new full Kerr coefficients tested)
+PASS 40 nonzero energy coefficients from the v2 data file
+PASS ranks through e^20 and e^22 in the proposed function class: 11, 12
+12 by 12 determinant: 3/18446744073709551616
+Formal spin-degree audit on the published angular momentum series at 9.5PN
+explicit terms 1538 max grade 9
+kappa terms 38 max grade 4
+log(kappa) terms 204 max grade 5
+polygamma terms 418 max grade 7
+PASS 8 local pilot modes and 54 modes through e^26 agree with higher truncation.
+PASS all three recorded predictions, blinded multipoles and separated mode sums.
+PASS C0, B1-B8, B10 as exact functions and B9 through e^20
+B9 divided by q^9, x=e^2, convention P+(1-x)^(3/2)Q
+P = -15*x**6/1024 + 134193*x**5/4096 + 569857*x**4/4096 - 83933*x**3/192 - 887113*x**2/256 - 162765*x/32 - 45115/48
+Q = 18573*x**4/2048 + 37851*x**3/512 + 82303*x**2/128 + 34535*x/16 + 45115/48
+At e=1/2: -1446.490420904450849999693
+Predicted e^22: 107157425/16777216
+Predicted e^24: 494399533/100663296
+Predicted e^26: 520057741/134217728
+PASS 187 signed coefficients at spin orders 0 through 10 and e^0 through e^32.
+q^9 e^22 107157425/16777216
+q^9 e^24 494399533/100663296
+q^9 e^26 520057741/134217728
+q^9 e^28 1675911495/536870912
+q^9 e^30 16488031825/6442450944
+q^9 e^32 73172046935/34359738368
+'B9.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.branchStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.linearShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B9.resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS symbolic checks, coefficients, mode comparisons and Lean certificate
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 2
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 3
+exact regular-horizon ODE residual, degrees, nu1 pass, ell = 4
+exact first-order far Kummer recurrence and incoming coefficient pass
+horizon quadrature q=0.6 m=2, relative derivative and finite-part errors 1.342e-93 3.937e-79
+horizon quadrature q=-0.8 m=1, relative derivative and finite-part errors 1.334e-93 5.487e-79
+horizon quadrature q=0.98 m=2, relative derivative and finite-part errors 1.343e-93 6.905e-83
+ell=2 m=2 q=0.6 delta=0.002 relative paired-vs-hyp2f1 error 2.294e-70
+ell=2 m=2 q=0.6 delta=-1.0e-26 relative paired-vs-hyp2f1 error 2.306e-70
+ell=2 m=1 q=-0.8 delta=0.002 relative paired-vs-hyp2f1 error 3.906e-76
+ell=2 m=1 q=-0.8 delta=-1.0e-26 relative paired-vs-hyp2f1 error 3.929e-76
+ell=3 m=3 q=0.98 delta=0.002 relative paired-vs-hyp2f1 error 5.88e-88
+ell=3 m=3 q=0.98 delta=-1.0e-26 relative paired-vs-hyp2f1 error 1.276e-82
+ell=4 m=2 q=0.999999 delta=0.002 relative paired-vs-hyp2f1 error 4.887e-93
+ell=4 m=2 q=0.999999 delta=-1.0e-26 relative paired-vs-hyp2f1 error 1.631e-89
+Mean advance at order v² with z=qv: (3*z**2 - 8*z + 6)/2
+Time mean of conjugate position squared: 5 e²/(2 s²)
+nu2 = -107/210   flux log coefficient in (M omega)² = -428/105
+Separate radial ODE: squared kernel log coefficient = -428/105
+angular multiplicative factor e^4 s^(5)
+  q^19 v^39: 1415879746037/84833493174144
+  q^20 v^40: 31902379453963/9501351235504128
+  q^21 v^41: 117396186233749/149646281959190016
+energy multiplicative factor e^4 s^(13/2)
+  q^21 v^43: 393807779245/28213854064704
+  q^22 v^44: 377382794278093/149646281959190016
+  q^23 v^45: 1366940755301777/2581398363796027776
+PASS independent exact formulas for 2N < k <= 120, N=7,8
+Schwarzschild flux log factor -428/105 Newtonian e^2 moment 5/2
+L e^4 q^19 v^39  1415879746037/84833493174144
+L e^4 q^20 v^40  31902379453963/9501351235504128
+L e^4 q^21 v^41  117396186233749/149646281959190016
+E e^4 q^21 v^43  393807779245/28213854064704
+E e^4 q^22 v^44  377382794278093/149646281959190016
+E e^4 q^23 v^45  1366940755301777/2581398363796027776
+PASS 162 exact e^4 corrections through spin 100, both stencils
+PASS m=0 effective source and energy weight
+PASS four local polynomial bounds and parity
+PASS saved projected functions through spin 20, odd cutoff and circular limit through spin 100
+PASS rational numerators, exact degree thresholds and leading coefficients
+PASS combined leading terms through spin 100 vs finite sum and root formula, transitions, first sign reversals and Bernstein certificates
+PASS C0, B1-B8, B10 as exact functions and B9 through e^20
+B9 divided by q^9, x=e^2, convention P+(1-x)^(3/2)Q
+P = -15*x**6/1024 + 134193*x**5/4096 + 569857*x**4/4096 - 83933*x**3/192 - 887113*x**2/256 - 162765*x/32 - 45115/48
+Q = 18573*x**4/2048 + 37851*x**3/512 + 82303*x**2/128 + 34535*x/16 + 45115/48
+At e=1/2: -1446.490420904450849999693
+Predicted e^22: 107157425/16777216
+Predicted e^24: 494399533/100663296
+Predicted e^26: 520057741/134217728
+PASS both functions at all 17 spin powers 0 through 16 against kerr.py
+PASS 40 published nonzero energy coefficients through e^20
+solver independent interpolation OK {'0': '0', '2': '-69405/16', '4': '-1461117/256', '6': '-705875/1536', '8': '1783217/4096', '10': '304479/2048', '12': '2693335/49152', '14': '1882187/65536', '16': '9331969/524288', '18': '37778015/3145728', '20': '4497015/524288', '22': '107157425/16777216', '24': '494399533/100663296', '26': '520057741/134217728'}
+PASS probe 0 published comparisons 6600
+PASS probe 1 published comparisons 6600
+PASS probe 2 published comparisons 6600
+expanded independent interpolation OK {'0': '0', '2': '-69405/16', '4': '-1461117/256', '6': '-705875/1536', '8': '1783217/4096', '10': '304479/2048', '12': '2693335/49152', '14': '1882187/65536', '16': '9331969/524288', '18': '37778015/3145728', '20': '4497015/524288', '22': '107157425/16777216', '24': '494399533/100663296', '26': '520057741/134217728', '28': '1675911495/536870912', '30': '16488031825/6442450944', '32': '73172046935/34359738368'}
+PASS probe 3 published comparisons 6600
+PASS probe 4 published comparisons 6600
+PASS probe 5 published comparisons 6600
+higher independent interpolation OK {'0': '0', '2': '-250551/16', '4': '-6763617/256', '6': '-1228943/768', '8': '36305509/12288', '10': '8010463/12288', '12': '41403515/196608', '14': '22595987/196608', '16': '922178015/12582912', '18': '78775903/1572864', '20': '906690521/25165824', '22': '1356439399/50331648'}
+PASS probe 6 published comparisons 9240
+PASS probe 7 published comparisons 9240
+PASS probe 8 published comparisons 9240
+PASS 300 points, 67320 published comparisons, q^9 through e^32, q^11 through e^22
+front9 reference PASS
+q 19 orders 39 total [0, 434606186, 529917562, 943052187, 448970020] slow [0, 0, 523965454, 558014179, 745217500] correction [0, 0, 644618314, 769885842, 456717022]
+q 20 orders 40 total [0, 623983093, 439508624, 565083298, 102261239] slow [0, 0, 380516764, 411092615, 55704618] correction [0, 0, 443046531, 779500404, 437487898]
+q 21 orders 41 total [0, 0, 574161597, 123925074, 750394205] slow [0, 0, 574161597, 123925074, 750394205] correction [0, 0, 574161597, 123925074, 750394205]
+PASS front9 q^0..q^21 through e^8
+front10 reference PASS
+q 19 orders 39 total [0, 437358698, 836733560, 436461990] slow [0, 0, 830720396, 48908782] correction [0, 0, 952097864, 262189725]
+q 20 orders 40 total [0, 627915253, 883523026, 371482714] slow [0, 0, 824160366, 216524543] correction [0, 0, 887085509, 587251500]
+q 21 orders 41 total [0, 0, 937752836, 333914865] slow [0, 0, 937752836, 333914865] correction [0, 0, 937752836, 333914865]
+PASS front10 q^0..q^21 through e^6
+front11 reference PASS
+q 19 orders 39 total [0, 203395178, 59747715, 426242668] slow [0, 0, 58924311, 252481460] correction [0, 0, 118710099, 345973603]
+q 20 orders 40 total [0, 293681653, 253289553, 34594781] slow [0, 0, 225444893, 431635139] correction [0, 0, 254763076, 135470767]
+q 21 orders 41 total [0, 0, 58202481, 178749644] slow [0, 0, 58202481, 178749644] correction [0, 0, 58202481, 178749644]
+PASS front11 q^0..q^21 through e^6
+energy12 reference PASS
+q 21 orders 43 total [0, 281681885, 270576678, 992509937, 818934918] slow [0, 0, 798105023, 573019600, 214126093] correction [0, 0, 917226138, 27496221, 673068657]
+q 22 orders 44 total [0, 62711351, 190455458, 310618795, 75434257] slow [0, 0, 679764471, 95471082, 774067569] correction [0, 0, 464924727, 471844510, 199794127]
+q 23 orders 45 total [0, 0, 60622078, 604200846, 834058556] slow [0, 0, 60622078, 604200846, 834058556] correction [0, 0, 60622078, 604200846, 834058556]
+PASS energy12 q^0..q^23 through e^8
+energy13 reference PASS
+q 21 orders 43 total [0, 283516893, 42776560, 484832078] slow [0, 0, 573266889, 61951501] correction [0, 0, 693063268, 517767803]
+q 22 orders 44 total [0, 63104567, 788654351, 952383211] slow [0, 0, 276524035, 735903594] correction [0, 0, 60332707, 110105309]
+q 23 orders 45 total [0, 0, 308477981, 506232646] slow [0, 0, 308477981, 506232646] correction [0, 0, 308477981, 506232646]
+PASS energy13 q^0..q^23 through e^6
+energy14 reference PASS
+q 21 orders 43 total [0, 127541213, 166904782, 397927982] slow [0, 0, 445626471, 263217805] correction [0, 0, 38263361, 455931227]
+q 22 orders 44 total [0, 29681207, 407012323, 206657673] slow [0, 0, 166454967, 103389896] correction [0, 0, 65148279, 281179260]
+q 23 orders 45 total [0, 0, 304020366, 372677866] slow [0, 0, 304020366, 372677866] correction [0, 0, 304020366, 372677866]
+PASS energy14 q^0..q^23 through e^6
+Published comparisons: 43764
+PASS archived predictions, horizon, precession, recurrences, fixed-spin samples and ablations
+PASS ST horizon, incident prefactor -2/15, relative shift 2iX/3 - 5ibt/9
+PASS radial equation at both retained orders
+PASS geodesic, angular equation, final ST source operators, moment reduction and normalization
+P = -15*X**6/1024 + 134193*X**5/4096 + 569857*X**4/4096 - 83933*X**3/192 - 887113*X**2/256 - 162765*X/32 - 45115/48
+Q = 18573*X**4/2048 + 37851*X**3/512 + 82303*X**2/128 + 34535*X/16 + 45115/48
+PASS signed Eq. (B9) through e^20
+PASS both proposed polynomials identically
+e^22   107157425/16777216
+e^24   494399533/100663296
+e^26   520057741/134217728
+e^28   1675911495/536870912
+e^30   16488031825/6442450944
+e^32   73172046935/34359738368
+e^34   123335169889/68719476736
+fixed-X Kummer coefficients through 22 and spin cancellation at order 2 PASS
+quadrupole static resonance and omega*r^-5*log(r) coefficient PASS
+PASS finite count of possible low-order exceptions
+front9/rows        420 fits  largest observed pole 9
+front9/slow        420 fits  largest observed pole 2
+front10/rows       336 fits  largest observed pole 9
+front10/slow       336 fits  largest observed pole 2
+front11/rows       336 fits  largest observed pole 9
+front11/slow       336 fits  largest observed pole 2
+energy12/rows      460 fits  largest observed pole 10
+energy12/slow      460 fits  largest observed pole 3
+energy13/rows      368 fits  largest observed pole 10
+energy13/slow      368 fits  largest observed pole 3
+energy14/rows      368 fits  largest observed pole 10
+energy14/slow      368 fits  largest observed pole 3
+nolog/rows         420 fits  largest observed pole 2
+nologE/rows        460 fits  largest observed pole 3
+joint/rows         460 fits  largest observed pole 10
+joint/slow         460 fits  largest observed pole 3
+joint/angular      460 fits  largest observed pole 10
+joint/angularSlow  460 fits  largest observed pole 3
+PASS 7296 Laurent support checks
+PASS B9 20680 reference comparisons, 21 fractions through e^40
+Fresh terms {34: '123335169889/68719476736', 36: '210202021567/137438953472', 38: '1446987050925/1099511627776', 40: '1255836864975/1099511627776'}
+PASS L q^21 v^41 e^4: 117396186233749/149646281959190016 residues: [0, 0, 352095216, 369523863, 680952236]
+PASS L q^22 v^42 e^4: 6270509217695/30180762748071936 residues: [0, 0, 121138132, 104309321, 501381339]
+PASS L q^23 v^43 e^4: 6457311600101/105363198522286848 residues: [0, 0, 422192572, 19037083, 671925815]
+PASS L q^24 v^44 e^4: 383290461365887/19310200747357298688 residues: [0, 0, 197314824, 433425842, 553148278]
+PASS L q^25 v^45 e^4: 5547953629666733/796545780828488570880 residues: [0, 0, 244904107, 195479427, 319041127]
+PASS L all leading terms through spin 25 at e^0,2,4,6,8
+PASS E q^23 v^45 e^4: 1366940755301777/2581398363796027776 residues: [0, 0, 600168031, 3907694, 344253832]
+PASS E all leading terms through spin 23 at e^0,2,4,6,8
+PASS joint energy and angular 18480 reference comparisons
+PASS 182 production points, 39160 published comparisons
+0.100  128 64 0.28 -43.949329013653 -43.949329013682 6.57e-13
+0.100  256 96 0.32 -43.949329013684 -43.949329013682 1.01e-13
+0.500  128 64 0.28 -1446.490420904383 -1446.490420904451 5.99e-14
+0.500  256 96 0.32 -1446.490420904440 -1446.490420904451 9.49e-15
+0.900  128 64 0.28 -7233.317833676378 -7233.317833676527 3.17e-14
+0.900  256 96 0.32 -7233.317833676502 -7233.317833676527 5.03e-15
+0.970  256 64 0.28 -8972.586398059495 -8972.586398059624 1.52e-14
+0.970  512 96 0.32 -8972.586398059677 -8972.586398059624 1.26e-14
+0.990  512 64 0.28 -9496.867317386326 -9496.867317386330 3.61e-15
+0.990 1024 96 0.32 -9496.867317386366 -9496.867317386330 5.14e-15
+0.999 2048 64 0.28 -9731.335224652794 -9731.335224652672 2.86e-14
+0.999 4096 96 0.32 -9731.335224652552 -9731.335224652672 1.8e-14
+'Additional.b9Extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Additional.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Additional.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS both verification rounds

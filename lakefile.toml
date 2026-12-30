@@ -1,0 +1,7 @@
+name = "MathInTheWild"
+version = "1.0.0"
+defaultTargets = ["Collection"]
+
+[[lean_lib]]
+name = "Collection"
+globs = ["Collection", "formal.+", "studies.kerr.formal.+"]

@@ -1,0 +1,2 @@
+6e500a11a3a7fb0dd727c8298ff15b9c772e60e2b2ae793d481ec2689b32504c  publication/forecast.json
+92b64d576c489087c380bc990dd8e5490a5b11bd1c8c6a3e0836a153fa5c7e50  publication/protocol.md

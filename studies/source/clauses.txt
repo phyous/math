@@ -1,0 +1,68 @@
+8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803
+Declaration Results.riemann_hypothesis_standard_and_pairs
+Follow four right-hand And projections [15578680, 15578679, 15578678, 15578677, 15578676]
+Root name RiemannHypothesis at index 619213
+Distinct from MainClauses.ArithmeticGeometry.Selberg.RiemannHypothesis at index 634549
+Body expression 15578615
+(forall s Complex (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.8 (Eq Complex (riemannZeta #0) (OfNat.ofNat Complex {'ie': 286, 'natVal': '0'} (Zero.toOfNat0 Complex Complex.instZero))) (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.15 (Not (Exists Nat (fun n Nat (Eq Complex #2 (HMul.hMul Complex Complex Complex (instHMul Complex Complex.instMul) (Neg.neg Complex Complex.instNeg (OfNat.ofNat Complex {'ie': 1006, 'natVal': '2'} (instOfNatAtLeastTwo Complex {'ie': 1006, 'natVal': '2'} Complex.instNatCast RiemannHypothesis._proof_1))) (HAdd.hAdd Complex Complex Complex (instHAdd Complex Complex.instAdd) (Nat.cast Complex Complex.instNatCast #0) (OfNat.ofNat Complex {'ie': 962, 'natVal': '1'} (One.toOfNat1 Complex Complex.instOne)))))))) (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.39 (Ne Complex #2 (OfNat.ofNat Complex {'ie': 962, 'natVal': '1'} (One.toOfNat1 Complex Complex.instOne))) (Eq Real (Complex.re #3) (HDiv.hDiv Real Real Real (instHDiv Real (DivInvMonoid.toDiv Real Real.instDivInvMonoid)) (OfNat.ofNat Real {'ie': 962, 'natVal': '1'} (One.toOfNat1 Real Real.instOne)) (OfNat.ofNat Real {'ie': 1006, 'natVal': '2'} (instOfNatAtLeastTwo Real {'ie': 1006, 'natVal': '2'} Real.instNatCast RiemannHypothesis._proof_1))))))))
+Claim only. Source proof and downstream arguments not checked here.
+
+L and R mean left and right conjuncts in the theorem type.
+Checking syntax in the independently exported statement only.
+
+Results.words type 12551414 at RL expression 12551334
+  LLC.RRL has three existential quantifiers over LocalCorrespondence.ArtinMapFamily, LocalCorrespondence.EpsilonFactorFunction, LocalCorrespondence.Rec
+  Final predicate (LocalCorrespondence.IsLocalLanglandsData #2 #1 #0)
+
+Results.ramanujan_selberg type 14582894 at L expression 14582870
+  Same three types and predicate, then a number field. Conclusion (MainClauses.ArithmeticGeometry.Model.Ramanujan #4 #2 #1 #0)
+   expression 13320536 references AutomorphicRepresentation.Rep.HasSatakeParameters [326334]
+
+Results.riemann_hypothesis_standard_and_pairs type 15578680 at L expression 15578650
+  Same three types and predicate, then a number field. Conclusion (MainClauses.ArithmeticGeometry.Model.GrandRiemann #5 #4 #2 #1 #0)
+   expression 14583243 references MainClauses.ArithmeticGeometry.Model.Riemann [582165]
+
+Results.riemann_hypothesis_automorphic_and_sato_tate type 17015558 at RRR expression 17015555
+  Same three types and predicate, then a number field. Conclusion (MainClauses.ArithmeticGeometry.Field.SatoTate #4 #2 #1 #0)
+   expression 16997555 references ReciprocityAllWeights.EtaleCohomologyOfVarieties.IsCohomology [491033], FontaineMazurTheory.SatoTate.Law [653539]
+  field FontaineMazurTheory.SatoTate.Law.equidistributed
+   expression 16984149 references FontaineMazurTheory.SatoTate.AreFrobeniusClasses [653529], FontaineMazurTheory.SatoTate.IsEquidistributed [653411], FontaineMazurTheory.SatoTate.IsMaximalCompact [653460]
+
+Results.riemann_hypothesis_standard_and_pairs type 15578680 at RLL expression 15578652
+  MainClauses.ArithmeticGeometry.GrandRiemannIsobaric
+   expression 14585530 references MainClauses.ArithmeticGeometry.Riemann [582285]
+
+Results.riemann_hypothesis_standard_and_pairs type 15578680 at RLRL expression 15578654
+  MainClauses.ArithmeticGeometry.GrandRiemannCuspidal
+   expression 14585552 references MainClauses.ArithmeticGeometry.Riemann [582285]
+
+Results.riemann_hypothesis_standard_and_pairs type 15578680 at RLRR expression 15578656
+  MainClauses.ArithmeticGeometry.GrandRiemannPairs
+   expression 14585761 references MainClauses.ArithmeticGeometry.Riemann [582285]
+   expression 14585761 references MainClauses.ArithmeticGeometry.tensorParameterFinite [326994], MainClauses.ArithmeticGeometry.tensorParameterReal [326999], MainClauses.ArithmeticGeometry.tensorParameterComplex [327005]
+  field MainClauses.ArithmeticGeometry.Riemann.equation
+   expression 14585171 references MainClauses.ArithmeticGeometry.IsEntireCompletedLFunction [582280], Complex.re [116159]
+
+Results.ramanujan_selberg type 14582894 at RRRRR expression 14582889
+   expression 14582858 references MainClauses.ArithmeticGeometry.Congruence.Hyperbolic [578551], MainClauses.ArithmeticGeometry.Congruence.Rational [582140]
+  field MainClauses.ArithmeticGeometry.Congruence.Hyperbolic.real
+   expression 14460937 references MainClauses.ArithmeticGeometry.Congruence.AtLeast [578434], MainClauses.ArithmeticGeometry.Congruence.IsMaass [578532]
+
+Results.eigenvalue_one_quarter_implies_artin type 16554451 at RRRRRRL expression 16554442
+   expression 16553156 references MainClauses.ArithmeticGeometry.Congruence.Quarter [642592], MainClauses.ArithmeticGeometry.Congruence.Rational [582140]
+  field MainClauses.ArithmeticGeometry.Congruence.Quarter.artin
+   expression 16550403 references MainClauses.ArithmeticGeometry.Congruence.IsArtinOf [642583], MainClauses.ArithmeticGeometry.Congruence.IsEigenform [578624], MainClauses.ArithmeticGeometry.Congruence.quarter [642433]
+  field MainClauses.ArithmeticGeometry.Congruence.IsArtinOf.finite
+   expression 16548928 references Set.Finite [92463]
+  field MainClauses.ArithmeticGeometry.Congruence.IsArtinOf.irreducible
+   expression 16548947 references FiniteCoverTheory.Statement.IsIrreducible [642354]
+  field MainClauses.ArithmeticGeometry.Congruence.IsArtinOf.unramified
+   expression 16548992 references GeneralLinearForms.MainStatements₂.HasPolynomial [534858]
+
+Results.eigenvalue_one_quarter_implies_artin type 16554451 at RRRRRRR expression 16554444
+   expression 16554430 references MainClauses.ArithmeticGeometry.Congruence.HasFactors [642674], MainClauses.ArithmeticGeometry.Congruence.IsArtinOf [642583]
+
+Results.p_curvature_theorem type 18489980 at RRRL expression 18489956
+   expression 18487928 references GrothendieckKatz.higherMatrix [695203], Subalgebra.FG [163934], Nat.Prime [267748], PowerSeries.derivative [695671], IsAlgebraic [133394]
+
+Statement paths matched. No verification of proofs, of the classical interpretation of every term, or of the applications.
