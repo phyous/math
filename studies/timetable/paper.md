@@ -38,15 +38,15 @@ For a node $v$ let $B=(b_1,\ldots,b_h=v)$ be the root-to-node chain. We need a s
 
 **Depth charge.** The link directed into $b_j$, $j\ge2$, contains at most $2^{d-j}$ original edges. Indeed, if there are internal vertices, they are connected after deleting $B$ and hence lie in one subtree branching away from $B$ or below its end. To have an edge to $b_j$ without passing through another chain vertex, that subtree must start strictly below $b_j$. It has height at most $d-j$. The internal vertices form a simple path inside that subtree, so the path bound gives at most $2^{d-j}-1$ of them and at most $2^{d-j}-2$ edges between them. Adding the two endpoint edges gives $2^{d-j}$. A direct link satisfies the bound as well.
 
-The bound is attained. Take a root, one child of it, and below that child a complete binary tree of height $d-2$. Join the root to the child by the path that runs through the binary tree in symmetric order, left subtree, parent, right subtree, so that consecutive vertices are comparable. Fixing every duration forces this one tight path, whose link into the child at depth two uses exactly $2^{d-2}$ edges.
-
 Thus the sum of link lengths is at most
 $$
 \sum_{j=2}^{h}2^{d-j}=2^{d-1}-2^{d-h}.
 $$
-This sum charges repeated edges too. It avoids paying the maximum path length independently at every depth. The replay and the Lean file enumerate with the weaker budget $2^{d-j}+1$ per link, whose total is $2^{d-1}-2^{d-h}+h-1$. That is still an upper bound on the true link length, so the enumeration there loses no witness and the exponent is unchanged.
+This sum charges repeated edges too. It avoids paying the maximum path length independently at every depth.
 
-For each chain enumerate rooted link trees and, for the link entering $b_j$, all signed endpoint sums of the permitted length. Propagate from zero. There are at most $h^{O(h)}$ choices for the tree and at most $(1+4|A|)^{2^{d-1}-2^{d-h}+h-1}$ choices for the sums, allowing padding. Restricting to actual simple paths with interiors disjoint from the chain only reduces the list. Call the resulting assignments $S_v$.
+**All charges can be sharp at once.** Take a chain $b_1,\ldots,b_d$. Give each $b_j$ with $2\le j\le d$ its own extra child subtree, a complete binary tree of height $d-j$, empty at $j=d$. Use a single path as the graph. Start at $b_1$. At step $j$ traverse the extra tree of $b_j$ in symmetric order (left, root, right) and then visit $b_j$. Consecutive vertices of a symmetric traversal are comparable by ancestry, and both ends of each traversal are descendants of the two adjacent chain vertices. Hence the decomposition is valid. Fix every duration to zero to force this one tight spanning tree. The link into $b_j$ uses exactly $2^{d-j}$ edges. The path contains $2^{d-1}$ vertices, too many for depth $d-1$. Thus even a minimum-height decomposition can attain every charge. This concerns the lengths in the enumeration, not a lower bound on the time of all algorithms.
+
+For each chain enumerate rooted link trees and, for the link entering $b_j$, all signed endpoint sums of the permitted length. Propagate from zero. There are at most $h^{O(h)}$ choices for the tree and at most $(1+4|A|)^{2^{d-1}-2^{d-h}}$ choices for the sums, allowing padding. Restricting to actual simple paths with interiors disjoint from the chain only reduces the list. Call the resulting assignments $S_v$.
 
 **The chain tables.** Process the nodes of the decomposition from the leaves upward. The ends of an arc are comparable, so each arc has a unique deeper endpoint and is charged there once. For a node $v$ with chain $B=(b_1,\ldots,b_h=v)$ and an assignment $\sigma\in S_v$ set
 $$
@@ -60,7 +60,7 @@ where $c_v(\sigma)$ is the weighted cost of the arcs with deeper endpoint $v$ at
 
 An entry away from $y_v$ can exceed the best completion of that entry, because the lists are only guaranteed to contain the witness. The two paragraphs above do not need more. Table sizes are $|S_v|=L^{O(2^d)}$ and even quadratic joins keep the running time $L^{O(2^d)}$. Only binary modular arithmetic and weighted sums are needed.
 
-**Checks of this half.** The sharp depth charge, the recurrence and the two correctness paragraphs were added in this revision and still need a referee. Two independent implementations of the tables agree with exact solvers. One of those solvers eliminates phases by the generalized Chinese remainder theorem and uses no decomposition at all. The depth charge was tested against the attaining example.
+**Checks of this half.** The sharp depth charge, the recurrence and the two correctness paragraphs were added in this revision and still need a referee. Two independent implementations of the tables agree with exact solvers. One of those solvers eliminates phases by the generalized Chinese remainder theorem and uses no decomposition at all. We tested the depth charge on 49,731 links in the ancestor closures of 873 rooted trees. The simultaneous equalities were checked through depth 14.
 
 ## Why the exponents are necessary
 
@@ -80,7 +80,7 @@ The bit length and construction time are $\operatorname{poly}(n,s)2^{O(n/s)}$, s
 
 ## Audit and scope
 
-Python independently compares both algorithms with full period-grid enumeration on 480 small connected instances, including 30 infeasible cases. It tests every nonempty list for periods two through eight and 119 packed Boolean examples, 19 unsatisfiable. A 102-event instance with period $10^{15}+37$ reaches all 200 lower bounds without enumerating that period. The large-period case checks arithmetic and search behavior on a constructed instance. Lean checks the modular gap encoding, recognition of a sorted list by the gap tests, and the exact total of the weaker per-link budget $2^{d-j}+1$ used by the programs.
+Python independently compares both algorithms with full period-grid enumeration on 480 small connected instances, including 30 infeasible cases. It tests every nonempty list for periods two through eight and 119 packed Boolean examples, 19 unsatisfiable. A 102-event instance with period $10^{15}+37$ reaches all 200 lower bounds without enumerating that period. The large-period case checks arithmetic and search behavior on a constructed instance. Lean checks the modular gap encoding, recognition of a sorted list by the gap tests, and the exact total of the sharp per-link budget $2^{d-j}$ used by the programs.
 
 These are structural complexity guarantees. Neither algorithm is expected to outperform mature optimization software on an arbitrary railway network. Feasibility here concerns the specified activity graph. Crew schedules, routing choices and uncertainty would require additional modeling.
 

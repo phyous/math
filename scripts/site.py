@@ -2,6 +2,7 @@
 
 import json
 import sys
+from hashlib import sha256
 from html import escape as e
 
 from additional import examples
@@ -13,18 +14,21 @@ from library import (
     highlights,
     lean,
     linked,
+    minor,
     proof,
     records,
     release,
     repo,
     root,
+    significant,
     site,
     studies,
+    subjects,
     tallies,
     tracker,
     url,
 )
-from plots import paths
+from plots import chart
 
 icons = {
     "go": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -69,12 +73,12 @@ def pdf(k, label="Read the paper", css="paper"):
 
 
 def eyebrow(i, d):
-    return f'<span class="tag"><b>{i:02}</b> {e(d["field"])}</span>'
+    return f'<span class="tag"><b>{i:02}</b><span class="subject">{e(d["field"])}</span><span class="impact {d["impact"]}">{d["impact"].title()}</span></span>'
 
 
 def card(i, d):
     k = d["id"]
-    return f'''<article class="card" data-key="{k}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-link="{d["relation"]}">
+    return f'''<article class="card" data-key="{k}" data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}">
     <a class="primary" href="#{k}">
         <div class="art"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></div>
         {eyebrow(i, d)}
@@ -88,17 +92,17 @@ def card(i, d):
 def guide():
     return f"""<section id="release" aria-labelledby="release-title">
     <div class="wrap explainer">
-      <div><div class="kicker">The source</div>
+      <div><div class="kicker">One starting point</div>
         <h2 id="release-title">What did the new math change?</h2>
         <p>The Langlands program connects questions about numbers with patterns in functions. A public project called {xlink(release, "gln")} posted proposed solutions to several long-standing problems, including some in that program.</p>
-        <p>We asked what would follow if specific claims held. In {linked} studies we found a connection. The other {tallies["independent"]} findings use established mathematics. Our Lean files check selected steps in our work. The release has its own verification process.</p>
+        <p>We asked what would follow if specific claims held. In {linked} studies we found a connection. The other {tallies["independent"]} findings use no claim from gln. Our Lean files check selected steps in our work. The release has its own verification process.</p>
         <div class="links">{xlink(url("studies/source/APPLICATIONS.md"), f"See all {linked} connections")}{xlink(tracker, "Release verification status")}</div>
       </div>
       <div class="glossary">
       <div><b>{tallies["input"]}<small>studies</small></b><div><h3>A question the release could settle</h3><p>On a curved surface with long, narrow ends, a new pattern appears near the tips first. Two further results from number theory would extend that to a whole family of surfaces.</p><button data-rel="input">Conditional claims {ico("go")}</button></div></div>
       <div><b>{tallies["extension"]}<small>studies</small></b><div><h3>A stronger prediction</h3><p>We can measure how a gas simulation on a grid handles collisions. Extra assumptions say how fast it improves as the grid gets finer.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
       <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>Can particles flying between tiny obstacles tell us something about prime numbers? We find cases where a prediction and a question in number theory each imply the other.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
-      <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These studies use established mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
+      <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These papers start from questions in the wider literature. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
       </div>
     </div></section>"""
 
@@ -114,8 +118,7 @@ def reader(i, d):
     else:
         title = d["chart"]
         caption = d["caption"]
-        assert k == "paths", k
-        graph = paths()
+        graph = chart({"plot": k})
     orig = xlink(d["original"], "Original explainer") if "original" in d else ""
     statement = ""
     if "statement" in d:
@@ -133,12 +136,20 @@ def reader(i, d):
         result = f"<section><h2>What we found</h2><p>{e(d['finding'])}</p>{compare}</section>"
         compare = ""
         extra = f'<div class="links">{xlink(url("studies/" + k + "/review.md"), "Read the adversarial review")}</div>'
+    elif (root / "studies" / k / "review.md").is_file():
+        extra = f'<div class="links">{xlink(url("studies/" + k + "/review.md"), "Read the reassessment")}</div>'
+    if (root / "studies" / k / "challenge.py").is_file():
+        extra += f'<div class="links">{xlink(url("studies/" + k + "/challenge.py"), "Separate computational check")}</div>'
     if k == "kerr":
         extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. We found that this turning motion can make one effect of spin show up a whole step earlier in the calculation. The paper tests both predictions.</p>
         <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
+    if "sourceLink" in d and k not in highlights:
+        extra += f'<div class="links">{xlink(d["sourceLink"], e(d["sourceLabel"]))}</div>'
+    if "impactNote" in d:
+        extra += f"<h3>Why the {d['impact']} tag?</h3><p>{e(d['impactNote'])}</p>"
     if "followup" in d:
         extra += f'<h3>What happened next?</h3><p>{e(d["update"])}</p><div class="links">{xlink(d["followup"], "Read the outside calculation")}</div>'
-    return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))}" tabindex="-1">
+    return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))} {e(d.get("paper", ""))}" tabindex="-1">
     <div class="wrap">
       <div class="backbar"><a href="#studies" class="return">{ico("left")} Back to studies</a><button class="copy">{ico("copy")}<span>Copy link</span></button></div>
       <div class="read-grid">
@@ -151,7 +162,7 @@ def reader(i, d):
         {result}
         <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}{compare}</section>
         <section><h2>What we checked</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
-        <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>How the math release fits</h2><p>{e(d["connection"])}</p>
+        <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>Connection to the math release</h2><p>{e(d["connection"])}</p>
         {statement}<div class="links"><a class="ext" href="#release">About the release {ico("go")}</a></div></section>
        </div></div>
       <section class="evidence">
@@ -165,10 +176,15 @@ def reader(i, d):
     </div></article>'''
 
 
+def asset(name):
+    digest = sha256((root / "docs" / name).read_bytes()).hexdigest()[:12]
+    return f"{name}?v={digest}"
+
+
 def make():
-    desc = f"What we found, why it matters and how to check it. Explore {studies} candidate findings across physics, astronomy, engineering and mathematics."
+    desc = f"What we found, why it matters and how to check it. Explore {significant} significant findings and {minor} minor findings across science, mathematics and engineering."
     headline = "Math in the Wild · Philip Youssef"
-    fields = ["Physics", "Astronomy", "Engineering", "Mathematics"]
+    fields = subjects
     buttons = "".join(
         f'<button data-topic="{a}" aria-pressed="false">{a} <small>{sum(d["topic"] == a for d in records)}</small></button>'
         for a in fields
@@ -200,10 +216,10 @@ def make():
 <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{asset("style.css")}">
 <link rel="stylesheet" href="charts.css">
 <script>document.documentElement.classList.add('js')</script>
-<script defer src="experiments.js"></script><script defer src="library.js"></script><script defer src="orbit.js"></script>
+<script defer src="experiments.js"></script><script defer src="{asset("library.js")}"></script><script defer src="orbit.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#studies">Skip to the studies</a>
@@ -220,7 +236,7 @@ def make():
 <div class="intro">
 <div class="kicker">Open research <span>·</span> December 2026</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
-<p>How many programs does a robot swarm need? What do gravitational waves carry away from an orbit? Explore {studies} candidate findings, each with its paper, its evidence and its limits.</p>
+<p>How far can a path through a cube go if its edges must be crossed in order? Can noise make two quantum states seem easier to tell apart? Explore {significant} significant findings and {minor} minor ones, each with its paper, evidence and limits.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>
 <div class="status">AI-assisted drafts · Independent review pending</div>
 </div>
@@ -243,8 +259,19 @@ def make():
    </div>
  </div>
  <div class="tabs" role="group" aria-label="Browse by collection or subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button><button data-topic="highlights" id="highlight-tab" aria-pressed="false">Highlights <small>{len(highlights)}</small></button>{buttons}</div>
- <div class="results"><div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
- <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Suggested order</option><option value="subject">Field A–Z</option></select></div></div>
+ <div class="results">
+   <div class="levels" role="group" aria-label="Filter by impact">
+    <button data-impact="" aria-pressed="true">All impact levels</button>
+    <button id="significant" data-impact="significant" aria-pressed="false">Significant <small>{significant}</small></button>
+    <button id="minor" data-impact="minor" aria-pressed="false">Minor <small>{minor}</small></button>
+   </div>
+   <div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
+ <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Impact</option><option value="subject">Field A–Z</option><option value="recent">Newest first</option></select></div></div>
+ <details class="grading">
+ <summary>How we assess impact</summary>
+ <p><strong>Significant</strong> means we think the result answers a substantive open question, changes a scientific conclusion or improves what an existing method can do. <strong>Minor</strong> covers narrower results, worked applications and corrections. We count related claims in one paper together.</p>
+ <p>The order reflects our estimates of impact, correctness and originality. We check the source question, look for earlier solutions and challenge the argument and its assumptions. The tags are editorial judgments. Independent peer review and priority checks remain open. {xlink(url("REVIEW.md"), "Read the review process")}</p>
+ </details>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}
  </div>
@@ -258,7 +285,7 @@ def make():
 <footer>
  <div class="wrap">
    <div><a class="brand" href="#top">{logo()}Math in the Wild</a>
-    <p>Research by Philip Youssef with AI assistance. We ran our own checks. Independent review of the science and its novelty is still pending. The suggested order reflects our own estimate of impact.</p>
+    <p>Research by Philip Youssef with AI assistance. We ran our own checks. Independent review of the science and its novelty is still pending. The default order reflects our own estimate of impact.</p>
    </div>
    <div class="footlinks">{pdf("collection", "Collected papers")}{xlink(repo + "/tree/main/formal", "What Lean verifies")}{xlink(repo, "GitHub")}{xlink(repo + "/issues/new", "Report an issue")}</div>
  </div>

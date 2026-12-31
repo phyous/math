@@ -17,6 +17,8 @@ class Parser(HTMLParser):
         self.links = []
         self.cards = []
         self.readers = []
+        self.levels = []
+        self.badges = []
 
     def handle_starttag(self, name, attributes):
         a = dict(attributes)
@@ -30,6 +32,9 @@ class Parser(HTMLParser):
             self.readers.append(a["id"])
         if a.get("class") == "card":
             self.cards.append(a["data-key"])
+            self.levels.append(a["data-level"])
+        if a.get("class", "").startswith("impact "):
+            self.badges.append(a["class"].split()[1])
         if name == "img":
             assert "alt" in a
         if name == "meta" and (a.get("name") == "twitter:image" or a.get("property") == "og:image"):
@@ -62,6 +67,9 @@ if __name__ == "__main__":
     assert "{linked}" not in (docs / "index.html").read_text()
     page.close()
     assert page.cards == page.readers == [d["id"] for d in records]
+    assert page.levels == [d["impact"] for d in records]
+    assert page.badges == page.levels * 2, "Check the card and reader badges"
+    assert {"minor", "significant"} <= page.names
     for s in page.links:
         validate(s, docs / "index.html")
     for f in [

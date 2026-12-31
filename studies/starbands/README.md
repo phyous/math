@@ -18,4 +18,4 @@ A spherical star with a finite map carried by steady differential rotation. The 
 
 Checks the two-filter separation, a hidden degree-six pattern, the real mode count and the inclination identity. The integral and singularity proofs are separate.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

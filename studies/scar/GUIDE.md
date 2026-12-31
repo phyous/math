@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scar) · [Full paper](../../docs/papers/scar.pdf) · [Source](../../studies/scar/paper.md) · [Lean](../../formal/Scar.lean)
 
-**30 · Quantum dynamics** · Research draft awaiting independent review
+**46 · Quantum dynamics · Significant** · Research draft awaiting independent review
 
 The ScarFinder algorithm of Ren and coauthors looks for a quantum state that returns to its original motion. After a short time step, it replaces the new state with the nearest simple one at the target energy. Its authors report runs that converge and say they have no proof. We prove a rate for an idealized version close to a known answer. Allowing every site to change independently reveals a small twist that takes a long time to remove.
 
@@ -13,6 +13,8 @@ In an idealized search on a ring of quantum spins, the slowest tiny error is a t
 ## Why it matters
 
 The published convergence test on this chain repeats a two-site pattern, which cannot show the slow twist. The formula says what to expect in the ideal case when the search lets every spin move independently.
+
+
 
 ## Connection to the release
 

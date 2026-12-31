@@ -18,4 +18,4 @@ We proved bounds for an ideal homogeneous ring with exact timing, a known rate c
 
 Checks the two-phase identity, the last arithmetic steps of the sample bounds and the exact cycle-radius calculation. The statistical proof is separate.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induced) · [Full paper](../../docs/papers/induced.pdf) · [Source](../../studies/induced/paper.md) · [Lean](../../formal/Induced.lean)
 
-**44 · Ultrafast optics** · Research draft awaiting independent review
+**67 · Ultrafast optics · Minor** · Research draft awaiting independent review
 
 The signal adds up products of the pulse with itself, weighted by the response of the apparatus. In principle two different pulses could give the same sum. We prove that an analytic weight that is nonzero at the edge cannot hide the first trace of a difference. The same theorem applies to gravitational waves from the early universe, where the upper half of the frequency range determines the source. Christian Balfagon announced that result on 28 December 2026, before us, together with a warning about stability. We add a written proof and an explicit example.
 
@@ -13,6 +13,8 @@ An ultrashort laser pulse can be measured by mixing it with itself. We give a co
 ## Why it matters
 
 Gerth and coauthors asked in 2013 which kinds of apparatus leave only this sign ambiguity. We answer part of that question. The condition also covers responses that do not split into one factor for each frequency.
+
+A prior announcement covers the principal result. The remaining extension addresses part of the problem under restrictive assumptions about the measured signal.
 
 ## Connection to the release
 

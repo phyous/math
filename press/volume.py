@@ -6,7 +6,7 @@ import shutil
 from io import BytesIO
 from math import cos, sin, tau
 
-from diagrams import green, ink, line, muted, text
+from diagrams import green, ink, line, muted, root, text
 from pypdf import PdfReader, PdfWriter
 from pypdf.annotations import Link
 from pypdf.generic import ArrayObject, NameObject
@@ -173,7 +173,7 @@ def guide(c):
         c,
         55,
         112,
-        "Select a title in the contents to jump to its paper. Select the field name to open the illustrated explanation online. Each paper retains its own numbering. Book pages appear at the lower right.",
+        "Select a title for the paper or its field for the illustrated study. Significant findings are the ones we judge consequential for an open problem, method or scientific conclusion. Minor findings include narrower examples and corrections. The order is our estimate. All are research drafts.",
         10,
         489,
         14,
@@ -198,7 +198,11 @@ def contents(c, records, positions):
             line(c, 55, y + 18, 557, y + 18)
             text(c, 55, y, f"{i + 1:02}", 9.4, muted, 0, True)
             link(c, 87, y, d["field"], site + "#" + d["id"])
-            text(c, 490, y, tints[d["relation"]].upper(), 8.4, muted, 2)
+            group = f"{d['impact']}   /   {tints[d['relation']]}".upper()
+            limit = 490 - 98 - c.stringWidth(d["field"], "Helvetica-Bold", 10.2)
+            size = min(8.4, 8.4 * limit / c.stringWidth(group, "Helvetica", 8.4))
+            assert size > 6.5, d["id"]
+            text(c, 490, y, group, size, muted, 2)
             text(c, 557, y, f"{positions[i] + 1:03}", 10.6, green, 2, True)
             serif(
                 c,
@@ -233,11 +237,17 @@ def bind(records, output, edition):
     sources = [PdfReader(output / (d["id"] + ".pdf")) for d in records]
     front = 2 + (len(records) + 4) // 5
     positions = [front]
-    for src in sources:
+    for d, src in zip(records, sources):
+        # Compiled studies carry the badge in the running head. Catch stale
+        # PDFs when a study changes category before binding a new edition.
+        if "replay" in d or (root / "studies" / d["id"] / "note.md").exists():
+            head = " ".join(src.pages[0].extract_text().split())
+            assert "/ " + d["impact"].upper() in head, (d["id"], "rebuild this paper")
         positions.append(positions[-1] + len(src.pages))
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792), invariant=1)
-    description = f"{len(records)} candidate findings, second edition"
+    n = sum(d["impact"] == "significant" for d in records)
+    description = f"{n} significant findings and {len(records) - n} minor findings"
     cover(c, description)
     guide(c)
     jumps = contents(c, records, positions)

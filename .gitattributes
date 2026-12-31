@@ -3,3 +3,5 @@ studies/** -text
 *.pdf binary
 *.png binary
 *.woff2 binary
+# Preserve the CRLF separators of archived instrument and simulation tables.
+*.csv whitespace=cr-at-eol

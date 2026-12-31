@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#albedo) · [Full paper](../../docs/papers/albedo.pdf) · [Source](../../studies/albedo/paper.md) · [Lean](../../formal/Albedo.lean)
 
-**31 · Planetary science** · Research draft awaiting independent review
+**47 · Planetary science · Significant** · Research draft awaiting independent review
 
 An equatorial patch faces us more directly than one near a pole. We can swap heat between latitudes and adjust how much light the patches reflect. All the colors and brightnesses still match from our viewing angle, while the planets absorb different amounts of energy. The 2013 example had a gap of 5 points. The limit lies between 12.991 and 12.998 points. With only reflected light and total heat it would be 13.37, so a complete heat spectrum helps by only about 0.4 points.
 
@@ -13,6 +13,8 @@ A planet’s reflected light can misstate how much sunlight it absorbs, as Cowan
 ## Why it matters
 
 The data can leave the locations of hot patches uncertain. These pairs let researchers test how much a planet’s estimated energy budget depends on assumptions about its poles and equator.
+
+
 
 ## Connection to the release
 

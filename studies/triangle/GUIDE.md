@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#triangle) · [Full paper](../../docs/papers/triangle.pdf) · [Source](../../studies/triangle/paper.md) · [Lean](../../formal/Triangle.lean)
 
-**33 · Optical interferometry** · Research draft awaiting independent review
+**49 · Optical interferometry · Significant** · Research draft awaiting independent review
 
 Imagine placing three telescopes at the corners of an equilateral triangle, then changing its size and turning it every which way. We built two arrangements of eight bright spots that always give that triangle the very same readings. With exact measurements over a continuous range of sizes and angles, breaking the symmetry removes this ambiguity. For most shapes this follows from expansions like those of Lachaume (2003) and of Faraji and Broderick (2026). We settle every shape, including the ones where such expansions lose terms.
 
@@ -13,6 +13,8 @@ Two patterns of eight bright spots look the same to every equilateral telescope 
 ## Why it matters
 
 An array can measure many directions while retaining a blind spot from symmetry. We give a specific pair of test images that one unequal triangle distinguishes.
+
+
 
 ## Connection to the release
 

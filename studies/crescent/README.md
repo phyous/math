@@ -18,4 +18,4 @@ A static diffusely reflecting sphere, a point source, known geometry and freely 
 
 Checks the peak bracket’s two truncated series signs, a series coefficient identity, the alternating tail ratio and the far-tail algebra.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

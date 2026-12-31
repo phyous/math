@@ -18,7 +18,9 @@ from library import (
     proof,
     records,
     release,
+    repo,
     root,
+    significant,
     site,
     snapshot,
     sources,
@@ -44,7 +46,7 @@ def anchor(g):
 
 def entry(i, d):
     k = d["id"]
-    heading = f"**{i:02} · {d['field']}**<br><br>[{d['title']}]({site}#{k})"
+    heading = f"**{i:02} · {d['field']}** · {d['impact'].title()}<br><br>[{d['title']}]({site}#{k})"
     files = f"[Paper](docs/papers/{k}.pdf) · [Proof](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
@@ -59,25 +61,34 @@ def main_index():
         f"| [{name}]({site}#{k}) | {note} | [{label}]({ref}) |"
         for k, (name, note, label, ref) in highlights.items()
     )
+    put(
+        "HISTORY.md",
+        f"""# Edition history
+
+The [30 December 2026 edition]({edition}) contained 100 research candidates, three reproductions and a telescope report. After two AI-assisted assessments and a further check of disputed results, the [31 December revision]({repo}/tree/43c5bde) carried 49 studies. The current catalogue also covers narrower results, with revisions and credits where needed. The tags describe estimated impact. Independent scientific review is still pending.
+
+## Priority references
+
+These works preceded the corresponding claims in the first edition. We do not count those claims as original contributions here.
+
+{credit}
+
+For earlier files see the [archive]({edition}). For the current versions and the review process see the [collection](README.md) and [review notes](REVIEW.md).
+""",
+    )
     a = f"""# Math in the Wild
 
 **[Browse the illustrated collection]({site})** · [Table of contents](#table-of-contents) · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Sources by study](REFERENCES.md) · [Reproduce the results](#reproduce-the-results)
 
 How many programs does a robot swarm need? When can a repeating timetable be optimized? What do gravitational waves carry away from a black hole’s orbit?
 
-This collection by Philip Youssef with AI assistance includes **{studies} candidate findings**. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. The black hole paper contains two related results. The studies run in a suggested order that reflects our own estimate of impact.
+This collection by Philip Youssef with AI assistance includes **[{significant} significant findings]({site}#significant)** and **[{minor} minor findings]({site}#minor)**. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. The black hole paper contains two related results. The studies run in a suggested order that reflects our own estimate of impact.
 
 > **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
 
-## What changed on 31 December 2026
+## Assessing impact
 
-The first edition listed 100 candidate findings. Two AI-assisted reviews checked each one again, looked harder for earlier work and settled their disagreements against the sources. We kept {studies} findings. We corrected those papers, added missing credits and said more plainly what each one assumes.
-
-We removed {minor} results that were correct as far as we could tell but too minor to present as findings. We also removed the three reproductions and the telescope report. Ten more came out because someone else had published the main result first. The credit belongs to them.
-
-{credit}
-
-The [earlier edition]({edition}) keeps every paper and file from 30 December. A few folders under [studies](studies) hold only a pointer to it, because published papers link there.
+Significant findings address substantive open questions, change a conclusion or improve a method in a consequential way. Minor findings include narrower applications, technical corrections and limited benchmarks. We judge each paper by its strongest surviving contribution. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
 
 ## Start here
 
@@ -91,7 +102,7 @@ The [earlier edition]({edition}) keeps every paper and file from 30 December. A 
 
 The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
 
-We asked what would follow **if specific statements hold**. Of the {studies} findings, **{tallies["input"]}** use one of those assumptions for part of their result, **{tallies["extension"]}** gain a stronger prediction and **{tallies["equivalence"]}** propose a two-way link to a mathematical conjecture. The remaining **{tallies["independent"]}**, including the black hole work, use established mathematics.
+We asked what would follow **if specific statements hold**. Of the {studies} findings, **{tallies["input"]}** use one of those assumptions for part of their result, **{tallies["extension"]}** gain a stronger prediction and **{tallies["equivalence"]}** propose a two-way link to a mathematical conjecture. The remaining **{tallies["independent"]}**, including the black hole work, do not depend on gln.
 
 The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here.
 
@@ -114,10 +125,10 @@ Select a question to open its illustrated explanation. The study numbers match t
         a += f"\n### {name}\n\n{explain}\n\n"
         items = [(i, d) for i, d in enumerate(records, 1) if d["relation"] == g]
         if g == "independent":
-            topics = ["Astronomy", "Engineering", "Mathematics", "Physics"]
+            topics = sorted({d["topic"] for _, d in items})
             a += (
                 " · ".join(
-                    f"[{t} ({sum(d['topic'] == t for _, d in items)})](#{t.lower()})"
+                    f"[{t} ({sum(d['topic'] == t for _, d in items)})](#{t.lower().replace(chr(32), chr(45))})"
                     for t in topics
                 )
                 + "\n"
@@ -182,17 +193,21 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
         if k in highlights and k != "kerr":
             _, _, label, ref = highlights[k]
             result += f"\n\n[{label}]({ref})"
+        if "sourceLink" in d:
+            result += f"\n\n[{d['sourceLabel']}]({d['sourceLink']})"
         lines = f"""# {d["title"]}
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
-**{i:02} · {d["field"]}** · Research draft awaiting independent review
+**{i:02} · {d["field"]} · {d["impact"].title()}** · Research draft awaiting independent review
 
 {d["detail"]}{result}
 
 ## Why it matters
 
 {d["why"]}
+
+{d.get("impactNote", "")}
 
 ## Connection to the release
 
@@ -265,7 +280,7 @@ From the repository root, run `python3 scripts/replay.py {k}` and `lean {lean(k)
 
 {d["lean"]}
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. {"The 31 December revision included review by Claude." if d["edition"] == "reviewed" else ""}
 """
             put(f"studies/{k}/README.md", see)
         if k in sources:
@@ -291,7 +306,7 @@ A research question can come from a release even when its answer needs no new th
 ## How to read the links
 
 1. Each link opens a pinned section of the [specification]({release}) at revision `2e2c0bfdd88e`. The specification describes the targets. It contains placeholders. The separate proof exports have their own checks.
-2. The [audit scripts](README.md) inspect six declarations. Four contain results relevant to these studies. Another, [Results.words]({release}#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
+2. The [audit scripts](README.md) inspect six declarations. Five contain results relevant to these studies. A sixth, [Results.words]({release}#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
 3. Reading an exported expression as an ordinary theorem in number theory takes additional work. Each study explains what it assumes. The finite checks use the [Lean files in this collection](../../formal/README.md). They are separate from the upstream verification.
 4. For a proposed equivalence, both directions require review. A finite experiment cannot establish the infinite bound.
 
@@ -318,10 +333,21 @@ A research question can come from a release even when its answer needs no new th
 def replay():
     scope = {
         "kerr": "Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.",
+        "pulses": "Rational certificates, block identities and a numerical benchmark.",
         "rossby": "Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.",
         "crystal": "Saved raw aggregates, identities and transport checks. Full sampling is separate.",
         "geodesic": "Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.",
+        "flight": "Simulated motion on the covering plane, different tail regimes and a coarse-observation control.",
+        "echo": "Geometry and classification checks, the rank certificate and numerical sensing experiments.",
+        "cell": "Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.",
+        "waves": "Moment and infeasibility witnesses, a second verifier and numerical checks.",
         "paths": "Small examples and interval bounds using two quadrature methods.",
+        "ring": "Curve data, group tests and statistics on the stored prime survey.",
+        "cavity": "Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.",
+        "sky": "Likelihood identities, mixed wavelengths, direct integration and counterexamples.",
+        "spin": "Polynomial recurrence, stored prime results and spin dynamics.",
+        "photon": "Harmonic bounds, limiting cases, inversion, calibration and finite examples.",
+        "cadence": "Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.",
     }
     a = """# Reproducing the research
 
@@ -338,9 +364,9 @@ The commands below run inside temporary copies of the indicated study folders. T
 ## Rebuild the collection
 
 - `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
-- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection, regenerates the figures, then binds those PDFs with the four earlier papers. It uses Pandoc, ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection, regenerates the figures, then binds those PDFs with the five earlier papers. It uses Pandoc, ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
 - `uv run --python 3.12 scripts/references.py --check` compares the [source index](REFERENCES.md) with the links embedded in all study PDFs. Update the [title list](press/titles.json) for any new or removed identifiers and omit `--check` to regenerate the index.
-- Earlier articles retain their original PDFs and LaTeX sources. For those four see the study-specific manuscript instructions. The [pinned revisions](sources.json) identify the original projects.
+- Earlier articles retain their original PDFs and LaTeX sources. For those five see the study-specific manuscript instructions. The [pinned revisions](sources.json) identify the original projects.
 - `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
 - `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
 - For browser tests install Playwright for Node.js with Chromium and WebKit, then serve the site as above. Run `node scripts/browser.cjs` to test the catalogue, navigation, calculators and layouts. Run `node scripts/preview.cjs` to refresh the sharing card from the local preview.
@@ -372,7 +398,7 @@ def pointers():
 
 {note}
 
-Its files, including the Lean check, are in the [earlier edition]({edition}/studies/{k}). See [what changed](../../README.md#what-changed-on-31-december-2026) and the [current collection](../../README.md).
+Its files, including the Lean check, are in the [earlier edition]({edition}/studies/{k}). See [edition history](../../HISTORY.md) and the [current collection](../../README.md).
 """
         put(f"studies/{k}/README.md", body)
 

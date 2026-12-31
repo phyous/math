@@ -1,6 +1,6 @@
 ## Abstract
 
-Following a particle's exact position and heading preserves all information under deterministic geodesic flow. Following only its position can lose that information sharply. We analyze the intermediate experiment of an exact position and a heading corrupted by an arbitrary independent angular error. We assume a hyperbolic surface whose nonconstant spectrum lies at or above $1/4$. For the arithmetic family named below this is Selberg's eigenvalue conjecture, which is open. Under this assumption the transition in total variation is determined up to logarithmic slack by the probability of the realized error's angular cell at scale $e^{-t}$. We give matching entropy bounds for relative entropy and $L^q$, $1<q\le2$. The total variation and squared-error tests can settle at different times. We show this with an error law built for the purpose, with independent base-four digits 0 and 3 of probabilities $1/4$ and $3/4$. It gives a Gaussian total variation cutoff at $2.46525\log V$ but a squared-error transition at $2.94954\log V$, where $V$ is surface area. These two numbers belong to that law and are not typical of measurement noise. The spectral estimate for position averages is due to Golubev and Kamber. With Pareto-distributed turns the observer need not know the time of the last turn. The same argument gives a dimension-dependent family of profiles without cutoff and a separate edge for increasing sensor precision.
+Following a particle's exact position and heading preserves all information under deterministic geodesic flow. Following only its position can lose that information sharply. We analyze the intermediate experiment of an exact position and a heading corrupted by an arbitrary independent angular error. We first assume the nonconstant spectrum starts at or above $1/4$. On specified regions of prime-level surfaces a separate local estimate gives the limiting results using only the proved $3/16$ bound. Under this assumption the transition in total variation is determined up to logarithmic slack by the probability of the realized error's angular cell at scale $e^{-t}$. We give matching entropy bounds for relative entropy and $L^q$, $1<q\le2$. The total variation and squared-error tests can settle at different times. We show this with an error law built for the purpose, with independent base-four digits 0 and 3 of probabilities $1/4$ and $3/4$. It gives a Gaussian total variation cutoff at $2.46525\log V$ but a squared-error transition at $2.94954\log V$, where $V$ is surface area. These two numbers belong to that law and are not typical of measurement noise. The spectral estimate for position averages is due to Golubev and Kamber. With Pareto-distributed turns the observer need not know the time of the last turn. The same argument gives a dimension-dependent family of profiles without cutoff and a separate edge for increasing sensor precision.
 
 ## The observation
 
@@ -220,7 +220,174 @@ $$
 $$
 in coordinates related by $z\mapsto-1/(pz)$. The matrix is invertible for $\Re s>1/2$. Comparing incoming terms first for $\Re s>1$ gives the two cusp series by inversion, then by continuation. The level-one Fourier formula has just the constant residue at $s=1$ in this half-plane, since $\zeta(2s)$ has no zero there. Hence no nonconstant residual eigenfunction below $1/4$ remains. The stated cusp inequality therefore supplies the required full scalar spectral bound for this family. We have not verified the external release or proved that its full strength is necessary.
 
-Without the release, the status is as follows. Booker, Lee and Strömbergsson [9, Theorem 1.1] prove Selberg's bound for $\Gamma_1(N)$ with $N\le880$, hence for $\Gamma_0(p)$ at every prime $p\le880$. The finite inequalities of Theorem 1 and (8) are therefore unconditional on the surfaces of this family with $p\le880$. The limits as $V\to\infty$, including (6), (7), (11) and the two thresholds, remain conditional for this family.
+Without the release, the status is as follows. Booker, Lee and Strömbergsson [9, Theorem 1.1] prove Selberg's bound for $\Gamma_1(N)$ with $N\le880$, hence for $\Gamma_0(p)$ at every prime $p\le880$. The finite inequalities of Theorem 1 and (8) are therefore unconditional on the surfaces of this family with $p\le880$. The argument so far would require the unproved uniform bound for the entire family. The local method below gives the limits at specified starting points, with different finite-size estimates.
+
+## A local argument that avoids the conjecture
+
+The next argument concerns both this paper and the position study [3]. Let $X=\Gamma\backslash\mathbb H$ have curvature $-1$, unnormalized area $V$ and $T=\log V$. Work in the projective group. Consider the following sequences with prime $p\to\infty$.
+
+* $\Gamma=\Gamma_0(p)$ for $p\equiv11\bmod12$, so $V=\pi(p+1)/3$. Use the image of a point in a fixed compact subset of the upper half-plane. The lift here is specified in the standard coordinates in which $p\mid c$ for the lower left matrix entry $c$.
+* For a fixed ordinary point of the modular surface, the same conclusions also hold for a proportion $1-o(1)$ of its $p+1$ lifts to $X_0(p)$.
+* $\Gamma=\Gamma(p)$ for primes $p\ge5$, so $V=\pi p(p^2-1)/6$. Use **any** lift of a base point ranging in a fixed compact subset of the modular surface.
+
+For clarity one can choose $2i$ throughout in the first case. These groups act freely on the plane. The elliptic traces $0,\pm1$ are incompatible with being scalar $\pm I$ modulo $p\ge5$, and triangular reduction at the indicated primes would require a root of $x^2+1$ or $x^2\pm x+1$. The indices follow from reduction onto $\mathrm{PSL}_2(\mathbb F_p)$ and the size of the projective line. The actions have a uniform positive injectivity bound at the chosen centers. Only finitely many elements of the full group move a point of a given compact set by at most one, and the nonidentity elliptic elements among them have been excluded. Normality gives the same assertion on all principal lifts.
+
+**Claim.** In these cases one can replace the assumed gap $1/4$ by Selberg's proved $3/16$ theorem in the following asymptotic conclusions.
+
+1. All five position profiles in the position manuscript, with their centers, scales and constants.
+2. The Gaussian total-variation profile, the relative entropy divided by $T$, and the distinct $L^q$ thresholds for $1<q\le2$ for the digit law above, in “A separation between two mixing tests”.
+3. The hidden-age profile and precision boundary above, equations (7) and (11), including loss of cutoff at information dimension $d<1$.
+
+All other hypotheses on the stochastic models are retained. For the single geodesic take the initial area density $f$ supported in a ball of fixed radius $b$ at the chosen center, with $\|f\|_{L^2(dA)}\le B$. For the random turns start at the chosen point. We use the elementary probabilistic and geometric lower-bound arguments above and in [3]. This argument replaces their spectral upper bounds. It gives weaker finite-size error rates. It does not establish the gap $1/4$, a uniform estimate for every lift in the second case, or an extension to all thick points on all surfaces.
+
+The general strategy of using density of exceptional modes in place of a sharp gap is classical. See [Golubev and Kamber, §§7–8](https://arxiv.org/abs/1712.10149). Here we need a local estimate with losses at most polynomial in $T$ to preserve windows as small as $T^\alpha$ for every fixed $\alpha>0$. We give the argument for these starting regions and apply it to angular observations as well.
+
+## A local spectral estimate
+
+Let $M_R$ denote averaging over a circle of radius $R$ in the covering plane, projected onto $X$. Use the standard scalar spectral decomposition and spherical multiplier in [Golubev and Kamber, §2, Lemma 7.1 and Proposition 7.2](https://arxiv.org/abs/1712.10149). All nonconstant eigenvalues below $1/4$ have the form $1/4-s_j^2$ with $0<s_j\le1/4$ by Selberg. Write $\phi_j$ for an orthonormal basis of these modes in area. Constants are excluded. For $R\ge0$ the scalar multipliers satisfy
+$$
+  e^{-(1/2-s)R}\le m_R(s)\le C(1+R)e^{-(1/2-s)R}\quad(0\le s\le1/4).
+$$
+Indeed they are angular means of $(\cosh R+\sinh R\cos\theta)^{-1/2+s}$. Bound the base by $e^R$ for the lower bound and the factor of exponent $s$ by $e^{sR}$ for the upper. At $s=0$ use the ordinary edge bound $C(1+R)e^{-R/2}$. The latter also bounds the absolute value on the entire tempered part.
+
+The local estimate we will need is
+$$
+  \sum_j e^{2s_jT}|\langle f,\phi_j\rangle|^2\ \ll_b\ (1+T)^5.                    \tag{L1}
+$$
+Here $f$ is any probability density as in the scope paragraph of this section. The implicit constants can depend on the fixed compact set. In the $\Gamma_0(p)$ cases the exponent 5 can be replaced by 1. For the typical-lift case the exceptional set can be taken independently of all such $f$ with fixed $b$.
+
+**Overlaps.** Periodize the ball kernel
+$$
+  K_T(x,y)=e^{-T/2}\sum_{\gamma\in\Gamma}
+       {\mathbf{1}}_{\{d(\tilde x,\gamma\tilde y)\le T\}},
+$$
+where tildes denote representatives in the plane. Its multiplier on mode $j$ is $2\pi e^{-T/2}\int_0^T m_r(s_j)\sinh r\,dr\gg e^{s_jT}$ by restricting to the last unit interval, for $T\ge2$. Bessel's inequality and Jensen's inequality bound the left side of (L1) by a constant times
+$$
+ \|K_T f\|_2^2
+ \le\int f(y)\|K_T(\cdot,y)\|_2^2\,dA(y).
+$$
+Unfold the first indicator in the squared kernel. Two radius-$T$ disks with center separation $D$ intersect only for $D\le2T$. Their intersection lies in a disk about the midpoint with $\cosh$ of the radius at most $\cosh T/\cosh(D/2)$, by adding the two cosine laws. Its area is at most $C e^{T-D/2}$. Hence
+$$
+ \|K_T(\cdot,y)\|_2^2\ll
+ \sum_{\gamma:\ D_\gamma\le2T}e^{-D_\gamma/2},\qquad
+ D_\gamma=d(\tilde y,\gamma\tilde y).                                    \tag{L2}
+$$
+Use one fixed compact set of representatives for this estimate. Every point of the support lifts within $b$ of a representative of the starting point. For a lift corresponding to a conjugated subgroup we work with that subgroup on the fixed compact set. Since $2\cosh d(i,\gamma i)$ equals the sum of the four squared entries, for $m\le D_\gamma<m+1$ every entry is at most $R=C_b e^{m/2}$ in absolute value. We can bound counts by counting both signs.
+
+### Standard starting region on $X_0(p)$
+
+Here $R\le C'_b p$. If $c=0$ the determinant-one condition leaves $O(1+R)$ choices. Otherwise $c$ is a nonzero multiple of $p$ with only $O_b(1)$ possible values. For each choice of the upper left entry $a$ there is at most one class for the lower right entry modulo $|c|$, since the determinant is one. There are $O_b(1)$ representatives and the last entry is determined. The count is $O_b(1+R)$. Summing in (L2) proves the bound $O_b(1+T)$.
+
+### Most lifts on $X_0(p)$
+
+For an ordinary point, a lift is specified by a line in $\mathbb F_p^2$ and its stabilizer modulo $p$. Each nonscalar matrix fixes at most two lines. The number of unrestricted integral determinant-one matrices of height at most $R$ is $O(R^2)$ for $R\ge1$. For a first column of maximum entry size $j$ there are $O(j)$ such columns and $O(1+R/j)$ completions, since two completions differ by a multiple of that primitive column. A scalar reduction is $\pm I$ modulo $p$ and contributes only $O_b(1)$ matrices at $R\le C'_b p$. Thus the mean count is $O_b(1+R^2/p)$. Summing with weights $e^{-m/2}$ to $2T$ gives $O_b(1)$ since $e^T\asymp p$. By Markov's inequality a fraction $1-O_b(1/T)$ of the lifts has this weighted sum at most $O_b(T)$. The majorant is uniform over the chosen compact region. We may use the same good lifts at all fixed truncations. For each integer support radius $j\ge1$ take a mean bound $C_j>0$ uniform in the sequence, enlarging it over any finite exceptional initial part. Give the corresponding majorant threshold $2^j C_j T$. Markov's inequality and a union bound discard a fraction at most $1/T$ in total. For fixed $M$ take $j\ge 4M$, then pass to the sequence limit before increasing $M$.
+
+### Principal covers
+
+For the principal group choose sign $+I$ modulo $p$ and write the matrix as
+$$
+ \begin{pmatrix} 1+pA & pB'\\ pC' & 1+pD \end{pmatrix}.
+$$
+Set $H=1+2R/p$. All four new entries have absolute value at most $H$. The determinant condition reads
+$$
+ A+D=p n,\qquad B'C'=A(p n-A)+n .
+$$
+There are $O(1+H/p)$ choices of $n$. If the product is zero then $A=D=0$, as $(1+pA)(1+pD)=1$, giving $O(H)$ matrices in all. For a nonzero product of absolute value $m'\le H^2$, there are at most $2\tau(m')$ choices of signed factors, where $\tau$ counts positive divisors.
+
+For each $n$, the sum of these divisor bounds over permitted $A$ is $O(H\log^5(2H))$ uniformly. To see this, remove the power of 2 from $m'$ at cost $O(\log(2H))$ and pair the odd divisors about the square root of the odd part. It suffices to count odd $d\le H$ dividing the quadratic in $A$. For $r(d)$ roots modulo $d$ the contribution is at most $C H r(d)/d$. The counts are multiplicative. For any odd prime $\ell$, completing the square gives $r(\ell^j)\le2\ell^{\lfloor j/2\rfloor}$. Indeed, a zero discriminant modulo $\ell^j$ forces divisibility of the shifted variable by $\ell^{\lceil j/2\rceil}$. Otherwise a solution forces the discriminant valuation to be even, say $2a<j$, leaving at most two unit roots modulo $\ell^{j-2a}$ and $\ell^a$ lifts for each. Thus
+$$
+ \sum_{d\le H,\ d\ \mathrm{odd}}\frac{r(d)}d
+ \ \le\prod_{2<\ell\le H}\left(1+\frac4{\ell-1}\right)
+ \ \ll\ \log^4(2H)
+$$
+by the elementary Mertens product bound. The total count is therefore $O((1+R/p)(1+R/p^2)\log^5(2R+2))$. In (L2) the sum without the logarithmic factor costs $O(1+T/p+e^T/p^3)=O(1)$. This completes (L1).
+
+## Angular error without a sharp gap
+
+First let the starting density be $M_r f$, with $r\ge0$, and start with a fresh uniform direction at this new position. Run a geodesic for time $a\ge0$ and then add the independent angular error. Compare the reported position and heading to Liouville probability $\lambda$. The case $r=0$ is the single-geodesic experiment. Later, $r$ will represent the distance before the last turn.
+
+Use the angular cells from Theorem 1, $N_a=2^{\lfloor a/\log 2\rfloor}$ equal arcs, and denote the conditional relative densities by $h_i$. Within each cell the angular distribution can be arbitrary. For any nonnegative weights $b_i$ on nonempty cells with sum at most one, put $S=\sum b_i^2$, $L=e^{T-r}S$ and $P=2+T+r+a$. We claim
+$$
+ \left\|\sum_i b_i(h_i-1)\right\|_{L^2(\lambda)}^2
+       \ \ll_{b,B}\ P^9\left(L+\sqrt L\right).                             \tag{L3}
+$$
+We distinguish the fixed support radius $b$ from the individual weights $b_i$.
+
+For two errors $\theta,\phi$ the two reconstructed endpoints are separated in the plane by
+$$
+ D=2\,\operatorname{arsinh}(\sinh(a)|\sin((\theta-\phi)/2)|).
+$$
+Invariance of Liouville measure and the cosine law give their inner product after centering as
+$$
+ V\langle M_r F,M_D M_r F\rangle_{dA},\qquad F=f-1/V .
+$$
+Indeed, fixing the first reconstructed point leaves an independent uniform frame there. The second reconstructed point then has the circle law at distance $D$. This is equation (4) above applied to $M_r f$.
+
+Write $j$ for the cyclic separation of the two cell indices. Then $e^{-D/2}\le C/(1+j)$. For $j\ge2$ use separation at least $2\pi(j-1)/N_a$ and the chord bound for sine on $[0,\pi/2]$. For $j\le1$ use the trivial bound. The multiplier product on a mode with parameter $s$ is bounded in absolute value by
+$$
+ C(1+r)^2(1+a)e^{-\gamma r}(1+j)^{-\gamma},
+ \qquad \gamma=1-2s\in[1/2,1].
+$$
+For the tempered spectrum take $\gamma=1$.
+
+For each fixed cyclic displacement the total pair weight is at most $S$ by Cauchy–Schwarz, and the total over all displacements is at most one. Uniformly in $\gamma$ this gives
+$$
+ \sum_{i,k} b_i b_k(1+j(i,k))^{-\gamma}\ll (1+a)S^\gamma .
+$$
+For $S>0$, sum up to $1/S$ using $(1+j)^{-\gamma}\le(1+1/S)^{1-\gamma}/(1+j)$ there and the harmonic sum up to $N_a$. Bound the rest by $S^\gamma$. The zero case is automatic.
+
+Multiplication by $V$ now gives at most $C P^4 e^{2sT} L^\gamma$ per unit of spectral mass. Since $L^\gamma\le L+\sqrt L$, (L1) and the tempered $L^2$ bound on $F$ prove (L3). In particular, setting $a=0$ and taking all mass in one cell gives
+$$
+ V\|M_r f-1/V\|_{L^2(dA)}^2
+ \ll_{b,B}(2+T+r)^9\left(e^{T-r}+e^{(T-r)/2}\right).                     \tag{L4}
+$$
+
+## How these losses affect the profiles
+
+Write $w=40\log(2+T+t)$ at observation time $t$. All the positive-power windows in the two manuscripts dominate this buffer at the stated transition times. At $t/T\to\infty$, $w=o(t)$.
+
+### Position with turns
+
+As in Argument 2 of the position paper, first take $M>1$ fixed and omit lengths exceeding $M$ among the first four runs, at probability cost at most $4M^{-\alpha}$. Eventually $t>4M$ at the times of interest. Conditional on the four lengths the resulting density $f$ has uniformly bounded $L^2(dA)$ norm and support in the radius-$4M$ ball. The proof uses the arcsine law for the hyperbolic cosine of a two-run distance, Young's convolution inequality for two independent pairs of runs, and the bounded overlap implied by the injectivity bound. The constants may depend on $M$.
+
+Condition on the remaining lengths and on their total displacement radius $r$ in the plane, including the unfinished run. Isotropy gives the position density $M_r f$. The covering distance $R_t$ from the original start differs from $r$ by at most $4M$. Where $r>T+w$, (L4) and Cauchy–Schwarz give total variation $O_M((2+T+t)^{9/2}e^{-w/4})=o(1)$. The general upper estimate therefore becomes
+$$
+ D_V(t)\le \Pr(R_t\le T+w+4M)+4M^{-\alpha}+o_M(1).
+$$
+The lower estimate from the area of a disk of radius $T-w$ is unchanged. Take the sequence limit and then $M\to\infty$. The position paper's Argument 1, which only uses the lift to the plane and the run lengths, gives all five profiles. Even when $\alpha$ is arbitrarily small but fixed, $\log T=o(T^\alpha)$.
+
+### Angle observed after a single geodesic
+
+Put $r=0$, $a=t$. Write $p_i$ for cell masses and $I=-\log p_J$ for the sampled cell's information. On cells with $I>T+w$ the squared masses sum to at most $e^{-T-w}$. On other cells use the trivial total variation bound. Equation (L3) yields
+$$
+ \Pr(I\le T-w)-O(e^{-w})\le D(t)\le\Pr(I\le T+w)+o(1).
+$$
+The unchanged lower bound follows by tracing back to a fixed enlargement of the initial ball for each retained cell center. This proves the same total-variation profile for independent base-four digits, since $\log T=o(\sqrt T)$.
+
+For the entropy upper bound group cells by $\ell=\min(\lfloor-\log p_i\rfloor,\lceil T\rceil)$ and let $v$ be a group's mass. With normalized weights within the group we have $L\le e^{T-\ell}/v$. For its relative density $h_G$, Jensen gives
+$$
+ \int h_G\log h_G\,d\lambda\le\log(1+\|h_G-1\|_2^2)
+ \le (T-\ell)_+-\log v+O(\log(2+T+t)).
+$$
+Average by convexity, using that the entropy of the group weights is at most $\log(1+\lceil T\rceil)$. Together with the original support lower bound this gives $\mathbb E[(T-I)_+]+O(\log(2+T+t))$ and the same limit after dividing by $T$ when $t=cT$.
+
+For $1<q\le2$ put $A_q=e^{(q-1)T}\sum_i p_i^q$. For the specified digit law at $t=cT$ it decays exponentially in $T$ if $c>1/d_q$. We show that $\|h-1\|_q\to0$ there. Group now by the *uncapped* integer $\ell=\lfloor-\log p_i\rfloor$. For one group of mass $v>0$, interpolation of $\|h_G-1\|_1\le2$ with (L3) yields
+$$
+ \|v(h_G-1)\|_q^q
+ \ll_q (2+T+t)^{9(q-1)}v^q
+  \left[(e^{T-\ell}/v)^{q-1}+(e^{T-\ell}/v)^{(q-1)/2}\right].
+$$
+The first expression after the polynomial is at most $e^{q-1}A_q$ because each cell has mass greater than $e^{-\ell-1}$. The second is the square root of the first times $v^{q/2}$. There are only $O_p(1+t)$ groups for this digit law, since each of its independent digits has either of two fixed positive probabilities. Here the subscript refers to the digit probability, unrelated to the prime level. Summing norms by the triangle inequality proves the upper conclusion. The original lower estimate on $\|h\|_q^q$ uses support only and gives divergence for $c<1/d_q$. This preserves both distinct thresholds.
+
+### Direction after random turns
+
+Keep the first-four-runs restriction. Now $r$ is the displacement radius in the plane from the end of the fourth run to the last completed turn, $a$ is the unfinished run's age and $R$ is distance to the last turn from the original start. Thus $|R-r|\le4M$. Condition on all lengths and on $r$. Isotropy and independence give a fresh heading at the last turn and position density $M_r f$ there. For cells with $r+I_a>T+w$, $S\le e^{r-T-w}$ and (L3) gives the same vanishing bound as above. The result is
+$$
+ D_*(t)\le\Pr(R+I_a\le T+w+4M)+4M^{-\alpha}+o_M(1).
+$$
+The lower bound in (8) above has error $O((1+t)e^{-w})=o(1)$ because one can test all possible age cells at once. Apply its joint renewal limit (9) and radial loss (10). The extra $w+4M$ is $o(T^\alpha)$ at the edge for each fixed $M$. Away from the edge on times proportional to $T$ it is $o(T)$. If $t/T\to\infty$ the last-turn distance alone divided by $t$ has a positive limiting variable. If $t/T\to0$ use the support bound. Letting $M\to\infty$ proves the stated cases.
+
+The code `windows.py` compares direct and trace-based counts, averaging over lines where appropriate. It also tests the angular estimate on finite weights. The counts concern height boxes and cannot establish asymptotic estimates or the spectral decomposition.
 
 ## Comparisons and checks
 
@@ -243,7 +410,7 @@ These tests measure ingredients of the inequalities. They give no direct measure
 
 1. K. Golubev and A. Kamber, [Cutoff on hyperbolic surfaces](https://arxiv.org/abs/1712.10149), Proposition 1.4 and §§4–5.
 2. C. Bordenave and J. Mathien, [Cutoff for geodesic paths on hyperbolic manifolds](https://arxiv.org/abs/2502.06325), §1 and Proposition 2.3.
-3. [Mixing profiles for heavy-tailed flights on congruence surfaces](https://github.com/phyous/math/blob/2a69cc02db06853e50ecc0df968b2fc4c475c621/studies/flight/note.md), companion study in the first edition of this collection, Arguments 1–2.
+3. [Mixing profiles for heavy-tailed flights on congruence surfaces](https://github.com/phyous/math/blob/main/studies/flight/paper/paper.tex), companion study in this collection, Arguments 1–2.
 4. B. Basrak, [Limits of renewal processes and Pitman–Yor distribution](https://arxiv.org/abs/1504.03897), Theorem 1.1 and Corollary 3.1.
 5. H. Iwaniec, [Spectral Methods of Automorphic Forms](https://bookstore.ams.org/gsm-53/), 2nd ed., Eisenstein series and spectral decomposition.
 6. C. Lancia, F. R. Nardi and B. Scoppola, [Entropy-driven cutoff phenomena](https://arxiv.org/abs/1102.4517).

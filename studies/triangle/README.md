@@ -18,4 +18,4 @@ Requires exact pair and triple intensity correlations, a fixed compact image and
 
 Proves the bounded rotation sequence obstruction, the equilateral product identity and exact separation of the example on an unequal triangle. The complex analysis of image recovery is on paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

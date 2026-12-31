@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#hall) · [Full paper](../../docs/papers/hall.pdf) · [Source](../../studies/hall/paper.md) · [Lean](../../formal/Hall.lean)
 
-**43 · Quantum Hall physics** · Research draft awaiting independent review
+**66 · Quantum Hall physics · Minor** · Research draft awaiting independent review
 
 A magnetic field changes which states an electron can occupy in a crystal model. We plot each allowed field setting against a number describing the Hall response in the first energy gap. Even a map with hundreds of thousands of points has surprisingly large holes. Adding a sparse diagonal of points changes the size of the largest one. The scale of the holes and their shape come from Blomer, Risager and Shparlinski in 2024. What is new here is a counting law that holds uniformly around any center at the critical scale, and the two exact constants it gives. Fujii and Kitaoka studied the covering question for a single prime cell size in 1997, and Erdős problem 445 is a close relative.
 
@@ -13,6 +13,8 @@ Plotting magnetic fields against Hall labels leaves blank spots. Blomer, Risager
 ## Why it matters
 
 This tells simulation designers how large a magnetic cell they need to cover the label map at a target resolution. Counting how many samples they have can give a misleading answer.
+
+The exact gap measures coverage by rational labels for a specific grid model. It does not determine the widths of physical energy gaps.
 
 ## Connection to the release
 

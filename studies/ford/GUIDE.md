@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ford) · [Full paper](../../docs/papers/ford.pdf) · [Source](../../studies/ford/paper.md) · [Lean](../../formal/Ford.lean)
 
-**36 · Number theory** · Research draft awaiting independent review
+**52 · Number theory · Significant** · Research draft awaiting independent review
 
 Every fraction marks the center line of a circle. Fractions with larger denominators get smaller circles. Move a horizontal scan closer to the bottom and new circles come into view. We compared how the two readings change as we repeat that move. In December 2026 Verjovsky conjectured how large the readings themselves are on average. We do not prove that. Looking at changes damps the smallest circles, which makes our question easier. Combining the lines another way would give another correlation.
 
@@ -13,6 +13,8 @@ We measured how much of a line falls inside a pattern of circles. A second readi
 ## Why it matters
 
 We can predict how the readings vary together. That also puts a number on the minimum fluctuation in each signal. Verjovsky’s conjecture about the exact size of those fluctuations stays open.
+
+
 
 ## Connection to the release
 

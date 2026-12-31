@@ -18,4 +18,4 @@ Every pair may meet in the numerical example. Schedules are fixed, each particip
 
 Proves the arbitrary-length deletion bound from a redundancy condition and derives that condition from a rank-one response over rational coordinates. The round constructions are in the paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

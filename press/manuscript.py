@@ -68,7 +68,7 @@ def render(work, d):
     if d.get("statement"):
         extra = r"\quad\href{" + d["statement"] + "}{Release statement}"
     revised = ""
-    if d.get("date") == "31 December 2026":
+    if d["edition"] == "reviewed":
         revised = "\n\nWe revised this draft on 31 December 2026 after two AI-assisted reviews. Claude (Anthropic) helped review and edit the revision."
     end = rf"""
 \section*{{Reproduction and scope}}

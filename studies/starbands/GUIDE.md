@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starbands) · [Full paper](../../docs/papers/starbands.pdf) · [Source](../../studies/starbands/paper.md) · [Lean](../../formal/Starbands.lean)
 
-**18 · Stellar astronomy** · Research draft awaiting independent review
+**33 · Stellar astronomy · Significant** · Research draft awaiting independent review
 
 A distant star looks like a single point. A dark spot makes it dimmer as it comes into view, but several different spots can produce the same change in brightness. When the equator spins faster, each latitude leaves its own timing signal. Two colors can weight the edge of the star differently enough to separate those signals. Harmon and Crews showed in 2000 that using several filters improves spot maps. We count exactly what a single filter misses in an ideal model.
 
@@ -13,6 +13,8 @@ A star’s equator can spin faster than its poles. For the linear law of dimming
 ## Why it matters
 
 A small change in how brightness fades at the edge of a star can decide whether an entire pattern is visible. The result tells us when a second color adds information and when that information may be too faint to measure.
+
+
 
 ## Connection to the release
 

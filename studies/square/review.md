@@ -1,0 +1,16 @@
+# Review of square, 31 December 2026
+
+**Scope and priority.** Tong, Xu and Dong, arXiv:2612.32663v1, §§3–6, give the general potential, the earlier square bound, the extremal unit example and the question of the sharp square ratio. The new result fixes the asymptotic order of the improvement for equal numbers of machines and jobs. It leaves a wide interval of possible constants. It is numerically weaker than the earlier guaranteed gap for small m. Searches for the article number, dense and square open shops, the Chen–Strusevich conjecture, Racsmány and related names in arXiv, DataCite, Crossref and recent research indexes including HexagonMath and RStation turned up no further resolution or competing bound of this order. The results in 2611.38982 and 2612.46012 concern different scheduling guarantees. The primary paper is recent and further developments could be unindexed.
+
+**Challenges.** I tried a pointwise active-count lower bound based on the opposite selected duration. It fails when prior demand can be absorbed on a short intervening group. The proof instead estimates cumulative work and integrates over ordered pairs. Cutting within an operation is permitted only in the accounting. The reverse covering property is still valid within that operation. Both first-cut distinguished vertices are accounted for separately. At the second cut, if an early machine has positive excess, its early partner cannot be the distinguished job. Any common machine in the later weighted count is regular. The weight discount depends on prior load rather than total load. The bound on the earlier work uses the future matching lower bound specifically to absorb that discount. The separate case at duration one avoids assuming continuity of a first crossing at the lower endpoint. All constants were checked with exact fractions.
+
+**Replay.** The script generates all maximal choices at each decision time for the small finite domains specified in the paper. Further schedules use a fixed pseudorandom stream and explicit examples. Both scan orientations are checked. The potential increment is tested against the finite integral of its lower bound. The second moment, weighted tail estimate and final job charge are tested directly, even away from a hypothetical near extremizer. The continuum argument requires proof. Seven Lean lemmas over ordered rings and commutative rings isolate algebraic steps, without a formal scheduling model.
+
+
+**Independent audit.** A separate research agent challenged the initial proof and proposed counting both early strips in the pair rectangle, together with a sharper bound on the normalized tail denominator. These refinements increase the explicit constant from 0.003 to 1/160 without changing the order. I checked the two-strip subtraction, constants and both tail endpoints, adapted the proof and reran the tests. The new bound overtakes the earlier one at 158 machines. This internal audit is not external peer review.
+
+## Separate computational check
+
+[challenge.py](challenge.py)
+
+Check the inequalities at the two-prefix constants with rational arithmetic. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.

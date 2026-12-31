@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ghost) · [Full paper](../../docs/papers/ghost.pdf) · [Source](../../studies/ghost/paper.md) · [Lean](../../formal/Ghost.lean)
 
-**35 · Astronomical imaging** · Research draft awaiting independent review
+**51 · Astronomical imaging · Significant** · Research draft awaiting independent review
 
 Picture a screen with tiny holes in front of a row of sensors. Each star casts a different pattern through the holes. Two photons hitting the same sensor in one frame still produce just one click. Adding up the clicks as if the patterns combined perfectly can make an empty spot look bright. This is a flaw of the simple recipe, not a limit of the camera. If you first divide each reading by the average for its pattern of known shadows, you can find far fainter stars in the same frames.
 
@@ -13,6 +13,8 @@ With a simple linear decoder, our simulated camera kept a false peak at about 1.
 ## Why it matters
 
 A longer exposure can leave a small false source in the same spot. The formula tells an instrument designer when changing the decoder will help more than collecting additional frames.
+
+
 
 ## Connection to the release
 

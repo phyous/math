@@ -103,7 +103,7 @@ def tree_solve(T, arcs, parent):
         items = [e for e in arcs if max(e[:2]) == v]
         children = [w for w, p in enumerate(parent) if p == v]
         table = {}
-        budgets = {w: 2 ** (d - j) + 1 for j, w in enumerate(chain, 1)}
+        budgets = {w: 2 ** (d - j) for j, w in enumerate(chain, 1)}
         for values in labels(T, arcs, chain, budgets):
             phase = dict(zip(chain, values))
             z = score(T, items, phase)

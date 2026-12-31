@@ -50,6 +50,24 @@ def rossby():
     return choice("ro", "Choose the largest allowed wave index", cases[::-1])
 
 
+def pulses():
+    cases = []
+    for model, values in [
+        ("Changes by step", [(4, 23 / 6), (5, 3.871944)]),
+        ("Fixed for each command", [(4, 91 / 30), (4, 2.670340)]),
+    ]:
+        rows = ""
+        for name, (n, v) in zip(["Quarter-turns", "V rotations"], values):
+            rows += f'<div class="pulse"><b>{name}</b><span>{n} pulse limit</span></div><div class="pulse-bars">'
+            for j in range(n):
+                rows += f'<i style="background:{"#077464" if j < 4 else "#ba581b"}"></i>'
+            rows += (
+                f'</div><span class="minor">Shortest average at this limit is {v:.3f} pulses</span>'
+            )
+        cases.append((model, rows))
+    return choice("pu", "How does the error change?", cases)
+
+
 def crystal():
     vals = [r for r in data("crystal/crystal/direct", "averages") if int(r["energy"]) == 0]
     ref = log(4 / 3) / (4 * pi**2)
@@ -99,6 +117,11 @@ examples = {
         rossby,
         "Compare the estimate with a count",
         "Each example counts trios above a threshold that grows with the box. Here the paper’s two inputs, L and x, have the same value.",
+    ),
+    "pulses": (
+        pulses,
+        "Switch the calibration error",
+        "The limit is the most pulses a run ever needs. The average can be lower because the experiment picks short sequences more often.",
     ),
     "crystal": (
         crystal,

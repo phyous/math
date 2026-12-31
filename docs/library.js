@@ -4,6 +4,8 @@
   const readers = all('.reader');
   const home = $('#home');
   const title = document.title;
+  const levels = all('[data-impact]');
+  let impact = '';
   const filter = $('#relation'),
     input = $('#search'),
     tabs = all('[data-topic]');
@@ -46,11 +48,13 @@
     if (order.value === 'curated') {
       visible.sort((a, b) => Number(a.dataset.featured) - Number(b.dataset.featured));
     }
+    if (order.value === 'recent') {
+      visible.sort((a,b) => Number(b.dataset.recent) - Number(a.dataset.recent));
+    }
     if (order.value === 'subject') {
       visible.sort((a, b) =>
         a
-          .querySelector('.tag')
-          .lastChild.textContent.localeCompare(b.querySelector('.tag').lastChild.textContent),
+          .querySelector('.subject').textContent.localeCompare(b.querySelector('.subject').textContent),
       );
     }
     shelf.append(...visible);
@@ -74,13 +78,15 @@
     for (const { el, text } of cards) {
       el.hidden = !!(
         (topic === 'highlights' ? el.dataset.featured === '0' : topic && el.dataset.field !== topic) ||
+        (impact && el.dataset.level !== impact) ||
         (filter.value && el.dataset.link !== filter.value) ||
         !words.every((word) => text.includes(word))
       );
       if (!el.hidden) n++;
     }
     for (const t of tabs) t.setAttribute('aria-pressed', String(t.dataset.topic === topic));
-    const active = Boolean(topic || words.length || filter.value);
+    for (const level of levels) level.setAttribute('aria-pressed', String(level.dataset.impact === impact));
+    const active = Boolean(impact || topic || words.length || filter.value);
     summary.classList.toggle('active', active);
     summary.classList.toggle('sr', !active);
     summary.textContent = n + ' of ' + cards.length + ' studies';
@@ -88,14 +94,20 @@
     $('.empty').hidden = n > 0;
   }
   function markShelf() {
-    if (topic === 'highlights' || location.hash === '#highlights') {
-      const target = topic === 'highlights' ? '#highlights' : '#studies';
-      history.replaceState(history.state, '', target);
-    }
+    const target = topic === 'highlights' ? 'highlights' : impact || 'studies';
+    if (location.hash !== '#' + target) history.replaceState(history.state, '', '#' + target);
   }
+  for (const level of levels)
+    level.addEventListener('click', () => {
+      impact = level.dataset.impact;
+      if (topic === 'highlights' && impact === 'minor') topic = '';
+      markShelf();
+      apply();
+    });
   for (const t of tabs)
     t.addEventListener('click', () => {
       topic = t.dataset.topic;
+      if (topic === 'highlights') impact = '';
       markShelf();
       apply();
     });
@@ -103,6 +115,7 @@
   filter.addEventListener('change', apply);
   function clear(relation = '') {
     topic = '';
+    impact = '';
     filter.value = relation;
     input.value = '';
     apply();
@@ -151,20 +164,27 @@
       $('.skip').href = '#' + key;
     } else {
       $('.skip').href = '#studies';
-      const returning = prior && anchor && (['studies', 'highlights', ''].includes(key));
-      if (key === 'highlights' && topic !== 'highlights') {
+      const returning = prior && anchor && (['studies', 'highlights', 'significant', 'minor', ''].includes(key));
+      if (['significant','minor'].includes(key) && !returning) {
+        impact = key;
+        topic = '';
+        filter.value = '';
+        input.value = '';
+        apply();
+      } else if (key === 'highlights' && topic !== 'highlights') {
+        impact = '';
         filter.value = '';
         input.value = '';
         topic = 'highlights';
         apply();
-      } else if (topic === 'highlights' && key === 'studies' && !returning) {
+      } else if ((topic === 'highlights' || impact) && key === 'studies' && !returning) {
         clear();
       }
       if (returning && !anchor.closest('.card').hidden) {
         markShelf();
         anchor.focus({ preventScroll: true });
         anchor.scrollIntoView({ block: 'center' });
-      } else if (key === 'highlights') {
+      } else if (['highlights','significant','minor'].includes(key)) {
         $('#studies').scrollIntoView();
       } else if (['release', 'studies', 'top'].includes(key)) {
         document.getElementById(key).scrollIntoView();

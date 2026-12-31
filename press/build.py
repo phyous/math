@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["pypdf==6.21.4", "reportlab==4.4.10"]
+# dependencies = ["pypdf==6.21.4", "reportlab==4.4.10", "fonttools==4.69.1"]
 # ///
 """Regenerate figures, typeset the new studies and bind the complete edition."""
 
@@ -71,7 +71,9 @@ def typeset(d):
         buf = io.BytesIO()
         c = Canvas(buf, pagesize=(w, h), invariant=1)
         m = 1.06 * 72
-        text(c, m, h - 43, d["field"].upper(), 8.6, green, 0, True)
+        label = f"{d['field']}   /   {d['impact']}".upper()
+        size = min(8.6, 8.6 * 245 / c.stringWidth(label, "Helvetica-Bold", 8.6))
+        text(c, m, h - 43, label, size, green, 0, True)
         text(
             c,
             w - m,

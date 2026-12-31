@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#timetable) · [Full paper](../../docs/papers/timetable.pdf) · [Source](../../studies/timetable/paper.md) · [Lean](../../formal/Timetable.lean)
 
-**03 · Public transport** · Research draft awaiting independent review
+**07 · Public transport · Significant** · Research draft awaiting independent review
 
 A train might have to leave 4 to 8 minutes after another arrives. A few such times can connect the rules for a much larger network. We show how to pin down those key times by testing combinations where some rules are met exactly. The remaining events can then be scheduled separately.
 
@@ -16,6 +16,8 @@ If a fixed number of arrivals or departures touch every timing rule, the best ti
 
 The algorithm checks combinations of tight timing rules. Making the clock more precise no longer forces a search through every extra tick.
 
+
+
 ## Connection to the release
 
 Independent. We use graph decompositions, linear programming geometry and a counting reduction.
@@ -24,13 +26,13 @@ Independent. We use graph decompositions, linear programming geometry and a coun
 
 An optimal lifted timetable has a tree of activities at their bounds. Short paths in that tree suffice to enumerate the key times. A separate reduction gives conditional limits on how much the search exponent can improve. The wider tree-depth version is now written out with its correctness argument, and it agrees with two independent programs.
 
-Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks.
+Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks. All steps can reach their length bounds at the same time. A separate program checks that example through depth 14.
 
 [Read the argument](../../studies/timetable/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-Checks the modular intervals that enforce allowed timing choices and the total search budget at each tree depth. That budget allows one more step per link than the sharp bound now proved in the paper, so it is still valid. The algorithm and conditional complexity proof are on paper.
+Checks the modular intervals encoding the allowed time differences and sums the sharp path budgets over the chain. The algorithm and conditional complexity lower bounds are written arguments.
 
 * [Timetable.lean](../../formal/Timetable.lean) — `gap`, `choices`, `total`
 

@@ -18,4 +18,4 @@ The guarantees need the extra access leg at each site, which counts as travel. T
 
 Verifies the aggregate and individual inequalities behind the coalition bound for rational data. The metric argument and general lower bound are written proofs.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

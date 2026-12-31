@@ -64,12 +64,12 @@ theorem choices (l : List Int) (r a : Int) (lo : a ≤ r)
       grind
 
 -- h children of the chain below the root. Paths are charged in reverse
--- depth order, so the first one can have at most 2^r+1 edges.
+-- depth order, so the first one can have at most 2^r edges.
 def budget (r : Nat) : Nat → Nat
   | 0 => 0
-  | h+1 => 2^r + 1 + budget (r+1) h
+  | h+1 => 2^r + budget (r+1) h
 
-theorem total (h r : Nat) : budget r h + 2^r = 2^(r+h)+h := by
+theorem total (h r : Nat) : budget r h + 2^r = 2^(r+h) := by
   induction h generalizing r with
   | zero => simp [budget]
   | succ h ih =>

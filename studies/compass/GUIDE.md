@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#compass) · [Full paper](../../docs/papers/compass.pdf) · [Source](../../studies/compass/paper.md) · [Lean](../../formal/Compass.lean)
 
-**39 · Geometry and number theory** · Research draft awaiting independent review
+**55 · Geometry and number theory · Significant** · Research draft awaiting independent review
 
 Stand at a grid point and draw a circle through other points. Draw an arrow to each one. To look for a preference along an axis, double each arrow’s angle from horizontal. If the new arrows add to zero, the ring passes that test. Other angle multipliers detect different patterns. Bannai and Miezaki asked this in 2010 and settled the grids with few ideal classes. Dias bounded how large the imbalance can be on a typical ring. A bound on size cannot rule out an exact zero, which is what we rule out, on almost all rings rather than all of them.
 
@@ -13,6 +13,8 @@ Bannai and Miezaki conjectured in 2010 that no ring of points on a flat grid pas
 ## Why it matters
 
 Computer models use evenly weighted directions to imitate a smooth circle. An average can look right and still have a systematic error. Our result tells designers when exact cancellation is too much to expect.
+
+
 
 ## Connection to the release
 

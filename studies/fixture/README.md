@@ -18,4 +18,4 @@ We compare only seasons with the fewest venue repeats and none in round 2 or the
 
 Checks every fixture, venue restriction, break count and carry-over score of the 20-team schedule. Also checks one intersection inequality. The cut and limiting arguments remain in the paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

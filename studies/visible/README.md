@@ -18,4 +18,4 @@ An infinite square grid and an ideal mathematical diffraction pattern. We take t
 
 Counts the 161 cells in the local example, computes the pair differences and verifies that the two predicted numerators differ by a quantity whose square is five. The asymptotic results use the written proof.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

@@ -33,7 +33,7 @@ groups = {
     "independent": (
         "Independent studies",
         "Independent of the release",
-        "These studies use existing mathematics. The release inspired the search. None of its proposed theorems is needed for these arguments.",
+        "These studies need none of the proposed theorems in gln. They draw on separate questions in mathematics, science and engineering.",
     ),
 }
 
@@ -45,6 +45,24 @@ highlights = {
         "A rule for combining two kinds of sensor readings to estimate how irreversible a process is, even when the sensor misses some changes.",
         "Conjectured bound · C10",
         "https://arxiv.org/pdf/2612.12007v1#page=16",
+    ),
+    "altitude": (
+        "Hypercube paths",
+        "In every ordering of the edges of a cube there is a path of length at least one twentieth of the dimension, with no repeated vertices.",
+        "Growth question · Kulamarva",
+        "https://arxiv.org/abs/2612.43876",
+    ),
+    "critical": (
+        "Adaptive measurements",
+        "At the critical noise level, yes-or-no questions chosen one at a time can beat any fixed list of numerical readings in the growth rate of the measurement budget.",
+        "Source question · Wang",
+        "https://doi.org/10.5281/zenodo.25249810",
+    ),
+    "precisiongap": (
+        "Quantum precision",
+        "A matrix bound can underestimate the variance cost of measuring copies individually by an arbitrarily large factor.",
+        "Question 2 · Eriksson",
+        "https://doi.org/10.5281/zenodo.25477592",
     ),
     "corner": (
         "Averaging over rotations",
@@ -99,8 +117,14 @@ highlights = {
 tallies = Counter(d["relation"] for d in records)
 linked = sum("statement" in d for d in records)
 studies = len(records)
-# The earlier edition also held three reproductions and one observing report.
-minor = len(earlier["removed"]) - len(earlier["withdrawn"]) - 4
+impacts = Counter(d["impact"] for d in records)
+significant, minor = impacts["significant"], impacts["minor"]
+subjects = list(
+    dict.fromkeys(
+        ["Physics", "Astronomy", "Engineering", "Mathematics"]
+        + sorted({d["topic"] for d in records})
+    )
+)
 
 
 def lean(k):
@@ -142,6 +166,9 @@ def count(k):
 
 def check():
     ids = {d["id"] for d in records}
+    assert [x["impact"] for x in records] == ["significant"] * significant + ["minor"] * minor
+    assert set(highlights) <= {d["id"] for d in records if d["impact"] == "significant"}
+    assert len(records) == len({d["illustration"] for d in records})
     assert set(highlights) <= ids
     assert len(records) == len(ids)
     assert set(tallies) == set(groups)
@@ -166,7 +193,10 @@ def check():
             f"studies/{k}/README.md" if "replay" not in d else f"studies/{k}/paper.md",
         ]:
             assert (root / p).exists(), p
-        assert d["topic"] in {"Mathematics", "Physics", "Engineering", "Astronomy"}
+        assert re.fullmatch("[A-Za-z ]+", d["topic"])
+        assert re.fullmatch("[a-z]+", k)
+        assert d["edition"] in ("reviewed", "revisited", "new")
+        assert "|" not in d["finding"] and "|" not in d["title"]
         assert count(k) > 0
         if "replay" in d:
             for f in ["review.md", "paper.md", "check.py", "SHA256SUMS"]:

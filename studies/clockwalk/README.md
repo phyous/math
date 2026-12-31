@@ -18,4 +18,4 @@ Independent Gaussian timing errors of known size in an ideal chain. The limit co
 
 Checks both sides of the nine-decimal bracket using integer polynomials, the phase identity, the rounding correction and two finite coverage counts. The limiting theorem is a written proof.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

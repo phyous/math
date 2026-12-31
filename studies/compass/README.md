@@ -18,4 +18,4 @@ The result concerns primitive integral planar grids and counts occupied radii in
 
 Proves the cancellation determinant, growth of a translated support, the step count and a conductor identity. Unique factorization of ideals and the analytic counting argument are on paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

@@ -19,3 +19,14 @@ Two AI-assisted reviews split on this study. Both accepted the hardness half, wh
 What changed here. The abstract, the theorem and the relaxation section now mark the decomposition of the linear program and the recombination lemma as arguments rather than finished proofs, and state that the general scheme is conditional on them while the hardness half and the single-product case are not. Ren and Salavatipour are credited by name and date, in the abstract, in the comparison section and at the single-product step, with only the bucketing and the binary stock state claimed as ours.
 
 Still open. Written proofs of both steps. Until they exist the headline should be read as a hardness result plus a conditional scheme. No production comparison is claimed and the separator enumeration may be expensive.
+
+
+## Follow-up on the two missing steps
+
+The manuscript now proves both steps. Lemma 1 works with transition masses, including the partial cost on each internal edge. The invariant is exact equality of all residual edge marginals and of node totals, even when the residual is less than one. Crucially a node has one parent. An arbitrary collection of pairwise consistent marginals on a cycle would not suffice.
+
+For Lemma 2 we tried to disconnect an added fragment by keeping its edges far from a cut. Replace just that piece in the base. The accepting walk after substitution connects the fragment to the depot, and the augmented support contains its whole path. Counting by piece alone would still be wrong. Selection is charged at exactly one node for each shelf. A shelf selected with positive probability there occurs on the base or on at least one substitution. This also handles a selected boundary shelf with no incident edge in that piece.
+
+Run `python3 decompose.py` for the independent reconstruction and shared-shelf tests. The finite tests and Lean lemmas have different scopes. The proofs in the paper still require external review.
+
+A separate AI review tested all 531,441 multiplicity assignments on the complete bipartite graph with three hubs and three leaves, with a triangle added on the hubs. The labels and direct traversal test agreed on 18,424 accepting routes. In `joins.py` the doubled alternatives preserved the necessary support and parity in 231,012 single changes and 968,496 double changes. Adding just one copy failed 124,716 of the single tests. The labels must store the partition. Merging all active hubs without a connectivity test could accept a doubled hub edge together with a disconnected doubled spoke. This exercise concerns the combinatorial part of the proof.

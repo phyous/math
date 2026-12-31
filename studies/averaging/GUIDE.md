@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#averaging) · [Full paper](../../docs/papers/averaging.pdf) · [Source](../../studies/averaging/paper.md) · [Lean](../../formal/Averaging.lean)
 
-**25 · Distributed computation** · Research draft awaiting independent review
+**41 · Distributed computation · Significant** · Research draft awaiting independent review
 
 Everyone starts with one number. Two people meet, replace both numbers by their average, and move on. We want exactly the same final number for everyone without knowing which meeting failed. A missed pair can leave two people out of step. Skipping an entire round keeps everyone in sync. The ten-round fault-free minimum is due to Shi, Li, Johansson and Johansson in 2016, and our factor multiplies their count. The doubling is the price of a fixed schedule with no feedback. If a pair could notice a miss and try again, one extra call would do.
 
@@ -13,6 +13,8 @@ People average their numbers in pairs. A missed call changes nothing and nobody 
 ## Why it matters
 
 The two failure patterns need different schedules. A system that guarantees a whole round runs or skips together could use much less time to obtain the exact mean.
+
+
 
 ## Connection to the release
 

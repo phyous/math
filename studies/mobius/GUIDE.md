@@ -2,27 +2,29 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mobius) · [Full paper](../../docs/papers/mobius.pdf) · [Source](../../studies/mobius/paper.md) · [Lean](../../formal/Mobius.lean)
 
-**15 · Statistical physics** · Research draft awaiting independent review
+**28 · Statistical physics · Significant** · Research draft awaiting independent review
 
-On a Möbius strip, following the edge brings you back after two trips around the band. A loop along its center can close after one. Pruessner and Moloney measured the odds by simulation in 2003 and had no formula. Our counting rule keeps track of both kinds of loop, even if several separate loops survive the random cuts. We prove it for every mesh size. The percentages for a fine mesh are not proved. They need the reflection rule.
+On a Möbius strip, following the edge brings you back after two trips around the band. A loop along its center can close after one. Pruessner and Moloney measured the odds by simulation in 2003 and had no formula. Our counting rule keeps track of both kinds of loop, even if several separate loops survive the random cuts. We prove it for every mesh size. The percentages for a fine mesh are not proved. They require an unproved limit for the reflected counts.
 
 ## What we found
 
-Join the ends of a square mesh after randomly cutting half the wires on average. If a standard but unproved rule about reflections holds, a loop gets around a half-twisted band 33.7% of the time on a fine mesh, compared with 36.4% for a plain cylinder.
+We found an exact way to count how often paths wind around a random wire mesh joined with a half twist. On a three-by-three grid the possible counts rule out a simple model of independent coin flips. For the proposed limit on a fine mesh, we prove that such a model works.
 
 ## Why it matters
 
-The calculation gives teams a way to check if their simulations handle a change of topology correctly, down to the rare cases with several separate loops.
+A simulation can get the chance of at least one winding right while missing rare multiple windings. This gives a way to test the entire distribution.
+
+
 
 ## Connection to the release
 
-Independent. The argument combines a planar connectivity model with a proposed reflection rule from conformal field theory.
+Independent of gln. The calculation combines a planar connectivity model with a proposed limit for reflected transfer matrices.
 
 ## Proof and calculations
 
-Cut open the strip, count planar connections, then close the ends in reverse order. This gives an exact finite formula. Predicting its limit needs a proposed sign rule for reflection, which remains open.
+The finite formula tracks how neighboring wires connect, then closes the mesh in reverse order. A product identity shows that every zero of the proposed limiting function is real and negative. In a finite grid, some zeros are complex. If the prediction holds, they must move arbitrarily far from zero as the grid grows.
 
-All 54,792 small configurations agree with direct path counts. A separate 400,000 simulations across four aspect ratios and two resolutions test the limiting predictions. On strips up to eleven rows wide, the lowest levels also carry the signs that the reflection rule predicts.
+Direct counts checked all 54,792 small configurations. Exact calculations on 36 rectangles tracked the zeros. In the tested squares of side three to eight the complex pair moved from 108 to over five million units from zero. We also checked 400,000 simulations and low-lying reflection signs through eleven rows.
 
 [Read the argument](../../studies/mobius/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -36,7 +38,7 @@ Proves the reflecting recurrence transform at arbitrary width. The geometry of t
 
 ## What remains open
 
-The finite formula is exact for this model. The percentages are large-mesh predictions that depend on the reflection rule. Simulations and a check of the lowest levels support that rule but do not prove it.
+On a square mesh the predicted chance of at least one winding approaches 33.7%, compared with 36.4% for a cylinder. Identifying the limit on the twisted band still needs an unproved formula for the limiting spectrum and reflection signs.
 
 Independent review of the argument, evidence and priority is pending.
 

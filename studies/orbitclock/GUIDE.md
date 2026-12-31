@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#orbitclock) · [Full paper](../../docs/papers/orbitclock.pdf) · [Source](../../studies/orbitclock/paper.md) · [Lean](../../formal/Orbitclock.lean)
 
-**08 · Celestial mechanics** · Research draft awaiting independent review
+**16 · Celestial mechanics · Significant** · Research draft awaiting independent review
 
 As a transmitter approaches, its signal shifts in pitch. As it recedes, the shift reverses. A single station rotating with a planet samples the motion from changing angles. We allow uncertainty in the planet’s mass, its rotation rate and the calibration of the signal.
 
@@ -15,6 +15,8 @@ We show that 19 readings at almost any times can tell every eccentric orbit apar
 ## Why it matters
 
 Uniqueness and precision can pull apart. Halving a short observation window can make the hardest combination of parameters about 512 times harder to measure.
+
+
 
 ## Connection to the release
 

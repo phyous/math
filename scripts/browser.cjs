@@ -100,6 +100,40 @@ async function run(engine) {
         relation,
       );
     }
+    assert.deepEqual(
+      await page.locator('.card .impact').allTextContents(),
+      studies.map((d) => d.impact === 'minor' ? 'Minor' : 'Significant'),
+    );
+    assert.equal(studies.some((d,i) => d.impact === 'significant' && i > 0 && studies[i-1].impact === 'minor'),false);
+    for (const level of ['minor', 'significant']) {
+      await page.click('[data-impact="'+level+'"]');
+      assert.equal(new URL(page.url()).hash,'#'+level);
+      const subset=studies.filter((d)=>d.impact===level);
+      assert.equal(await count(),subset.length);
+      const first = subset[0];
+      await page.click('[data-topic="'+first.topic+'"]');
+      await page.selectOption('#relation',first.relation);
+      const wanted=subset.filter((d)=>d.topic===first.topic && d.relation===first.relation);
+      assert.equal(await count(),wanted.length);
+      await page.locator('.card:visible .primary').first().click();
+      await page.waitForSelector('#'+first.id+':visible');
+      assert.equal((await see('.reader.current .impact')).toLowerCase(),level);
+      await page.click('.reader.current .return');
+      await page.waitForSelector('#home:visible');
+      assert.equal(await count(),wanted.length);
+      await page.click('#reset');
+      assert.equal(await count(),studies.length);
+      await page.goto(base+'#'+level);
+      await page.waitForSelector('[data-impact="'+level+'"][aria-pressed="true"]');
+      assert.equal(await count(),subset.length);
+      await page.click('[data-impact=""]');
+    }
+    await page.selectOption('#order', 'recent');
+    assert.equal(await firstKey(), [...studies].sort((a,b)=>(b.sequence||0)-(a.sequence||0))[0].id);
+    await page.selectOption('#order','book');
+    await page.locator('.grading summary').click();
+    assert.ok(await page.locator('.grading p').first().isVisible());
+    await page.locator('.grading summary').click();
     const featured = Number(await see('#highlight-tab small'));
     assert.ok(featured > 0 && featured < studies.length);
     await page.click('#highlight-tab');

@@ -34,5 +34,20 @@
   ],
   "massscan": [
     "\\section{Numerical controls and limitations}"
+  ],
+  "flyby": [
+    "\\section{Verification}"
+  ],
+  "coronagraph": [
+    "\\section{Finite radii and failure modes}"
+  ],
+  "spectra": [
+    "\\section{Falsification and scope}"
+  ],
+  "pump": [
+    "\\section{Prior work}"
+  ],
+  "lattice": [
+    "\\section{Numerical checks and limits}"
   ]
 }

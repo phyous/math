@@ -1,6 +1,6 @@
 ## Abstract
 
-Take a rectangular mesh of wires, keep each bond with probability one half, and join the ends with a half twist. How many times do the surviving connected components wind around the band? Pruessner and Moloney measured this distribution in 2003 and left its analytic form open. We prove an exact finite transfer formula for the full winding count on a Möbius strip. The scaling limit is conditional. It assumes a standard but unproved rule for how critical strip excitations change sign under reflection. If the rule holds, the limit is a parameter-free distribution with wrapping probability 0.33701355 at square aspect, explicit short-strip and long-strip asymptotics, and a central limit law for wide bands. It would also explain the effective exponents that Pruessner and Moloney measured. Checks include all 54,792 bond configurations on six small strips and 400,000 fresh simulations. In transfer matrices of up to eleven rows, the lowest levels carry the assumed signs and multiplicities. The reflection rule remains open.
+Take a rectangular mesh of wires, keep each bond with probability one half, and join the ends with a half twist. How many times do the surviving connected components wind around the band? Pruessner and Moloney measured this distribution in 2003 and left its analytic form open. We prove an exact finite transfer formula for the full winding count on a Möbius strip. We also prove that the proposed continuum function is the generating function of a sum of independent Bernoulli variables. A three-by-three mesh has a pair of nonreal zeros and cannot have this form. The scaling limit itself is conditional. It assumes a fixed-sector limit for the reflected transfer traces, including the critical spectrum and its reflection signs. Under that hypothesis, the limit is a parameter-free distribution with wrapping probability 0.33701355 at square aspect, explicit short-strip and long-strip asymptotics, and a central limit law for wide bands. It would also explain the effective exponents that Pruessner and Moloney measured. Checks include all 54,792 bond configurations on six small strips and 400,000 fresh simulations. In transfer matrices of up to eleven rows, the lowest levels carry the assumed signs and multiplicities. The full trace limit remains open.
 
 ## The quantity being counted
 
@@ -60,7 +60,7 @@ $$
  K_j \longrightarrow
  \frac{q^{h_j}(1+q^{2j+1})}{\prod_{m\ge1}(1-(-q)^m)}. \tag{3}
 $$
-This is a statement about *reflected* transfer traces. The untwisted critical strip character for $2j$ defects in [3, Eqs. 3.105–3.110] has $1-q^{2j+1}$ in the numerator and $1-q^m$ in the denominator. The prediction takes the lowest mode to be even and assigns reflection sign $(-1)^k$ at descendant level $k$, including the subtraction at the odd level $2j+1$. In boundary conformal field theory, a mode of integer index $k$ on the strip changes by this sign under reversal. A related parity prescription appears in the Möbius Ising analysis [5, §4]. The ordinary energy spectrum alone cannot settle the signs or their multiplicities in critical percolation. We do not assume an Ising result proves (3).
+This is a statement about *reflected* transfer traces. The untwisted critical strip character for $2j$ defects in [3, Eqs. 3.105–3.110] has $1-q^{2j+1}$ in the numerator and $1-q^m$ in the denominator. The prediction takes the lowest mode to be even and assigns reflection sign $(-1)^k$ at descendant level $k$, including the subtraction at the odd level $2j+1$. In boundary conformal field theory, a mode of integer index $k$ on the strip changes by this sign under reversal. A related parity prescription appears in the Möbius Ising analysis [5, §4]. The ordinary energy spectrum alone cannot settle the signs or their multiplicities in critical percolation. The untwisted analysis [3, §3.6, Eq. (3.55) and §3.9] itself assumes a scaling limit and uses conjectured selection rules. We assume all of (3). Neither the untwisted spectrum nor an Ising result would suffice.
 
 Only fixed-sector convergence is needed. Here are details controlling the tail. For every fixed $M>1$, $\mathbb E[M^N]$ is bounded along the fixed-aspect sequence. This follows from the multiple-crossing approach of Aizenman [6, §3]. Indeed $N\ge n$ requires at least $k=\lceil n/2\rceil$ distinct winding components. Every such component has a path across each of $b$ disjoint transverse slabs away from the seam, of horizontal thickness about $L/(2b)$. This follows by lifting a winding walk and using its traverse of each interval of longitudinal coordinates. Take $b$ fixed but as large as needed. Partition the left edge of each slab into at most $J=O_r(b)$ intervals of length at most one tenth its thickness. The probability of an open crossing starting in a specified interval is at most $1-c$, with $c>0$ uniform for large $L$. A closed dual circuit about that interval in a square annulus of radii one fifth and two fifths of the thickness prevents the event. The ordinary Russo–Seymour–Welsh bound in the plane applies after extending the slab by independent edges outside it.
 
@@ -79,7 +79,7 @@ Here and below the continuum limit is taken first. For example the leading expon
 
 ## An independent representation and wide bands
 
-For $v=2\cos\theta$, $0<\theta<\pi$, the recurrence gives $a_j(v)=\cos[(j+1/2)\theta]/\cos(\theta/2)$. Both this expression and $h_{-j-1}=h_j+2j+1$ allow the two numerator terms to be combined into one sum over all integers. Complete the square $h_j=2(j-1/4)^2/3-1/24$ and use Poisson summation on the shifted Gaussian. Since $F_r(1)=1$,
+For $v=2\cos\theta$, $0<\theta<\pi$, the recurrence gives $a_j(v)=\cos[(j+1/2)\theta]/\cos(\theta/2)$. Both this expression and $h_{-j-1}=h_j+2j+1$ allow the two numerator terms to be combined into one sum over all integers. Complete the square $h_j=2(j-1/4)^2/3-1/24$ and use Poisson summation on the shifted Gaussian. Using $F_r(1)=1$, also proved directly below,
 $$
  F_r(2\cos\theta)=\frac{H_r(\theta)}{H_r(\pi/3)},\qquad
  H_r(\theta)=\frac{\sum_{k\in\mathbb Z}
@@ -102,6 +102,97 @@ $$
                 +A(s)+O(e^{-cr}),
 $$
 where $A$ is the logarithm of the ratio of the leading cosine factors and $A(0)=0$. The first and second derivatives of the coefficient of $r$ are $\mu=1/(4\sqrt3)$ and $\sigma^2=1/(3\sqrt3)-1/(4\pi)$ at zero. Substituting $s/\sqrt r$ and centering proves by moment-generating functions that $(N-\mu r)/\sqrt r$ tends to a normal law with variance $\sigma^2$.
+
+## An unconditional property of the proposed function
+
+Consider (4) as a function, whether or not it describes a limiting grid.
+
+**Theorem.** For every $r>0$ the function $F_r(v)$ in (4) is the probability generating function of a sum of independent Bernoulli variables with strictly decreasing probabilities between zero and one half. Its zeros are all negative and simple. This gives a way to sample the proposed law. The variables need not represent individual clusters. Even a small finite mesh can violate this description.
+
+### Product representation
+
+Fix $r>0$ and write $u=e^{-\pi/(3r)}$ and $q=u^3$. Define
+$$
+ T_m(z)=\prod_{s=1}^m (1+u^{4s-3}z)(1+u^{4s-1}/z),\qquad
+ G_m(v)=\frac{zT_m(z)+T_m(1/z)}{1+z},\quad v=z+1/z .
+$$
+The numerator vanishes at $z=-1$. After division it is a Laurent polynomial invariant under $z\mapsto1/z$, hence a real polynomial of degree $m$ in $v$. Its top coefficient is positive. The products converge uniformly on compact subsets away from zero. After division the same is true across $-1$ by removability and the maximum principle. The two solutions of $z+1/z=v$ stay in a closed annulus when $v$ is bounded. Consequently the polynomials $G_m$ converge locally uniformly to an entire function $G$.
+
+By the Jacobi triple product [7],
+$$
+ \prod_{s\ge1}(1-u^{4s})\,T_\infty(z)=
+ \sum_{j\in\mathbb Z} u^{2j^2-j}z^j.
+$$
+Replacing each $z^j$ by $(z^{j+1}+z^{-j})/(1+z)$ gives the coefficient polynomial $a_j(v)$ in (1), extended by $a_{-1-j}=a_j$. Pairing $j$ and $-1-j$ gives the numerator of Eq. (4). To check the denominator without assuming a probabilistic limit, $a_{3l}(1)=a_{3l-1}(1)=(-1)^l$ and $a_{3l+1}(1)=0$. In Euler’s pentagonal expansion [7] of $\prod_{k\ge1}(1-(-q)^k)$, separate indices $2l$ and $1-2l$. These give exactly the two surviving terms. Thus Eq. (4) is $F_r(v)=G(v)/G(1)$ and $G(1)>0$.
+
+### Every zero lies on the negative real axis
+
+Put $c_j=u^{-j}+u^j$. For each $1\le s\le m$ the signs of $G_m(-c_{4s-3})$ and $G_m(-c_{4s-1})$ are **both** $(-1)^s$. For the first point take $z=-u^{-(4s-3)}$. The first product in the numerator vanishes, the other has $s-1$ negative factors and the denominator is negative. At the second point the second product vanishes and the first has $s$ negative factors, with $z/(1+z)>0$. The signs persist for the limit because the remaining infinite products are nonzero there.
+
+At $v=0$ use $z=i$. The argument of $T_m(i)$ is the alternating sum
+$$
+ \arctan u-\arctan u^3+\arctan u^5-\arctan u^7+\cdots-\arctan u^{4m-1}.
+$$
+It lies between zero and $\arctan u<\pi/4$. Substituting in $G_m(0)$ gives a positive factor times the cosine of this angle plus $\pi/4$, so $G_m(0)>0$ and $G(0)>0$.
+
+The signs force $m$ distinct negative roots. Write them as $-x_{m,s}$ with
+$$
+ 0<x_{m,1}<c_1,\qquad c_{4s-5}<x_{m,s}<c_{4s-3}\quad(2\le s\le m).
+$$
+The degree leaves no room for others. With $b_{m,s}=1/(1+x_{m,s})$ we have
+$$
+ \frac{G_m(v)}{G_m(1)}=\prod_{s=1}^m(1-b_{m,s}+b_{m,s}v),\qquad b_{m,s}<u^{4s-5}\quad(s\ge2).
+$$
+Take a subsequence along which every fixed root converges, using the displayed bounds and a diagonal argument. No root can reach an endpoint by the strict sign tests for $G$. The geometric tail bound lets the products converge uniformly on compact sets. The limiting product has no other zeros, since $\sum b_s$ is finite and all factors outside any finite set tend to one with absolutely summable deviations. Each of the displayed intervals therefore contains just one root of the limit. This identifies the same $x_s$ and $b_s$ along every subsequence.
+
+This proves the coin interpretation. In particular the chance of any success among flips after $m\ge1$ is at most $u^{4m-1}/(1-u^4)$. This also bounds the change in any event probability from omitting them.
+
+A further check gives $b_1<1/2$ even on very wide bands. In the Gaussian form above, at $\theta=2\pi/3$ only $k=2l+1$ contribute to the numerator. Apart from a positive multiplier their sum is
+$$
+ \sum_{l\in\mathbb Z}(-1)^l t^{(l+1/3)^2}
+ =t^{1/9}\prod_{s\ge1}(1-t^{2s})(1-t^{2s-1+2/3})(1-t^{2s-1-2/3}),\qquad t=e^{-6\pi r}.
+$$
+All factors are positive. The denominator at $\theta=\pi/3$ is also positive by the normalization above and the positive prefactor in Poisson summation. Hence $F_r(-1)>0$. Every factor but the first was already positive there since $x_s>2$ for $s\ge2$. This proves the bound for the first flip.
+
+### How the prediction could fail
+
+For the actual grid the first nontrivial finite counterexample to a universal coin interpretation that we checked is
+$$
+ 2^{15}\,\mathbb E[v^N]=20476+12090v+201v^2+v^3
+$$
+at $W=L=3$. Its discriminant is $-944128398636$. In contrast, if the continuum law is correct, the uniform exponential-moment bound from the disjoint slabs above implies convergence of the generating polynomials uniformly on compact sets. Around each simple limiting zero take a small circle. Rouché’s theorem gives exactly one nearby zero for large grids, which must be real by conjugation. On the rest of any bounded closed disk away from these neighborhoods the limiting function is bounded away from zero. A persistent nonreal pair in a bounded disk would refute the conjecture. This is a stronger test than matching the probability of at least one wrap.
+
+The program `law.py` uses Arb interval arithmetic to locate the roots using the original series. On $|v|\le R$, $|a_j(v)|\le(1+R)^j$ by the recurrence. Starting at $k$ the absolute series tail is bounded by
+$$
+ \frac{2 (1+R)^k u^{k(2k-1)}}{1-(1+R)u^{4k+1}}
+$$
+when the denominator is positive. Bisection only proceeds on a certified sign. The table displays rounded values. Each distribution uses enough flips to put the omitted mass below $10^{-15}$.
+
+| Aspect $r$ | Flips used | First flip | Second flip | At least one | Nearest zero |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 9 | 0.33342908 | 0.00529598 | 0.33701355 | −1.99913850 |
+| 2 | 17 | 0.47151269 | 0.06849473 | 0.51271127 | −1.12083370 |
+| 4 | 34 | 0.49890854 | 0.20808888 | 0.65546107 | −1.00437538 |
+| 8 | 68 | 0.49999799 | 0.29785795 | 0.82097646 | −1.00000805 |
+
+For our eight simulations we checked each of eight count bins against this calculation, including the bin for seven or more. The smallest two-sided binomial probability was 0.01137 for one winding on the 64 by 8 grid. With 64 comparisons the Bonferroni-adjusted value is 0.728. These are diagnostics under the deliberately strong assumption that the small grids already have the limiting probabilities. They reuse the same samples. They do not resolve the reflection signs in the scaling limit, establish the limit or constitute an independent simulation.
+
+### Checking the zero prediction on actual finite grids
+
+The program `zeros.py` with `zeros.cpp` implements the link transfer using binary words. At an opening bit, save a strand. At a closing bit, pair that strand with the most recent unpaired one. Open strands left over are defects. Every stack rule tested this way gives the required noncrossing basis. Each adjacent join is idempotent. To apply the unnormalized identity plus join, first double the entries for the destination states, all fixed by the join. Then add the weights of the other source states to their destinations. A link between two defects contributes zero from the join. Each full layer commutes with reflection, so reflected pairs of starting states give the same trace contribution. Intermediate column totals are at most $2^{120}$ for these sizes. Equation (2) bounds the trace by $70\cdot 2^{120}<2^{128}$. We invert the triangular counts in Eq. (2) with integers and use FLINT to isolate the roots including multiplicities.
+
+We checked all 36 rectangles with $1\le L\le W\le8$. The square results below are rounded. Exactly one complex conjugate pair appears in every listed square.
+
+| Side | Closest zero | Absolute value of either nonreal zero |
+|---:|---:|---:|
+| 3 | −1.74374 | 108.36 |
+| 4 | −1.81766 | 1,090.24 |
+| 5 | −1.84123 | 9,554.87 |
+| 6 | −1.86391 | 79,496.05 |
+| 7 | −1.88031 | 646,361.01 |
+| 8 | −1.89337 | 5,178,464.57 |
+
+These small grids show the nearest root moving toward the predicted −1.99914 and the nonreal pair rapidly moving away from zero. They do not rule out a later reversal, extra pairs appearing, or convergence to a different function. Even the two-by-one nonsquare grid has nonreal zeros.
 
 ## Tests against simulations and prior measurements
 
@@ -132,7 +223,7 @@ The last rows show why extrapolating a single effective rate can fail in either 
 
 ### Signs of the lowest levels
 
-This test was added in the revision of 31 December 2026. The operators $T$ and $R$ commute, since reversal maps odd positions to odd positions and even ones to even ones. Each eigenspace of $T$ in a sector $V_j$ therefore splits into a reflection-even and a reflection-odd part. Hypothesis (3) says that states at level $k$ carry the sign $(-1)^k$. It also fixes their number, the coefficient of $q^k$ in $(1-q^{2j+1})/\prod_{m\ge1}(1-q^m)$. We computed the leading eigenvalues $\Lambda$ of $T$ separately on the even and odd states at widths $W=6,7,8,9,10,11$. If $\Lambda_0$ is the largest in its sector, the scaled gap $-(W/\pi)\log(\Lambda/\Lambda_0)$ should approach the integer $k$. The next table lists $W=11$, with the sign found for each state.
+This test was added in the revision of 31 December 2026. The operators $T$ and $R$ commute, since reversal maps odd positions to odd positions and even ones to even ones. Each eigenspace of $T$ in a sector $V_j$ therefore splits into a reflection-even and a reflection-odd part. The level-by-level explanation of (3) assigns sign $(-1)^k$ to every state at level $k$, using the untwisted count given by the coefficient of $q^k$ in $(1-q^{2j+1})/\prod_{m\ge1}(1-q^m)$. The signed trace in (3) alone would not identify the two multiplicities separately. We computed the leading eigenvalues $\Lambda$ of $T$ separately on the even and odd states at widths $W=6,7,8,9,10,11$. If $\Lambda_0$ is the largest in its sector, the scaled gap $-(W/\pi)\log(\Lambda/\Lambda_0)$ should approach the integer $k$. The next table lists $W=11$, with the sign found for each state.
 
 | Defects $2j$ | Expected number at $k=0,1,2,\ldots$ | Scaled gaps and reflection signs at $W=11$ |
 |---:|---|---|
@@ -141,7 +232,7 @@ This test was added in the revision of 31 December 2026. The operators $T$ and $
 | 4 | 1, 1, 2, 3 | 0+, 0.89−, 1.71+, 1.81+, 2.45−, 2.63−, 2.73− |
 | 6 | 1, 1, 2, 3 | 0+, 0.81−, 1.53+, 1.67+, 2.16−, 2.39−, 2.56− |
 
-Every state listed has the predicted sign, and the states group with the predicted multiplicities. The gaps move toward the integers as the width grows. In the sector with two defects the first one is 0.886, 0.921, 0.940 and 0.947 at $W=6,8,10,11$. Higher levels overlap at these widths and we draw no conclusion from them. This supports the sign rule on its lowest levels. It does not prove (3), which concerns all levels in the limit. The calculation is separate from `check.py`.
+Every state listed has the predicted sign, and the states group with the predicted multiplicities. The gaps move toward the integers as the width grows. In the sector with two defects the first one is 0.886, 0.921, 0.940 and 0.947 at $W=6,8,10,11$. Higher levels overlap at these widths and we draw no conclusion from them. This supports the proposed assignment on the lowest levels. It does not prove (3), which concerns all levels in the limit. The calculation in `reflection.py` requests nine eigenvalues per sign and tests the lowest groups listed here. The zero-defect row alone needs eight even states. These are numerical eigensolver tests without certified error bounds.
 
 ## References
 
@@ -151,3 +242,4 @@ Every state listed has the predicted sign, and the states group with the predict
 4. S.-C. Chang and R. Shrock, [Transfer matrices for the partition function of the Potts model on cyclic and Möbius lattice strips](https://arxiv.org/abs/cond-mat/0404524), Eqs. 2.10–2.13.
 5. C. H. O. Chui and P. A. Pearce, [Finitized conformal spectra of the Ising model on the Klein bottle and Möbius strip](https://arxiv.org/abs/hep-th/0105233), §4.
 6. M. Aizenman, [On the number of incipient spanning clusters](https://arxiv.org/abs/cond-mat/9609240), Theorem 3 and Eq. 3.11.
+7. NIST Digital Library of Mathematical Functions, [Jacobi triple product](https://dlmf.nist.gov/20.5.E9) and [Euler pentagonal expansion](https://dlmf.nist.gov/27.14.E4).

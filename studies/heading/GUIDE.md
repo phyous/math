@@ -2,25 +2,27 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heading) · [Full paper](../../docs/papers/heading.pdf) · [Source](../../studies/heading/paper.md) · [Lean](../../formal/Heading.lean)
 
-**40 · Statistical physics** · Research draft awaiting independent review
+**56 · Statistical physics · Significant** · Research draft awaiting independent review
 
 Suppose you know where a particle is and roughly which way it’s moving. Trace the path backwards from each plausible direction. If most of those paths can only have come from a small part of the surface, you still have a clue about the starting point. How long that clue lasts depends on how concentrated the errors in the reading are, and on the test. The usual wait is the time after which position alone gives almost nothing away. In our designed example a yes-or-no test loses its advantage after 2.47 times the usual wait, while rare spikes keep the squared error large until 2.95. Ordinary measurement errors need not separate the two tests. The estimate of how positions spread is due to Golubev and Kamber.
 
 ## What we found
 
-An imperfect reading of a particle’s direction can still reveal where it started. For an error pattern built to separate two tests, one settles after 2.47 times the usual wait and the other after 2.95. This assumes a spectral bound not proved for all our surfaces.
+An imperfect reading of a particle’s direction can reveal where it started. For one deliberate choice of errors, two tests lose that ability at different times, 2.47 and 2.95 times the logarithm of surface area.
 
 ## Why it matters
 
 A simulation can pass one test of whether particles have spread evenly and still fail another. The formulas show how the choice of test and the precision of the direction reading change the wait.
 
+Keeping partial information about direction can split two standard tests of mixing. The local proof now obtains both limiting thresholds without the eigenvalue conjecture for the stated starting regions.
+
 ## Connection to the release
 
-The proposed Selberg bound in gln supplies the missing cusp eigenvalue estimate for a family of prime-level surfaces. It controls the correlation between two attempts to reconstruct a path from its reported heading.
+Selberg’s conjectured bound gives stronger estimates on the whole surface. Counting overlapping disks gives the same limiting times at specified starting regions using a proved bound.
 
 **[Selberg’s eigenvalue conjecture](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)**
 
-At weight zero the proposed bound eliminates low nonconstant cusp modes on a family of prime-level surfaces. The paper treats the remaining spectrum separately. The bounds themselves apply to any surface satisfying the stated spectral condition.
+The proposed bound of one quarter controls the full nonconstant spectrum once the other spectral terms are checked. A separate argument for the limiting profiles uses the proved bound of three sixteenths and a local count.
 
 [Full source map](../source/APPLICATIONS.md#heading) · [What the statement audit checks](../source/README.md)
 
@@ -42,7 +44,7 @@ Checks the reverse-flight identity, finite weighted kernel and light-cell inequa
 
 ## What remains open
 
-Ideal motion on large negatively curved surfaces. For our example family the spectral bound is Selberg’s conjecture, which has been proved up to level 880. The two numbers belong to one designed pattern of angular errors. With random long runs, a sharp transition can disappear altogether.
+Ideal motion on negatively curved surfaces. The two numbers belong to one constructed error pattern. The proof without the conjecture applies to the starting regions and surface families detailed in the paper.
 
 Independent review of the argument, evidence and priority is pending.
 

@@ -14,5 +14,9 @@
   "geodesic": {
     "origin": "phyous/geodesic-spreading",
     "commit": "ae4eba2f3f7cf127f8da212a9b139fbffebdbb1b"
+  },
+  "pulses": {
+    "origin": "phyous/quantum-rotations",
+    "commit": "ff402b7021a7e7c0e606e997f0fead7940c1050a"
   }
 }
