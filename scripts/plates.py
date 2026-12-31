@@ -1178,5 +1178,139 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             glint(a, b, 6, q)
         label(623, 48, "Gap to steady flow", white, 19, "end")
         label(623, 75, "as time passes", white, 17, "end")
+    elif k == "dispatch":
+        scale = 8.1
+        for v in range(0, 61, 15):
+            x = 76 + scale * v
+            path([(x, 55), (x, 254)], white, 1, 0.30)
+            label(x, 285, str(v) + "%", white, 16)
+        for y, col, gap, t in [
+            (108, p, 50 * (sqrt(5) - 1), "Earlier guarantee"),
+            (211, q, 100 / sqrt(3), "New guarantee"),
+        ]:
+            label(76, y - 30, t, white, 19, "start")
+            rect(76, y - 16, scale * gap, 32, col, 0.9, 3)
+            label(76 + scale * gap + 17, y + 7, ["61.81%", "57.74%"][gap < 60], col, 21, "start")
+    elif k == "lattice":
+        divider()
+        for sign, x, col in ((1, 183, p), (-1, 537, q)):
+
+            def grid(i, j, x=x, sign=sign):
+                return x + 44 * (i + 0.257 * sign * j), 153 - 44 * 1.14 * j
+
+            for i in range(-2, 3):
+                path([grid(i, -2), grid(i, 2)], col, 1.2, 0.64)
+                path([grid(-2, i), grid(2, i)], col, 1.2, 0.64)
+            for i, j in product(range(-2, 3), repeat=2):
+                point(*grid(i, j), 4.5, white)
+            path([grid(0, 0), grid(sign, 0), grid(sign, 1), grid(0, 1), grid(0, 0)], col, 3.5)
+            glint(*grid(0, 0), 6, col)
+            label(x, 301, "+0.0780" if sign == 1 else "−0.0780", col, 24)
+    elif k == "conecenters":
+        for sign in [-1, 1]:
+            for j in range(1, 7):
+                r = j / 6
+                oval(353, 165 + sign * 108 * r, 154 * r, 28 * r, "#87e4f5", 0, 1, 0.55)
+            for j in range(16):
+                a = j * pi / 8
+                path(
+                    [(353, 165), (353 + 154 * cos(a), 165 + sign * 108 + 28 * sin(a))],
+                    "#87e4f5",
+                    1.4,
+                    0.67,
+                )
+                for r in [0.333, 0.667, 1]:
+                    point(
+                        353 + 154 * r * cos(a),
+                        165 + sign * 108 * r + 28 * r * sin(a),
+                        2.5,
+                        white,
+                        0.76,
+                    )
+        for x, y, t in [(604, 110, "B"), (134, 201, "A")]:
+            glint(x, y, 8, q)
+            label(x, y - 22, t, white, 22)
+    elif k == "bose":
+        divider()
+        for x, y, r, n, col in [(125, 151, 52, 3, p), (254, 151, 52, 3, p), (536, 151, 94, 5, q)]:
+            oval(x, y, r, r, col, 0, 2.5, 0.86)
+            for i in range(n):
+                a = 2 * pi * i / n
+                glint(x + r * sin(a), y - r * cos(a), 8, col)
+            label(x, y + 9, n, col, 27)
+        label(188, 290, "6 particles", p, 22)
+        label(536, 290, "5 particles", q, 22)
+    elif k == "formation":
+        for x2, y, m, col in [(480, 93, 8, p), (560, 240, 9, q)]:
+            path([(92, y), (x2, y)], white, 1.3, 0.55)
+            for x, w, h in [(92, 1, 2), (286, 4, 3), (x2, 1, 2)]:
+                rect(x - 11 * w - 4, y - 11 * h - 4, 22 * w + 8, 22 * h + 8, col, 0.14, 12)
+                for i, j in product(range(w), range(h)):
+                    point(x + 22 * (i - (w - 1) / 2), y + 22 * (j - (h - 1) / 2), 7.4, col)
+            label(637, y + 1, m, white, 30)
+            label(637, y + 26, "programs", white, 16)
+        path([(50, 166), (670, 166)], white, 0.9, 0.3)
+    elif k == "dissipation":
+        for y, divisions, col in [(120, 2, p), (256, 1, q)]:
+            for i in range(divisions):
+                left = 90 + 540 * i / divisions
+                right = 90 + 540 * (i + 1) / divisions
+                path(
+                    [
+                        (left + 9, y - 15),
+                        (left + 9, y - 37),
+                        (right - 9, y - 37),
+                        (right - 9, y - 15),
+                    ],
+                    col,
+                    2.3,
+                    0.78,
+                )
+                label(
+                    (left + right) / 2,
+                    y - 52,
+                    "Half weight" if divisions == 2 else "Full weight",
+                    col,
+                    20,
+                )
+            path([(90, y), (630, y)], white, 1.7, 0.75)
+            for x in [90, 630]:
+                glint(x, y, 7, col)
+                label(x, y + 31, "Visit", white, 17)
+            for i in (1, 2, 4, 5, 7, 8, 10, 11):
+                point(90 + 45 * i, y, 3.4, white, 0.5)
+        path([(360, 104), (376, 120), (360, 136), (344, 120), (360, 104)], q, 3)
+        label(360, 160, "Jump", q, 17)
+    elif k == "orbitclock":
+        # Instantaneous range derivative in the synchronous example in the paper.
+        def trace(t):
+            e = t
+            for _ in range(10):
+                e -= (e - 0.6 * sin(e) - t) / (1 - 0.6 * cos(e))
+            u, v = (0.6, 0, 0.8), (-0.64, 0.6, 0.48)
+            s, h = (1.4 * cos(t), 1.4 * sin(t), 2.45), (-1.4 * sin(t), 1.4 * cos(t), 0)
+            dr = [10 * ((cos(e) - 0.6) * a + 0.8 * sin(e) * b) - r for a, b, r in zip(u, v, s)]
+            dv = [
+                10 * (-sin(e) * a + 0.8 * cos(e) * b) / (1 - 0.6 * cos(e)) - r
+                for a, b, r in zip(u, v, h)
+            ]
+            return sum(x * y for x, y in zip(dr, dv)) / sqrt(sum(x * x for x in dr))
+
+        gridt = [(i / 600 - 0.5) * 3.7 for i in range(601)]
+        peak = max(abs(trace(t)) for t in gridt)
+
+        def curve(t):
+            return 360 + t * 161, 149 - 108 * trace(t) / peak
+
+        for y in [49, 99, 149, 199, 249]:
+            path([(55, y), (665, y)], white, 1, 0.52 if y == 149 else 0.18)
+        path([curve(t) for t in gridt], p, 2.6)
+        for j in range(19):
+            t = (j + 0.5 + 0.32 * sin(2.25 * j)) * 3.7 / 19 - 1.85
+            x, y = curve(t)
+            path([(x, 149), (x, y)], q, 1, 0.42)
+            point(x, y, 5, q)
+            point(x, y, 2, white)
+        label(360, 302, "Observation time  →", white, 18)
     else:
         raise ValueError(k)

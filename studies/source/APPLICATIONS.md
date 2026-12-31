@@ -1,8 +1,8 @@
-# How the 21 applications connect to gln
+# How the 23 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 21 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 23 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -170,9 +170,21 @@ Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for s
 
 [Evidence and limitations](../scatter/GUIDE.md) · [Full derivation](../../studies/scatter/paper.md) · [Illustration](https://phyous.github.io/math/#scatter)
 
+<a id="bose"></a>
+
+### 94 · Statistical physics
+
+**Selberg’s eigenvalue conjecture**
+
+The proposed one-quarter bound, via Jacquet–Langlands transfer, excludes unusually low excited energies on a wider class of compact arithmetic surfaces. Controlling their combined contribution could also suffice.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../bose/GUIDE.md) · [Full derivation](../../studies/bose/paper.md) · [Illustration](https://phyous.github.io/math/#bose)
+
 ## Proposed equivalences
 
-We argue that a particular error bound would imply a version of the Riemann hypothesis and vice versa. Testing finite cases leaves the infinite question open.
+We propose two-way links between measurable quantities and specific statements in number theory. Testing finite cases leaves the infinite question open.
 
 <a id="billiards"></a>
 
@@ -281,3 +293,15 @@ For a step of X divided by log X, a bound on the average squared difference in e
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../ford/GUIDE.md) · [Full derivation](../../studies/ford/paper.md) · [Illustration](https://phyous.github.io/math/#ford)
+
+<a id="lattice"></a>
+
+### 92 · Mathematical crystallography
+
+**Ramanujan’s bound for Maass forms**
+
+At the prime 2 the proposed bound on level-one Maass forms is equivalent to a limiting variance rate of 8/9 for repeated averaging. The proof that one measurement suffices for mean-square approximation uses established results.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../lattice/GUIDE.md) · [Full derivation](../../studies/lattice/paper.md) · [Illustration](https://phyous.github.io/math/#lattice)

@@ -1,0 +1,39 @@
+# How much irreversibility can we detect when a sensor misses steps?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dissipation) · [Full paper](../../docs/papers/dissipation.pdf) · [Source](../../studies/dissipation/paper.md) · [Lean](../../formal/Dissipation.lean)
+
+**96 · Nonequilibrium physics** · Research draft awaiting independent review
+
+Play a recording of a tiny machine backwards. If you can tell which way time runs, the machine is producing entropy. A sensor might record a particular stop, a switch between stops, or both. A switch can end one interval and start the next. Counting both intervals in full can overstate the evidence.
+
+## Why it matters
+
+Once the timing data are reliable, the rule gives a tighter minimum for entropy production than giving every pair half weight. That matters when a hidden process would be hard to reconstruct.
+
+## Connection to the release
+
+Independent. We used time reversal, hitting probabilities and an exact entropy decomposition.
+
+## Proof and calculations
+
+We compute how likely a recorded visit is to come before and after each hidden jump. An exact identity writes the difference between the hidden entropy and the contribution from visit pairs as two nonnegative quantities. Examples show that none of the three weights can be raised universally.
+
+Two calculations agreed on 500 networks. One computed the chances of hitting each sensor. The other summed over paths by eliminating the hidden states one at a time.
+
+[Read the argument](../../studies/dissipation/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks the finite bilinear identity for rational matrix data, the reverse-pair and energy expansions, and the final combination of bounds. The probability proof is written out.
+
+* [Dissipation.lean](../../formal/Dissipation.lean) — `expansion`, `harmonic_identity`, `reverse_pair`, `dirichlet_edge`, `final_budget`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+Finite stationary Markov networks with a reverse for each jump. The bound uses ideal or correctly reconstructed detection statistics. It does not repair missing observations by itself or measure energy directly.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

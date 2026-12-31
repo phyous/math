@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Illustrated explanations](https://phyous.github.io/math/) · [All imports](../Collection.lean)
 
-The 91 files below contain **392 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The 98 files below contain **428 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -98,3 +98,10 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | [88 · Network planning](../studies/coverage/GUIDE.md) | [Coverage.lean](../formal/Coverage.lean) (3) | We verify the integer budget comparison, the affordable number of replacements and the matching estimate. |
 | [89 · Number theory](../studies/ford/GUIDE.md) | [Ford.lean](../formal/Ford.lean) (6) | Checks six algebraic statements, including the frequency weights, matrix constants and normalization behind one sixth. The convergence and zeta arguments are written proofs. |
 | [90 · Traffic flow and statistical physics](../studies/traffic/GUIDE.md) | [Traffic.lean](../formal/Traffic.lean) (7) | Checks how adjacent zero gaps travel, when a group can appear or vanish, the queue identities and a polynomial factorization. The probability limit has a written proof. |
+| [91 · Delivery scheduling](../studies/dispatch/GUIDE.md) | [Dispatch.lean](../formal/Dispatch.lean) (5) | We verify the core inequalities comparing greedy and optimal loads, including the two exceptional weights. |
+| [92 · Mathematical crystallography](../studies/lattice/GUIDE.md) | [Lattice.lean](../formal/Lattice.lean) (5) | Checks a local generating function, the oriented derivative identity and the finite-cell subtraction. The spectral spanning theorem uses written arguments. |
+| [93 · Wave imaging](../studies/conecenters/GUIDE.md) | [Conecenters.lean](../formal/Conecenters.lean) (5) | Checks two-row elimination, Taylor constants, the transfer matrix determinant and norm, and the numerical bounds. The analytic proof uses Greilhuber’s theorem separately. |
+| [94 · Statistical physics](../studies/bose/GUIDE.md) | [Bose.lean](../formal/Bose.lean) (5) | Checks the seven-particle fraction, a small-cycle recurrence, finite geometric moments and a probability identity. The spectral analysis, limit laws and transfer use written arguments. |
+| [95 · Swarm robotics](../studies/formation/GUIDE.md) | [Formation.lean](../formal/Formation.lean) (6) | We verify the allocation arithmetic, progress after a partial move, the symmetry argument for two directions and the integer example. |
+| [96 · Nonequilibrium physics](../studies/dissipation/GUIDE.md) | [Dissipation.lean](../formal/Dissipation.lean) (5) | Checks the finite bilinear identity for rational matrix data, the reverse-pair and energy expansions, and the final combination of bounds. The probability proof is written out. |
+| [97 · Celestial mechanics](../studies/orbitclock/GUIDE.md) | [Orbitclock.lean](../formal/Orbitclock.lean) (5) | Checks the distance elimination, pole parity, extremum and gain identities, and the resonant test geometry. The transcendence and sampling proofs are separate. |

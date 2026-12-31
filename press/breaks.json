@@ -61,5 +61,14 @@
   ],
   "ford": [
     "\\section{Numerical checks and limits}"
+  ],
+  "dispatch": [
+    "\\section{Checks and limits}"
+  ],
+  "formation": [
+    "\\section{Checks and boundaries}"
+  ],
+  "lattice": [
+    "\\section{Numerical checks and limits}"
   ]
 }

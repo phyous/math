@@ -4,6 +4,7 @@ import formal.Antennas
 import formal.Averaging
 import formal.Billiards
 import formal.Blockade
+import formal.Bose
 import formal.Cadence
 import formal.Catalyst
 import formal.Cavity
@@ -11,6 +12,7 @@ import formal.Cell
 import formal.Clockwalk
 import formal.Collapse
 import formal.Compass
+import formal.Conecenters
 import formal.Corner
 import formal.Coronagraph
 import formal.Corridors
@@ -20,6 +22,8 @@ import formal.Crystal
 import formal.Cusp
 import formal.Darkwind
 import formal.Diode
+import formal.Dispatch
+import formal.Dissipation
 import formal.Dustscreen
 import formal.Echo
 import formal.Faircuts
@@ -27,6 +31,7 @@ import formal.Fixture
 import formal.Flight
 import formal.Flyby
 import formal.Ford
+import formal.Formation
 import formal.Geodesic
 import formal.Hall
 import formal.Helicity
@@ -35,11 +40,13 @@ import formal.Hyperhole
 import formal.Induced
 import formal.Ladder
 import formal.Laminate
+import formal.Lattice
 import formal.Leakage
 import formal.Lensmap
 import formal.Magnet
 import formal.Mobius
 import formal.Neutrinos
+import formal.Orbitclock
 import formal.Origami
 import formal.Paths
 import formal.Phonons

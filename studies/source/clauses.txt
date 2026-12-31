@@ -44,9 +44,14 @@ Results.riemann_hypothesis_standard_and_pairs type 15578680 at RLRR expression 1
    expression 14585171 references MainClauses.ArithmeticGeometry.IsEntireCompletedLFunction [582280], Complex.re [116159]
 
 Results.ramanujan_selberg type 14582894 at RRRRR expression 14582889
-   expression 14582858 references MainClauses.ArithmeticGeometry.Congruence.Hyperbolic [578551], MainClauses.ArithmeticGeometry.Congruence.Rational [582140]
+   expression 14582858 references MainClauses.ArithmeticGeometry.Congruence.Hyperbolic [578551], MainClauses.ArithmeticGeometry.Congruence.Rational [582140], MainClauses.ArithmeticGeometry.Congruence.Hecke [578650]
   field MainClauses.ArithmeticGeometry.Congruence.Hyperbolic.real
    expression 14460937 references MainClauses.ArithmeticGeometry.Congruence.AtLeast [578434], MainClauses.ArithmeticGeometry.Congruence.IsMaass [578532]
+  field MainClauses.ArithmeticGeometry.Congruence.Hecke.representation
+   expression 14464146 references MainClauses.ArithmeticGeometry.Congruence.IsEigenform [578624], MainClauses.ArithmeticGeometry.Congruence.Attached [578634], GeneralLinearForms.MainStatements₂.Classical2.two [578641], Norm.norm [196625], Real.instOne [117788]
+   expression 14463532 references Polynomial.roots [66812], Polynomial.X [39049], Polynomial.C [38862]
+  field MainClauses.ArithmeticGeometry.Congruence.Rational.forms
+   expression 14582462 references MainClauses.ArithmeticGeometry.Congruence.IsMaassForm [579777], MainClauses.ArithmeticGeometry.Congruence.IsForm [578601], MainClauses.ArithmeticGeometry.Congruence.family [581129], MainClauses.ArithmeticGeometry.Congruence.hecke [578618], GeneralLinearForms.MainStatements₂.Classical2.hecke [581154], GeneralLinearForms.MainStatements₂.Classical2.Kind.maass [581133]
 
 Results.eigenvalue_one_quarter_implies_artin type 16554451 at RRRRRRL expression 16554442
    expression 16553156 references MainClauses.ArithmeticGeometry.Congruence.Quarter [642592], MainClauses.ArithmeticGeometry.Congruence.Rational [582140]

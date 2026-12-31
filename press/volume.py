@@ -155,7 +155,7 @@ def guide(c):
         ),
         (
             "A proposed equivalence",
-            "Some papers argue that a bound on an error or a difference would be as strong as a version of the Riemann hypothesis. A successful experiment at finite precision leaves the infinite claim open.",
+            "Some papers argue that a prediction and a specific claim in number theory each imply the other. Testing finite cases leaves the infinite claim open.",
         ),
         (
             "An independent calculation",

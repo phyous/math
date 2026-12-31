@@ -1,0 +1,12 @@
+## Adversarial review
+
+* [Asahiro and Yamashita](https://arxiv.org/abs/2304.02212v4) §8 Question 3 asks for the minimum algorithm size for a fixed target. The worst case over targets is already known. Their §5 uses one distant robot with all programs distinct. The [k-grouping result](https://doi.org/10.1007/978-3-031-63021-7_36) permits arbitrary group locations and counts. Searches of Crossref, zbMATH, GitHub and the coauthor publication list did not locate the fixed-target criterion. An unindexed or later solution could affect priority.
+* Tried to break the construction with identical private frames, repeated labels, initially coincident robots, an occupied center, partial stack launches and markers that disappear one vertex at a time. The necessity construction uses full activation. For sufficiency the centroid safeguard prevents old sites merging. During a partial marker release there must be two distinct cloud sites unless the goal is already reached. This lets the isolated vertices be recognized. Without sufficient distance, two putative poles and two inner sites can instead make a square.
+* A purely radial symmetry argument fails on a line. Moving only the positive sites of a centrally symmetric arrangement by the same amount can translate the center and leave a half-turn. The construction turns the innermost directions by a right angle. The two-site case is handled separately.
+* Checked all 125,409 partition pairs up to 16 robots by two independent methods, 7,160 inflated placements, 2,526 partial marker configurations and 256 collinear displacement choices. The symmetry calculations use exact integer coordinates in two lattices. These are finite tests, with no simulated claim of verifying all fair schedules.
+* The strongest claim depends on the shared right-handed frame convention and the equivariant maximization over whole-stack assignments. Computation time, finite precision, collision avoidance and asynchronous motion remain outside the result. The Lean declarations verify subarguments. The full protocol and termination proof are in the manuscript.
+
+
+## Additional check before inclusion
+
+We compared the hypotheses with §§2 and 5 and §8, Problem 3 of Asahiro and Yamashita. We challenged the proof at partial launches, partial release of a reference orbit, the last two stacks and the translated-center trap on a line. At constant symmetry order the old assignment extends across a partial move. A drop in order restarts the construction only finitely often.

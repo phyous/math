@@ -810,3 +810,59 @@ uv run --python 3.12 --with numpy==2.6.0 python check.py
 ```sh
 uv run --python 3.12 check.py
 ```
+
+### [Delivery scheduling](studies/dispatch/README.md)
+
+`dispatch` · We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
+
+```sh
+python3 check.py
+```
+
+### [Mathematical crystallography](studies/lattice/README.md)
+
+`lattice` · We compared direct sums over grid points with a separate Fourier calculation and checked how the value changes under reflection and a change of grid basis.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Wave imaging](studies/conecenters/README.md)
+
+`conecenters` · We checked polynomial ranks through degree 16 and integrated angular patterns directly. We tested successful sensor pairs, failed placements and the case where the sensor sits right on the support boundary.
+
+```sh
+python3 check.py
+```
+
+### [Statistical physics](studies/bose/README.md)
+
+`bose` · We checked every permutation through seven particles and 64 pairs of thresholds. For seven particles one joint probability is 91.77%, while multiplying its two probabilities gives 89.79%. Independence only emerges in the limit.
+
+```sh
+uv run --python 3.12 --with mpmath==1.3.0 python check.py
+```
+
+### [Swarm robotics](studies/formation/README.md)
+
+`formation` · We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.
+
+```sh
+python3 check.py
+```
+
+### [Nonequilibrium physics](studies/dissipation/README.md)
+
+`dissipation` · Two calculations agreed on 500 networks. One computed the chances of hitting each sensor. The other summed over paths by eliminating the hidden states one at a time.
+
+```sh
+python3 check.py
+```
+
+### [Celestial mechanics](studies/orbitclock/README.md)
+
+`orbitclock` · At an orbit with the same period as the station, we used Newton’s equation to check both local ranks exactly. We also reproduced indistinguishable signals for an equatorial station and for circular orbits.
+
+```sh
+python3 check.py
+```

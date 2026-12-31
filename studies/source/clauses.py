@@ -130,8 +130,12 @@ def report():
             field(words[ag+'Riemann'],'equation',ag+'IsEntireCompletedLFunction','Complex.re')
     j=select(582155,'ramanujan_selberg','RRRRR')
     k=exact(j,cong+'SelbergBoundClassicalForms')
-    d=check(definition(k),cong+'Hyperbolic',cong+'Rational')
+    d=check(definition(k),cong+'Hyperbolic',cong+'Rational',cong+'Hecke')
     field(d[cong+'Hyperbolic'],'real',cong+'AtLeast',cong+'IsMaass')
+    classical='GeneralLinearForms.MainStatements₂.Classical2.'
+    hecke=field(d[cong+'Hecke'],'representation',cong+'IsEigenform',cong+'Attached',classical+'two','Norm.norm','Real.instOne')
+    check(definition(hecke[classical+'two']),'Polynomial.roots','Polynomial.X','Polynomial.C')
+    field(d[cong+'Rational'],'forms',cong+'IsMaassForm',cong+'IsForm',cong+'family',cong+'hecke',classical+'hecke',classical+'Kind.maass')
     T=642693;title='eigenvalue_one_quarter_implies_artin'
     j=select(T,title,'RRRRRRL')
     k=exact(j,cong+'EigenvalueOneQuarterClassicalForms')

@@ -26,7 +26,7 @@ groups = {
     "equivalence": (
         "Proposed equivalences",
         "Two ways to ask one question",
-        "We argue that a particular error bound would imply a version of the Riemann hypothesis and vice versa. Testing finite cases leaves the infinite question open.",
+        "We propose two-way links between measurable quantities and specific statements in number theory. Testing finite cases leaves the infinite question open.",
     ),
     "independent": (
         "Independent studies",
