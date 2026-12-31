@@ -1,0 +1,14 @@
+## Adversarial review
+
+**Prior result.** We checked Verjovsky [3] §§3, 5 and 6, including the signed observable, the small-step second-difference theorem and the explicit open mean-square problem. The conjecture concerns a single scan, not its change. The exact joint formula in (1), its coefficient for all mixtures and the long-step criterion are the contributions proposed here. The chord representation, its relation to RH and the idea of resolving rational frequencies through a square-root cutoff are earlier work. Searches of arXiv, Crossref and GitHub for the paper, Ford-disk density, smoothed totient sums and mean squares yielded no direct match. Related arithmetic error terms make priority uncertain.
+
+**Hardest analytical step.** Simply retaining frequencies below a chosen denominator would ignore a tail whose cumulative absolute size can be large. Separation at fixed numerator and dyadic denominator gives a bound before reducing fractions. We checked the powers of the numerator in both norm terms. Replacing finite numerator multiples by an infinite series is a different error. It is controlled after reduction using the smaller frequency spacing. Both errors are multiplied by at most a square root of a logarithm in the passage to a second moment. The proof requires the logarithmic margin in the stated range.
+
+**Potential cancellations.** Removing the denominator with two-adic valuation four gives the wrong signed variance. The Lean calculation uses the original dilation multipliers. Direct finite Ramanujan sums in Python and a truncated divisor calculation check the reduction. The Mellin filter roots are outside the open strip containing shifted zeta zeros. The long-step reversal uses injective translations with possible gaps, allowing repeated visits in a block. It would be invalid to assume disjoint forward images.
+
+**Finite resolution.** Midpoint integration converged poorly at singular cell edges. We changed variables separately in every cell, then varied quadrature order. An early test at spacing twelve showed a large difference between the small-window mixed moment and the limiting series. Keeping that case, we compared an accelerated chord calculation against direct summation and then enlarged the observation window. The discrepancy shrank from about 0.026 to below 0.00074. These checks expose normalization mistakes. They cannot certify the growth of the window or RH. No outside review of this manuscript is assumed.
+
+
+## Additional check before inclusion
+
+A second derivation recovered the dilation table, the coprime correction, the one-sixth correlation, the ratio of standard deviations and the lower-bound coefficient. We checked the derivative estimate against the published version, the logarithmic margin on the frequency tail, the backward-orbit count and the strip containing all possible poles. The full conjecture about the original, undifferenced signal is not resolved by these arguments.

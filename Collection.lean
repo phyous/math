@@ -5,6 +5,7 @@ import formal.Averaging
 import formal.Billiards
 import formal.Blockade
 import formal.Cadence
+import formal.Catalyst
 import formal.Cavity
 import formal.Cell
 import formal.Clockwalk
@@ -13,6 +14,7 @@ import formal.Compass
 import formal.Corner
 import formal.Coronagraph
 import formal.Corridors
+import formal.Coverage
 import formal.Crescent
 import formal.Crystal
 import formal.Cusp
@@ -24,6 +26,7 @@ import formal.Faircuts
 import formal.Fixture
 import formal.Flight
 import formal.Flyby
+import formal.Ford
 import formal.Geodesic
 import formal.Hall
 import formal.Helicity
@@ -73,7 +76,9 @@ import formal.Spin
 import formal.Stump
 import formal.Supports
 import formal.Talbot
+import formal.Tides
 import formal.Timetable
+import formal.Traffic
 import formal.Traps
 import formal.Triangle
 import formal.Twist

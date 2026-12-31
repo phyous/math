@@ -1,38 +1,38 @@
-# Can gravitational waves see every hidden lump of mass?
+# Can two paths of background sources reveal a whole map of hidden mass?
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lensmap) · [Full paper](../../docs/papers/lensmap.pdf) · [Source](../../studies/lensmap/paper.md) · [Lean](../../formal/Lensmap.lean)
 
 **25 · Gravitational lensing** · Research draft awaiting independent review
 
-Gravity bends different parts of a wave along different paths. A detector adds them up by travel time. We moved mass between eight patches of a model galaxy so that every arrival time gets exactly the same contribution from either map, along any of three parallel tracks.
+Gravity makes different parts of a wave arrive at different times. Suppose we know the exact wave signal as a background source travels along two paths. We found that we can recover the mass in front of it if the graph of travel time across those paths bends like a bowl, even with a flat bottom.
 
 ## Why it matters
 
-Waves can sense matter away from the visible images. But even a perfect wave signal can leave more than one possible map, so a different viewing direction can be more useful than a broader frequency range.
+A cap on the amount of matter per square mile can still miss this ambiguity. A reconstruction also needs to account for how gravity stretches the wave in different directions.
 
 ## Connection to the release
 
-Independent of the math release. The mechanism is preservation of the area assigned to each travel time.
+Independent of the math release. We use travel-time distributions, exterior expansions and a refinement of an earlier switching construction.
 
 ## Proof and calculations
 
-A local rearrangement preserves the area of each travel-time band. In a separate construction, paired disks cancel along each prescribed track. A compact positive mass distribution realizes the required delays. An open two-dimensional set of source positions restores uniqueness under a stated calibration assumption.
+On each slice the observations give the widths of bands of equal or shorter travel time. Changing the mass while keeping those widths would force the same line segment to have two different slopes. We also constructed pairs of lenses with tiny downward bends where the two maps really are different.
 
-Twelve travel-time histograms match exactly. Changing one sign spoils all twelve. Off the selected tracks two numerical grids give a nonzero integral of about 0.00012683.
+Earlier work had already shown ambiguity along any finite list of straight paths. We checked that construction and extended it to very low surface density. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
 
 [Read the argument](../../studies/lensmap/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-Verifies the cancellation formula for any number of binary choices, the effect of a unit phase factor and numerical bounds for the physical example. The analytic lens construction is separate.
+Verifies the conflicting secant and exterior coefficient equations, the flat-direction matrix identity, the alternating cancellation and numerical margins. The analytic proofs are separate.
 
-* [Lensmap.lean](../../formal/Lensmap.lean) — `switchFormula`, `vanishes`, `margins`
+* [Lensmap.lean](../../formal/Lensmap.lean) — `switchFormula`, `vanishes`, `margins`, `commonSecant`, `exterior`, `flatDirection`, `transitionBounds`
 
 [All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
 
 ## What remains open
 
-Exact scalar thin-lens result. The multiple-path examples are specially constructed for parallel tracks at one source distance. The result gives no estimate of their prevalence in actual galaxies.
+Ideal calibrated signals at every frequency and one source distance. The ambiguous examples can require enormous lenses. We give no noise guarantee or estimate of how often the ambiguity occurs.
 
 Independent review of the argument, evidence and priority is pending.
 

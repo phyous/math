@@ -1,8 +1,8 @@
-# How the 20 applications connect to gln
+# How the 21 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 20 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 21 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -269,3 +269,15 @@ For either reflection rule, having exactly the same onset as the plane on every 
 - [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
 
 [Evidence and limitations](../hyperhole/GUIDE.md) · [Full derivation](../../studies/hyperhole/paper.md) · [Illustration](https://phyous.github.io/math/#hyperhole)
+
+<a id="ford"></a>
+
+### 89 · Number theory
+
+**The ordinary Riemann hypothesis**
+
+For a step of X divided by log X, a bound on the average squared difference in either observable is equivalent to the ordinary Riemann hypothesis. The one-sixth correlation in a shorter range and the lower bounds use no zero conjecture.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../ford/GUIDE.md) · [Full derivation](../../studies/ford/paper.md) · [Illustration](https://phyous.github.io/math/#ford)

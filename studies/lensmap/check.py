@@ -93,7 +93,88 @@ def independent(n):
     return direct
 
 
+def two_tracks():
+    # The continuum hypothesis matters. Seven samples can fool two tilts.
+    from itertools import permutations
+    x = tuple(range(-3, 4))
+    f = tuple(i*i+i for i in x)
+    def hist(v, p):
+        return sorted(a-p*i for a, i in zip(v, x))
+    fits = [v for v in set(permutations(f)) if hist(v, 2) == hist(f, 2)]
+    assert len(fits) == 2
+    g, = [v for v in fits if v != f]
+    assert all(hist(f, p) == hist(g, p) for p in (0, 2))
+    # Integrate the level lengths of their piecewise linear interpolants.
+    def length(v, t):
+        result = F()
+        for a, b in zip(v, v[1:]):
+            a, b = sorted((a, b))
+            if t >= b:
+                result += 1
+            elif t > a:
+                result += F(t-a, b-a)
+        return result
+    assert length(f, 1) != length(g, 1)
+    # Last differing interval secant condition.
+    for a in x:
+        for b in x:
+            if a >= b:
+                continue
+            secant = F(b*b+b-a*a-a, b-a)
+            assert sum(secant == p for p in (0, 2)) <= 1
+    print("Seven samples permit a false two-track fit. Interpolated lengths at t=1",
+          length(f, 1), length(g, 1))
+
+
+def nested():
+    # Four crossing affine lines. Choose d_j as large integers so that
+    # no rounding affects leaf positions or the delay cancellations.
+    from math import prod, factorial
+    delta = F(1, 2)
+    beta = 1-delta/2
+    L = 256/delta
+    assert 20/L+64/L**2 < delta/8 and L == 512
+    # e < 4, so this ratio exceeds 8 exp(L).
+    rho = F(1, 8)
+    ratio = 2**1028
+    lines = [(F(1), F(0), 1), (F(0), F(1), 2),
+             (F(3, 5), F(4, 5), 3), (F(-5, 13), F(12, 13), -4)]
+    m = len(lines)
+    scale = [rho*ratio**(m-j) for j in range(m)]
+    for d, (x, y, b) in zip(scale, lines):
+        assert x*x+y*y == 1 and 2048*abs(b)/d < delta/8
+        a, k, c = 2*beta*y*y, -2*beta*x*y, 2*beta*x*x
+        assert a+c == 2*beta and a*x+k*y == k*x+c*y == 0
+    # Take g_0 = 0, unit central height convention shifted to zero.
+    leaves = []
+    for signs in product((-1, 1), repeat=m):
+        terms = [s*d/2 for s, d in zip(signs, scale)]
+        x, y, h = [sum(v*line[i] for v, line in zip(terms, lines))
+                   for i in range(3)]
+        leaves.append((x, y, h, prod(signs)))
+    assert len(set((x, y) for x, y, h, parity in leaves)) == 2**m
+    def signed(p, q):
+        return [(h-p*x-q*y, parity) for x, y, h, parity in leaves]
+    def hist(p, q, sign):
+        return Counter(t+sign*parity*F(1, 2**20)
+                       for t, parity in signed(p, q))
+    for x, y, b in lines:
+        for a in (-2, 0, F(1, 7)):
+            p, q = b*x-a*y, b*y+a*x
+            assert hist(p, q, 1) == hist(p, q, -1)
+    for p, q in [(0, 0), (F(-1, 5), F(4, 9))]:
+        assert hist(p, q, 1) != hist(p, q, -1)
+        moments = [sum(parity*t**k for t, parity in signed(p, q))
+                   for k in range(m+1)]
+        assert not any(moments[:m])
+        expect = prod(d*(b-x*p-y*q) for d, (x, y, b) in zip(scale, lines))
+        assert moments[m] == factorial(m)*expect and expect != 0
+    print("Nested four-direction delays checked at 12 on-track and 2 off-track positions")
+
+
 def main():
+    two_tracks()
+    nested()
     verify_lens()
     sites, samples = list(patches()), list(local_samples(7))
     for p, q in product(P, [F(-4), F(0), F(2, 3), F(5)]):

@@ -280,7 +280,7 @@ python3 check.py
 
 ### [Gravitational lensing](studies/lensmap/README.md)
 
-`lensmap` · Twelve travel-time histograms match exactly. Changing one sign spoils all twelve. Off the selected tracks two numerical grids give a nonzero integral of about 0.00012683.
+`lensmap` · Earlier work had already shown ambiguity along any finite list of straight paths. We checked that construction and extended it to very low surface density. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
 
 ```sh
 python3 check.py
@@ -769,4 +769,44 @@ python3 check.py
 
 ```sh
 python3 check.py
+```
+
+### [Planetary science](studies/tides/README.md)
+
+`tides` · We checked the boundary by integrating a separate equation on 12 model interiors and testing 295 randomly layered planets in the relevant range. We also checked the two key polynomial signs with a second method.
+
+```sh
+python3 check.py
+```
+
+### [Quantum thermodynamics](studies/catalyst/README.md)
+
+`catalyst` · We tried all 40,320 ways to permute eight joint states at each of three temperature settings. At one boundary the tempting extra gain moves no heat at all. The largest possible efficiency changes only after the temperature passes that boundary.
+
+```sh
+python3 check.py
+```
+
+### [Network planning](studies/coverage/README.md)
+
+`coverage` · We checked every tree shape from four to thirteen people and all 26,704 connected networks on six labeled people. We also checked 1,840 larger examples. At 100 people and 39 messengers, extending the earlier rule beyond its range would promise nine too many.
+
+```sh
+python3 check.py
+```
+
+### [Number theory](studies/ford/README.md)
+
+`ford` · We compared two calculations. The first adds up the segments inside the circles. The second adds up repeating patterns. At a spacing of 12 the predicted correlation was 0.1182. The shorter scan gave 0.0801 and the longer one gave 0.1173. The one-sixth limit takes a growing spacing too.
+
+```sh
+uv run --python 3.12 --with numpy==2.6.0 python check.py
+```
+
+### [Traffic flow and statistical physics](studies/traffic/README.md)
+
+`traffic` · We compared two descriptions of a traffic update on 16,369 short circular roads. We also simulated 20 roads of 32,768 sites each. At update 512 they gave a scaled gap of 0.268, close to the 0.259 estimated from the random walk.
+
+```sh
+uv run --python 3.12 check.py
 ```

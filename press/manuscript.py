@@ -49,6 +49,7 @@ def render(work, d):
         r"(?=^##\s+)", src[len("## Abstract") :].strip(), maxsplit=1, flags=re.MULTILINE
     )
     tex = latex(body)
+    assert r"\#\#" not in tex, (k, "Insert a blank line before Markdown headings")
     tex = re.sub(
         r"\\section\{(References|Sources|Literature|Bibliography)\}", r"\\section*{\1}\\small", tex
     )

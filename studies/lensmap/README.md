@@ -1,8 +1,8 @@
-# Local mass changes invisible to wave optics on finitely many source tracks
+# A sharp transverse curvature threshold for two-track wave-optics lens recovery
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/lensmap.pdf) · [Review](review.md) · [Lean](../../formal/Lensmap.lean)
 
-We constructed two different mass maps that bend waves exactly alike at every frequency, even for sources moving along several chosen paths. Moving a source off those paths can reveal the difference.
+We show that two parallel paths can pin down the map if travel time curves upward across them. Allow even a tiny downward bend, and two different mass maps can give identical signals along as many straight paths as we choose.
 
 ## Reproduce the checks
 
@@ -12,10 +12,10 @@ From the repository root, run `python3 scripts/replay.py lensmap` and `lean form
 python3 check.py
 ```
 
-Twelve travel-time histograms match exactly. Changing one sign spoils all twelve. Off the selected tracks two numerical grids give a nonzero integral of about 0.00012683.
+Earlier work had already shown ambiguity along any finite list of straight paths. We checked that construction and extended it to very low surface density. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
 
-Exact scalar thin-lens result. The multiple-path examples are specially constructed for parallel tracks at one source distance. The result gives no estimate of their prevalence in actual galaxies.
+Ideal calibrated signals at every frequency and one source distance. The ambiguous examples can require enormous lenses. We give no noise guarantee or estimate of how often the ambiguity occurs.
 
-Verifies the cancellation formula for any number of binary choices, the effect of a unit phase factor and numerical bounds for the physical example. The analytic lens construction is separate.
+Verifies the conflicting secant and exterior coefficient equations, the flat-direction matrix identity, the alternating cancellation and numerical margins. The analytic proofs are separate.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.

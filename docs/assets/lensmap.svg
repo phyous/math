@@ -191,8 +191,8 @@
 <circle cx="651" cy="218" r="4.8" opacity="1" fill="#FFF7D9"/>
 <text x="72" y="121" font-size="19" fill="#fff7de" font-family="Helvetica,Arial,sans-serif" text-anchor="middle">Map A</text>
 <text x="72" y="225" font-size="19" fill="#fff7de" font-family="Helvetica,Arial,sans-serif" text-anchor="middle">Map B</text>
-<circle cx="205" cy="290" r="6" opacity="1" fill="#FFD591"/>
-<text x="218" y="297" font-size="18" fill="#FFD591" font-family="Helvetica,Arial,sans-serif" text-anchor="start">Added mass</text>
+<circle cx="194" cy="290" r="6" opacity="1" fill="#FFD591"/>
+<text x="207" y="297" font-size="18" fill="#FFD591" font-family="Helvetica,Arial,sans-serif" text-anchor="start">Longer delay</text>
 <circle cx="430" cy="290" r="6" opacity="1" fill="#99D2F8"/>
-<text x="443" y="297" font-size="18" fill="#99D2F8" font-family="Helvetica,Arial,sans-serif" text-anchor="start">Removed mass</text>
+<text x="443" y="297" font-size="18" fill="#99D2F8" font-family="Helvetica,Arial,sans-serif" text-anchor="start">Shorter delay</text>
 </svg>

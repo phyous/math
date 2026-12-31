@@ -135,6 +135,7 @@ $$
 Use all $b$ at interior $h$ and one $b$ per nonzero sign pair at each endpoint. This follows by writing every $2q$th root as $\rho^h\xi^b$ and identifying inversion and multiplication by $-1$. The discarded cases $b=0$ at the endpoints give $\pm2$ outside the spectrum and the zero eigenvalue. The two indices of each pair have the parity of $h$. Zero has the parity of $L/2$.
 
 Keep exactly the representatives with $b\in K$. The powers $1,\rho,\ldots,\rho^{L-1}$ are independent over $\mathbb Q(\xi)$ by the cyclotomic degree formula. Comparing their coefficients in a relation separates the values of $h$, since $\rho^{-h}=-\rho^{L-h}$ for $0<h\le L/2$. Each interior $h$ gives a relation on an array of individual residues, and the two endpoints give symmetric and antisymmetric arrays with $F(0)=0$. The consequence above proves independence even after two extra representatives are added.
+
 ## Attaining the threshold
 
 Retain both eigenvalues of each kept pair. Always retain zero if present. Write $P_{jk}$ for the probability that indices $j,k$ are both retained. It is invariant under reflection and at least $B$. Under the hypothesis on prime factors, $B\to1$ by the product bound $1-\prod(1-a_i)\le\sum a_i$ for $0\le a_i\le1$.

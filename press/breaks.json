@@ -55,5 +55,11 @@
   ],
   "blockade": [
     "\\section{References and comparison}"
+  ],
+  "traffic": [
+    "\\section{Locating the transition and testing the result}"
+  ],
+  "ford": [
+    "\\section{Numerical checks and limits}"
   ]
 }

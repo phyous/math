@@ -130,7 +130,7 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
                 glint(x, y, 8, c)
         label(72, 121, "Map A", white, 19)
         label(72, 225, "Map B", white, 19)
-        for x, c, s in [(218, q, "Added mass"), (443, p, "Removed mass")]:
+        for x, c, s in [(207, q, "Longer delay"), (443, p, "Shorter delay")]:
             point(x - 13, 290, 6, c)
             label(x, 297, s, c, 18, "start")
     elif k == "polarfly":
@@ -1094,5 +1094,89 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             rect(x - 43, 252 - 5 * n, 86, 5 * n, p if i < 3 else q, 0.85, 4)
             label(x, 240 - 5 * n, f"{n} / 40", white, 20)
             label(x, 282, f"{12 * 2**i} points", white, 17)
+    elif k == "tides":
+        x = 229
+        oval(x, 164, 133, 133, p, 0, 2, 0.88, p)
+        for i in range(67, 0, -1):
+            point(x, 164, i, "#071623", 0.025 if i < 67 else 0.34)
+        oval(x, 164, 66.5, 66.5, white, 0, 1.5, 0.95)
+        for r, t, y in [(42, "Dense interior", 122), (103, "Uniform outer layer", 219)]:
+            b = 164 + (-0.4 if y < 164 else 0.4) * r
+            a = x + sqrt(r**2 - (b - 164) ** 2)
+            path([(a, b), (375, y), (415, y)], white, 1.7, 0.95)
+            point(a, b, 4.2, white)
+            label(433, y + 6, t, white, 20, "start")
+    elif k == "catalyst":
+        label(57, 37, "Efficiency", white, 18, "start")
+        label(661, 37, "States in the helper", white, 18, "end")
+        for i, (t, f) in enumerate(
+            zip(("1–2", "3–10", "11–18", "19–41"), (0.5, 2 / 3, 15 / 22, 13 / 19))
+        ):
+            x = 83 + 151 * i
+            y = 258 - 242 * f
+            rect(x, y, 100, 258 - y, q if i in (0, 1) else p, 0.76, 4)
+            label(x + 50, 293, t, white, 20)
+            label(x + 50, y - 13, f"{100 * f:.1f}%", white, 22)
+    elif k == "coverage":
+
+        def guarantee(t):
+            return 100 if t == 50 else min(3 * t, 2 * t + 20, t + 50)
+
+        def position(t):
+            return (84 + t * 11, 268 - guarantee(t) * 2.2)
+
+        for n in (0, 25, 50, 75, 100):
+            y = 268 - n * 2.2
+            path([(84, y), (634, y)], p, 1, 0.35)
+            label(68, y + 6, n, white, 16, "end")
+        path([position(t) for t in range(51)], p, 2, 0.95)
+        for t in range(51):
+            a, b = position(t)
+            point(a, b, 3, p)
+            if t % 10 == 0:
+                label(a, 293, t, white, 16)
+        a, b = position(35)
+        glint(a, b, 6, q)
+        path([(a, b + 8), (a, 162), (a + 20, 162)], q, 1.5, 0.95)
+        label(a + 29, 168, "35 reach 85", q, 18, "start")
+        label(85, 31, "People reached", white, 17, "start")
+        label(634, 318, "Messengers", white, 16, "end")
+    elif k == "ford":
+        from math import gcd
+
+        y = 272
+        path([(58, y), (662, y)], white, 1.5, 0.72)
+        for d in range(5, 16):
+            for n in range(1, d):
+                a = 360 + 900 * (n / d - 0.5)
+                if 58 < a < 662 and gcd(n, d) == 1:
+                    r = 450 / (d * d)
+                    oval(a, y - r, r, r, p, 0, 0.95, 0.36)
+        for u, d, s in [(1, 4, "1/4"), (1, 3, "1/3"), (1, 2, "1/2"), (2, 3, "2/3"), (3, 4, "3/4")]:
+            a = 360 + 900 * (u / d - 0.5)
+            r = 450 / (d * d)
+            oval(a, y - r, r, r, p, 0, 2, 0.94)
+            label(a, 302, s, white, 18)
+        h = 39
+        path([(56, y - h), (664, y - h)], white, 1.35, 0.72, 'stroke-dasharray="3 5"')
+        for u, d in [(1, 4), (1, 3), (1, 2), (2, 3), (3, 4)]:
+            a = 360 + 900 * (u / d - 0.5)
+            c = sqrt(2 * 450 * h / d**2 - h * h)
+            path([(a - c, y - h), (a + c, y - h)], q, 5.4)
+            for t in (-c, c):
+                point(a + t, y - h, 3.8, white)
+    elif k == "traffic":
+        times = [1 + j / 20 for j in range(301)]
+        pts = [(83 + 36 * (t - 1), 273 - 220 / sqrt(t)) for t in times]
+        path(pts, p, 3.4, 0.95)
+        path([(83, 273), (623, 273)], white, 1, 0.64)
+        for t in (1, 4, 16):
+            a, b = pts[20 * (t - 1)]
+            path([(a, b), (a, 273)], white, 1, 0.58, 'stroke-dasharray="5 6"')
+            label(a, 299, str(t) + "×", white, 18)
+            label(a, b - 18, f"{100 / sqrt(t):.0f}%", q, 22)
+            glint(a, b, 6, q)
+        label(623, 48, "Gap to steady flow", white, 19, "end")
+        label(623, 75, "as time passes", white, 17, "end")
     else:
         raise ValueError(k)
