@@ -743,5 +743,114 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             label(x, y - 13, n, white, 21)
             label(x, 283, limit, white, 19)
         path([(69, 245), (651, 245)], white, 1, 0.56)
+    elif k == "blockade":
+        for i, word in enumerate(["VBBVV", "VBVBV"]):
+            y = 96 + 129 * i
+            for j, c in enumerate(word):
+                x = 136 + 112 * j
+                col = q if c == "B" else p
+                rect(x - 49, y - 38, 98, 76, col, 0.20 if c == "B" else 0.08, 8)
+                for dx in [-18, 18]:
+                    oval(x + dx, y, 11, 11, col, 0, 1.5, 0.9)
+                if c == "B":
+                    glint(x - 18, y, 6, q)
+            if i == 0:
+                path([(x0, 146) for x0 in [199, 409]], q, 1.7)
+                path([(266, y), (342, y)], q, 1.6, 0.8, 'stroke-dasharray="4 4"')
+                label(304, 43, "An extra move", q, 18)
+            else:
+                label(360, 296, "Separated", white, 18)
+    elif k == "darkwind":
+        oval(350, 162, 214, 104, p, 0, 2.8)
+        for j in range(18):
+            t = 2 * pi * j / 18
+            x = 350 + 214 * cos(t)
+            y = 162 + 104 * sin(t)
+            oval(x, y, 34, 14, q, -46, 1.6, 0.83)
+            point(x, y, 2.7, white)
+        path([(357, 173), (438, 95)], white, 0.8, 0.5, 'stroke-dasharray="3 4"')
+        label(350, 152, "Annual orbit", white, 21)
+        label(350, 186, "Daily spin", q, 21)
+    elif k == "rainflow":
+        divider()
+        for j in [0, 1]:
+            x = 182 + 356 * j
+            for i in range(64):
+                a, b = x - 108 + i % 8 * 27, 33 + i // 8 * 27
+                rect(a, b, 23, 23, white, 0.11, 3)
+                f = min(1, max(0, (4095 if j == 0 else 176) / 64 - i))
+                if f:
+                    rect(a, b + 23 * (1 - f), 23, 23 * f, p if j == 0 else q, 0.94, 3)
+            label(x, 293, "4,095 bits" if j == 0 else "176 bits", white, 22)
+    elif k == "pump":
+        divider()
+        for j in [0, 1]:
+            x = 182 + j * 355
+            pts = [(x, 161), (x, 41), (x - 112, 236), (x + 112, 236)]
+            for a in range(4):
+                for b in range(a + 1, 4):
+                    path([pts[a], pts[b]], q if a == 0 and j else p, 4 if a == 0 and j else 2.4)
+            for a, b in pts:
+                glint(a, b, 7.3, white)
+            label(x, 293, ("2 settings", "3 settings")[j], white, 21)
+    elif k == "dustscreen":
+        divider()
+        for j, (t, values) in enumerate(
+            [("Perfect data", (7.665, 2.722)), ("5 nK error", (34.465, 34.465))]
+        ):
+            x = 179 + 360 * j
+            label(x, 43, t, white, 20)
+            for i, v in enumerate(values):
+                x1 = x - 65 + 130 * i
+                y = 245 - v * 4.35
+                rect(x1 - 38, y, 76, 245 - y, (p, q)[i], 0.92, 4)
+                label(x1, y - 10, f"{v:.3f}", white, 18)
+                label(x1, 282, ("4 bands", "+270 GHz")[i], white, 18)
+    elif k == "scatter":
+
+        def cont(t):
+            return (25 + 35 * t) / 18
+
+        def disc(t):
+            return min((563 + 732 * t / max(0.000001, 1 - t)) / 441, 197 / 75)
+
+        def xy(t, v):
+            return (68 + 575 * t, 258 - 101 * (v - 1.15))
+
+        for t in (0, 0.25, 0.5, 0.75, 1):
+            x, _ = xy(t, 0)
+            path([(x, 35), (x, 258)], white, 0.8, 0.25)
+            label(x, 284, f"{t:.0%}", white, 17)
+        rect(68 + 575 * 99 / 343, 35, 575 * (557 / 875 - 99 / 343), 223, q, 0.08)
+        for func, c in [(cont, p), (disc, q)]:
+            path([xy(t / 500, func(t / 500)) for t in range(501)], c, 3)
+        for t in [99 / 343, 557 / 875]:
+            glint(*xy(t, disc(t)), 4.5, white)
+        label(274, 91, "Grid 13", q, 19)
+        label(562, 208, "Continuous", p, 19)
+        path([(537, 190), (517, 111)], p, 1.2, 0.75)
+        label(355, 314, "Stress retained", white, 18)
+    elif k == "stump":
+        for i, (name, n) in enumerate(
+            [("Absolute error", 2), ("Squared error", 3), ("Fourth powers", 13.48025)]
+        ):
+            y = 84 + i * 81
+            label(210, y + 6, name, white, 19, "end")
+            rect(233, y - 16, 26 * n, 32, q if i == 2 else p, 0.96, 4)
+            label(249 + 26 * n, y + 7, "13.48×" if i == 2 else f"{n}×", white, 21, "start")
+    elif k == "corridors":
+        divider()
+        for i, x0 in enumerate([184, 536]):
+            s = 66
+            for a, b in product(range(4), range(4)):
+                x = x0 + s * (a - 1.5)
+                y = 151 + s * (b - 1.5)
+                rr = (0.4 if i == 0 else 0.25) * s
+                point(x, y, rr, p, 0.22)
+                oval(x, y, rr, rr, p, 0, 1.5, 0.87)
+            path([(x0 - 144, 151), (x0 + 144, 151)], white, 2)
+            if i:
+                path([(x0 - 142, 260), (x0 + 99, 19)], q, 2.8)
+            label(x0, 302, ("Larger obstacles", "Smaller obstacles")[i], white, 19)
     else:
         raise ValueError(k)

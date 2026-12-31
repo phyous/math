@@ -1,0 +1,14 @@
+## Adversarial audit
+
+[Dettmann, §6](https://arxiv.org/abs/1103.1225v2) already gives the horizon sum, its formal Mellin transform and a suggested Riemann-hypothesis equivalence. [Nándori, Szász and Varjú, Theorem 1](https://arxiv.org/abs/1210.2231v3) prove the needed geometry at fixed radius. [Bálint, Bruin and Terhesiu](https://doi.org/10.1007/s00440-023-01197-6) address simultaneous shrinking and time limits for displacement in the plane. We searched for later Lorentz-gas Riemann criteria, weighted primitive lattice counts, and responses to Dettmann's conjectures. [Nowak](https://arxiv.org/abs/math/0307279) discusses zeta-zero cancellation for the unweighted primitive-point count. We found no resolution of the particular quadratic-weight diameter question in those sources. Prior equivalent results in lattice summation remain possible.
+
+* We tested the proposed error before assuming a contour shift. Between successive squared lengths the normalized tail is quadratic. Its exact third difference rules out the proposed error in every cubic dimension at least seven. The independent eight-square estimate puts the loss within one logarithm of the forced power.
+* A general Epstein numerator could vanish at an offending zeta zero. In four and eight dimensions the explicit factorization and minimum-height argument prevent complete cancellation. In two or three dimensions the argument is for a family of aspect ratios, with a possible countable exception. We do not assert a converse for the fixed square or cubic cell there.
+* The no-averaging contour argument uses a dimension-dependent growth bound. Two log-uniform averages in dimension eight supply enough additional decay while keeping the Mellin factor nonzero in the open strip. We do not claim this number is minimal. No assumption about simple zeros or convergence of an infinite residue sum is made.
+* The Python replay checks primitive shell counts, both Jacobi identities, the discrete obstruction and averaged kernel. Lean proves cancellation for an arbitrary finite list and checks the factorizations for the seven- and eight-dimensional leading terms. The complex analysis and existing infinite-time flight theorem are separate.
+* The error test takes the long-time limit first. It does not bound the observation time for an actual gas, prove a diffusion coefficient or verify the Riemann hypothesis. The gln connection is its ordinary RH clause only.
+
+
+## Additional check before inclusion
+
+We read the prediction in equation 31 of Dettmann and checked its normalization against the fixed-diameter tail law. We inspected the contour decay by dimension, the noncancellation argument at a zero of least height and the change in scale in the third-difference test. The result does not assert an equivalence for the fixed cubic three-dimensional lattice.

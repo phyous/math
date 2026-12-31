@@ -1,8 +1,8 @@
-# How the 16 applications connect to gln
+# How the 18 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 16 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 18 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -158,6 +158,18 @@ The density theorem, the discrepancy estimate and the existence of suitable new 
 
 [Evidence and limitations](../compass/GUIDE.md) · [Full derivation](../../studies/compass/paper.md) · [Illustration](https://phyous.github.io/math/#compass)
 
+<a id="scatter"></a>
+
+### 67 · Gas dynamics
+
+**Riemann hypotheses for automorphic functions**
+
+Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for standard GL(2) and Dirichlet L-functions over the rationals. These give powers of the number of directions for the rates of convergence on large squarefree shells.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../scatter/GUIDE.md) · [Full derivation](../../studies/scatter/paper.md) · [Illustration](https://phyous.github.io/math/#scatter)
+
 ## Proposed equivalences
 
 We argue that a particular error bound would imply a version of the Riemann hypothesis and vice versa. Testing finite cases leaves the infinite question open.
@@ -221,3 +233,15 @@ The sharp error estimate for the limiting density under a specified smooth weigh
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../hall/GUIDE.md) · [Full derivation](../../studies/hall/paper.md) · [Illustration](https://phyous.github.io/math/#hall)
+
+<a id="corridors"></a>
+
+### 69 · Kinetic theory
+
+**The ordinary Riemann hypothesis**
+
+The proposed accuracy for long free flights through a four-dimensional cubic grid holds if and only if the ordinary Riemann hypothesis is true. A similar criterion holds after two averages in eight dimensions. The impossibility for the raw estimate from dimension seven up needs no such assumption.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../corridors/GUIDE.md) · [Full derivation](../../studies/corridors/paper.md) · [Illustration](https://phyous.github.io/math/#corridors)

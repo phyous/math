@@ -1,0 +1,45 @@
+# How fast can a gas simulation forget a collision?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scatter) · [Full paper](../../docs/papers/scatter.pdf) · [Source](../../studies/scatter/paper.md) · [Lean](../../formal/Scatter.lean)
+
+**67 · Gas dynamics** · Research draft awaiting independent review
+
+After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns. Accounting for that overlap exposes the limits of a physically allowed probability rule.
+
+## Why it matters
+
+Simulation designers can tell whether a target pair of rates is possible before tuning collision probabilities. Even two grids with the same number of directions can give very different limits.
+
+## Connection to the release
+
+The finite boundaries and convergence are unconditional. A stronger prediction for how quickly the boundaries converge uses the proposed Riemann hypotheses via Shubin’s cap variance estimate.
+
+**[Riemann hypotheses for automorphic functions](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
+
+Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for standard GL(2) and Dirichlet L-functions over the rationals. These give powers of the number of directions for the rates of convergence on large squarefree shells.
+
+[Full source map](../source/APPLICATIONS.md#scatter) · [What the statement audit checks](../source/README.md)
+
+## Proof and calculations
+
+We turn the question into a set of inequalities and certify the best values over a continuous range of settings. To see what happens on finer grids, we build positive rules near the most extreme scattering angles and bound the errors from sampling them.
+
+Exact arithmetic certifies 2,022 pieces of the upper boundaries for 75 eligible squared radii through 100. Three indices go below the lower continuum limit. Two go above its upper limit. They represent three distinct shapes after rescaling.
+
+[Read the argument](../../studies/scatter/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks both moment bounds for rational probability rows of any length, harmonic identities and the weighted inequality for a dual certificate. Python verifies the finite intervals. The limit theorems are written proofs.
+
+* [Scatter.lean](../../formal/Scatter.lean) — `substitution`, `discrepancy`, `variance`, `endpoint`, `rowBounds`, `dualBound`, `rise`, `plateau`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+One equal-mass collision block with symmetric probabilities and exact stress decay. The fourth-order pattern has its lower components removed. We have no direct bound on the viscosity of a whole gas.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

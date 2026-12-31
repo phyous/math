@@ -578,3 +578,67 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Quantum many-body physics](studies/blockade/README.md)
+
+`blockade` · Direct spin flips and backward projections through 18 sites check the counting method. Exact sums at up to 192 sites test the limiting formula. The relative squared error falls like the reciprocal of the chain length.
+
+```sh
+python3 check.py
+```
+
+### [Dark matter detection](studies/darkwind/README.md)
+
+`darkwind` · Nine synthetic measurements recover the mass, mean velocity and spread. A ten-part-per-million perturbation in one input moves a five-date mass estimate from 100 to 101.33 GeV. A low-energy cutoff hides a whole range of velocities.
+
+```sh
+python3 check.py
+```
+
+### [Fatigue monitoring](studies/rainflow/README.md)
+
+`rainflow` · The replay checks 255 families of states, compares 78,125 short histories to direct cycle counting and tries every small partition at five tolerances. Longer tests run the packed memory update.
+
+```sh
+python3 check.py
+```
+
+### [Stochastic thermodynamics](studies/pump/README.md)
+
+`pump` · Exact ranks for 65,712 binary programs agree with the formula. Separate simulations of the changing probabilities test a triangle, a four-state pump and the effect of three locked barriers.
+
+```sh
+python3 check.py
+```
+
+### [Cosmic microwave background](studies/dustscreen/README.md)
+
+`dustscreen` · The replay checks nine combinations of channel sets and error limits. It bounds the whole allowed range of dust temperatures and spectra. With a 5 nanokelvin allowance the guaranteed gain from adding 270 GHz is under 0.0005 nanokelvin.
+
+```sh
+python3 check.py
+```
+
+### [Gas dynamics](studies/scatter/README.md)
+
+`scatter` · Exact arithmetic certifies 2,022 pieces of the upper boundaries for 75 eligible squared radii through 100. Three indices go below the lower continuum limit. Two go above its upper limit. They represent three distinct shapes after rescaling.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Interpretable machine learning](studies/stump/README.md)
+
+`stump` · Exact polynomial bounds on 1,053 intervals place the fourth-power factor between 13.4802 and 13.4803. A separate five-feature example exceeds 13.47999 after allowing the centers to move.
+
+```sh
+python3 check.py
+```
+
+### [Kinetic theory](studies/corridors/README.md)
+
+`corridors` · Exact counts of lattice points through squared length 4,096 check the four- and eight-dimensional identities. Direct enumeration checks small cases and a separate calculation tests the effect of averaging over obstacle sizes.
+
+```sh
+python3 check.py
+```

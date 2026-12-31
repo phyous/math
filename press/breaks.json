@@ -22,5 +22,11 @@
   ],
   "coronagraph": [
     "\\section{Finite radii and failure modes}"
+  ],
+  "darkwind": [
+    "\\section*{References}"
+  ],
+  "pump": [
+    "\\section{Prior work}"
   ]
 }

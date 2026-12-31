@@ -93,7 +93,7 @@ def typeset(d):
         {
             "/Title": title,
             "/Author": "Philip Youssef and OpenAI Codex",
-            "/Subject": "Research draft, 30 December 2026. Awaiting independent review.",
+            "/Subject": f"Research draft, {d.get('date', '30 December 2026')}. Awaiting independent review.",
             "/Creator": "ReportLab and Tectonic",
         }
     )
