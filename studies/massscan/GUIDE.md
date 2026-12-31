@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#massscan) · [Full paper](../../docs/papers/massscan.pdf) · [Source](../../studies/massscan/paper.md) · [Lean](../../formal/Massscan.lean)
 
-**98 · Neutrino tomography** · Research draft awaiting independent review
+**22 · Neutrino tomography** · Research draft awaiting independent review
 
-Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer.
+Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer. With three or more neutrino masses the method needs two conditions. The mass gaps from the incoming state must all differ, and one detector coefficient must not cancel to zero.
 
 ## What we found
 
-In an ideal model one neutrino spectrum reveals the order and density of a bounded number of layers. Even layers that leave the same frequency in the signal can be separated. A limited energy range can hide large changes in thin layers.
+In an ideal model with distinct mass gaps, one neutrino spectrum fixes the order and density of a bounded number of layers. Stable recovery needs signals down to arbitrarily low energies. A limited energy range can hide large changes in thin layers.
 
 ## Why it matters
 
@@ -36,7 +36,7 @@ Checks the layer sum, removal of a known frequency collision, the parity bound o
 
 ## What remains open
 
-One known incoming mass state, coherent propagation, fixed mixing and a bounded count of constant layers. Stable recovery uses the entire positive inverse-energy axis. We make no detector sensitivity claim.
+One known incoming mass state, coherent propagation, fixed mixing and a bounded count of constant layers. Mass gaps must be distinct and a detector coefficient nonzero. Both hold automatically for two masses. Stable recovery uses the entire positive inverse-energy axis, which means arbitrarily low energies, and we do not compute its constants. We make no detector sensitivity claim.
 
 Independent review of the argument, evidence and priority is pending.
 

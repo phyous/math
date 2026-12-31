@@ -2,38 +2,11 @@
   "lensmap": [
     "\\section{Prior work and references}"
   ],
-  "radial": [
-    "\\section{Position relative to prior work}"
-  ],
   "mobius": [
     "Finally, fit"
   ],
   "cusp": [
     "\\section{Numerical checks, comparisons and limits}"
-  ],
-  "timetable": [
-    "\\section{Audit and scope}"
-  ],
-  "watch": [
-    "\\section{Timing failure and independent checks}"
-  ],
-  "spectra": [
-    "\\section{Falsification and scope}"
-  ],
-  "coronagraph": [
-    "\\section{Finite radii and failure modes}"
-  ],
-  "darkwind": [
-    "\\section*{References}"
-  ],
-  "pump": [
-    "\\section{Prior work}"
-  ],
-  "slide": [
-    "\\section{Adversarial checks}"
-  ],
-  "hyperhole": [
-    "\\section{Context and limits}"
   ],
   "phonons": [
     "\\section{Exact checks and limits}"
@@ -44,17 +17,8 @@
   "crescent": [
     "\\section{Checks and observational limits}"
   ],
-  "flyby": [
-    "\\section{Verification}"
-  ],
-  "scaffolds": [
-    "\\section{Checks and scope}"
-  ],
   "polyspectra": [
     "\\section{Exact checks and limits}"
-  ],
-  "blockade": [
-    "\\section{References and comparison}"
   ],
   "traffic": [
     "\\section{Locating the transition and testing the result}"
@@ -65,19 +29,10 @@
   "dispatch": [
     "\\section{Checks and limits}"
   ],
-  "formation": [
-    "\\section{Checks and boundaries}"
-  ],
-  "lattice": [
-    "\\section{Numerical checks and limits}"
-  ],
   "scar": [
     "\\section{Checks and scope}"
   ],
   "massscan": [
     "\\section{Numerical controls and limitations}"
-  ],
-  "heading": [
-    "\\section*{References}"
   ]
 }

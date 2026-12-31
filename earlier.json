@@ -1,0 +1,138 @@
+{
+  "tag": "edition-2026-12-30",
+  "commit": "2a69cc02db06853e50ecc0df968b2fc4c475c621",
+  "withdrawn": [
+    {
+      "id": "antennas",
+      "topic": "Antenna layouts that survive a failure",
+      "by": "Henry Chan Jung (2 December 2026) and Jacek Szymkowiak (25 December 2026)",
+      "url": "https://zenodo.org/records/24752681"
+    },
+    {
+      "id": "selection",
+      "topic": "Training a linear model on few examples",
+      "by": "an anonymous preprint (12 December 2026)",
+      "url": "https://zenodo.org/records/25131078"
+    },
+    {
+      "id": "conecenters",
+      "topic": "Extra sensors for a cone of receivers",
+      "by": "Wei Xie (27 December 2026)",
+      "url": "https://zenodo.org/records/25671845"
+    },
+    {
+      "id": "collapse",
+      "topic": "Endless collisions of four balls",
+      "by": "Sungwoo Kang (22 December 2026)",
+      "url": "https://zenodo.org/records/25522885"
+    },
+    {
+      "id": "billiards",
+      "topic": "The best place for a second exit",
+      "by": "Xinglang Zhang and Zhiqing Cui (26 December 2026)",
+      "url": "https://github.com/DelicateNorman/three-window-escape/blob/a93a2e64252e4ce3324f5e05d9590cb5e62a6e59/proof.pdf"
+    },
+    {
+      "id": "pulsars",
+      "topic": "Pulsar pairs and gravitational wave power",
+      "by": "EDGE-Public paper 536 (30 November 2026)",
+      "url": "https://github.com/LUOLINGc325/EDGE-Public/blob/main/papers/pta-positive-sky-polarization/paper.md"
+    },
+    {
+      "id": "darkwind",
+      "topic": "Weighing a dark matter particle",
+      "by": "Dave Goel (14 December 2026)",
+      "url": "https://zenodo.org/records/25181466"
+    },
+    {
+      "id": "coverage",
+      "topic": "Reaching people through direct neighbors",
+      "by": "Yitao Zheng (12 December 2026)",
+      "url": "https://doi.org/10.5281/zenodo.25117773"
+    },
+    {
+      "id": "slide",
+      "topic": "Token puzzles with three tokens",
+      "by": "Bousquet, Durain, Pierron and Thomassé (2023)",
+      "url": "https://doi.org/10.37236/11771"
+    },
+    {
+      "id": "hyperhole",
+      "topic": "When a black hole becomes unstable",
+      "by": "Belin, Maloney and Matsuura (2013)",
+      "url": "https://arxiv.org/abs/1306.2640"
+    }
+  ],
+  "pointers": [
+    "antennas",
+    "billiards",
+    "cadence",
+    "cavity",
+    "cell",
+    "echo",
+    "flight",
+    "photon",
+    "pulses",
+    "ring",
+    "sky",
+    "spin",
+    "waves"
+  ],
+  "removed": [
+    "antennas",
+    "billiards",
+    "blockade",
+    "cadence",
+    "cavity",
+    "cell",
+    "collapse",
+    "conecenters",
+    "coronagraph",
+    "coverage",
+    "darkwind",
+    "diode",
+    "dustscreen",
+    "echo",
+    "faircuts",
+    "flight",
+    "flyby",
+    "helicity",
+    "hyperhole",
+    "ladder",
+    "laminate",
+    "lattice",
+    "leakage",
+    "magnet",
+    "neutrinos",
+    "origami",
+    "photon",
+    "pickup",
+    "plasma",
+    "polarfly",
+    "powder",
+    "pulsars",
+    "pulses",
+    "pump",
+    "radial",
+    "radiopair",
+    "rainflow",
+    "ring",
+    "ripples",
+    "rockloss",
+    "roman",
+    "selection",
+    "shadow",
+    "shaping",
+    "shearlayers",
+    "shells",
+    "sky",
+    "slide",
+    "spectra",
+    "spiders",
+    "spin",
+    "supports",
+    "talbot",
+    "updates",
+    "waves"
+  ]
+}

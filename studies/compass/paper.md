@@ -1,6 +1,6 @@
 ## Abstract
 
-For any fixed primitive positive integral binary form we show that, on a relative density one set of occupied shells, every angular harmonic divisible by the field unit order is nonzero simultaneously up to any subpower cutoff. This gives a density version of the design obstruction in Bannai and Miezaki's Conjecture 7.1 for arbitrary orders and class numbers. At fixed harmonic the relative exceptional fraction is at most $(\log X)^{-1/4+o(1)}$. The key is that for each partial product, class and harmonic, at most one new split prime of a given class can cause a particular cancellation. For fundamental discriminants we also give a class-by-class discrepancy estimate with the Erdős–Hall exponent, so these shells approach angular uniformity without attaining exact balance. A separate conditional estimate bounds the primes needed to enforce nonvanishing at a prescribed shell.
+For any fixed primitive positive integral binary form we show that, on a relative density one set of occupied shells, every angular harmonic divisible by the field unit order is nonzero simultaneously up to any subpower cutoff. This is the **density** version of the design obstruction in Bannai and Miezaki's Conjecture 7.1 (9 April 2010) for arbitrary orders and class numbers. Their conjecture is about every nonempty shell, and that stronger statement stays open here. At fixed harmonic the relative exceptional fraction is at most $(\log X)^{-1/4+o(1)}$. The key is that for each partial product, class and harmonic, at most one new split prime of a given class can cause a particular cancellation. For fundamental discriminants we also give a class-by-class discrepancy estimate with the Erdős–Hall exponent, so these shells approach angular uniformity without attaining exact balance. That estimate removes the one-class-per-genus hypothesis from Dias's Theorem 3 (24 April 2014) and keeps his exponent. A bound on the size of an angular sum cannot exclude an exact zero, which is what the density theorem supplies. A separate estimate bounds the primes needed to enforce nonvanishing at a prescribed shell, and that one is conditional on Riemann hypotheses for ring class field zeta functions.
 
 ## The question
 
@@ -22,7 +22,7 @@ $$
 $$
 The exceptional fraction among occupied levels for fixed $B$ is at most $(\log X)^{-1/4+o(1)}$. If the class group of the order has exponent dividing two, there are no exceptions for any $k$.
 
-Bernays' theorem gives $\asymp_Q X/\sqrt{\log X}$ occupied levels [1]. Thus for almost every occupied shell the test at $w$ fails. The prediction in [2, Conjecture 7.1] concerns **every** occupied shell. This paper leaves that stronger assertion open in general. Theorems 1.5 and 1.6 there and [3] treat small class numbers. The density result controls exact zeros, which are invisible to upper bounds on discrepancy alone.
+Bernays' theorem gives $\asymp_Q X/\sqrt{\log X}$ occupied levels [1]. Thus for almost every occupied shell the test at $w$ fails. The prediction in [2, Conjecture 7.1] concerns **every** occupied shell. It asserts that for a planar form no nonempty shell is a spherical 6-design when the discriminant is a square times $-3$, none is a 4-design when it is a square times $-4$, and none is a 2-design otherwise. This paper leaves that stronger assertion open in general and proves the density version instead. Theorems 1.5 and 1.6 there settle class numbers one and two, and [3] gives an elementary approach to the same family of questions. The density result controls exact zeros, which are invisible to upper bounds on discrepancy alone.
 
 ## Reduction to class sums
 
@@ -33,6 +33,8 @@ $$
  S_c(n)=\sum_{NJ=n,\ [J]=c}\lambda(J)^k,\qquad c\in G,
 $$
 where $J$ runs over integral ideals. The shell of $I$ maps onto the ideals of class $-[I]$ by $z\mapsto(z)I^{-1}$, with each fiber a unit orbit. Thus vanishing of the harmonic at $wk$ is precisely vanishing of this class sum. Changing $\lambda$ multiplies each class by a constant.
+
+Summed over all classes, these are the coefficients of a Hecke theta series with complex multiplication, of weight $wk+1$. The literature on nonvanishing of coefficients of CM forms asks a different question. Gun and Murty, [A variant of Lehmer's conjecture, II: The CM-case](https://arxiv.org/abs/1403.4706), Canad. J. Math. **63** (2011), 298–326, give an asymptotic for the number of $n$ with $(n,a(n))=1$ for a normalized Hecke eigenform of weight two with rational integer coefficients and complex multiplication. That is a statement about a common factor at a fixed weight, not about simultaneous nonvanishing of a growing range of angular harmonics on occupied shells. We read its abstract and found no density statement of the present kind, and we did not read the full text.
 
 **Lemma 1.** If ideals of norm $n$ exist, the vector $S(n)$ is nonzero, and its support lies in a coset of $2G$.
 
@@ -98,7 +100,7 @@ The same reduction at level $f^2$ reaches level one in the maximal order. In the
 $$
  \Delta_Q(n)\ll_{Q,\epsilon}(\log X)^{-\frac12\log(\pi/2)+\epsilon}.
 $$
-This estimate extends the class-by-class argument in [6, Theorem 3] beyond one class per genus. It is independent of the exact nonvanishing theorem. We include the proof to account for the class restriction.
+This estimate extends the class-by-class argument in [6, Theorem 3] beyond one class per genus. Dias proves the same shape of bound for a single form, with the same exponent, under the hypothesis that the discriminant has one class per genus. Only finitely many fundamental discriminants satisfy it, and he lists them. His Theorem 2 is the corresponding bound with all classes taken together. We remove the genus hypothesis and keep his exponent, and we use his Theorem 1, the sector form of the prime ideal number theorem due to Kubilyus, as an input. A discrepancy bound of this kind limits the size of an angular sum and cannot rule out an exact zero, so Theorem 1 above does not follow from it. The two theorems are independent. We include the proof to account for the class restriction.
 
 Let $r(n)$ count all ideals of norm $n$ and $r_c(n)$ count those in class $c$. For typical admissible $n$ every class in the represented coset has $r_c(n)\ge 2^{1-l}r(n)$. Indeed among simple split prime factors choose at most $l-1$ whose orientation choices cover the whole coset, by the growth argument with a singleton start, now for ordinary positive counts. For each assignment of the other factors, at least one of the at most $2^{l-1}$ orientations works for each target in that coset. The preceding exceptional-prime count covers the failures of the supply condition.
 
@@ -122,7 +124,7 @@ Let $\omega_s(n)$ count distinct split prime factors. For each fixed small $\eta
 
 For $(m,f)=1$ admitting ideals, any specified class $c$ and any **one** $k$, a single fresh split prime can give $S_c(mp)\ne0$. Choose any occupied nonzero class $b$ of $S(m)$ and set $g=c-b$. All primes of this class except those dividing $mD$ and at most one other work, by (1). For **all** $1\le k\le B$ at once, prescribe $l-1$ classes whose doubled shifts fill $L$ starting from a singleton. For example take each cyclic basis element of $L$ one fewer time than its order and pad with zeros if necessary. Greedily choose primes in those classes avoiding bad steps and previous factors. Then all classes of the resulting coset have nonzero sums for every tested harmonic. The coset is determined by the chosen classes. The simultaneous statement imposes no specific target class.
 
-Here is an effective bound for each prime in that construction. Assume GRH for the ring class Hecke functions, equivalently the required zero bound for the ring class field zeta function by abelian factorization over $K$. This is the degree-one setting relevant to [7]. With $h=|G|$ and $Z=3+D+hB+\log(2m)$ the primes can all be chosen
+Everything in the preceding paragraph is unconditional. The effective bound below is not. Assume GRH for the ring class Hecke functions, equivalently the required zero bound for the ring class field zeta function by abelian factorization over $K$. This is the degree-one setting relevant to [7]. With $h=|G|$ and $Z=3+D+hB+\log(2m)$ the primes can all be chosen
 $$
  p\ll h^2 Z^2\log^4(2Z).
 $$

@@ -1,6 +1,6 @@
 ## Abstract
 
-Bendory, Edidin and Kreymer conjectured recovery of a generic length-$n$ signal from $O(n)$ random entries of its high-order spectrum. We determine the sharp threshold under uniform sampling of the ordered entries of any fixed order $q\ge3$. For complex signals the threshold is $(n/q)\log n$. With probability tending to one, exact recovery first becomes possible at the sample that covers the last Fourier frequency. For real signals the analogous statement holds with conjugate pairs as the units of coverage. For any fixed number $s$ of erasures, $(s+1)$-fold coverage is the corresponding hitting time. Our argument controls exact multiplicative ambiguities, including finite phase ambiguities that ordinary matrix rank can miss.
+Bendory, Edidin and Kreymer conjectured recovery of a generic length-$n$ signal from $O(n)$ random entries of its high-order spectrum, without fixing the random law. Under uniform sampling of the ordered entries the conjecture fails, since some frequencies stay unseen. For any fixed order $q\ge3$ we determine the sharp threshold. For complex signals the threshold is $(n/q)\log n$. With probability tending to one, exact recovery first becomes possible at the sample that covers the last Fourier frequency. For real signals the analogous statement holds with conjugate pairs as the units of coverage. For any fixed number $s$ of erasures, $(s+1)$-fold coverage is the corresponding hitting time. Theorems of this kind are not new. Łuczak and Peled (2016) proved one for integral homology, and Xu (2026) proved one for rows whose $q$ positions draw from $q$ separate lists. Most of our method is already in Xu's paper. New here are the case of one shared list of frequencies, with repeats allowed, and the extension to real signals and erasures. Our argument controls exact multiplicative ambiguities, including finite phase ambiguities that ordinary matrix rank can miss.
 
 ## The question
 
@@ -26,9 +26,23 @@ $$
 $$
 the recovery probability tends to $\exp(-e^{-c}/s!)$.
 
-Consequently the linear sample conjecture [1, Conjecture 5.1] fails for uniform random entries in this fixed-order regime. For $s=0$ the sharp leading counts are $(n/q)\log n$ for complex signals and $(n/(2q))\log(n/2)$ for real signals. Their theorem on generic dense linear measurements remains intact, as do results on deliberately selected coefficients [3]. The extra logarithm arises from waiting to see every class.
+Consequently the linear sample conjecture [1, Conjecture 5.1] fails for uniform random entries in this fixed-order regime. This half needs only the coupon collector argument below. The conjecture speaks of random samples and its authors do not define the law, so we refute that reading of it and no other. For $s=0$ the sharp leading counts are $(n/q)\log n$ for complex signals and $(n/(2q))\log(n/2)$ for real signals. Their theorem on generic dense linear measurements remains intact, as do results on deliberately selected coefficients [3]. The extra logarithm arises from waiting to see every class.
 
 The obstruction before coverage is exact. If a class has been seen at most $s$ times, delete those rows and change its amplitude, respecting conjugacy in the real case. This preserves every remaining entry and cannot be a shift or a root of unity. The main issue is sufficiency.
+
+### Earlier hitting-time theorems
+
+Integer recovery at the last coverage has precedents, and our proof follows them closely.
+
+* Łuczak and Peled [5, Theorem 1] add random triangles to a complete graph. With probability tending to one the first integral homology vanishes at the moment every edge is covered.
+
+* Xu [6, Theorem E.2 and Corollary 11.5] has the closest statement. Each row there meets each of $q$ disjoint coordinate classes of size $n$ exactly once. Under bounds on the pool of rows and a stability hypothesis, which hold for the product table of any finite group, the sampled integer row lattice becomes complete at the last coverage. Lemma D.1 there is our Lemma 2 for a separate map on each position, with the same comparison of translates. Lemma E.1 is the same kind of count over small sets as our Lemma 3. The paper was first posted on 25 October 2026. We read the revision of 16 December.
+
+* A second paper of Xu [7, Theorem 2.1] follows the whole late process for dense regular row systems in which two coordinates lie in at most one row. One shared list is allowed there. For $q=3$ and $n\equiv3\pmod 6$, the triples of distinct frequencies with sum zero, apart from $\{0,n/3,2n/3\}$, form such a system. In that case Theorem 2.1 can replace much of our argument for complex signals without erasures. One still needs Lemma 2 and a count over small sets like Lemma 3.
+
+* Balister, Illingworth, Scott and Tamitegama [8, Theorem 6] reveal random entries $g_ig_j=g_k$ of an unknown group table of order $n$. The table can be reconstructed as soon as $n-1$ elements have appeared, after $(n/3)(\log n+O_{\Pr}(1))$ entries. There the elements do form one shared list. The conclusion concerns consistent group tables, not integer relations.
+
+None of these implies the theorem above. With separate lists each position must collect its own $n$ coordinates, so the clock is about $n\log(qn)$ rows, roughly $q$ times ours. A shared list lets a frequency repeat within a row. Real signals tie $a$ to $-a$, and erasures ask for $(s+1)$-fold coverage. Lemma 1 below uses growth of covolume in place of the zero-pattern count and sample splitting in [6, Lemmas D.3 and D.4]. The proof is best read as an extension of that method to one shared list, real signals and erasures.
 
 ## From a random collection to an almost affine map
 
@@ -120,3 +134,7 @@ No result here asserts stable inversion under noise, recovery through spectral z
 2. J. Birdi, A. Repetti and Y. Wiaux, [A regularized tri-linear approach for optical interferometric imaging](https://arxiv.org/abs/1609.00546), §§1–2.
 3. S. Mataigne et al., [The Selective G-Bispectrum and its Inversion](https://arxiv.org/abs/2407.07655), Theorems 4.1–4.3. Selected coefficients and the authors' group-bispectrum convention.
 4. C. Cooper, A. Frieze and W. Pegden, [On the rank of a random binary matrix](https://arxiv.org/abs/1806.04988), Theorems 1.3–1.4. Related hitting times for uniform fixed-size subsets over the binary field. The constrained zero-sum rows here can repeat coordinates and require integral relations.
+5. T. Łuczak and Y. Peled, [Integral homology of random simplicial complexes](https://arxiv.org/abs/1607.06985), Theorem 1.
+6. S. Xu, [Rank and Arithmetic Structure of Random Latin-Host Incidence Matrices](https://doi.org/10.5281/zenodo.23643868), Zenodo, revision of 16 December 2026, Corollary 11.5, Lemmas D.1, D.3, D.4 and E.1, Theorem E.2.
+7. S. Xu, [When Integer Recovery Lags Behind Rank in Random Group Tables](https://doi.org/10.5281/zenodo.25267904), Zenodo, 16 December 2026, Theorem 2.1.
+8. P. Balister, F. Illingworth, A. Scott and Y. Tamitegama, [Reconstructing Groups](https://arxiv.org/abs/2612.23357), 14 December 2026, Theorem 6.

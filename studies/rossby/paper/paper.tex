@@ -10,7 +10,7 @@
 \begin{document}
 \byline{Positive Rossby resonances in a finite box\\Tail counts, distinct settings and extremes}
 \begin{abstract}
-In the periodic Charney--Hasegawa--Mima model each nondegenerate integer wave triad determines at most one deformation parameter $F$. We count triads in a square box of cutoff $L$ whose resonant setting exceeds $xL^2$. As $x\to\infty$ with $x=o(L^{4/3})$, the count is asymptotic to $CL^4/x$, with $C\simeq0.020058895$ in our convention. For fixed $x\ge0$, the number of distinct settings above the threshold is at least of order $L^{3-\e}$ for every $\e>0$. We derive an Euler product for the fraction of formulas already in lowest terms. Integer settings account for a vanishing fraction of triads, yet the largest setting grows on the order of $L^5$ even when restricted to integer values and primitive triads. Exact enumeration accompanies the arguments.
+In the periodic Charney--Hasegawa--Mima model each nondegenerate integer wave triad determines at most one deformation parameter $F$. We count triads in a square box of cutoff $L$ whose resonant setting exceeds $xL^2$. As $x\to\infty$ with $x=o(L^{4/3})$, the count is asymptotic to $CL^4/x$, with $C\simeq0.020058895$ in our convention. The law concerns only these extreme settings, a small part of all resonant triads. It counts triads, so a setting shared by several triads is counted several times. For fixed $x\ge0$, the number of distinct settings above the threshold is at least of order $L^{3-\e}$ for every $\e>0$. We derive an Euler product for the fraction of formulas already in lowest terms. Integer settings account for a vanishing fraction of triads, yet the largest setting grows on the order of $L^5$ even when restricted to integer values and primitive triads. Exact enumeration accompanies the arguments.
 \end{abstract}
 
 \section{The counting question}
@@ -22,7 +22,7 @@ Here $F$ is a nondimensional inverse squared deformation radius. Two modes reson
 
 Bustamante and Hayat \cite[\S7, Eq.~51 and Fig.~8]{bh} reported 308,544 distinct positive settings at $L=60$, a characteristic scale of order $L^2$ and a possible heavy tail. Their formula for $F$ is our starting point. Related arithmetic classifications and searches \cite{kopp,hayat} specialize to $F=0$. Resonance broadening \cite{harris} varies a mismatch tolerance instead. The counting conventions have also been debated \cite{kk,reply}.
 
-Our convention counts each spatial triad once after removing permutations and an overall sign. Reflection across the horizontal axis is retained. A setting with several triads is weighted by its multiplicity in the tail theorem. We give a separate lower bound on the number of settings. Its leading asymptotic remains open.
+Our convention counts each spatial triad once after removing permutations and an overall sign. Reflection across the horizontal axis is retained. A setting with several triads is weighted by its multiplicity in the tail theorem. We give a separate lower bound on the number of settings. Its leading asymptotic remains open. The tail theorem needs $x\to\infty$, so it covers only settings far above the typical scale $L^2$. It is not a count of all resonant triads.
 
 \newpage
 \section{Reduction and the maximum setting}
@@ -225,7 +225,7 @@ decreases strictly on this interval wherever $D>0$. The derivative of its first 
 \bottomrule
 \end{tabular}
 \end{center}
-The excess beyond one reflected pair per setting is small here. This need not hold in other regimes. For example at $L=60$ and $x=0$ the excess is $312438-308544=3894$. No bound in Theorem~\ref{arith} establishes asymptotic equality of $N_L/2$ and $U_L$.
+All counts in the table are for $F>L^3$. They are not counts of all resonant triads. A numerical estimate $\V(0)\simeq0.0487$ gives about $5.4\times10^{10}$ triads with $F>0$ at $L=1024$, so the 21,577,398 listed are about $0.04\%$ of them. The second column counts triads and the third counts distinct settings. The excess beyond one reflected pair per setting is small here. This need not hold in other regimes. For example at $L=60$ and $x=0$ the excess is $312438-308544=3894$. No bound in Theorem~\ref{arith} establishes asymptotic equality of $N_L/2$ and $U_L$.
 
 \newpage
 \paragraph{Counting conventions.}

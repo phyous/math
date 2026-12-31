@@ -10,3 +10,13 @@
 ## Additional check before inclusion
 
 We verified Question 2 on p. 12 of the second version of the drone paper. We checked the half-integer rounding when two trips tie at the pivot and recomputed the two small-weight exceptions to inequality (8). The bound recovers the unrestricted constant under expanding eligibility. A matching lower example is still missing.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. One rederived every constant and case, including the two exceptional weights. The other checked the overcharged comparison by exact computation. The adjudication confirmed the identities in (2) and the step (8) in exact algebra. None of them found a gap in the proof.
+
+**What it found** · The abstract did not say plainly enough that the constant is not new. Kovács proved $1+1/\sqrt3$ in 2010 for machines without eligibility restrictions. The paper also missed the journal version of the drone paper, published online on 9 December 2025, and earlier work on other algorithms for nested eligible sets.
+
+**What changed** · The abstract and the public summary now credit Kovács for the constant and claim only that it survives expanding eligibility. We cite the [journal version](https://doi.org/10.1145/3749847), whose abstract still states the golden-ratio factor for this rule. We also cite [Epstein and Levin](https://doi.org/10.1016/j.ijpe.2011.04.024) and [Leung and Ng](https://doi.org/10.1016/j.ejor.2017.01.013). Their algorithms have better guarantees than LPT. Leung and Ng assume that machines able to do more jobs are at least as fast, which our model does not. No mathematical statement changed.
+
+**Still open** · The exact ratio of the rule lies between 1.54 and 1.5774 in both models. We read only the abstracts of the journal version, of Epstein and Levin, and of Kovács.

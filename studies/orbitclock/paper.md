@@ -1,6 +1,6 @@
 ## Abstract
 
-Can one receiver identify an eccentric orbit from the rate of change of distance alone? In a Kepler model with a uniformly rotating station away from the pole and equator, we prove global uniqueness from an arbitrarily short open time interval. The gravitational parameter, station spin, positive Doppler gain and an additive polynomial drift may all be unknown. The result includes exact orbital and rotational resonances and excludes circular impostors. With a constant offset, almost every schedule of 19 times separates all admissible eccentric states simultaneously. At a fixed state ten generic readings suffice locally, but the worst local sensitivity on a shrinking arc falls as the ninth power of duration. The proof uses Ax’s functional transcendence theorem for exponentials, followed by coefficient comparisons. Exact rational variations of Newton’s equation at a synchronous orbit check the rank independently.
+Can one receiver identify an eccentric orbit from the rate of change of distance alone? In a Kepler model with a uniformly rotating station away from the pole and equator, we prove global uniqueness from an arbitrarily short open time interval. The gravitational parameter, station spin, positive Doppler gain and an additive polynomial drift may all be unknown. The result includes exact orbital and rotational resonances and excludes circular impostors. With a constant offset, almost every schedule of 19 times separates all admissible eccentric states simultaneously. The same statement is false for 18. For a station at latitude 45 degrees, every observation interval contains an open set of 18-time schedules on which two different eccentric orbits give identical readings. Even at 19 or more, one reading per station rotation always leaves a mirror-image twin orbit, unless the orbit lies in one special plane. At a fixed state ten generic readings suffice locally, but the worst local sensitivity on a shrinking arc falls as the ninth power of duration. The proof uses Ax’s functional transcendence theorem for exponentials, followed by coefficient comparisons. Exact rational variations of Newton’s equation at a synchronous orbit check the rank independently.
 
 ## Model and main results
 
@@ -31,11 +31,11 @@ The sign of the Doppler convention is fixed and observation times are known. We 
 * Almost every schedule of $19+m$ observations distinguishes all admissible eccentric states simultaneously, also against circular competitors. The sampled map is an immersion on all eccentric states for almost every such schedule.
 * For a fixed eccentric state, almost every $D$ observations give an invertible local Jacobian. For fixed distinct sample offsets $\tau_j$ and $t_j=t_0+\Delta\tau_j$, the least singular value is $\Theta(\Delta^{D-1})$ as $\Delta\downarrow0$ outside a discrete set of starting epochs $t_0$. The parameters and their units stay fixed in this limit.
 
-For known gravity, spin and calibration, only the six orbital state coordinates remain. The same arguments give 13 generic samples for simultaneous global separation and six for local rank, with short-arc exponent five. These global counts are sufficient bounds. We do not claim they are minimal.
+For known gravity, spin and calibration, only the six orbital state coordinates remain. The same arguments give 13 generic samples for simultaneous global separation and six for local rank, with short-arc exponent five. The global counts are sufficient at almost every schedule. A later section, added in this revision, shows that 19 cannot be lowered to 18 at $m=0$ and that 13 cannot be lowered to 12. It also gives an evenly spaced schedule that fails however many readings are taken.
 
 ## Background and the transcendence input
 
-Sharma and Cutler [1, Theorem 3, Corollary 5 and following discussion] work under observability assumptions in learning orbit states from observations including Doppler. Mancini, Leykin and Christian [2, §§2 and 4.2] solve a polynomial state estimation problem using multiple receivers and discuss conditioning when the receivers are all on the ground. The Doppler-only orbit determination literature also includes Christian et al. [3]. We ask about exact injectivity over time at **one** station, allowing all the nuisance parameters in (2). A uniqueness theorem gives no automatic initialization algorithm.
+Sharma and Cutler [1, Theorem 3, Corollary 5 and following discussion] work under observability assumptions in learning orbit states from observations including Doppler. Mancini, Leykin and Christian [2, §§2 and 4.2] solve a polynomial state estimation problem using multiple receivers and discuss conditioning when the receivers are all on the ground. The Doppler-only orbit determination literature also includes Christian et al. [3]. Coyle and Pernicka [8] (2001) study a single ground station that measures range rate and nothing else. Their published abstract says that they found no algorithm for an explicit solution from range rate alone and that they improve an existing orbit estimate by differential correction. We could read only the abstracts or records of [3] and [8]. We ask about exact injectivity over time at **one** station, allowing all the nuisance parameters in (2). A uniqueness theorem gives no automatic initialization algorithm.
 
 We use the following proven power-series form of **Ax’s theorem** [4, 5]. If $f_1,\ldots,f_k$ are complex analytic germs, linearly independent over $\mathbb Q$ modulo constants, then
 $$
@@ -134,6 +134,49 @@ J=V\,\operatorname{diag}(1,\Delta,\ldots,\Delta^{D-1})W+O(\Delta^D),
 $$
 The two fixed invertible factors bound each singular value above and below by fixed multiples of the corresponding power. The remainder is smaller than the smallest such power. In fact $\Delta^{D-1}J^{-1}$ tends to the nonzero matrix $W^{-1}e_D e_D^{\mathsf T}V^{-1}$, with $e_D$ the final coordinate vector. This follows by factoring $V$ and the diagonal out on the left, leaving $W+O(\Delta)$. Thus the least singular value divided by $\Delta^{D-1}$ has a positive limit. This proves the short-arc law. In particular the determinant is nonzero for some schedule in any interval. Its zero set as a real analytic function of the $D$ times has measure zero, proving the local statement.
 
+## Schedules that fail
+
+This section was added in the revision of 31 December 2026.
+
+### Eighteen readings are not enough
+
+**Proposition.** Let the offset be constant, $m=0$, and take a station with $\rho=h$, at latitude 45 degrees. In every nonempty open observation interval there is a nonempty open set of 18-time schedules for each of which two different admissible eccentric states give identical readings.
+
+An open set has positive Lebesgue measure. The first statement of Theorem 2 is therefore false for this station with 18 readings in place of 19. Dropping readings shows that it is false with any smaller number. So 19 is the smallest count for which the statement can hold at every station the theorem allows.
+
+To prove this, take $\rho=h=1$ and the two states
+$$
+\begin{array}{c|cccccc}
+ & a & e & n & M & u & v\\ \hline
+1 & 4 & \frac12 & 9 & \frac15 & (\frac35,0,\frac45) & (-\frac{16}{25},\frac35,\frac{12}{25})\\[2pt]
+2 & 9 & \frac15 & \frac83 & -\frac13 & (0,\frac45,\frac35) & (\frac5{13},-\frac{36}{65},\frac{48}{65})
+\end{array}
+$$
+with common $\Omega=7/10$, unit gains and zero offsets. Both have $\mu=5184$ and clear the station. The difference of the two range rates changes sign 18 times for $0<t<6.27$, close to
+$$
+\begin{gathered}
+0.303,\ 0.682,\ 0.966,\ 1.387,\ 1.830,\ 2.092,\ 2.474,\ 2.808,\ 3.079,\\
+3.508,\ 3.910,\ 4.200,\ 4.630,\ 4.895,\ 5.190,\ 5.585,\ 5.899,\ 6.265 .
+\end{gathered}
+$$
+Let $T$ be the schedule formed by the exact coincidences. A pair of states has 18 parameters that matter for the difference of readings. They are $a,e,n,M$, three small rotations and $\Omega$ for each orbit, one relative gain and one relative offset. The $18\times18$ matrix of derivatives of the 18 differences at $T$ has determinant about $-8.43\times10^{17}$. The implicit function theorem now gives, for every schedule near $T$, two states near the displayed pair with identical readings. They are different because their sizes stay near 4 and 9.
+
+To reach another interval put $t=t_0+c\tau$ with $c>0$, so that the interval of $t$ contains the image of $0\le\tau\le6.27$. Divide $n$ and $\Omega$ by $c$, subtract $nt_0/c$ from $M$, and rotate $u,v$ about the spin axis by the angle $\Omega t_0/c$. Do this for each state with its own $n$ and $\Omega$. Distances at corresponding times are unchanged and range rates are divided by $c$, so coincidences are preserved. Multiplying all lengths by one factor covers every station with $\rho=h$. This proves the proposition.
+
+The same pair gives nonzero determinants for 19 readings with linear drift, about $-1.47\times10^{18}$, and for 20 readings with quadratic drift, about $2.83\times10^{20}$. The count $19+m$ is thus best possible for $m=0,1,2$. We have not checked larger $m$. With gravity, spin and calibration known, keep only the six orbital parameters of each state. The first 12 coincidences then give a $12\times12$ determinant of about $-1.48\times10^{14}$, so for this station and gravity an open set of 12-time schedules is ambiguous and 13 cannot be lowered to 12.
+
+These determinants depend on the units and on the choice of parameters. Only the fact that they are nonzero matters. We computed them twice with separate programs, once at 50 decimal digits and once in ball arithmetic. The second run brackets every coincidence between points where the difference has opposite signs and bounds each determinant away from zero over the whole product of brackets. Neither program is part of check.py.
+
+### One reading per station rotation
+
+Take readings at $t_k=t_0+2\pi k/\Omega$ for any number of integers $k$. The station returns to the same position $s_0=s(t_0)$ with the same velocity $s_0'$ each time. These two vectors are nonzero and perpendicular, so they span a plane through the origin. Let $R$ be the reflection in that plane. The orbit $Rr(t)$ has the same $a,e,n,M$ and $\mu$, with frame $Ru,Rv$. Since $R$ fixes $s_0$ and $s_0'$,
+$$
+|Rr-s_0|=|r-s_0|,\qquad (Rr-s_0)\cdot(Rr'-s_0')=(r-s_0)\cdot(r'-s_0')
+$$
+at every $t_k$. The two orbits give the same readings forever. They are different unless the orbit lies in the plane of $s_0$ and $s_0'$. Knowing gravity, spin, gain and offset does not help, and neither does waiting longer.
+
+This does not contradict Theorem 2, because such schedules have measure zero. It does show that no evenly spaced schedule separates all states in our model. Whatever the spacing, some admissible spin makes it a whole number of rotations.
+
 ## Independent checks and limitations
 
 The replay bypasses the anomaly parameterization. It computes the Taylor coefficients of $r''=-\mu r/|r|^3$ and its Cartesian variations in rational arithmetic. Use $a=10$, $e=3/5$, $M=0$, $n=\Omega=1$, $\mu=1000$, $g=1$, $(\rho,h)=(7/5,49/20)$ and
@@ -144,7 +187,7 @@ Then $r(0)=4u$, $r'(0)=20v$, $d(0)=5/4$. The $10\times10$ jet matrix through ord
 
 Three genuine failures delineate the assumptions. At $h=0$ reflecting an orbit across the equatorial plane preserves the data. At $\rho=0$ any rotation about the spin axis is invisible. For an equatorial circular orbit $d^2=a^2+S^2-2a\rho\cos((n-\Omega)t+M)$, so different positive mean motions symmetric about $\Omega$ with opposite phases give the same signal if $\mu$ is free. The replay reproduces the equatorial-station and circular aliases and breaks each by moving away from its boundary.
 
-The schedule results are exact and almost everywhere. They do not guarantee uniqueness on a particular regular cadence, or robust estimation from a short noisy pass. At constant bias and fixed units, halving a sufficiently short arc reduces the smallest local sensitivity asymptotically by a factor of $2^9=512$. Finite visibility, perturbing forces, clocks outside the stated model and light-time corrections require independent analysis.
+The schedule results are exact and almost everywhere. A regular cadence can fail, as shown above, and a schedule that works in exact arithmetic need not give a robust estimate from a short noisy pass. At constant bias and fixed units, halving a sufficiently short arc reduces the smallest local sensitivity asymptotically by a factor of $2^9=512$. Finite visibility, perturbing forces, clocks outside the stated model and light-time corrections require independent analysis.
 
 ## References
 
@@ -155,3 +198,4 @@ The schedule results are exact and almost everywhere. They do not guarantee uniq
 5. S. Kuhlmann, M. Matusinski and A. C. Shkop, [A Note on Schanuel’s Conjectures for Exponential Logarithmic Power Series Fields](https://arxiv.org/abs/1204.0498), pp. 1–2, Corollary B for the form of Ax’s theorem used here.
 6. R. Jaoui and J. Kirby, [Integration in finite terms and exponentially algebraic functions](https://arxiv.org/abs/2510.26248), Corollary 5.13.
 7. E. D. Sontag, [For differential equations with r parameters, 2r+1 experiments are enough for identification](https://arxiv.org/abs/math/0111135), Theorem 2 and Lemma 2.1.
+8. D. Coyle and H. J. Pernicka, [Orbit Determination at a Single Ground Station Using Range Rate Data](https://doi.org/10.1007/BF03546325), *The Journal of the Astronautical Sciences* **49** (2001), 327–344. Abstract only.

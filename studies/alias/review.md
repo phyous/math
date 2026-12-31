@@ -13,3 +13,17 @@ Lean checks a trigonometric reduction as a ring identity, the final budget arith
 ## Additional check before inclusion
 
 Rechecked the eight-site frequencies. The first and third modes acquire whole turns, so only the second pair contributes to the probability difference. The divergence bound excludes 60 trillion readings while the two-delay bound uses 180 million at each delay. The comparison assumes a known activity ceiling and exact timing.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both found the proofs correct after rechecking the uses of the Hoeffding, Pinsker, Parseval, Roth and Dirichlet arguments. They differed on importance. One would have dropped the paper because the practical advice is old. It stays as a small result about cost.
+
+What changed in the paper:
+
+- Singer and Spilerman (1976) are credited with the remedy, a further reading at a time that is not a multiple of the sampling interval.
+- A public manuscript of 24 November 2026 is credited with the six-cycle exception among homogeneous rings of length five or more.
+- Tao Lin's work of 20 December 2026 is credited with asking for the sample cost of one off-grid measurement, for a pair of diffusions. We read only its abstract.
+- The claims are now limited to the sample rates on rings and the classification of jump sets on finite abelian groups.
+- The eight-site figures of 60 trillion and 360 million are described as loose bounds. Normal approximations put the needs near 270 trillion and five million. These are estimates.
+
+Still open: exact constants, sensors with position errors or timing errors, rings that are not homogeneous, and independent expert review.

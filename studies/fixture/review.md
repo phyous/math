@@ -12,3 +12,13 @@
 ## Additional check before inclusion
 
 Rechecked the different wrap conventions for opponent sequences and venue repeats. The two alternating teams account for the otherwise missing pair at the wrap. Summing the overlap bound gives the 20-team cut cap of 1,576. The lower bound of 484 leaves room for an even better schedule. The comparison is limited to the stated restrictions and published table.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. They reread the four schedules with separate code. All four are legal single round robins with cyclic carry-over 372, 514, 688 and 896, exactly $n-2$ breaks and no break into round 2 or the last round. One review recomputed the finite lower bound by another choice of slopes and also got 484 at 20 teams. The other evaluated the bound at 20,000 teams and got 1.42248 against the limit 1.42265.
+
+**What it found** · The summary could be read as a record for round robins in general. It is not. [Çavdaroğlu and Atan](https://doi.org/10.1007/s10951-022-00744-8) list schedules with lower carry-over and more breaks, for example 506 with 44 breaks at 20 teams.
+
+**What changed** · The abstract, Section 5 and the public summary now limit the comparison to the strong restricted minimum-break class and give the schedules of Çavdaroğlu and Atan beside ours. They also say that 484 is far below 896 and that neither bound is claimed to be sharp. No score, schedule or proof changed. We recomputed the scores and break counts of their three schedules from the published tables.
+
+**Still open** · The best score in this class at 20 teams, the best asymptotic constant, and whether a better schedule exists in work we did not find.

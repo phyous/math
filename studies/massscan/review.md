@@ -21,3 +21,16 @@ Run **python3 check.py**. The direct diagonalization is independent of the large
 ## Additional check before inclusion
 
 We separately checked the sign of the single-transition expansion, the derivative argument for a shared interface, and the two rescalings in the lower bound. At the detector the largest active gap controls the edge of the rescaled transform. Farther out the smallest gap isolates the first interval. We checked the parity and degree argument for the fixed-count finite-window obstruction. The full-band theorem integrates over all positive inverse energies.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. Both found the concentration argument, the parity step and the degree count correct.
+
+What the review found:
+
+* The distinct-gap and nonzero-coefficient conditions were in the paper but not in the public summary. The summary also did not say that stable recovery uses arbitrarily low energies.
+* At maximal two-state mixing the finite-window limit is worse than the paper stated. Profile pairs exist whose signals differ only at order $\epsilon^{2N-2}$, so the exponent ceiling is $1/(4(N-1))$ and not $1/(4\lceil N/2\rceil)$.
+
+What changed: the abstract and the public summary state both conditions and the need for unlimited low energies. A corollary with a short proof adds the lower ceiling at maximal mixing. We checked the reflection identity behind it numerically, and a separate high-precision run gave the predicted orders 6 and 8 for four and five layers.
+
+What is still open: computed constants for the full-spectrum estimate, any positive exponent on a finite window, and stability when gaps coincide or the detector coefficient vanishes.

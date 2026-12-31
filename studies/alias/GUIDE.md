@@ -1,18 +1,18 @@
-# Can a clock make a strongly driven particle look like it is in equilibrium?
+# What does it cost to spot a drift that a regular clock hides?
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#alias) · [Full paper](../../docs/papers/alias.pdf) · [Source](../../studies/alias/paper.md) · [Lean](../../formal/Alias.lean)
 
-**38 · Statistical physics** · Research draft awaiting independent review
+**42 · Statistical physics** · Research draft awaiting independent review
 
-Watching a spinning wheel under a flashing light can make it seem still. A particle that jumps randomly around a ring can fool a sensor in much the same way. Changing the interval between pictures brings out a signal that is almost invisible at the original interval.
+Watching a spinning wheel under a flashing light can make it seem still. A particle that jumps randomly around a ring can fool a sensor in much the same way. Singer and Spilerman advised in 1976 to add a reading at a time that is not a multiple of the interval. We prove how the number of readings needed to spot a strong drift grows, with one interval and with two, as more jumps happen between readings. This covers every ring where a single interval can work at all. We also work out which sets of jumps can hide a drift completely. In the eight-stop example the second interval is 5.63% longer than the first.
 
 ## What we found
 
-On an eight-stop ring, a 3-to-1 bias can hide from 60 trillion readings at a fixed interval. In our example, taking half the readings 5.63% farther apart makes 360 million enough to spot the drift.
+Readings at a fixed interval can hide a drift around a ring. Adding a second interval is an old remedy. We find what each choice costs. On an eight-stop ring with a 3-to-1 bias, 60 trillion regular readings can’t settle it. With two intervals 360 million can.
 
 ## Why it matters
 
-When a sensor has a minimum delay, varying the time between readings can reveal a current far sooner than repeating the same measurement.
+When a sensor has a minimum delay, varying the time between readings can reveal a current with far fewer readings. That advice goes back at least to 1976. The new part is a proven count of what it saves, even against schedules that adapt as they go.
 
 ## Connection to the release
 
@@ -36,7 +36,7 @@ Checks the two-phase identity, the last arithmetic steps of the sample bounds an
 
 ## What remains open
 
-We proved bounds for an ideal homogeneous ring with exact timing, a known rate ceiling and error at most one in three for each hypothesis. The numbers are bounds for one specified example.
+We proved bounds for an ideal homogeneous ring with exact timing, a known rate ceiling and error at most one in three for each hypothesis. The 60 trillion and 360 million are loose bounds for one example. The real gap is wider.
 
 Independent review of the argument, evidence and priority is pending.
 

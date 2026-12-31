@@ -1,6 +1,6 @@
 ## Abstract
 
-In the deterministic traffic rule $R_{2,2}$ the front two cars of a queue can move together. Fukś found a current relaxation exponent $-0.489\pm0.005$ numerically at the transition from free flow and suggested the exact exponent is $-1/2$. We derive the exponent, a positive amplitude expressed by an exponentially convergent sum, and a normal crossover profile as the initial density approaches criticality. The key is that while the eventual groups of cars are random, their boundaries stabilize locally at an exponential rate. We identify independent blocks of those boundaries and retain their random sizes when converting a queue maximum into an instantaneous, per-road-site current. The relaxation theorem is self-contained in terms of a drift defined below. Identifying the transition density in radicals uses the published equilibrium diagram.
+In the deterministic traffic rule $R_{2,2}$ the front two cars of a queue can move together. Fukś found a current relaxation exponent $-0.489\pm0.005$ numerically at the transition from free flow and suggested the exact exponent is $-1/2$. We prove this exponent, find the exact amplitude and derive a normal crossover profile as the initial density approaches criticality. At the transition the deficit is asymptotic to $\rho_*/\sqrt{\pi t}$ with $\rho_*=(6-2\sqrt2)/7$, or $0.255624/\sqrt t$. The key is that while the eventual groups of cars are random, their boundaries stabilize locally at an exponential rate. We identify independent blocks of those boundaries and retain their random sizes when converting a queue maximum into an instantaneous, per-road-site current. The relaxation theorem is self-contained in terms of a drift defined below. Identifying the transition density in radicals uses the published equilibrium diagram of Kujala and Lukka. The exact amplitude uses their counting algorithm for the final number of groups.
 
 ## Road, measurements and result
 
@@ -32,7 +32,12 @@ $$
  \rho_n=\rho_*+x/\sqrt n
  \quad\Longrightarrow\quad u=(9\sqrt2-8)x .
 $$
-The reflected transition has the same profile with the direction of the density shift reversed. We separate this use of [1] from our dynamical proof.
+The reflected transition has the same profile with the direction of the density shift reversed. The variance at the transition is also explicit. The appendix proves that $\sigma^2=2$, so
+$$
+ \sqrt t\,[J_\infty(\rho_*)-J_t(\rho_*)]\ \longrightarrow\
+ \frac{\rho_*}{\sqrt\pi}=0.255624054\ldots .
+$$
+The same calculation shows that the drift has only one zero below $1/2$. We separate these uses of [1] from our dynamical proof.
 
 ## Stable groups in car coordinates
 
@@ -160,12 +165,74 @@ $$
  =9\sqrt2-8 .
 $$
 
-The replay checks local gap updates against independently moved binary cars on 16,369 nonempty rings through length 13. For a numerical evaluation of the amplitude, 60,000 independent first-passage blocks give $\hat\sigma=1.43025$ and coefficient $0.25852$. The first thousand isolated supports match their context in the concatenation. Separately, direct binary updates of 20 independent roads of length 32,768 give scaled deficits $0.2571,0.2606,0.2642,0.2680$ at steps $64,128,256,512$. The last between-road standard error is $0.0133$. At step 384 and shifts $x=-0.25,0.25$ the predicted limits of the raw scaled deficits are $0.0743,0.6099$, versus simulation estimates $0.0810,0.6477$. The experiment subtracts current from twice the sampled car density, an unbiased centering for the raw deficit. The fixed seeds provide diagnostics with limited precision for $\sigma$.
+The replay checks local gap updates against independently moved binary cars on 16,369 nonempty rings through length 13. The exact values are $\sigma=\sqrt2=1.41421$ and coefficient $0.255624$. As a check, 60,000 independent first-passage blocks give $\hat\sigma=1.43025$ and coefficient $0.25852$. This is about one percent high, a deviation of about one standard error. An earlier version of this paper quoted that estimate as the amplitude. A separate run of 60 million blocks gives $\hat\sigma^2=2.0010\pm0.0014$. The first thousand isolated supports match their context in the concatenation. Separately, direct binary updates of 20 independent roads of length 32,768 give scaled deficits $0.2571,0.2606,0.2642,0.2680$ at steps $64,128,256,512$. The last between-road standard error is $0.0133$. At step 384 and shifts $x=-0.25,0.25$ the predicted limits of the raw scaled deficits are $0.0723,0.6078$, versus simulation estimates $0.0810,0.6477$ with standard errors $0.0097,0.0395$. The experiment subtracts current from twice the sampled car density, an unbiased centering for the raw deficit.
 
 Lean verifies local support propagation, births and losses, the queue and maximum identities and the equilibrium polynomial factorization. The regenerative construction and probability limits use written arguments. The theorem concerns independent initial occupations in this specific deterministic rule. It neither establishes universality for arbitrary traffic rules nor predicts driver behavior.
 
+## Appendix. The amplitude in closed form
+
+This appendix was added in the revision of 31 December 2026. It proves that $\sigma^2=2$ at the transition. It uses the counting algorithm of Kujala and Lukka [1, §4]. The algebraic curve (4) below is also theirs [1, Eq. (35)]. We derive it again by counting finite words, because the second moment needs the generating function itself.
+
+### Blocks as words
+
+Split a block, before its reversal, into symbols. A symbol is a positive gap $y+2$ followed by $x+1$ zero gaps, where $x,y\ge-1$. Its probability is $\rho^{x+2}p^{y+2}$, and these numbers sum to one. Its signs add to $-x$. Every nonempty proper prefix of the block has positive sign sum and the whole block has sum one. So if the symbols are read in reverse order they are independent, and the block ends the first time the running sum of $x$ equals $-1$.
+
+The rule is unchanged when the road is reflected and cars are exchanged with spaces. The reversed symbols therefore stand for successive strings $0^{x+2}1^{y+2}$, as in [1, Eq. (13)]. The algorithm of [1, Fig. 3] keeps a stack of pairs with positive first entry and nonpositive second entry. To process $(x,y)$, subtract 2 from both entries as long as both are positive, and count one extra group each time. If the first entry is still positive, push the pair and stop. Otherwise, discard the pair if the stack is empty. If it is not empty, remove its top pair, add it to the current pair and repeat.
+
+The final number of groups on the ring is the number of symbols plus the number of extras, provided the stack is empty after the last symbol. We check this proviso. Suppose the stack is not empty at the end, and go back to the last time it was empty. The first entries now on the stack add up to the change in the running sum of $x$ since then, minus twice the number of extras since then. The running sum was nonnegative at that time and is $-1$ now, so this total is negative. But every stored first entry is positive. Hence $K$ equals the number of symbols plus the number of extras. We also compared this count with direct evolution of the ring on all 5,189,303 blocks with at most six symbols and positive gaps in $\{1,2,3,4,5,6,8\}$. They agree.
+
+### Smaller independent pieces
+
+Stop instead at the first time the stack is empty after at least one symbol. Call this word an exit. Let $K_1$ be its number of symbols plus extras, $(x,y)$ the pair discarded at its end and $G_1$ the sum of its positive gaps. Adding entries gives $G_1=2K_1+y$, so $Y_1=2K_1-G_1=-y$. A block is a sequence of independent exits, stopped the first time the running sum of $x$ is $-1$. This number of exits is a stopping time with an exponential tail. Wald's first identity gives $\mathbb EY/\mathbb EK=\mathbb EY_1/\mathbb EK_1$. If this ratio is zero, his second identity gives $\mathbb EY^2/\mathbb EK=\mathbb EY_1^2/\mathbb EK_1$.
+
+### Counting the words
+
+Weight a word by $w^K$. Let $a_{x,y}$ be the generating function of words that start with an empty stack, never empty it again and end with the single stored pair $(x,y)$, so $x>0\ge y$. Let $e_{x,y}$ be the generating function of exits that discard $(x,y)$, so $x\in\{-1,0\}$. Each word of either kind is one symbol, or a shorter word of the first kind followed by an exit, with the two pairs added and then reduced by subtractions. The cut is the last earlier time at which just one pair is stored, so it is unique.
+
+In a merge that ends in $(x,y)$ with $x>0$, the stored first entry is fixed by the other data and is positive, since the exit contributes a nonpositive one. If $y>0$ the same holds for the second entry of the exit. By induction on $K$, $a_{x,y}=a_{1,y}$ for all $x>0$ and $e_{x,y}=e_{x,1}$ for all $y>0$. Define
+$$
+ U(z)=\sum_{y\le0}a_{1,y}z^y,\qquad \beta=1+U,\qquad F_x(z)=\sum_y e_{x,y}z^y .
+$$
+Take a final pair with both entries at least $-1$ and not both positive. Words of one symbol, and merges with at least one subtraction, together contribute the same amount to each such pair, namely
+$$
+ D=\frac{w}{1-w}\,[1+U(1)(e_{-1,1}+e_{0,1})].
+$$
+They contribute nothing to other pairs. A merge without subtraction cannot end with first entry $-1$. It ends with 0 only from a stored entry 1 and an exit entry $-1$. For a positive final entry both exit entries occur, and only $y\le0$ is kept. Therefore
+$$
+ F_{-1}=\frac{D}{z(1-z)},\qquad F_0=\beta F_{-1},\qquad
+ U=[z^{\le0}]\,\beta^2F_{-1},
+$$
+where $[z^{\le0}]$ keeps the nonpositive powers. In particular $e_{-1,1}=D$ and $e_{0,1}=D\beta(1)$, so $D=w(1+D\beta(1)^2)$. Each positive power of $z$ in $\beta^2F_{-1}$ has coefficient $D\beta(1)^2=D/w-1$. With $C=w/D$ this becomes
+$$
+ w\beta^2-Cz(1-z)\beta-z(z-C)=0 . \tag{4}
+$$
+
+Put $\alpha=1/z$ and $H(\alpha,\beta)=w\alpha^2\beta^2-C(\alpha-1)\beta+C\alpha-1$, so that (4) reads $H=0$. As a power series in $w$, $\beta$ starts at 1 and has polynomial coefficients in $\alpha$. At $w=0$ we have $C=1$ and $H_\beta=1-\alpha$. So there is a unique power series $T(w)$ with $T(0)=1$ and $H_\beta=0$ at $\alpha=T$. Differentiating $H(\alpha,\beta(\alpha))=0$ shows that $H_\alpha=0$ there as well. Since $\alpha H_\alpha-\beta H_\beta=C(\alpha-\beta)$, also $\beta=T$. Solving gives
+$$
+ w=\frac{T-1}{T^4(3-T)},\qquad C=\frac{2}{T(3-T)} . \tag{5}
+$$
+On $1\le T\le3/2$ the first expression increases from 0 to $16/243$. The series $D=w/C$ has nonnegative coefficients and continues analytically along this interval. By Pringsheim's theorem it converges for $|w|<16/243$, which includes $w=(\rho p)^2<1/16$.
+
+### The two moments
+
+An exit that discards $(x,y)$ has probability $\rho^{2K_1+x}p^{2K_1+y}$. Hence
+$$
+ M(w,z)=\rho^{-1}F_{-1}+F_0=\frac{w}{Cz(1-z)}\left(\rho^{-1}+\beta\right)
+$$
+equals one at $w=(\rho p)^2$, $z=p$. This gives $\beta=(C-p)/(\rho p)$ there. By (5) $8/9<C<1<2p$, so the $\beta$ derivative of (4), which is $\rho p(C-2p)$, is not zero. An exit is no longer than a block, so its length has an exponential tail and its moments are derivatives of $M$ at this point. At this $w$ and $z$, equation (4) gives $M=1$ for every nearby value of $C$, so the dependence of $C$ on $w$ does not matter. Implicit differentiation gives
+$$
+ \mathbb EK_1=w\,\partial_wM=\frac{p^2}{C(2p-C)},\qquad
+ m=\frac{\mathbb EY_1}{\mathbb EK_1}=2-\frac C\rho .
+$$
+As $\rho$ increases to $1/2$, $w$ and $T$ increase and $C$ decreases. So $C=2\rho$ holds at exactly one density. It is $\rho_*=(6-2\sqrt2)/7$, where $T=2-\sqrt2/2$. Differentiating twice and then setting $C=2\rho$ gives
+$$
+ \mathbb EY_1^2=(z\,\partial_z)^2M=\frac{p^2}{2\rho(1-2\rho)},\qquad
+ \mathbb EK_1=\frac{p^2}{4\rho(1-2\rho)} .
+$$
+Their ratio is $\sigma^2=2$. We checked these derivatives by computer algebra. The simulation of 60 million blocks quoted above used the original rule and none of this appendix.
+
 ## References
 
-1. J. V. Kujala and T. J. Lukka, [Exact limiting solutions for certain deterministic traffic rules](https://arxiv.org/abs/nlin/0105045), Physical Review E 65, 026115 (2002), §§2, 5–6.
+1. J. V. Kujala and T. J. Lukka, [Exact limiting solutions for certain deterministic traffic rules](https://arxiv.org/abs/nlin/0105045), Physical Review E 65, 026115 (2002), §§2, 4–6.
 2. H. Fukś, [Critical behaviour of number-conserving cellular automata with nonlinear fundamental diagrams](https://arxiv.org/abs/nlin/0610078), [Journal of Statistical Mechanics P07005 (2004)](https://doi.org/10.1088/1742-5468/2004/07/P07005), §§4–6.
 3. H. Fukś and N. Boccara, [Convergence to equilibrium in a class of interacting particle systems evolving in discrete time](https://arxiv.org/abs/nlin/0101037), Physical Review E 64, 016117 (2001).

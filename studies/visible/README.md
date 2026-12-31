@@ -1,8 +1,8 @@
-# A local frequency correction and directional concentration for two-point visibility
+# Directional concentration in two-point visibility diffraction, with a corrected local formula
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/visible.pdf) · [Review](review.md) · [Lean](../../formal/Visible.lean)
 
-Keep the grid points you can see from two neighboring spots. We found a missing factor in a recent formula. With it, almost all the scattered light near the center of the ideal pattern falls on a line perpendicular to the two viewpoints.
+Keep the grid points you can see from two neighboring spots. We prove that almost all the scattered light near the center of the ideal pattern falls on one line, perpendicular to the two viewpoints. The proof needs a small correction to a recent formula.
 
 ## Reproduce the checks
 
@@ -18,4 +18,4 @@ An infinite square grid and an ideal mathematical diffraction pattern. We take t
 
 Counts the 161 cells in the local example, computes the pair differences and verifies that the two predicted numerators differ by a quantity whose square is five. The asymptotic results use the written proof.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

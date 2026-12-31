@@ -13,3 +13,11 @@ The Lean file verifies the cleared recurrence for the localized mode, two telesc
 ## Additional check before inclusion
 
 We checked the opening path expansion, signs of the cone and the reconstruction using the localized mode. The geometric sums give 3/4 and 27/8. Reinsertion into the projected equation gives 9/32 for the next relative correction. The more precise error concerns the difference between the two times, not the absolute duration.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again and agreed with it. A separate integration of the oscillator equations for one initial turn gave advances of 0.7492 at 64 oscillators and 0.7498 at 128, heading to 0.75. The rule for a settled chain, that the boundary sits at an odd multiple of $\pi$, is due to Coletta and colleagues and is credited.
+
+What changed: nothing in the paper. The public finding now says that the result is for large rings.
+
+What is still open: a ring size beyond which the result is guaranteed, and the effect of unequal oscillators, noise or inertia. The advance is of order one against an outage time of order $n^2$.

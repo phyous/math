@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#visible) · [Full paper](../../docs/papers/visible.pdf) · [Source](../../studies/visible/paper.md) · [Lean](../../formal/Visible.lean)
 
-**70 · Mathematical diffraction** · Research draft awaiting independent review
+**27 · Mathematical diffraction** · Research draft awaiting independent review
 
-On a sheet of graph paper, pick two neighboring dots. Keep only dots that have an unobstructed sightline to both. If you shine a wave through that pattern, you get many tiny peaks. Zoom toward the middle, ignoring the central spot, and the peaks on one straight line carry nearly all the light.
+On a sheet of graph paper, pick two neighboring dots. Keep only dots that have an unobstructed sightline to both. If you shine a wave through that pattern, you get many tiny peaks. Zoom toward the middle, ignoring the central spot, and the peaks on one straight line carry nearly all the light. In November 2026 Keraitis showed that for a related pattern with one viewpoint the light near the center gathers on many lines, and each keeps a share. With two viewpoints a single line takes over.
 
 ## What we found
 
-Keep the grid points you can see from two neighboring spots. We found a missing factor in a recent formula. With it, almost all the scattered light near the center of the ideal pattern falls on a line perpendicular to the two viewpoints.
+Keep the grid points you can see from two neighboring spots. We prove that almost all the scattered light near the center of the ideal pattern falls on one line, perpendicular to the two viewpoints. The proof needs a small correction to a recent formula.
 
 ## Why it matters
 
@@ -16,7 +16,7 @@ A detector that masks one thin line can miss most of the signal. Leaving out the
 
 ## Connection to the release
 
-The formula correction and the concentration on a line are unconditional. A separate error estimate for a Gaussian detector on that line is equivalent to the ordinary Riemann hypothesis.
+The concentration on a line and the formula correction are unconditional. A separate error estimate for a Gaussian detector on that line is equivalent to the ordinary Riemann hypothesis. It only restates the hypothesis and gives no evidence for it.
 
 **[The ordinary Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
 
@@ -26,7 +26,7 @@ The detector estimate after subtracting two explicit terms holds precisely under
 
 ## Proof and calculations
 
-A direct sum over a small grid reveals the missing factor. We count the peaks that lie on the preferred axis and bound the total strength of all the others. We show why the formula without the correction would give a different limit.
+We count the peaks that lie on the preferred axis and bound the total strength of all the others. A direct sum over a small grid shows that a formula of Kumar and Ospina leaves out one factor. Without that factor the light would not settle on one line.
 
 We counted 161 allowed cells in a 15-by-15 test. The two predicted intensity numerators are about 0.382 and 2.618. A direct calculation at 1,189 frequencies agrees with the correction. Lean verifies the polynomial disagreement exactly.
 

@@ -3,7 +3,7 @@
 import csv
 import itertools
 import random
-from math import cos, exp, pi, sin, sqrt, tau
+from math import cos, pi, sin, sqrt, tau
 
 from library import records, root
 
@@ -126,10 +126,10 @@ def generate(k, study_number):
 <radialGradient id="sun" cx="58%" cy="45%"><stop stop-color="#fff6b2"/><stop offset=".72" stop-color="#ffc477"/><stop offset="1" stop-color="#c45c32"/></radialGradient>
 <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="{p}" stroke-opacity=".24" stroke-width="1"/><circle r="1.7" fill="{p}" opacity=".65"/></pattern>
 </defs><rect width="720" height="330" fill="url(#bg)"/>''')
-    if k in {"cell", "paths", "antennas", "crystal", "waves", "geodesic"}:
+    if k in {"paths", "crystal", "geodesic"}:
         elem('<rect width="720" height="330" fill="url(#grid)"/>')
     else:
-        for j in range(95 if k != "roman" else 300):
+        for j in range(95):
             point(
                 rng.random() * 720,
                 rng.random() * 330,
@@ -137,27 +137,13 @@ def generate(k, study_number):
                 p,
                 rng.uniform(0.25, 0.8),
             )
-    if k in {"echo", "rossby", "photon"}:
+    if k == "rossby":
         for j in range(37):
             t = j / 36
             points = []
             for x in range(-2, 726, 5):
                 u = x / 720
-                if k == "echo":
-                    v = (
-                        78 * sin(u * tau * 1.8 + t * 2.6) * sin(u * pi)
-                        + 37 * cos(u * 5 * pi - t * 4.6)
-                        + 44 * (t - 0.5)
-                    )
-                elif k == "rossby":
-                    v = 84 * (t - 0.5) + 53 * sin(u * 13 + 3 * t) + 24 * cos(u * 25 - 2 * t)
-                else:
-                    v = (
-                        76
-                        * sin(u * 47 - t * 3.4)
-                        * (exp(-150 * (u - 0.3) ** 2) + 1.37 * exp(-125 * (u - 0.7) ** 2))
-                        + (t - 0.5) * 48
-                    )
+                v = 84 * (t - 0.5) + 53 * sin(u * 13 + 3 * t) + 24 * cos(u * 25 - 2 * t)
                 points.append((x, Y + v))
             path(
                 points,
@@ -169,65 +155,6 @@ def generate(k, study_number):
                 a, b = points[26 + j * 3]
                 glint(a, b, 5, q)
                 path([(a, b - 59), (a, b + 59)], q, 0.8, 0.7, 'stroke-dasharray="3 5"')
-        if k == "echo":
-            for x in (188, 530):
-                for a in range(4):
-                    oval(x, 165, 33 + 32 * a, 33 + 32 * a, p, 0, 1, 0.28)
-        if k == "photon":
-            for x in range(50, 720, 49):
-                point(x, 165, 2.25, q)
-    elif k == "billiards":
-        disk(127)
-        oval(X, Y, 127, 127, p, 0, 2.2)
-        for t in (pi * 1.5, pi * 0.5 - 0.085):
-            path(
-                [
-                    (X + 127 * cos(t + j * 0.011), Y + 127 * sin(t + j * 0.011))
-                    for j in range(-9, 10)
-                ],
-                q,
-                9,
-                1,
-                'stroke-linecap="round"',
-            )
-        coords = [
-            (X + 126 * cos(-1.94 + 2.384 * j), Y + 126 * sin(-1.94 + 2.384 * j)) for j in range(20)
-        ]
-        for j, (a, b) in enumerate(itertools.pairwise(coords)):
-            path([a, b], q if j > 11 else p, 1.8 if j > 11 else 1.15, 0.2 + 0.78 * j / 18)
-            point(*a, 2.4, p, 0.8)
-        glint(*coords[-1], 5.9, q)
-    elif k == "cadence":
-        point(X, Y, 215, "url(#light)")
-        point(X, Y, 101, "url(#sun)")
-        for a in range(3):
-            oval(X, Y, 106 + 5 * a, 106 + 5 * a, q, 0, 0.96, 0.59 - a * 0.13)
-        for j in range(580):
-            a = rng.random() * tau
-            r = 100 * sqrt(rng.random())
-            point(X + r * cos(a), Y + r * sin(a), 0.8, "#fff", 0.25)
-        path([(58, 211), (661, 119)], q, 1.4, 0.73, 'stroke-dasharray="5 7"')
-        for j in range(7):
-            x = 127 + 83 * j
-            y = 211 - (x - 58) * 92 / 603
-            oval(x, y, 17, 17, q, 0, 1.5, 1 if j == 3 else 0.36, "#0c1b2a")
-        path(
-            [
-                (45, 55),
-                (196, 55),
-                (204, 72),
-                (250, 72),
-                (258, 55),
-                (451, 55),
-                (459, 72),
-                (505, 72),
-                (513, 55),
-                (675, 55),
-            ],
-            q,
-            1.6,
-            0.85,
-        )
     elif k == "kerr":
         ticks(X, Y, 145, p, 120)
         point(X, Y, 147, "url(#light)")
@@ -248,157 +175,6 @@ def generate(k, study_number):
         point(X, Y, 33, "#fff2d8")
         point(X, Y, 30, "#060c14")
         glint(X + 137 * cos(13 * pi / 9), Y + 137 * sin(13 * pi / 9), 5, q)
-    elif k == "antennas":
-        b = [
-            65 + int(x) * 8.2 for x in rows("antennas/census/reliability.csv")[0]["layout"].split()
-        ]
-        y = 241
-        path([(35, y), (688, y)], p, 1.4, 0.84)
-        for j, x in enumerate(b):
-            for v in b[j + 1 :]:
-                if v - x >= 110 and rng.random() < 0.48:
-                    elem(
-                        f'<path d="M{n(x)} {y}q{n((v - x) / 2)} {n(-0.64 * (v - x))} {n(v - x)} 0" fill="none" stroke="{p}" opacity=".24" stroke-width="1.25"/>'
-                    )
-        for j, x in enumerate(b):
-            path([(x, y - 25), (x, y + 15)], q, 2, 0.86)
-            if j != 10:
-                point(x, y - 25, 3.6, q)
-            else:
-                for sign in (-1, 1):
-                    path(
-                        [(x - 10, y - 25 - 10 * sign), (x + 10, y - 25 + 10 * sign)],
-                        "#ff8b62",
-                        3.2,
-                        1,
-                    )
-        glint(b[0], y - 25, 4.7, q)
-        glint(b[-1], y - 25, 4.7, q)
-        for j in range(73):
-            path(
-                [(65 + 8.2 * j, y + 26), (65 + 8.2 * j, y + (37 if j % 6 == 0 else 31))], p, 1, 0.8
-            )
-    elif k in {"waves", "spin", "sky", "pulses"}:
-        radius = 112 if k == "sky" else 126
-        sphere(radius)
-        if k == "waves":
-            samples = [
-                v3(*(float(t[z]) * radius / 9 for z in ["kx", "ky", "kz"]))
-                for t in rows("waves/shell81.csv")
-            ]
-            for x, y, z in sorted(samples, key=lambda u: u[2]):
-                point(x, y, 3 + z / 92, q if z >= 0 else p, 0.94 if z > 0 else 0.68)
-        if k == "sky":
-            for a, b in itertools.combinations(itertools.product((-98, 98), repeat=3), 2):
-                if sum(x != y for x, y in zip(a, b)) == 1:
-                    c, d = v3(*a), v3(*b)
-                    path([c[:2], d[:2]], q, 1.6, 0.85 if c[2] + d[2] > 0 else 0.48)
-                    point(*d[:2], 3, q)
-            for j in range(120):
-                a = rng.random() * tau
-                r = 112 * sqrt(rng.random())
-                point(
-                    X + r * cos(a),
-                    Y + r * sin(a),
-                    rng.uniform(1.3, 7.2),
-                    p if sin(2 * a) > 0 else q,
-                    0.37,
-                )
-        elif k in {"spin", "pulses"}:
-            for a in range(2):
-                b = 0.46 + a * 1.22 + (0.38 if k == "pulses" else 0)
-                rr = 189 - 44 * a
-                oval(X, Y, rr, 48, q if a else p, b * 180 / pi, 1.9)
-                glint(X + rr * cos(b), Y + rr * sin(b), 5, q)
-            dest = v3(0, 126, 0)
-            path([(X, Y), dest[:2]], q, 3, 1)
-            glint(*dest[:2], 6, q)
-            glint(X, Y, 4, q)
-        if k == "pulses":
-            path(
-                [
-                    (54, 238),
-                    (74, 238),
-                    (74, 144),
-                    (103, 144),
-                    (103, 238),
-                    (135, 238),
-                    (135, 184),
-                    (164, 184),
-                    (164, 238),
-                    (189, 238),
-                ],
-                q,
-                2.3,
-                0.91,
-            )
-            path(
-                [
-                    (528, 238),
-                    (554, 238),
-                    (554, 125),
-                    (583, 125),
-                    (583, 238),
-                    (614, 238),
-                    (614, 171),
-                    (643, 171),
-                    (643, 238),
-                    (678, 238),
-                ],
-                p,
-                2.3,
-                0.92,
-            )
-    elif k == "ring":
-        ticks(X, Y, 144, p, 74)
-        for j in range(148):
-            a = tau * j / 148
-            x, y = X + 134 * cos(a), Y + 134 * sin(a)
-            b = a * 7
-            path([(x, y), (X + 134 * cos(b), Y + 134 * sin(b))], p if j % 7 else q, 1, 0.56)
-            point(x, y, 1.76, q)
-        for j in range(6):
-            a = tau * j / 6
-            glint(X + 134 * cos(a), Y + 134 * sin(a), 4, q)
-    elif k == "cell":
-        for c, step, rot in [(p, 45, -18), (q, 47, 19)]:
-            elem(f'<g transform="translate(360 165) rotate({rot})">')
-            for j in range(-6, 7):
-                y = j * step * 0.866
-                for start, end in [
-                    ((-400, y), (400, y)),
-                    ((j * step * 2 - 200, -346), (j * step * 2 + 200, 346)),
-                    ((j * step * 2 + 200, -346), (j * step * 2 - 200, 346)),
-                ]:
-                    path([start, end], c, 0.92, 0.44)
-                for b in range(-8, 9):
-                    point((b + 0.5 * (j % 2)) * step, y, 2, c, 0.78)
-            if c == q:
-                path(
-                    [
-                        (-94, 0),
-                        (-47, -81.4),
-                        (47, -81.4),
-                        (94, 0),
-                        (47, 81.4),
-                        (-47, 81.4),
-                        (-94, 0),
-                    ],
-                    q,
-                    3,
-                )
-                for a in range(6):
-                    glint(94 * cos(tau * a / 6), 94 * sin(tau * a / 6), 4, q)
-            elem("</g>")
-    elif k == "cavity":
-        for col, j in itertools.product(range(60), range(28)):
-            x = 6 + 12 * col
-            y = 3 + 12 * j
-            amp = (cos(0.034 * x + 0.012 * y) * cos(0.053 * y) + sin(0.037 * x - 0.024 * y)) * 0.5
-            point(x, y, 0.58 + 4.3 * abs(amp), q if amp > 0 else p, 0.24 + 0.76 * abs(amp))
-        oval(376, 169, 89, 89, ivory, 0, 2.2, 0.89)
-        oval(376, 169, 94, 94, ivory, 0, 0.85, 0.4)
-        point(376, 169, 5, ivory, 0.96)
     elif k == "paths":
         for j in range(55):
             points = [(108, 288)]
@@ -459,35 +235,6 @@ def generate(k, study_number):
                     )
                 path(pts, (p, q)[i], 1.02 if h else 2.9, 0.56 if h else 1)
         glint(X, Y, 5.3, q)
-    elif k == "flight":
-        disk(130)
-        for j in range(24):
-            angle = tau * j / 24
-            v = [(X, Y)]
-            b = angle
-            for r in range(15, 141, 15):
-                b += rng.uniform(-0.27, 0.27)
-                v.append((X + r * cos(b), Y + r * sin(b)))
-            path(v, q if j % 5 == 0 else p, 2.2 if j % 5 == 0 else 1, 0.91 if j % 5 == 0 else 0.4)
-            point(*v[-1], 3.5, q)
-        glint(X, Y, 5, ivory)
-    elif k == "roman":
-        for j in range(23):
-            star(715 * rng.random(), 330 * rng.random(), rng.uniform(7, 19), p if j % 4 else q)
-        path([(86, 275), (590, 49)], q, 1.15, 0.7, 'stroke-dasharray="7 6"')
-        for j in range(9):
-            x = 142 + 49 * j
-            y = 250 - 21.99 * j
-            glint(x, y, 4.4 + j * 0.2, q)
-            if j in (0, 4, 8):
-                oval(x, y, 26, 26, p, 0, 1.6, 0.85)
-                for a in (0, pi * 0.5, pi, pi * 1.5):
-                    path(
-                        [(x + 17 * cos(a), y + 17 * sin(a)), (x + 36 * cos(a), y + 36 * sin(a))],
-                        p,
-                        1.5,
-                        0.76,
-                    )
     else:
         from plates import draw_plate
 

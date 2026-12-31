@@ -37,7 +37,7 @@ async function run(engine) {
       await page.evaluate((k) => {
         location.hash = k;
       }, k);
-      await page.waitForSelector(k === 'studies' || k === 'release' ? '#' + k : '.reader.current#' + k);
+      await page.waitForSelector(['studies', 'release', 'changes'].includes(k) ? '#' + k : '.reader.current#' + k);
     };
     const slide = (id, val) =>
       page.locator('#' + id).evaluate((s, v) => {
@@ -84,7 +84,7 @@ async function run(engine) {
     await page.click('#motion');
     await page.click('.intro a[href="#studies"]');
     const firstKey = () => page.locator('.card').first().getAttribute('data-key');
-    assert.equal(await firstKey(), studies.at(-1).id);
+    assert.equal(await firstKey(), studies[0].id);
     await page.selectOption('#order', 'subject');
     await page.selectOption('#order', 'book');
     assert.equal(await firstKey(), studies[0].id);
@@ -103,11 +103,11 @@ async function run(engine) {
     const featured = Number(await see('#highlight-tab small'));
     assert.ok(featured > 0 && featured < studies.length);
     await page.click('#highlight-tab');
-    assert.equal(await page.locator('.card:visible').first().getAttribute('data-key'), 'kerr');
+    assert.equal(await page.locator('.card:visible').first().getAttribute('data-key'), 'dissipation');
     assert.equal(await count(), featured);
     assert.equal(new URL(page.url()).hash, '#highlights');
-    await page.click('.card[data-key=antennas] .primary');
-    await page.waitForSelector('#antennas.current');
+    await page.click('.card[data-key=queue] .primary');
+    await page.waitForSelector('#queue.current');
     await page.goBack();
     await page.waitForSelector('#studies');
     assert.equal(await count(), featured);
@@ -141,51 +141,21 @@ async function run(engine) {
     await page.click('[data-rel="input"]');
     assert.equal(await count(), studies.filter((d) => d.relation === 'input').length);
     await page.click('#reset');
-    await go('echo');
-    assert.equal(await see('#ec-count'), '1');
-    await page.click('#ec-pair');
-    assert.equal(await see('#ec-count'), '1,024');
-    await slide('ec-angle', 1);
-    assert.equal(await see('#ec-count'), '512');
-    await go('billiards');
-    await page.click('#bl-zero');
-    assert.match(await see('#bl-score'), /Same/);
-    await page.click('#bl-best');
-    assert.match(await see('#bl-score'), /12\.73/);
-    await page.click('#sg-single');
-    assert.match(await see('#sg-total'), /11 of 22/);
-    await page.click('#sg-mix');
-    assert.match(await see('#sg-total'), /22 of 22/);
-    await slide('sg-pick', 22);
-    await go('cadence');
-    await slide('cd-count', 32);
-    assert.match(await see('#cd-win'), /^Uneven/);
-    await slide('cd-count', 33);
-    assert.match(await see('#cd-win'), /^Even/);
-    await go('antennas');
-    for (let j = 0; j < 4; j++) {
-      await page.selectOption('#ar-layout', { index: j });
-      for (let i = 1; i <= 18; i++) {
-        await slide('ar', i);
-        assert.equal(await see('#ar-count'), '72 of 72');
-      }
-    }
-    await go('photon');
-    await slide('ph-rate', 100);
-    assert.equal(await see('#ph-p'), '50.00%');
-    await go('cell');
-    await slide('cell-ratio', 1);
-    await slide('cell-angle', 90);
-    await page.waitForFunction(() =>
-      document.getElementById('cell-all').textContent.includes('418 units'),
-    );
+    // A study from the earlier edition points to its archived files.
+    await page.evaluate(() => (location.hash = 'antennas'));
+    await page.waitForSelector('#moved:visible');
+    assert.match(await page.locator('#moved a').first().getAttribute('href'), /studies\/antennas$/);
+    assert.equal(await page.locator('#home').isVisible(), true);
+    await go('changes');
+    assert.equal(await page.locator('#moved').isVisible(), false);
+    assert.equal(await page.locator('.credits li').count(), 10);
     await go('geodesic');
     await slide('ge', 1);
     assert.equal(await see('#ge-result'), '+0.347');
     for (const [i, d] of studies.entries()) {
       if (i && i % 50 === 0) await sample(1366);
       await go(d.id);
-      const options = await page.locator('.reader.current .choices select:not(#ar-layout)').all();
+      const options = await page.locator('.reader.current .choices select').all();
       for (const select of options) {
         const n = await select.locator('option').count();
         for (let i = n - 1; i >= 0; i--) {
@@ -229,7 +199,7 @@ async function run(engine) {
         }
       }
     }
-    for (const k of ['kerr', 'roman']) {
+    for (const k of ['kerr', 'queue']) {
       await page.goto(base + '#' + k);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#' + k + '.current');
@@ -238,7 +208,7 @@ async function run(engine) {
     console.log(
       engine,
       studies.length +
-        ' deep links, 72 antenna outage scenarios, highlights, controls, search and six screen widths checked',
+        ' deep links, the earlier edition notice, highlights, controls, search and six screen widths checked',
     );
     assert.deepEqual(errors, []);
   } finally {

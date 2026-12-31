@@ -4,11 +4,11 @@
 
 **39 · Geometry and number theory** · Research draft awaiting independent review
 
-Stand at a grid point and draw a circle through other points. Draw an arrow to each one. To look for a preference along an axis, double each arrow’s angle from horizontal. If the new arrows add to zero, the ring passes that test. Other angle multipliers detect different patterns.
+Stand at a grid point and draw a circle through other points. Draw an arrow to each one. To look for a preference along an axis, double each arrow’s angle from horizontal. If the new arrows add to zero, the ring passes that test. Other angle multipliers detect different patterns. Bannai and Miezaki asked this in 2010 and settled the grids with few ideal classes. Dias bounded how large the imbalance can be on a typical ring. A bound on size cannot rule out an exact zero, which is what we rule out, on almost all rings rather than all of them.
 
 ## What we found
 
-Points on a circular slice of a flat grid can look evenly spread and still favor some directions. We proved this tiny imbalance survives a growing set of tests on almost all occupied rings for a broad family of grids.
+Bannai and Miezaki conjectured in 2010 that no ring of points on a flat grid passes the angular test. We prove the density version. The imbalance survives on almost all occupied rings of every primitive planar grid. The claim for every single ring stays open.
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Proves the cancellation determinant, growth of a translated support, the step co
 
 ## What remains open
 
-The result concerns primitive integral planar grids and counts occupied radii in the limit. It tests frequencies allowed by the underlying number field. The discrepancy bound is for fundamental discriminants. The full conjecture about every ring stays open in general.
+The result concerns primitive integral planar grids and counts occupied radii in the limit. It tests frequencies allowed by the underlying number field. The discrepancy bound is for fundamental discriminants. The full conjecture about every ring stays open in general, and the bound on how far to search for a chosen ring is conditional.
 
 Independent review of the argument, evidence and priority is pending.
 

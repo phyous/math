@@ -2,17 +2,17 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockwalk) · [Full paper](../../docs/papers/clockwalk.pdf) · [Source](../../studies/clockwalk/paper.md) · [Lean](../../formal/Clockwalk.lean)
 
-**78 · Quantum transport** · Research draft awaiting independent review
+**16 · Quantum transport** · Research draft awaiting independent review
 
-Imagine a particle hopping along a line. You can choose a random time to look, hoping that every position is equally likely wherever it started. But the clock adds its own random error. We calculated how much of that error even a carefully chosen schedule can tolerate as the line gets longer.
+Imagine a particle hopping along a line. You can choose a random time to look, hoping that every position is equally likely wherever it started. But the clock adds its own random error. An earlier manuscript by Quantum4242 (27 November 2026) shows how to cancel errors that shrink as the line grows. We find how much error a carefully chosen schedule can cancel exactly on a very long line. Past that limit the odds need not look uneven. On a line of n sites, a long enough spread of times misplaces less than one part in n of the probability.
 
 ## What we found
 
-On a long chain, choosing when to look can give each site equal odds. We found a clock-error limit near 0.485 in the model’s time units. Above it even the best choice of observation times fails.
+On many long chains, choosing when to look can give a quantum particle exactly equal odds at every site. We found a clock-error limit near 0.485 in the model’s time units. Above it no choice of times gives exactly equal odds. The odds can still be nearly equal.
 
 ## Why it matters
 
-It separates a problem you can fix by changing the observation schedule from one that requires a better clock. We also prove when random schedules can approach the limit.
+It separates an error you can cancel exactly by changing the observation schedule from one that no schedule can cancel. An earlier guarantee covered only errors that shrink as the chain grows. This limit does not shrink.
 
 ## Connection to the release
 
@@ -36,7 +36,7 @@ Checks both sides of the nine-decimal bracket using integer polynomials, the pha
 
 ## What remains open
 
-Independent Gaussian timing errors in an ideal chain. The upper bound holds for every sufficiently long chain. We prove attainability below it for many growing families, including chains with one fewer site than a prime or a power of two.
+Independent Gaussian timing errors of known size in an ideal chain. The limit concerns exactly equal odds, and a coarse measurement would see no change there. The upper bound holds for every sufficiently long chain. We prove attainability below it for many growing families, including chains with one fewer site than a prime or a power of two.
 
 Independent review of the argument, evidence and priority is pending.
 

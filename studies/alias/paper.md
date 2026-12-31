@@ -1,6 +1,6 @@
 ## Abstract
 
-A driven particle making random jumps around a ring can look indistinguishable from a particle in equilibrium when observed at fixed intervals. We give matching asymptotic sample costs for detecting a strong directional current. At fixed ring size $n\ge5$, $n\ne6$, a single lag costs $\exp(2c_2 T)T^{2+o(1)}$ observations, where $c_k=1-\cos(2\pi k/n)$ and $T$ bounds the expected number of jumps per interval. A second lag longer by the time for one jump at the maximal rate reduces the cost to order $\exp(2c_1 T)$. This is optimal even among adaptive schedules with the same minimum lag. On an eight-site example more than 60 trillion fixed-lag increments are necessary, whereas 360 million increments at the two lags suffice. We also characterize exact ambiguities and near-coincidences of Fourier phases for translation-invariant jump sets on finite abelian groups.
+A driven particle making random jumps around a ring can look indistinguishable from a particle in equilibrium when observed at fixed intervals. Taking a further reading at a time that is not a multiple of the interval is a known remedy, advised by Singer and Spilerman in 1976. We work out what the ambiguity and the remedy cost in samples. We give matching asymptotic sample costs for detecting a strong directional current. At fixed ring size $n\ge5$, $n\ne6$, a single lag costs $\exp(2c_2 T)T^{2+o(1)}$ observations, where $c_k=1-\cos(2\pi k/n)$ and $T$ bounds the expected number of jumps per interval. A second lag longer by the time for one jump at the maximal rate reduces the cost to order $\exp(2c_1 T)$. This is optimal even among adaptive schedules with the same minimum lag. On an eight-site example more than 60 trillion fixed-lag increments are necessary, whereas 360 million increments at the two lags suffice. Both numbers are loose bounds and the true gap is wider. We also characterize exact ambiguities and near-coincidences of Fourier phases for translation-invariant jump sets on finite abelian groups.
 
 ## Observation problem
 
@@ -17,6 +17,10 @@ $$
 The null describes equilibrium. Under the alternative the steady entropy produced in time $\Delta$, in units of Boltzmann's constant, is $B\log((A+B)/(A-B))$ when both directions are possible. It is at least $(T/4)\log(5/3)$. A large current can therefore be present even when the sampled process looks nearly reversible. For each hypothesis the maximal error probability must be at most $1/3$.
 
 Bauer, Seifert and van der Meer [1, §§3–4] studied recovery of continuous-time generators and thermodynamic quantities from exact sampled transition matrices. Their analysis includes adding integer multiples of $2\pi i/\Delta$ to candidate eigenvalues. Baake and Sumner [2, §5] treat circulant matrix embedding. The present problem asks how many measured increments are needed, even when exact reconstruction is possible in principle, and how to choose delays under a minimum spacing constraint.
+
+**What was known.** The remedy is old. Singer and Spilerman [4, p. 32, after Eq. (5.3)] discuss two different generators that fit the same evenly spaced data. They advise collecting additional data at a time that is not a multiple of the sampling interval, which can then tell the two apart. They give no sample counts. The exceptional rings are known as well. A public manuscript of 24 November 2026 [5, Theorem 4] shows that among homogeneous nearest-neighbor cycles of length five or more, only the six-cycle can have two different pairs of positive rates with the same fixed-lag transition matrix. It counts three- and four-cycles as familiar cases. The cost question has also been asked, for a different system. Tao Lin (20 December 2026) [6] gives the order of the number of trajectories needed when one extra measurement off the sampling grid is used to tell an equilibrium diffusion from a rotating one, with a converse that allows adaptive choices. We read only the abstract of that work.
+
+**What we claim.** Two things. The first is Theorem 1, the sample rates on a homogeneous ring at one fixed delay and with two delays, including the lower bound for adaptive schedules. The second is the classification of jump sets on finite abelian groups in Propositions 2 and 3.
 
 ## The sample cost
 
@@ -89,6 +93,8 @@ The second line uses Parseval for the unnormalized forward Fourier transform. Si
 
 For the two-delay rule $m>1/3000$. Then $180$ million observations at each lag suffice since $4e^{-2.5}<1/3$. The second delay is just $5.63\%$ longer. The bound applies to the entire alternative class. The comparison uses a particular hard pair for necessity and a uniform test for sufficiency, so it gives a conservative factor greater than 166,000 in the number of increments.
 
+Both figures are loose. The 60 trillion comes from Pinsker's inequality. A normal approximation to the best test between the two laws, with the chi-squared divergence given below, puts the requirement for that pair near 270 trillion. The 360 million comes from Hoeffding's inequality. A normal approximation to the same two-mean rule, with the best threshold and scanned over a grid of alternatives, needs only about five million increments in total. These two estimates were added in revision. They are approximations and not bounds.
+
 The supplied rational checks use $c_1T>5.2$, $2T>35.54$, $c_1(T+1)<5.5$ and $\sin(s_1/8)>1/12$. They enclose $\pi$ by the alternating series in Machin's identity, square-root endpoints by squaring, and exponentials by partial sums with geometric tail bounds. Separately folding two independent Poisson counts modulo eight gives total variation $2.2694\times10^{-8}$, chi-squared divergence $2.7229\times10^{-15}$ and a second-delay sine mean $0.001418$ for the driven example.
 
 ## Which other jump sets can hide a current?
@@ -119,7 +125,7 @@ $$
  d/2-2 & d\equiv 2\pmod4.
  \end{cases}
 $$
-This is the last integer below $d/2$ coprime to $d$, by checking parity and the common divisors with $d$. Thus $n>6R$ suffices for uniqueness, with equality attained by an order-six subgroup. The corresponding scalar periodic-signal threshold already occurs in Zhang et al. [3, Lemma 2 and Theorem 4]. We use it as a comparison. For $R=1$ the only exact exceptions are $n=3,4,6$.
+This is the last integer below $d/2$ coprime to $d$, by checking parity and the common divisors with $d$. Thus $n>6R$ suffices for uniqueness, with equality attained by an order-six subgroup. The corresponding scalar periodic-signal threshold already occurs in Zhang et al. [3, Lemma 2 and Theorem 4]. We use it as a comparison. For $R=1$ the only exact exceptions are $n=3,4,6$, in agreement with [5].
 
 ### Near-coincidences after removing attenuation
 
@@ -150,3 +156,6 @@ The physical conclusions assume a homogeneous, memoryless ring, observed positio
 1. M. T. Bauer, U. Seifert and J. van der Meer, [Stroboscopic measurements in Markov networks: exact generator reconstruction vs. thermodynamic inference](https://doi.org/10.1088/1751-8121/adbc52), *J. Phys. A* (2025). See [preprint](https://arxiv.org/abs/2412.15642), §§3–4.
 2. M. Baake and J. Sumner, [Notes on Markov embedding](https://arxiv.org/abs/1903.08736), §5, especially Theorem 5.7 and Remark 5.8 on group models.
 3. Q. Zhang, J. Zhu, F. Qu, Z. Zhu and D. W. Soh, [On the Identifiability from Modulo Measurements under DFT Sensing Matrix](https://arxiv.org/abs/2401.00194v2), especially Lemma 2, (39)–(40) and Theorem 4.
+4. B. Singer and S. Spilerman, [Some Methodological Issues in the Analysis of Longitudinal Surveys](https://www.irp.wisc.edu/publications/dps/pdfs/dp33176.pdf), Institute for Research on Poverty Discussion Paper 331-76 (1976), p. 32.
+5. [Topology rigidity in stroboscopic Markov reconstruction](https://github.com/LUOLINGc325/EDGE-Public/blob/a71e09b0000700df8ced636911abe8813f96dfa8/papers/topology-constrained-markov-reconstruction/paper.en.md), EDGE-Public manuscript 216, 24 November 2026, Theorem 4.
+6. T. Lin, [The Cost of One Off-Grid Measurement in Stroboscopically Aliased Diffusion](https://doi.org/10.5281/zenodo.25451069), Zenodo, 20 December 2026. Abstract only.

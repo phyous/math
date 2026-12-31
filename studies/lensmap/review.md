@@ -31,3 +31,15 @@ Run `python3 check.py`. The explicit numerical variant uses a finite-smoothness 
 ## Additional check before inclusion
 
 After finding the earlier finite-line result in EDGE-Public, we removed the general ambiguity from the novelty claim. We compared its single-line transverse derivatives and varying strengths with the value-only two-segment theorem. We checked the Laplace inversion, the leading and next terms of the exterior expansion, the common endpoints at the last differing level, and the separation of transition annuli that controls both Hessian eigenvalues.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both accept the two theorems. The adjudication rederived the slice lemma, the tail step and the last-level argument and found no gap. The first version missed two earlier papers on the negative side. [Tsuzurugi](https://doi.org/10.5281/zenodo.24812030) proved exact ambiguity on any finite set of lines on 26 November 2026. The same version has pairs with density strictly below one for finite sets of source positions, and the version of 4 December extends that bound to whole lines. [Tao](https://hexagonmath.org/abs/2612.05774) proved it for one line and for concurrent lines on 22 December. We read both papers in full for this revision.
+
+What changed in the paper:
+
+- The abstract, the main section and the comparison with prior work now say that ambiguity on finite sets of lines was known. Only the two-track uniqueness theorem and the simultaneous control of curvature at low density are claimed.
+- The single-source rearrangement, the open-region uniqueness and the low-frequency order are credited to Tsuzurugi as well.
+- A new remark explains why the parallel geometry matters. Tsuzurugi's reflection construction gives strictly convex lenses that agree on two perpendicular lines.
+
+Still open: independent expert review, any statement for noisy or finite data, and how often such ambiguities occur in realistic lenses. The gap to the earlier work is narrow. Uniqueness on one line from the value and the normal derivative was already in EDGE-Public, Appendix C.

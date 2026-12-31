@@ -2,7 +2,7 @@
 
 On a finite-area surface with several narrowing ends, the continuous spectrum can set the onset of order in a real Ginzburg–Landau energy. We determine the leading energy, including its prefactor, on squarefree modular surfaces in a sector odd under one Atkin–Lehner involution. If this sector has no eigenvalue at or below $1/4$, tuning the quadratic coefficient to $1/4+\epsilon$ gives an energy gain asymptotic to
 $2^{\omega(N)}\exp(B-h_*-\pi/\sqrt\epsilon)$.
-Here $B$ comes from a critical cubic traveling front and $h_*$ from the scattering matrix. The leading profiles choose the character odd at **every** prime dividing $N$, even when only one odd symmetry is imposed. We prove the spectral premise at level two. Over the full squarefree family the law is equivalent to strict exclusion of small cusp eigenvalues, a consequence of two stated arithmetic hypotheses.
+Here $B$ comes from a critical cubic traveling front and $h_*$ from the scattering matrix. The leading profiles choose the character odd at **every** prime dividing $N$, even when only one odd symmetry is imposed. We establish the spectral premise at eight small levels, by a direct argument at level two and by a theorem of Huxley and Otal at levels 3, 5, 6, 7, 11, 14 and 15. The law is unconditional there. Level six has four ends and is the first of these where the choice of signs can be tested. Over the full squarefree family the law is conditional. It is equivalent to strict exclusion of small cusp eigenvalues, a consequence of two stated arithmetic hypotheses. The distance scale $\pi/\sqrt\epsilon$ is not new. Berestycki, Berestycki and Schweinsberg proved it for a related half-line problem, which confirmed a prediction of Derrida and Simon.
 
 ## The question and result
 
@@ -52,7 +52,7 @@ $$
 $$
 in the same odd sector. Thus observing the mathematical limit would separate all three cases.
 
-**Theorem 2.** The exponential law holds at $N=q=2$ unconditionally. It holds for all $(N,q)$ above if and only if every weight-zero trivial-character cuspidal eigenvalue on every squarefree level, including level one, is strictly greater than $1/4$.
+**Theorem 2.** The exponential law holds unconditionally for $N\in\{2,3,5,6,7,11,14,15\}$ and every prime $q\mid N$. It holds for all $(N,q)$ above if and only if every weight-zero trivial-character cuspidal eigenvalue on every squarefree level, including level one, is strictly greater than $1/4$.
 
 ## The linear ingredients
 
@@ -202,13 +202,15 @@ Hence $S\le m e^{B-h_*}$. To see that this is sharp, repeat the entire argument 
 
 For the mass, $G$ is a supremum of affine functions of $\epsilon$ with slope $\|u\|_2^2$ for each active minimizer. Compare its two secants at the parameters $\pi^2/(R\pm d)^2$ for fixed $d>0$. After dividing the slopes by $R^3 G/(2\pi^2)$ the limiting bounds are $(1-e^{-d})/d$ and $(e^d-1)/d$. Let $d$ decrease to zero. This completes Theorem 1.
 
-## An unconditional instance and the arithmetic converse
+## Unconditional levels and the arithmetic converse
 
 At $N=2$ lift to $\Gamma(2)\backslash\mathbb H$, the thrice-punctured sphere. For instance the principal level-two group has index six projectively, no elliptic elements, and three cusp classes represented by the nonzero columns modulo two. Gauss–Bonnet gives genus zero. A putative odd eigenfunction with eigenvalue at most $1/4$ lifts to a real sign-changing eigenfunction.
 
 Here is the nodal obstruction. Take a positive and a negative nodal domain. Each supports a nonzero $H^1_0$ restriction with its original Rayleigh quotient, by testing the eigenfunction on that component. One may first cut off at infinity and truncate the signed function above a small positive number inside the component, then let the truncation vanish and the cutoffs exhaust the surface. A domain with cyclic or trivial image of its fundamental group in the sphere lifts isometrically into the corresponding cyclic cover or the hyperbolic plane. Zero extension there gives a contradiction. For a parabolic generator the periodic upper half-plane coordinates give the lower bound $1/4$ by the same conjugation $u=e^{t/2}w$, with equality impossible in $L^2$. This argument also works on the plane without periodization. For a hyperbolic generator use distance $z$ from the axis with area proportional to $\cosh z\,dz\,dx$. Conjugating by $(\cosh z)^{-1/2}$ gives radial potential $1/4+1/(4\cosh^2 z)$ and a nonnegative tangential form.
 
 Two disjoint domains cannot both have noncyclic images. If one does, choose a compact connected smooth subsurface in it containing two loops with noncommuting images. This is possible since the ambient fundamental group is free and abelian subgroups are cyclic. In the compactified sphere the complementary components are disks. No complementary disk can contain two punctures, since the subsurface would then lie in a disk with at most one puncture. So the other domain lies in a disk with at most one puncture. This contradiction excludes even an edge eigenvalue. In particular the exponential case is realized.
+
+More levels follow from a classical theorem. This paragraph was added in the revision of 31 December 2026. Huxley and Otal proved that a finite-area hyperbolic surface of genus zero or one has no cuspidal eigenvalue in $(0,1/4]$, with the endpoint included. See [Mondal, Proposition 1.2](https://arxiv.org/abs/1406.1076) for this statement. It concerns surfaces without cone points. For $N=6,11,14,15$ the group $\Gamma_0(N)$ has no elliptic elements, because $x^2+1$ has no root modulo 3, 11, 7 and 3 respectively, and $x^2+x+1$ has no root modulo 2, 11, 2 and 5. The projective indices are $12,12,24,24$ and the numbers of cusps are $4,2,4,4$, so the genera are $0,1,1,1$. A cusp eigenfunction at level 2 or 3 is also one at level 6, and the same holds for levels 5 and 15 and for levels 7 and 14. The other discrete states are constants, which are even. This proves the first statement of Theorem 2. For comparison, [Booker, Lee and Strömbergsson, Theorem 1.1](https://arxiv.org/abs/1803.06016) prove Selberg's bound $\lambda\ge1/4$ for $\Gamma_1(N)$ up to $N=880$. That statement does not exclude equality, which the law requires.
 
 Now assume the exponential law for every pair. A cusp eigenfunction $f$ of squarefree level $M$ with eigenvalue $\le1/4$ yields $f(z)-f(qz)$ at level $Mq$ for any new prime $q$. The matrices above exchange the two functions by the determinant-one matrices with rows $(a,b),(Mc,qd)$ and $(qa,b),(Mc,d)$ in $\Gamma_0(M)$. The difference is nonzero, since iteration of $f(z)=f(qz)$ and cusp decay would imply $f=0$. It is an odd eigenfunction contradicting Theorem 1. The reverse implication follows from absence of nonconstant residual states. This proves Theorem 2.
 
@@ -222,6 +224,29 @@ Two separate assertions would give the strict bound over the entire family.
 A newform at a divisor of a squarefree level also has squarefree conductor. See [Booker, Lee and Strömbergsson, §2](https://arxiv.org/abs/1803.06016) for the newform framework. Nontrivial inertia in a finite determinant-one representation of dimension two has no common fixed line pointwise. Indeed a finite-order determinant-one matrix fixing a nonzero vector is the identity by diagonalizability. Thus ramification costs at least two in the conductor exponent, impossible here. A number field unramified at all finite primes of $\mathbb Q$ is trivial by Minkowski's discriminant bound. This contradicts irreducibility.
 
 This is a conditional implication. We have not verified the dictionary from the exported formal statements. The nonlinear law is equivalent to strict exclusion for this family alone. It need not imply either general arithmetic assertion.
+
+## A test of the signs at level six
+
+This section was added in the revision of 31 December 2026. At level two, oddness already forces opposite signs in the two cusps, so that example cannot test the sign rule. At level six there are four cusps. If only oddness under $W_2$ is imposed, two characters remain. They have signs $(\chi_2,\chi_3)=(-,-)$ and $(-,+)$. In the cusp order $\infty,W_2\infty,W_3\infty,W_6\infty$ the first gives the pattern $+,-,-,+$ and the second gives $+,-,+,-$, up to an overall sign.
+
+Theorem 1 holds here without any new hypothesis, and it selects the first pattern. If the minimization is restricted to a single character $\chi$, the amplitude vector is a multiple of $\chi$, and (4) gives $A_j^2=e^{B-h_\chi}$ in every cusp. The restricted gain is then asymptotic to $4e^{B-h_\chi-R}$. The ratio of the two gains tends to
+$$
+ \exp(h_{-+}-h_{--})=3^{\sqrt3}=6.70499\ldots,
+$$
+which does not involve the front constant $B$.
+
+We compared this with direct solutions of the nonlinear equation. Let $0<x<1/2$ and take the region above the arcs $x^2+y^2=1/6$ and $(x-1/2)^2+y^2=1/12$. It has three right angles, one cusp and area $\pi/2$, one eighth of the surface. Reflection in the first arc followed by $z\mapsto-\bar z$ is $W_6$, and the second arc gives $W_3$ in the same way. We imposed evenness under $z\mapsto-\bar z$. The straight sides are then free, and an arc carries a zero or a free condition according to the sign $\chi_2\chi_3$ or $\chi_3$. We solved the Euler equation in each character with two separate finite-element programs, one with high polynomial degree and one with mesh refinement. Neither uses the scattering shift or $B$. They agree to within 2 parts in $10^5$.
+
+| $R$ | $e^RG_{--}$ | $e^RG_{-+}$ | Ratio |
+|---:|---:|---:|---:|
+| 20 | 4.7048 | 0.74692 | 6.2989 |
+| 40 | 3.8428 | 0.58254 | 6.5967 |
+| 80 | 3.6235 | 0.54265 | 6.6774 |
+| 160 | 3.5684 | 0.53275 | 6.6981 |
+| 320 | 3.5546 | 0.53028 | 6.7033 |
+| Predicted limit | 3.5500 | 0.52945 | 6.7050 |
+
+The first pattern has the larger gain at every size, and both gains approach the predicted limits. These are floating-point solutions within each character. They do not certify a global minimum over mixtures of the two. That comparison rests on the proof above. The programs are not part of `check.py`.
 
 ## Numerical checks, comparisons and limits
 

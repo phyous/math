@@ -1,6 +1,6 @@
 ## Abstract
 
-Longest processing time first (LPT) schedules each job on the eligible machine that would finish it earliest. We prove that its makespan is at most $1+1/\sqrt3$ times optimum when eligible sets expand along the list sorted by decreasing job size. This answers Question 2 in §7 of Chandran, Gajjala, Mehra and Rahul [1] about improving the golden-ratio guarantee for warehouse delivery with drones of different ranges. It gives their range-constrained setting the same upper bound that Kovács [2] proved for unrestricted related machines. The proof chooses the rounding rule *after* locating the last late job in a particular size interval. It uses eligibility in one direction only.
+Longest processing time first (LPT) schedules each job on the eligible machine that would finish it earliest. We prove that its makespan is at most $1+1/\sqrt3\approx1.5774$ times optimum when eligible sets expand along the list sorted by decreasing job size. The constant is due to Kovács [2], who proved it in 2010 for related machines without eligibility restrictions. What is new is that it survives expanding eligibility. This answers Question 2 in §7 of Chandran, Gajjala, Mehra and Rahul [1], who proved the golden-ratio bound for warehouse delivery with drones of different ranges and asked whether it can be improved. The exact ratio of LPT stays open in both models, between 1.54 and 1.5774. The proof chooses the rounding rule *after* locating the last late job in a particular size interval. It uses eligibility in one direction only.
 
 ## Model and scope
 
@@ -13,7 +13,9 @@ $$
  a=1+1/\sqrt3=1.577350\ldots .
 $$
 
-Chandran et al. prove $(1+\sqrt5)/2=1.618033\ldots$ for the range model [1, Theorem 3.1] and ask whether this can be improved. We use their critical-job normalization and comparison of half-integral loads [1, §6.3]. They charge 1, $3/2$ and $\lfloor x\rfloor$ in three fixed size classes. We move both small thresholds with the schedule and also use half-steps for larger jobs. The comparison must now allow some jobs to be charged **more** than their length. The bound $a$ itself is known for machines without eligibility restrictions [2]. That model is contained in this one and has a lower bound of 1.54 [2]. We leave the precise ratio open.
+Chandran et al. prove $(1+\sqrt5)/2=1.618033\ldots$ for the range model [1, Theorem 3.1] and ask whether this can be improved. We use their critical-job normalization and comparison of half-integral loads [1, §6.3]. They charge 1, $3/2$ and $\lfloor x\rfloor$ in three fixed size classes. We move both small thresholds with the schedule and also use half-steps for larger jobs. The comparison must now allow some jobs to be charged **more** than their length. The December 2025 journal version of [1] still states the golden-ratio factor in its abstract. The bound $a$ itself is due to Kovács [2] for machines without eligibility restrictions. That model is contained in this one and has a lower bound of 1.54 [2], so the same lower bound holds here. In both models the exact ratio of LPT remains open between 1.54 and $a\approx1.5774$.
+
+Other algorithms have better guarantees under a further assumption. Leung and Ng [4] prove a factor $4/3$ for uniform machines when each job can use every machine above its own speed threshold. They note that their algorithm may fail without that order of speeds, and here a short-range drone may be the fastest. They also report a polynomial-time approximation scheme of Epstein and Levin [3] for uniform machines with nested eligible sets of this kind. We read only the abstract of [3], which describes a special case of such sets. Our result concerns the simple LPT rule and is not a claim about the best possible algorithm.
 
 ## A prefix chosen by completion times
 
@@ -116,5 +118,7 @@ Lean verifies (5), the heavy speed gap (6), the integer case split and the regul
 
 ## References
 
-1. L. Sunil Chandran, R. Gajjala, S. Mehra and S. Rahul, [Two Results on LPT: A Near-Linear Time Algorithm and Parcel Delivery using Drones](https://arxiv.org/abs/2407.16323v2), 2024. See §§3.1, 6.2–6.4 and §7, Question 2.
+1. L. Sunil Chandran, R. Gajjala, S. Mehra and S. Rahul, [Two Results on LPT: A Near-Linear Time Algorithm and Parcel Delivery using Drones](https://arxiv.org/abs/2407.16323v2), 2024. See §§3.1, 6.2–6.4 and §7, Question 2. [Journal version](https://doi.org/10.1145/3749847), *ACM Journal on Autonomous Transportation Systems* **3**(2), 1–17, published online on 9 December 2025. We read only the abstract of the journal version.
 2. A. Kovács, [New Approximation Bounds for LPT Scheduling](https://doi.org/10.1007/s00453-008-9224-9), *Algorithmica* **57** (2010), 413–433. The publisher abstract gives the exact unrestricted upper bound and the lower bound.
+3. L. Epstein and A. Levin, [Scheduling with processing set restrictions: PTAS results for several variants](https://doi.org/10.1016/j.ijpe.2011.04.024), *International Journal of Production Economics* **133** (2011), 586–595. We read only the abstract.
+4. J. Y.-T. Leung and C. T. Ng, [Fast approximation algorithms for uniform machine scheduling with processing set restrictions](https://doi.org/10.1016/j.ejor.2017.01.013), *European Journal of Operational Research* **260** (2017), 507–513. See §§1 and 3 of the authors' [accepted version](https://ira.lib.polyu.edu.hk/handle/10397/65937).

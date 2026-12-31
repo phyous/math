@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#averaging) · [Full paper](../../docs/papers/averaging.pdf) · [Source](../../studies/averaging/paper.md) · [Lean](../../formal/Averaging.lean)
 
-**55 · Distributed computation** · Research draft awaiting independent review
+**25 · Distributed computation** · Research draft awaiting independent review
 
-Everyone starts with one number. Two people meet, replace both numbers by their average, and move on. We want exactly the same final number for everyone without knowing which meeting failed. A missed pair can leave two people out of step. Skipping an entire round keeps everyone in sync.
+Everyone starts with one number. Two people meet, replace both numbers by their average, and move on. We want exactly the same final number for everyone without knowing which meeting failed. A missed pair can leave two people out of step. Skipping an entire round keeps everyone in sync. The ten-round fault-free minimum is due to Shi, Li, Johansson and Johansson in 2016, and our factor multiplies their count. The doubling is the price of a fixed schedule with no feedback. If a pair could notice a miss and try again, one extra call would do.
 
 ## What we found
 
-With 1,024 participants averaging their numbers in pairs, exact agreement needs ten rounds. We proved that tolerating one missed pair takes twenty rounds. If a failure always skips an entire round together, eleven suffice.
+People average their numbers in pairs. A missed call changes nothing and nobody is told. With 1,024 people an exact average needs ten rounds (Shi and coauthors, 2016). Tolerating one missed pair takes twenty. If a failure skips a whole round, eleven suffice.
 
 ## Why it matters
 

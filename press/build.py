@@ -38,7 +38,7 @@ def typeset(d):
         render(work, d)
     else:
         shutil.copytree(study, work)
-    for n in [] if markdown else [k] + (["signs"] if k == "billiards" else []):
+    for n in [] if markdown else [k]:
         fig = tmp / (n + "-fig.pdf")
         shutil.copyfile(fig, work / fig.name)
         # Keep the TeX source directly compilable in a standalone checkout.

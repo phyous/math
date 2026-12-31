@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/stump.pdf) · [Review](review.md) · [Lean](../../formal/Stump.lean)
 
-The best one-question split of a data set costs at most three times the best two-group fit under squared error. We proved that if you penalize large misses with fourth powers instead, the worst factor jumps to about 13.48.
+The best one-question split of a data set costs at most three times the best two-group fit under squared error, as Esfandiari and colleagues proved in 2021. With fourth powers we find a worst factor of about 13.48. Cost sums coordinate powers, with no outer root.
 
 ## Reproduce the checks
 
@@ -18,4 +18,4 @@ The ratios describe worst-case sums of powered coordinate errors across weighted
 
 Checks the polynomial certificate behind the fourth-power upper bound over rational inputs. The sharp general reduction and growth law use written proofs.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

@@ -1,8 +1,8 @@
-# An analytic convolution endpoint theorem for primordial wave spectra and complex laser pulses
+# A convolution endpoint theorem with analytic weight and a uniqueness condition for complex laser pulses
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/induced.pdf) · [Review](review.md) · [Lean](../../formal/Induced.lean)
 
-In an ideal early-universe model, just the upper half of the gravitational-wave frequency range determines the whole pattern of fluctuations that made the waves. Yet very different inputs can produce signals almost impossible to tell apart.
+An ultrashort laser pulse can be measured by mixing it with itself. We give a condition on the apparatus under which the full complex signal fixes the pulse up to its sign. It follows from a theorem we prove on convolutions with an analytic weight.
 
 ## Reproduce the checks
 
@@ -12,10 +12,10 @@ From the repository root, run `python3 scripts/replay.py induced` and `lean form
 python3 check.py
 ```
 
-For two inputs differing up to 0.6 with shared cutoff 1, direct integration puts the edge of disagreement at 1.6. With 96 input oscillations the largest difference at eleven output frequencies is about four ten-billionths in normalized units.
+A polynomial response that is nonzero almost everywhere gives identical signals for two different pulses in 39 test slices. In the wave model, inputs that differ up to 0.6 and reach 1 give signals that differ up to 1.6. Balfagon’s code tests the same edges and finds the same constant.
 
-An ideal radiation-era model with a compact spectrum and exact upper-band data. The optical result uses a known analytic response and complex measurements. Neither application promises stability in noise.
+The pulse result needs a known analytic response and the full complex signal, amplitude and phase. Measuring only the intensity is not covered. The gravitational-wave result assumes an ideal radiation era, a compact spectrum and exact data. Neither application promises stability in noise.
 
 Checks the geometric factor, the difference of two spectra, the edge substitutions and the optical sign symmetries. The weighted convolution theorem is proved in the paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

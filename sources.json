@@ -3,17 +3,9 @@
     "origin": "phyous/kerr-flux",
     "commit": "834da38d4c2fb8aad06f9496041355d9424e2ea6"
   },
-  "antennas": {
-    "origin": "phyous/sensor-arrays",
-    "commit": "e7ba6f24ff56191aa8b1055bf580156079ef7111"
-  },
   "rossby": {
     "origin": "phyous/rossby-waves",
     "commit": "6397e1ed317b1e7b2341f0b4b9e8f6af45a3546f"
-  },
-  "pulses": {
-    "origin": "phyous/quantum-rotations",
-    "commit": "ff402b7021a7e7c0e606e997f0fead7940c1050a"
   },
   "crystal": {
     "origin": "phyous/hyperkagome-transport",
@@ -22,9 +14,5 @@
   "geodesic": {
     "origin": "phyous/geodesic-spreading",
     "commit": "ae4eba2f3f7cf127f8da212a9b139fbffebdbb1b"
-  },
-  "roman": {
-    "origin": "phyous/roman-1400",
-    "commit": "05f6d9bc89017c728a8163102176f58492c57fb6"
   }
 }

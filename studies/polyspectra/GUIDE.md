@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polyspectra) · [Full paper](../../docs/papers/polyspectra.pdf) · [Source](../../studies/polyspectra/paper.md) · [Lean](../../formal/Polyspectra.lean)
 
-**85 · Signal processing** · Research draft awaiting independent review
+**11 · Signal processing** · Research draft awaiting independent review
 
-One way to describe a signal is by the frequencies it contains. Some instruments combine several of those frequencies in a single reading. If you pick combinations at random, a few frequencies can keep getting missed. We found that, for long signals in this model, the last missing frequency is usually the last thing standing in the way of recovery.
+Some instruments combine several frequencies of a signal in a single reading. If you pick combinations at random, a few frequencies can keep getting missed. We found that, for long signals in this model, the last missing frequency is usually the last thing standing in the way of recovery. Shuyang Xu proved a result of this kind earlier in 2026 for a model where each slot has its own list of values. Most of our method is already there. We treat one shared list, real signals and lost samples.
 
 ## What we found
 
-We find that, for long signals, recovery usually becomes possible exactly when the last frequency first appears. Uniform sampling takes an extra logarithmic factor beyond a published conjecture.
+For long signals sampled uniformly at random, recovery usually becomes possible exactly when the last frequency first appears. That takes a logarithmic factor more samples than a published conjecture proposed. We extend earlier theorems by Shuyang Xu and others.
 
 ## Why it matters
 
@@ -16,7 +16,7 @@ The result tells us how many random measurements to budget and how much extra co
 
 ## Connection to the release
 
-Independent of gln. We answer the uniform-sampling version of Conjecture 5.1 of Bendory, Edidin and Kreymer.
+Independent of gln. We answer the uniform-sampling version of Conjecture 5.1 of Bendory, Edidin and Kreymer. They do not say which random law they mean, so other ways of sampling stay open.
 
 ## Proof and calculations
 

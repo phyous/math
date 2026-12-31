@@ -1,6 +1,6 @@
 ## Abstract
 
-How far can positive spherical integration rules go if every point has only one exceptional coordinate magnitude among its nonzero coordinates? For ambient dimension $n$ the exact maximum degree is 17 at $n=3$, 13 at $n=4$, 11 at $5\le n\le27$, 9 at $28\le n\le52$, and 7 thereafter. This gives a negative answer to Tanino, Tamaru, Hirao and Sawa's Problem 6.1 for any number of proper orbits. We give four short separating polynomials and four constructive sets of orbits. The finite certificates use integer arithmetic. Projection transfers them between dimensions. For averaging over three-dimensional rotations using this family of unit quaternions, the maximum degree in the rotation matrix entries is six.
+How far can positive spherical integration rules go if every point has only one exceptional coordinate magnitude among its nonzero coordinates? For ambient dimension $n$ and strictly positive weights the exact maximum degree is 17 at $n=3$, 13 at $n=4$, 11 at $5\le n\le27$, 9 at $28\le n\le52$, and 7 thereafter. Part of this table was known. Heo and Xu (2001) proved the ceiling 17 at $n=3$ and list a positive rule that attains it. Tanino, Tamaru, Hirao and Sawa (2025) gave positive rules of degree 13 at $n=4$ and the bound 15 for every $n\ge4$. Sawa and Xu (2014) built positive rules of degree 11 for $4\le n\le24$ and of degree 9 in dimensions up to 45. Bajnok (2007) built positive rules of degree 7 for every $n\ge3$. New here are the four upper bounds for $n\ge4$, valid for any number of orbits, and the positive rules of degree 11 for $25\le n\le27$ and degree 9 for $46\le n\le52$. The bound at $n=4$ gives a negative answer to Tanino, Tamaru, Hirao and Sawa's Problem 6.1 for any number of proper orbits. Positivity is essential, since they cite signed rules of degree 15. We give four short separating polynomials and four constructive sets of orbits. The finite certificates use integer arithmetic. Projection transfers them between dimensions. For averaging over three-dimensional rotations using this family of unit quaternions, the maximum degree in the rotation matrix entries is six.
 
 ## Question and conventions
 
@@ -9,7 +9,7 @@ $$
  v(s,x)=\frac{(\sqrt{x},\,1,\ldots,1,\,0,\ldots,0)}{\sqrt{s+x}},
  \qquad 0\le s<n,\qquad x>0,
 $$
-with $s$ ones. Each orbit has one mass distributed equally among its distinct points. The ordinary corners occur at $x=1$. We use the square of the exceptional magnitude parameter in [Tanino, Tamaru, Hirao and Sawa, Eq. (1)](https://doi.org/10.5802/alco.441). Their Definition 2.2 requires positive weights. They prove the uniform bound 15 for $n\ge4$ in Theorem 3.1. Their [Problem 6.1, p. 1408](https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf) asks whether a weighted 15-design of this form on $S^3$ exists with more than five proper orbits. That paper also gives 13-design examples on $S^3$ and describes the known 17-design on $S^2$.
+with $s$ ones. Each orbit has one mass distributed equally among its distinct points. The ordinary corners occur at $x=1$. We use the square of the exceptional magnitude parameter in [Tanino, Tamaru, Hirao and Sawa, Eq. (1)](https://doi.org/10.5802/alco.441). Their Definition 2.2 requires positive weights. They prove the uniform bound 15 for $n\ge4$ in Theorem 3.1. Their [Problem 6.1, p. 1408](https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf) asks whether a weighted 15-design of this form on $S^3$ exists with more than five proper orbits. That paper also gives 13-design examples on $S^3$ and describes the known 17-design on $S^2$. It notes on the same page, citing Keast, that 15-designs with some negative weights do exist on $S^3$. Our exclusions concern positive weights only.
 
 **Theorem.** The exact maximum strength of a positive rule in this family is as follows. Here $n$ counts coordinates, one more than the dimension of the sphere.
 
@@ -24,6 +24,20 @@ with $s$ ones. Each orbit has one mass distributed equally among its distinct po
 In dimension two the degree is unbounded by regular polygons with a multiple of four vertices, aligned with the axes. Every point of the circle then has an allowed shape. In dimension one the two endpoints with equal weights integrate every polynomial.
 
 [Sawa and Xu, Theorem 3.6 and §§5–6](https://arxiv.org/abs/1108.3385) studied rules with one exceptional orbit and ordinary corners. Their examples include positive degree-nine rules on $S^{44}$ and degree-eleven rules on $S^{23}$. Their bound for the single exceptional orbit does not decide the general problem. We use their symmetric moment framework. The bounds below hold for arbitrary mixtures and the endpoint constructions use several exceptional orbits. We make no minimum-node assertion.
+
+**What was known, row by row.**
+
+* **Dimension 3.** The whole row is due to others. [Heo and Xu, Theorem 2.1](https://doi.org/10.1090/S0025-5718-00-01198-4) prove that such rules have degree at most 17, and Tanino et al. state the bound in Remark 3.2. Heo and Xu's Table 2.1 lists a positive rule of degree 17 with 110 points of the allowed shapes, which they attribute to Lebedev. We reprove both facts.
+
+* **Dimension 4.** Tanino et al., §6, give two positive rules of degree 13 with five orbits, in decimals. Their upper bound is 15. The bound 13 is new, and it settles Problem 6.1. Our rule is a second construction with exact rational data.
+
+* **Dimensions 5 through 27.** Sawa and Xu, §6, give positive rules of degree 11 on $S^3$ through $S^{23}$, that is for $4\le n\le24$, each with one exceptional orbit. They prove that one exceptional orbit cannot exceed degree 11. The bound 11 for any number of orbits is new, and so are the rules for $n=25,26,27$.
+
+* **Dimensions 28 through 52.** Sawa and Xu, §5, give positive rules of degree 9 in a list of dimensions that ends at $n=45$. The projection lemma below fills the gaps in that list. The bound 9 is new, and so are the rules for $46\le n\le52$.
+
+* **Dimensions 53 and higher.** [Bajnok, Proposition 19](https://arxiv.org/abs/2406.04023) already gives positive rules of degree 7 from ordinary corners in every dimension $n\ge3$, and proves that ordinary corners alone never exceed degree 7. The bound 7 for exceptional orbits is new.
+
+A different question about symmetric rules was studied at the same time. [Hoegfeldt (revision 6, 27 December 2026)](https://doi.org/10.5281/zenodo.25694383) finds the least number of symmetry orbits for fully symmetric rules on the sphere in degrees 14 through 39, with weights of either sign. The deposited file is restricted and we have read only its public abstract. By that abstract it does not treat positive weights or the restriction to one exceptional coordinate.
 
 ## Why just a few dimensions suffice
 
@@ -101,7 +115,7 @@ For $n=3$ the elementary obstruction is
 $$
  y_1y_2y_3\prod_{i<j}(y_i-y_j)^2.
 $$
-It vanishes at every allowed shape and is positive almost everywhere on the sphere, excluding degree 18. Together with projection the upper bounds are complete.
+This is the polynomial in Heo and Xu's proof of [Theorem 2.1](https://doi.org/10.1090/S0025-5718-00-01198-4), written there on a triangle. It vanishes at every allowed shape and is positive almost everywhere on the sphere, excluding degree 18. Together with projection the upper bounds are complete.
 
 ## Matching constructions
 
@@ -135,7 +149,7 @@ By the moment equations these masses sum to one, testing $(\sum y_i)^k$. Each sq
 
 If specifically *unequal* weights are wanted, the listed rules are nonuniform. For projected rules one can perturb the exceptional coordinate of the last full-support orbit slightly while solving the same invertible system. Strict positivity persists by continuity. Choosing the perturbation to give a new projected shape and mixing the old and new projected rules with a sufficiently small positive mixing weight ensures nonuniformity.
 
-For $n\ge53$ it suffices to use ordinary corners. Choose $r=\lceil(n+4)/6\rceil$. Use points supported on $1,r,n$ equal-magnitude nonzero coordinates. Let $Z$ be the reciprocal of the support size. Then $\sum y_i^2=Z$ and $\sum y_i^3=Z^2$. Since $\sum y_i=1$, matching the expectations of these two quantities suffices for every symmetric polynomial of degree at most three in $y$. The targets are
+For $n\ge53$ it suffices to use ordinary corners. This is Bajnok's construction [Proposition 19, parts 2(a) and 2(b)](https://arxiv.org/abs/2406.04023), with supports $1,k,n$ for $(n+4)/6<k<(n+4)/3$ and two supports in the boundary case. We include a short proof to keep the paper self-contained. Choose $r=\lceil(n+4)/6\rceil$. Use points supported on $1,r,n$ equal-magnitude nonzero coordinates. Let $Z$ be the reciprocal of the support size. Then $\sum y_i^2=Z$ and $\sum y_i^3=Z^2$. Since $\sum y_i=1$, matching the expectations of these two quantities suffices for every symmetric polynomial of degree at most three in $y$. The targets are
 $$
  \mu=\frac{3}{n+2},\qquad \nu=\frac{15}{(n+2)(n+4)} .
 $$

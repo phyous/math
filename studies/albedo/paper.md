@@ -1,6 +1,6 @@
 ## Abstract
 
-How much can the energy budgets of two planets differ if they look identical from Earth at every orbital phase and thermal wavelength? We solve this extremal problem in an edge-on model with a fixed dayside, arbitrary local shortwave reflectivity, diffuse reflection and local blackbody reradiation. The largest possible difference in Bond albedo is between 12.99 and 13.00 percentage points. Even if every patch reflects between 10% and 90% of incident light, we exhibit a gap above nine points. The full spectrum determines a distribution of temperatures at each longitude but loses their latitudes. Matching these distributions reduces the sharp global bound to a one-variable integral. This is an identifiability limit within an idealized radiation model.
+How much can the energy budgets of two planets differ if they look identical from Earth at every orbital phase and thermal wavelength? That reflected light can mislead was shown by Cowan, Fuentes and Haggard in 2013 [6]. Their edge-on, tidally locked planet has Bond albedo 0.25 and the reflected phase curve of a uniform planet with albedo 0.20. We find the sharp limit of this ambiguity, and we require the two thermal spectra to agree as well. The model has a fixed dayside seen edge-on, arbitrary local shortwave reflectivity, diffuse reflection and local blackbody reradiation. The largest possible difference in Bond albedo is between 12.99 and 13.00 percentage points. With only reflected light and total heat it is 13.37 points, so complete spectra remove only about 0.4 points of the ambiguity. Even if every patch reflects between 10% and 90% of incident light, we exhibit a gap above nine points. The full spectrum determines a distribution of temperatures at each longitude but loses their latitudes. Matching these distributions reduces the sharp global bound to a one-variable integral. This is an identifiability limit within an idealized radiation model.
 
 ## What does the telescope measure?
 
@@ -31,6 +31,8 @@ $$
 $$
 
 The outer weight integrates to one. Pole values are immaterial.
+
+**The 2013 example.** Cowan, Fuentes and Haggard [6, §4.6 and Appendix B] take the map $A=\sin^2\theta$, with perfectly reflecting poles and a black equator. Its Bond albedo is $1/4$. Its reflected phase curve is that of a uniform planet with albedo $1/5$. They introduce it as the worst case and conclude that precision is no guarantee of accuracy. In our notation $y=x^3$ for their planet and $y=\tfrac45x$ for its uniform twin, and both have $\mathbb E_\mu y=\tfrac45\mathbb E_\mu x$. The ambiguity is therefore theirs. We ask how large it can become over all maps, and whether a full thermal spectrum removes it.
 
 ## A full spectrum still loses the latitude labels
 
@@ -108,6 +110,26 @@ $$
 
 This derivative is strictly decreasing. Increasing $m$ decreases the first term, decreases the integrand on the previous interval and adds a nonpositive tail. Continuity and $I(0)=I(1)=0$ with a positive interior gap give the claim.
 
+## What complete spectra add
+
+This section was added in the revision of 31 December 2026. Suppose we record the reflected phase curve and only the total thermal power at each phase. The inversion in the lemma, applied to reflected light, gives $\mathbb E_\mu y$ at almost every dayside longitude, because $\mathbb E_\mu x$ is fixed. The total thermal power measures $s\,\mathbb E_\mu y$ and nothing more. In this model equal reflected curves thus already force equal total thermal curves. The 2013 pair passes both tests, although its thermal spectra differ. A check that reflected and emitted power add up cannot detect the error.
+
+**Proposition.** With these data the largest difference in Bond albedo is
+$$
+ D_0=2c-1=0.13373\ldots,\qquad
+ \int_0^cX\,dp=\frac12\int_0^1X\,dp ,
+$$
+where $c=(2t_c-\sin 2t_c)/\pi$ and $\cos t_c=2\sin(\pi/18)$.
+
+**Proof.** At a fixed longitude let $\varphi=(y_1-y_2)/x$. Then $|\varphi|\le1$ and $\mathbb E_\mu[x\varphi]=0$. With $x_c=X(c)$,
+$$
+ \mathbb E_\mu\varphi=\mathbb E_\mu\!\left[\varphi\left(1-\frac{x}{x_c}\right)\right]
+ \le\int_0^1\left|1-\frac{X(p)}{x_c}\right|dp=2c-1 .
+$$
+The two integrals of $X$ cancel in the last step by the choice of $c$. Averaging over longitude gives the bound. It is attained when planet one absorbs everything at ranks below $c$ and reflects everything above, and planet two does the opposite. Since $dp=(4/\pi)\sin^2t\,dt$, the condition on $c$ reads $C^3-3C+1=0$ for $C=\cos t_c$, whose root in $(0,1)$ is $2\sin(\pi/18)$. $\square$
+
+Compared with $D<0.12998$, complete spectra at every phase lower the worst case by between 0.37 and 0.39 points. Both worst cases are far above the 5 points of the 2013 example.
+
 ## A less extreme pair
 
 The extremizer allows perfect mirrors and perfectly absorbing areas. To exclude both, use two paired rank bands $p\in[0.01,0.505)$ and $p+0.495$. Write $x=X(p)$ and $z=X(p+0.495)$. Planet one assigns the two bands $y=0.9x$ and $y'=0.1z$. Planet two exchanges these absorbed-heat values. In the unmatched polar region both use $y=x/2$. Since $x/z\ge X(0.01)>0.28$, all four local albedos are in $[0.1,0.9]$. The two planets have the same spectrum at every phase and the gap is
@@ -135,7 +157,7 @@ As separate checks, an exhaustive eight-rank permutation search agrees with the 
 
 ## Scope and use
 
-Cowan and Agol [1] derive the projection that loses latitude. Morris et al. [3] discuss albedo from two-dimensional temperature maps with latitude structure controlled by model parameters. Heng, Edwards and Cowan [4] consider, among other cases, a reflector that varies in longitude while remaining homogeneous in latitude. Splinter et al. [5] illustrate the observational value of spectrally resolved energy budgets. Our added result is an extremal ambiguity over all maps in the stated model, including exact thermal spectra.
+Cowan and Agol [1] derive the projection that loses latitude. Cowan, Fuentes and Haggard [6] turned it into an error in the Bond albedo of an edge-on, tidally locked planet, with the 5-point example above. Morris et al. [3] discuss albedo from two-dimensional temperature maps with latitude structure controlled by model parameters. Heng, Edwards and Cowan [4] consider, among other cases, a reflector that varies in longitude while remaining homogeneous in latitude. Splinter et al. [5] illustrate the observational value of spectrally resolved energy budgets. What we add is the sharp limit over all maps in the stated model when the exact thermal spectra must also agree, and the value 13.37 points when only reflected light and total heat are known.
 
 The gap is a worst case across possible data sets. It is neither an error bar on a specific planet nor a bound for general atmospheres. Thermal transport, internal heating, non-Lambert reflection and directional emission alter the forward model. Eclipse mapping or a different viewing latitude supplies different spatial weights. The construction offers a concrete test for retrieval codes. Fit both synthetic worlds with the same prior and check whether the reported precision reflects an assumed latitude pattern.
 
@@ -146,3 +168,4 @@ The gap is a worst case across possible data sets. It is neither an error bar on
 3. B. M. Morris et al., [Physically-motivated basis functions for temperature maps of exoplanets](https://arxiv.org/abs/2110.11837), §§2–3.
 4. K. Heng, B. Edwards and N. B. Cowan, [The Albedo Problem and Cloud Cover on Hot Jupiters](https://arxiv.org/abs/2511.18497), §2.2.
 5. J. Splinter et al., [Precise Constraints on the Energy Budget of WASP-121 b from its JWST NIRISS/SOSS Phase Curve](https://arxiv.org/abs/2509.09760), thermal and reflected phase-curve modeling.
+6. N. B. Cowan, P. A. Fuentes and H. M. Haggard, [Lightcurves of Stars & Exoplanets: Estimating Inclination, Obliquity, and Albedo](https://arxiv.org/abs/1304.6398), §4.6 and Appendix B, MNRAS 434, 2465 (2013).

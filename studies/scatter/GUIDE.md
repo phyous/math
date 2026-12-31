@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scatter) · [Full paper](../../docs/papers/scatter.pdf) · [Source](../../studies/scatter/paper.md) · [Lean](../../formal/Scatter.lean)
 
-**67 · Gas dynamics** · Research draft awaiting independent review
+**41 · Gas dynamics** · Research draft awaiting independent review
 
-After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns. Accounting for that overlap exposes the limits of a physically allowed probability rule.
+After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns, so we first remove from the detailed one the parts that belong to stress or stay constant. What remains exposes the limits of a physically allowed probability rule. We found exactly which settings break the continuous limits, and proved that the effect disappears as the directions fill the sphere evenly.
 
 ## What we found
 
-On five of 75 grids a gas simulation can make a pattern fade faster or slower than continuous scattering allows. We found exactly which settings cause this and proved the effect disappears as directions fill the sphere evenly.
+We checked 75 velocity grids used to model collisions. On five, which are only three distinct shapes, one pattern can fade faster or slower than continuous scattering allows. The pattern is a fourth-order signal without its constant and stress parts.
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Checks both moment bounds for rational probability rows of any length, harmonic 
 
 ## What remains open
 
-One equal-mass collision block with symmetric probabilities and exact stress decay. The fourth-order pattern has its lower components removed. We have no direct bound on the viscosity of a whole gas.
+One equal-mass collision block with symmetric probabilities and exact stress decay. The rates do not describe the raw fourth-order signal, which on a grid still contains constant and stress parts. We have no direct bound on the viscosity of a whole gas.
 
 Independent review of the argument, evidence and priority is pending.
 

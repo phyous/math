@@ -1,10 +1,10 @@
 ## Abstract
 
-Can a facility planner keep total travel within $1+\epsilon$ of optimal and simultaneously limit how much anyone gains by reporting a false location? With one extra service coordinate we prove the sharp order $\Theta_k(1/\epsilon)$ for the worst possible multiplicative gain, for every fixed $k\ge2$. The upper bound extends to arbitrary metrics, public demand weights and coalitions in which every participant seeks a large gain. The lower bound needs only a line of possible reports and permits arbitrary additional facility locations. For two facilities and the unit lift we reduce the published individual bound from about 11.20 to four, and obtain a coalition bound of seven.
+Can a facility planner keep total travel within $1+\epsilon$ of optimal and simultaneously limit how much anyone gains by reporting a false location? We study a relaxed geometry in which each facility may carry an access height that is charged to its users as travel. There we prove the sharp order $\Theta_k(1/\epsilon)$ for the worst possible multiplicative gain, for every fixed number $k\ge2$ of facilities. The upper bound extends to arbitrary metrics, public demand weights and coalitions in which every participant seeks a large gain. The lower bound needs only a line of possible reports and permits arbitrary additional facility locations. For two facilities and the unit lift we reduce the individual bound of Fullerton, Hu and Plaxton from about 11.20 to four, and obtain a coalition bound of seven. The lift is theirs. We do not address their conjecture for people and facilities in the same Euclidean space, and our constants need not be tight in $k$.
 
 ## The rule and its interpretation
 
-[Fullerton, Hu and Plaxton](https://arxiv.org/abs/2507.04485), §§4.1 and 5, introduce a two-facility rule on the line that lifts facilities into a plane. They ask about other metrics, more facilities and the tradeoff between efficiency and incentives. We retain their basic rule. Our contributions are the general bounds, the coalition comparison, and a lower bound applying to *any* mechanism in the relaxed geometry.
+[Fullerton, Hu and Plaxton](https://arxiv.org/abs/2507.04485), §§4.1 and 5, introduce a two-facility rule on the line that lifts facilities into a plane. Their concluding section asks about other metrics, more than two facilities and the tradeoff between efficiency and incentives set by the size of the lift. What they call most pressing is other metric spaces, with the conjecture that constant guarantees are possible when people and facilities both lie in $\mathbb R^d$. That conjecture stays open here, because our facilities use an extra coordinate. We retain their basic rule. Our contributions are the general bounds, the coalition comparison, and a lower bound applying to *any* mechanism in the relaxed geometry.
 
 Let reports be points of a metric space $(X,d)$ where the $k$-median minimum is attained, for instance a finite network metric or Euclidean space. There are positive public demand weights $w_i$. We may place up to $k$ facilities at points $(c,h)$ with $c\in X$ and $h\ge0$. The service distance of a person at $x$ is the least $d(x,c)+h$. One interpretation of $h$ is a final access leg shared by everyone using the site. We charge it to the objective. There are no payments. With a line of reports this is exactly the Manhattan lift of the cited work. We discuss an ordinary Euclidean lift below.
 
@@ -61,7 +61,7 @@ The same argument permits an ordinary perpendicular Euclidean height if the repo
 
 ## A necessary price of near-optimal travel
 
-**Theorem.** Fix $k\ge2$ and $0<\epsilon<1$. Every deterministic rule with welfare ratio at most $1+\epsilon$ for all finite profiles on the real line has individual factor at least $1/(2\epsilon)$. Facilities may lie in any ambient metric preserving the line distances.
+**Theorem.** Fix $k\ge2$ and $0<\epsilon<1$. Every deterministic rule with welfare ratio at most $1+\epsilon$ for all finite profiles on the real line has individual factor at least $1/(2\epsilon)$. Facilities may lie in any ambient metric preserving the line distances. In particular the bound holds with or without access heights.
 
 Take $M$ people at zero, one each at $-1$ and $1$, and $k-2$ additional single people at $10,20,\ldots,10(k-2)$. The optimum is one. It is at most one by omitting one endpoint and at least one by the triangle inequality because two distinct locations must share some facility. The welfare guarantee forces a site within $(1+\epsilon)/M$ of zero and a distinct site near each distant person. For sufficiently large $M$ these use $k-1$ sites. The one remaining site cannot be strictly closer than one to both endpoints. Choose an endpoint person at $x=\pm1$ whose service cost is at least $1-(1+\epsilon)/M$.
 
@@ -72,7 +72,7 @@ $$
  \frac1{2\epsilon}\le b_1^{\rm best}
  \le \frac{k(2+\epsilon)}{\epsilon}
 $$
-in the additive lifted model on the line. The corresponding coalition optimum lies between the same lower bound and the displayed upper bound plus $1+\epsilon$. These are matching orders in $\epsilon$ for fixed $k$. We do not establish tight dependence on $k$.
+in the additive lifted model on the line. The corresponding coalition optimum lies between the same lower bound and the displayed upper bound plus $1+\epsilon$. These are matching orders in $\epsilon$ for fixed $k$. We do not establish tight dependence on $k$. The lower bound here does not grow with $k$, while the upper bound grows linearly in it.
 
 ## Adversarial checks and limits
 
@@ -80,4 +80,4 @@ The replay compares every pair of distinct report profiles in four finite settin
 
 A stronger interpretation of coalition protection fails. With $k=2,\lambda=1$, line reports $(0,0,0,1,2)$ and lexicographic ties, the last two users have distances $1/2,3/2$. Changing their reports to $0,1$ gives distances $0,1$ at their true positions. One individual's gain is unbounded while the other improves by only $3/2$.
 
-Lean checks the aggregate inequality (3) and the selected member's comparison over rational quantities. The metric proof and mechanism-independent lower bound are written arguments. Computing a global $k$-median may itself be costly. We do not require continuity under changing reports. An extra service coordinate is essential to the mechanism described here. The conjecture for agents and sites constrained to the same Euclidean space is a different problem.
+Lean checks the aggregate inequality (3) and the selected member's comparison over rational quantities. The metric proof and mechanism-independent lower bound are written arguments. Computing a global $k$-median may itself be costly. We do not require continuity under changing reports. An extra service coordinate is essential to the mechanism described here. The upper bounds say nothing about rules whose sites must lie in the same Euclidean space as the agents, so the conjecture for that setting is untouched.

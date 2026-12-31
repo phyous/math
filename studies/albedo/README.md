@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/albedo.pdf) · [Review](review.md) · [Lean](../../formal/Albedo.lean)
 
-Two model planets can look identical from Earth over a full orbit, even across the entire heat spectrum, yet absorb different shares of their sunlight. We narrowed the largest possible gap to between 12.991 and 12.998 percentage points.
+A planet’s reflected light can misstate how much sunlight it absorbs, as Cowan, Fuentes and Haggard showed in 2013. We find the largest possible error in an ideal model, even with the full heat spectrum at every phase. It is just under 13 percentage points.
 
 ## Reproduce the checks
 
@@ -18,4 +18,4 @@ An edge-on, tidally locked sphere with diffuse reflection, local blackbody rerad
 
 Checks the rational heat constraint and the algebra of the rank swap, energy change and bounded-albedo cost. The spectrum argument, extremal proof and numerical enclosure are separate.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

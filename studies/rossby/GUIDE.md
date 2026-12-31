@@ -2,9 +2,9 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rossby) · [Full paper](../../docs/papers/rossby.pdf) · [Source](../../studies/rossby/paper/paper.tex) · [Lean](../../formal/Rossby.lean)
 
-**11 · Oceanography** · Research draft awaiting independent review
+**32 · Oceanography** · Research draft awaiting independent review
 
-In a rotating ocean, two waves can push a third at just the right moments. Each trio needs particular conditions. Our formula estimated 21.54 million possible matches in one model. A computer found 21.58 million by counting them. Different trios can need the same conditions.
+In a rotating ocean, two waves can push a third at just the right moments. Each trio that can match needs one particular setting. Bustamante and Hayat gave the formula for that setting in 2013. We count the trios whose setting lies above a high threshold. When the threshold doubles, the count roughly halves. The law counts trios and not different settings, because several trios can need the same one.
 
 ## Why it matters
 
@@ -18,7 +18,7 @@ The counting argument uses established mathematics and a known formula for when 
 
 The paper derives the tail, extreme settings and a lower bound on distinct settings. The search programs give finite comparisons.
 
-At cutoff 1,024 and threshold parameter 1,024 the interval search counted 21,577,398 trios. The formula predicts about 21.54 million. The constant comes from an integral.
+At cutoff 1,024 and threshold parameter 1,024 the interval search counted 21,577,398 trios. The formula predicts about 21.54 million. The constant comes from an integral. A numerical estimate puts the number of trios with any positive setting near 54 billion at this cutoff.
 
 [Read the argument](../../studies/rossby/paper/paper.tex) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -32,7 +32,7 @@ Proves the cleared resonance equation, two polynomial identities and the explici
 
 ## What remains open
 
-This periodic square model counts possible resonances across settings. Actual energy transfer depends on coupling, forcing and the particular environment.
+This periodic square model counts possible resonances across settings. The law covers only settings far above the typical scale, which are a mathematical limit and not a description of a real ocean. A law for the number of different settings remains open. Actual energy transfer depends on coupling, forcing and the particular environment.
 
 Independent review of the argument, evidence and priority is pending.
 

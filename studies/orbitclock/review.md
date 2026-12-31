@@ -21,3 +21,15 @@ Run **python3 check.py**. Lean checks the distance elimination identity, the par
 ## Additional check before inclusion
 
 We verified the analytic version of Ax’s theorem against Corollary B of Kuhlmann, Matusinski and Shkop. Keeping the distance offset until the two spin frequencies match prevents a false square-root obstruction. We checked the dimension count after removing the common gain and drift. The 19 readings suffice with a constant offset. The ninth power is a short-interval local sensitivity result.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both find the proof sound. The adjudication rederived the three global steps and the count of $18+m$ parameters for a pair of states. No earlier identifiability theorem was found. The searches turned up fitting procedures for one station, such as [Coyle and Pernicka 2001](https://doi.org/10.1007/BF03546325). The result settles what an ideal record can determine. It changes nothing in tracking practice.
+
+What changed in the paper:
+
+- The first version made no minimality claim for 19. A new section shows that 18 readings are not enough. It gives two explicit orbits, 18 times at which their readings coincide and a nonzero determinant, so an open set of 18-time schedules is ambiguous. We recomputed the coincidences and determinants with two separate programs for this revision. The same calculation covers $m=1,2$ and shows that 13 cannot be lowered to 12 in the calibrated case.
+- The paper now states and proves that one reading per station rotation always leaves a reflected twin orbit, unless the orbit lies in one plane. It follows that no evenly spaced schedule separates all states of the model.
+- Coyle and Pernicka are cited for the single-station problem, from their published abstract.
+
+Still open: the smallest count for larger $m$ and for each fixed station latitude, any statement for noisy data, and independent expert review. We still could not read the full text of [Christian et al. 2022](https://doi.org/10.2514/6.2022-1000), so an earlier overlap there cannot be excluded.

@@ -1,6 +1,6 @@
 ## Abstract
 
-We prove the conjectured mixed-event entropy bound of Maier, Kunz and Seifert, Eqs. (46)–(47) and (C10), for finite stationary Markov jump networks. It allows consecutive visible jumps separated by arbitrarily many hidden transitions. In a waiting-time divergence built from pairs of consecutive detections, pairs of state visits receive full weight and all other pairs receive half weight. The proof isolates the entropy of complete state-to-state segments avoiding visible jumps. A forward and backward hitting-probability identity writes the remaining hidden entropy as a sum of nonnegative terms. Each of the three universal coefficients is sharp.
+We prove the conjectured mixed-event entropy bound of Maier, Kunz and Seifert, Eqs. (46)–(47) and (C10), for finite stationary Markov jump networks. They proved it when recorded jumps cannot follow one another in the sequence of events. The conjectured case, proved here, allows consecutive visible jumps separated by arbitrarily many hidden transitions. In a waiting-time divergence built from pairs of consecutive detections, pairs of state visits receive full weight and all other pairs receive half weight. The proof isolates the entropy of complete state-to-state segments avoiding visible jumps. A forward and backward hitting-probability identity writes the remaining hidden entropy as a sum of nonnegative terms. Each of the three universal coefficients is sharp. The bounded quantity is an entropy production rate, the time asymmetry of the stationary jump process. Reading it as heat needs further physical assumptions.
 
 ## What counts as a detection
 
@@ -11,7 +11,7 @@ $$
  f_{ij}=\pi_i k_{ij},\qquad d_i=\sum_j f_{ij}=\sum_j f_{ji},\qquad
  \sigma=\sum_{ij} f_{ij}\log(f_{ij}/f_{ji}).
 $$
-The sums are over ordered pairs. The units set Boltzmann's constant to one. Distinguishable parallel channels can instead be indexed separately and paired under reversal.
+The sums are over ordered pairs. The units set Boltzmann's constant to one. Everything below concerns this rate $\sigma$, which is defined by the jump rates alone. For a device in contact with one heat bath it equals the heat released per unit time divided by the temperature only under extra assumptions. Every ratio $k_{ij}/k_{ji}$ must obey local detailed balance with the surroundings, and the network must leave out no other dissipative process. Distinguishable parallel channels can instead be indexed separately and paired under reversal.
 
 Specify a set $S$ of monitored states and a reversal-closed set $V$ of monitored directed jumps. At least one detection has positive rate. A state event corresponds to one visit. The segment following it starts on departure and the segment preceding it stops on entrance. A monitored jump belongs to both adjacent segments. In particular a departure by a monitored jump can give a zero-duration state-to-jump interval. Use the reverse convention on arrival. A direct unmonitored jump between monitored states is a zero-duration state-to-state segment. These are the waiting-time conventions of [1, Eqs. (6), (11), §III.F]. Full residence times of the unmonitored interior states count towards duration.
 
@@ -23,13 +23,23 @@ $$
 $$
 Here $\mathcal A$ is closed under reversing a pair. This includes atoms. A common binning of time in both directions is allowed. Split the pairs into state-state, mixed in either order, and jump-jump. Denote the three nonnegative divergences by $K_{SS},K_M,K_{TT}$. They use joint **rates**, including the factor $\nu_I$, which would be absent from conditional waiting-time probabilities.
 
+**A click without a direction is still a jump.** Some detectors fire when a link is crossed and do not say which way. In our notation the two directions $ij$ and $ji$ then share one label, which is its own reversal. Such clicks belong to the jump events and their pairs get half weight, as in [1, §III.F], where current-like events may be even under time reversal. They must not be counted as state visits. Take a driven triangle with uniform stationary probability, forward rate $p$ and backward rate $q$ on every link, and let each link click without a direction. The link just crossed is followed by the next link forward at rate $p^2/(p+q)$ in total and by the next link backward at rate $q^2/(p+q)$. Exit rates are equal everywhere, so the timing adds nothing, and the pair divergence is
+$$
+ K_{TT}=\frac{p^2-q^2}{p+q}\log\frac{p^2}{q^2}=2(p-q)\log\frac pq=2\sigma .
+$$
+Full weight would report twice the true rate. Half weight gives it exactly.
+
 **Theorem.** For arbitrary such observations
 $$
  \boxed{\quad K_{SS}+\tfrac12 K_M+\tfrac12 K_{TT}\ \le\ \sigma.\quad} \tag{1}
 $$
 Moreover, writing $\sigma_V$ for the entropy from the monitored directed jumps alone, we have $K_{SS}\le\sigma-\sigma_V$ also for the fully resolved state-to-state path measure. Each coefficient in (1) is maximal among universal nonnegative weights for the three pair types.
 
-Ertel and Seifert [2, Eqs. (24)–(28)] establish a bound for blurred transitions. Degünther, van der Meer and Seifert [3, §II] develop trajectory segmentation using Markovian events. Maier, Kunz and Seifert [1] give the half-weight bound and prove the extra weight in a restricted case. At the end of Appendix C they explicitly conjecture (C10) when successive detected jumps can have hidden jumps between them. We remove this restriction. Like [1, Eq. (46)], the theorem uses ideal or correctly inferred pair measures. Missing detections caused by instrument downtime can change those measures. We do not infer them from an arbitrary raw record.
+Ertel and Seifert [2, Eqs. (24)–(28)] establish a bound for blurred transitions. Degünther, van der Meer and Seifert [3, §II] develop trajectory segmentation using Markovian events. Maier, Kunz and Seifert (7 December 2026) [1] give the half-weight bound, Eq. (14), and prove the extra weight for pairs of state events when transition-type events cannot follow each other in the observed sequence. At the end of Appendix C they conjecture (C10) for the general case, where recorded jumps may follow one another with hidden jumps in between. We remove this restriction. The estimator, the weights and the reduction of (1) to (C10) are theirs. We add the proof of (C10) in the general case, the exact remainder (6) and the sharpness examples.
+
+The closest earlier theorem we know is by Wen (26 November 2026) [5, Theorem 3.1]. For a finite stationary network with reciprocal jumps and individually visible states, it bounds the Dirichlet energy of the difference between the forward and backward probabilities of hitting a given visible state by the total entropy production. A form of the same kind, $w^\top Mw$, appears in (6). The purpose there is a lower limit on the number of hidden states. Recorded jumps are not events of their own in that setting, and the theorem does not bound the entropy carried by the selected state-to-state segments, which is what (C10) needs.
+
+Like [1, Eq. (46)], the theorem uses ideal or correctly inferred pair measures. Missing detections caused by instrument downtime can change those measures. We do not infer them from an arbitrary raw record.
 
 ## Accounting at path level
 
@@ -126,3 +136,4 @@ to $Z_{ij}$. These are the geometric series for zero or more loops at $k$ and th
 2. B. Ertel and U. Seifert, [An estimator of entropy production for partially accessible Markov networks based on the observation of blurred transitions](https://arxiv.org/abs/2312.08246), Physical Review E 109, 054109 (2024).
 3. J. Degünther, J. van der Meer and U. Seifert, [Fluctuating entropy production on the coarse-grained level](https://arxiv.org/abs/2309.07665), §II.
 4. M. D. Louwerse and D. A. Sivak, [Information thermodynamics of the transition-path ensemble](https://arxiv.org/abs/2106.11511), for committors and path selection.
+5. Wen Weixiang, [Hidden-state complexity from excursion moments: inertia bounds and a quantitative dissipation penalty](https://github.com/LUOLINGc325/EDGE-Public/blob/966754083afb10833d85582cd4d2590ecd8db476/papers/hidden-state-inertia-budget/paper.md), EDGE-Public manuscript 372, 26 November 2026, Theorem 3.1.

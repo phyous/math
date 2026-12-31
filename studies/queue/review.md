@@ -10,3 +10,12 @@
 ## Additional check before inclusion
 
 We checked §5 and Definition 4 of the source and the earlier formalization’s ArrivalStep convention. The prefix exchange needs a block with a nonempty queue after each earlier service. Saturation protects a run of full-value-threshold services even with a shrinking hard-stop capacity. The proof permits discarding residents at the end of the arrival list. It gives no smoothness guarantee.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews agreed that the lower bound and the additive envelope are correct, and both re-derived the forcing example by hand. Both also singled out the same weak point: the third bullet of the saturation charge, which makes the fallback inequality and hence the matching policy work, was written as an assertion. One review verified that step independently by a different, slot-by-slot accounting with a potential given by the leading high run and the comparator backlog. The provenance was checked as well: the question is the open problem in Section 5 of the Hsieh and Liang preprint of 29 April 2026, and the four headline claims of its Section 4 were later reported as refuted for every capacity at least two.
+
+What changed here. The third bullet is now an argument. A charged high packet that the fallback never sends must have been dropped at a saturated slot, which lies in a component, so it either arrived inside that component or sat in the queue just before it; and a charged packet sent inside a component window cannot have arrived after the last saturated slot, because no later slot of the window is saturated and the packets held at that slot take the remaining services. The abstract now says that the source preprint's Section 4 claims were refuted, that nothing here relies on them, and that the long-stream factor needs unbounded packet values.
+
+Still open. The policy needs an offline optimizer for the forecast and drops the advice after a single mismatch, so there is no smoothness guarantee. In this repository the policy, its consistency and the saturation step are written proofs. The Lean file here covers the inequalities rather than the policy.

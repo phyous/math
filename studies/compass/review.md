@@ -20,3 +20,11 @@ The computational replay enumerates reduced forms and uses integer complex coord
 ## Additional check before inclusion
 
 A second internal reading checked the injection for split primes, the count over intermediate divisors, the stabilizer step, conductor reduction at two, the class count and the general Riemann hypothesis estimate. The discrepancy proof now explicitly removes all unit copies of each ideal before accounting for split-prime orientations. The result is a density statement. It does not resolve all levels of the cited conjecture.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the split-prime recurrence, the argument that a fresh prime can cancel a given sum only once, the stabilizer step and the conductor reduction at two. One searched 387 forms and 50,232 occupied form-level pairs in exact arithmetic and found no vanishing sum. The other ran a sweep over 107 forms and 273,010 occupied shells, probed the conductor, repeated primes and the step before the last multiplication, and confirmed that restricting to primes that occur to the first power is essential. Neither found an error in the density theorem.
+
+What changed. The abstract now states that this is the density version of Bannai and Miezaki's Conjecture 7.1, that their statement about every nonempty shell stays open, that the discrepancy estimate removes the one-class-per-genus hypothesis from Dias's Theorem 3 while keeping his exponent, and that the bound on how large the chosen primes must be is conditional. The body now spells out what Conjecture 7.1 asserts, what is added to Dias's Theorems 1 to 3, and how this question differs from the literature on nonvanishing of coefficients of CM forms, where Gun and Murty (Canad. J. Math. 63, 2011) count integers with $(n,a(n))=1$ for a weight-two CM eigenform. One review flagged that paper as the likeliest place for a prior density statement to hide. Reading its abstract did not turn one up.
+
+Still open. Every occupied shell, as conjectured. The effective prime bound stays conditional. Theorem 2 is a compressed argument with internal review only, and the Lean file certifies the combinatorial skeleton rather than the analysis. We read only the abstract of the CM paper, so a small residual risk of overlap remains.

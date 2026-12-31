@@ -2,9 +2,9 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kerr) · [Full paper](../../docs/papers/kerr.pdf) · [Source](../../studies/kerr/paper/verification.tex) · [Lean](../../studies/kerr/formal)
 
-**04 · Gravitational waves** · Research draft awaiting independent review
+**23 · Gravitational waves** · Research draft awaiting independent review
 
-A small object circling a spinning black hole loses angular momentum as it sends out gravitational waves. A paper calculated the first ten numbers in one part of that prediction. We think we found the formula behind those numbers. It matches all ten and predicts what comes next.
+A small object circling a spinning black hole loses angular momentum as it sends out gravitational waves. Castillo and coauthors calculated the first ten numbers in one part of that prediction and expected a formula behind them. The formula contains twelve unknown numbers. Their series, with the zero for a circular orbit, gives eleven conditions. We derived all twelve from the motion itself. The result matches their ten numbers and predicts what comes next.
 
 ## Why it matters
 
@@ -16,7 +16,7 @@ The release inspired the search. Both arguments use general relativity, series e
 
 ## Proof and calculations
 
-The main paper covers the B9 formula and the spin-order rule. Earlier derivations, interpolation bounds, and blind-test instructions accompany it.
+The main paper derives the formula by averaging over the orbit. It also proposes a rule for very high powers of the spin. That rule is a separate and conditional claim, and the formula does not depend on it. Earlier derivations, interpolation bounds, and blind-test instructions accompany the paper.
 
 A separate calculation at fixed black-hole spin agreed with ten further coefficients through the fortieth power of eccentricity, subject to the stated reconstruction bounds.
 
@@ -33,7 +33,7 @@ The two original files check series coefficients, uniqueness within the assumed 
 
 ## What remains open
 
-This concerns a particular term for eccentric equatorial orbits. Both methods use the same physics. It is a classical calculation with no claim of a new observation or a complete model of a merger.
+This concerns a particular term for eccentric equatorial orbits. Both methods use the same physics. The separate rule for high spin powers rests on assumptions and was checked at finitely many powers. It is a classical calculation with no claim of a new observation or a complete model of a merger.
 
 Independent review of the argument, evidence and priority is pending.
 

@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#queue) · [Full paper](../../docs/papers/queue.pdf) · [Source](../../studies/queue/paper.md) · [Lean](../../formal/Queue.lean)
 
-**100 · Communications** · Research draft awaiting independent review
+**04 · Communications** · Research draft awaiting independent review
 
-Imagine eight packets arriving before the switch can send one. The last is worth just a little more than the others. If a full batch of even better packets is about to arrive, sending that last one now is optimal. But reaching it means throwing away the first seven. What if the forecast is wrong?
+Imagine eight packets arriving before the switch can send one. The last is worth just a little more than the others. If a full batch of even better packets is about to arrive, sending that last one now is optimal. But reaching it means throwing away the first seven. What if the forecast is wrong? The question is the open problem in Section 5 of an April 2026 preprint by Hsieh and Liang. A later formalization by Google DeepMind reports that the four headline claims of that preprint's Section 4 fail as stated for queues with two or more places. Nothing in our proof uses them. On a long stream, where both totals grow without bound, the full queue-size factor needs packet values with no ceiling.
 
 ## What we found
 
-We prove that for a queue holding eight packets, every such rule can lose nearly seven eighths of the available value. We give a rule that always saves at least one eighth. The formula works for every queue size.
+We prove that with room for eight packets, any rule that is perfect whenever its forecast is right can lose nearly seven eighths of the value when it is wrong. We give such a rule that always keeps at least one eighth. The formula works for every queue size.
+
+[Open question · Section 5](https://arxiv.org/abs/2604.26349)
 
 ## Why it matters
 
@@ -20,7 +22,7 @@ Independent of the math release. We use a forecast-prefix exchange argument and 
 
 ## Proof and calculations
 
-Two futures with identical first arrivals force the same costly decision. For the matching guarantee, the switch protects planned packets while the forecast holds. After a surprise it keeps the most valuable packets that fit and serves them in order.
+Two futures with identical first arrivals force the same costly decision. For the matching guarantee, the switch protects planned packets while the forecast holds. After a surprise it keeps the most valuable packets that fit and serves them in order. A packet it drops must be dropped in a slot where the queue is already full of high-value packets, and that is what pays for the loss.
 
 We compared 1,048,576 pairs of actual and predicted streams with a separate optimizer. We included ties, surprises within a batch, two capacities and two ways of ending service.
 

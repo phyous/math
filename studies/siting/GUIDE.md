@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#siting) · [Full paper](../../docs/papers/siting.pdf) · [Source](../../studies/siting/paper.md) · [Lean](../../formal/Siting.lean)
 
-**76 · Mechanism design** · Research draft awaiting independent review
+**09 · Mechanism design** · Research draft awaiting independent review
 
-Suppose a city picks sites by asking people where they live. If it tries too hard to minimize total travel, someone can benefit a lot by giving a false address. We can bound that temptation by adding a last stretch of travel at each site. The closer the planner gets to the lowest total mileage, the bigger the worst incentive to lie becomes.
+Suppose a city picks sites by asking people where they live. If it tries too hard to minimize total travel, someone can benefit a lot by giving a false address. Fullerton, Hu and Plaxton showed in 2025 that adding a last stretch of travel at each site bounds that temptation for two sites on a line. We sharpen their bound and extend it to any number of sites, any way of measuring distance and groups who lie together. The closer the planner gets to the lowest total mileage, the bigger the worst incentive to lie becomes.
 
 ## What we found
 
-In a rule for choosing two sites we cut the upper limit on one customer’s gain from lying from about 11.2 times to four. No group can all cut their trips by more than a factor of seven.
+Fullerton, Hu and Plaxton gave a two-site rule where each site adds a last stretch of travel. We proved that a false address can cut your trip by at most a factor of four. Their limit was about 11.2. No group can all cut their trips by more than a factor of seven.
 
 ## Why it matters
 
@@ -36,7 +36,7 @@ Verifies the aggregate and individual inequalities behind the coalition bound fo
 
 ## What remains open
 
-The rule permits an extra access leg at each site and counts it as travel. The group bound protects at least one participant in every attempted joint deviation. It allows others to gain more.
+The guarantees need the extra access leg at each site, which counts as travel. The authors of the original rule also conjecture that similar limits are possible without it, when people and sites share the same space. We do not settle that. We also do not know the best dependence on the number of sites. The group bound protects at least one participant in every attempted joint deviation. It allows others to gain more.
 
 Independent review of the argument, evidence and priority is pending.
 

@@ -1,6 +1,6 @@
 ## Abstract
 
-A league may try to minimize repeated home or away assignments and also spread out the teams whose opponents it meets next. We prove that the two ideals conflict quantitatively. In large single round robins with the minimum number of venue breaks, the cyclic carry-over score is at least $(2-1/\sqrt{3}-o(1))n(n-1)$. That is about 42% above the perfect-balance benchmark. The same asymptotic bound survives a sublinear number of extra breaks. We also give schedules for 14, 16, 18 and 20 teams improving the four corresponding upper bounds in a published table. For 20 teams the score falls from 1,172 to 896 while keeping exactly 18 breaks.
+A league may try to minimize repeated home or away assignments and also spread out the teams whose opponents it meets next. We prove that the two ideals conflict quantitatively. In large single round robins with the minimum number of venue breaks, the cyclic carry-over score is at least $(2-1/\sqrt{3}-o(1))n(n-1)$. That is about 42% above the perfect-balance benchmark. The same asymptotic bound survives a sublinear number of extra breaks. We also give schedules for 14, 16, 18 and 20 teams in the strong restricted minimum-break class, which allows no break into round 2 or the last round. They improve the four corresponding upper bounds in a table of Xue, Ma and Shigeno (2022). For 20 teams the score falls from 1,172 to 896 while keeping exactly 18 breaks. The comparison is only within this class. Schedules with more breaks can score lower, for example 506 with 44 breaks in Çavdaroğlu and Atan (2022). Our lower bound at 20 teams is 484, far below 896, and we do not claim that it or the asymptotic constant is sharp.
 
 ## 1. Two measures of a season
 
@@ -21,7 +21,7 @@ $$
 \ \ge\ 2-\frac{1}{\sqrt{3}}\approx 1.42265 .
 $$
 
-This lower bound applies to every such family, regardless of how the games were generated. At 20 teams a separate finite calculation gives $F\ge484$ for every minimum-break schedule. We do not claim either bound is sharp.
+This lower bound applies to every such family, regardless of how the games were generated. At 20 teams a separate finite calculation gives $F\ge484$ for every minimum-break schedule. We do not claim either bound is sharp. Our own best 20-team schedule scores 896, so the gap to 484 is large.
 
 ## 2. A bound for one cut
 
@@ -113,6 +113,8 @@ We also searched the strong restricted minimum-break class, which prohibits brea
 | 20 | 18 | 1,172 | 896 |
 
 For 20 teams the improvement against that table is 23.55%. The remaining gap to the lower bound is large. The schedules give upper bounds, with no optimality or world-record claim.
+
+These scores are not the lowest known for round robins in general. [Çavdaroğlu and Atan](https://doi.org/10.1007/s10951-022-00744-8) (2022), Tables 14 to 16, trade more breaks for less carry-over under the same definition of the score. At 16, 18 and 20 teams their schedules score 330, 418 and 506 with 26, 36 and 44 breaks. Ours score 514, 688 and 896 with 14, 16 and 18 breaks. Their schedules have more than the minimum number of breaks, so they lie outside the class above. Neither set of schedules dominates the other.
 
 We began with a rotated circle schedule, fixing its venue pattern. A step selected a small collection of rounds and reassigned their games to legal rounds by randomized backtracking, starting with the game having fewest available rounds. Simulated annealing accepted some higher scores to escape local minima. The optional C++ search uses seed 142, 200 restarts and 40,000 steps per restart. Standard-library shuffling can change the search path. The saved schedules themselves are the certificates.
 

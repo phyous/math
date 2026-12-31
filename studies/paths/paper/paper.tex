@@ -37,7 +37,7 @@
 \end{center}
 \vspace{2pt}
 \begin{list}{}{\leftmargin=18pt\rightmargin=18pt}\item\small
-\textbf{Abstract.} Two residue-dependent rules for primitive directions produce a persistent initial ordering of convex path counts. We give bounds reversing that order at grid size $10^{35}$ and reversing it again by $10^{37}$. We derive oscillation for the comparison and propose a criterion for the Dirichlet generalized Riemann hypothesis in terms of the size of a family of related discrepancies. The finite bounds rely on endpoint estimates and quadrature with explicit errors.
+\textbf{Abstract.} Two residue-dependent rules for primitive directions produce a persistent initial ordering of convex path counts. The rules are our own choice. We give bounds reversing that order at grid size $10^{35}$ and reversing it again by $10^{37}$. Both sizes were selected after an exploratory scan, and we have not located the first crossover. We derive oscillation for the comparison and propose a criterion for the Dirichlet generalized Riemann hypothesis in terms of the size of a family of related discrepancies. The machinery is not ours. Bureaux and Enriquez (\emph{Discrete Analysis}, 12 December 2016) supply the partition model, which builds on work of Sinai, the expansion over the zeros of zeta and, in their Theorem 2, the Riemann-hypothesis criterion for the unrestricted count. Differencing two counting functions so that the smooth main terms cancel and the remaining zeros decide the lead is the standard device of the prime race literature, as in Devin (2017) and the survey of Ford and Konyagin. What we add is the first-dot rules, the Dirichlet family and the explicit finite reversals. The finite bounds rely on endpoint estimates and quadrature with explicit errors.
 \end{list}
 \begin{figure}[!ht]
 \centering
@@ -222,7 +222,9 @@ A separate Gauss-Legendre calculation integrates the contrast and the two means 
 
 \section{Where this fits}\label{where-this-fits}
 
-\href{https://arxiv.org/abs/1603.09587}{Bureaux and Enriquez, Theorem 2} obtained an ordinary RH criterion for unrestricted paths. Their \href{https://arxiv.org/abs/1606.05062}{constrained model} fixes the number of vertices. We use their underlying product and endpoint strategy. Our proposed additions are direction-dependent first-dot rules, the family testing Dirichlet hypotheses, and explicit two-sided reversals. Weighted partitions, totient transforms and oscillation theorems have long histories. A targeted literature review cannot exclude an earlier equivalent formulation.
+\href{https://arxiv.org/abs/1603.09587}{Bureaux and Enriquez, Theorem 2} obtained an ordinary RH criterion for unrestricted paths: their count satisfies \(\log p(n)=3\kappa^{1/3}n^{2/3}+O(n^{1/6+\epsilon})\) for every \(\epsilon>0\) if and only if the Riemann hypothesis holds, with \(\kappa=\zeta(3)/\zeta(2)\). They also give the expansion of the oscillating term over the zeros of zeta under the assumption that those zeros are simple. Their \href{https://arxiv.org/abs/1606.05062}{constrained model} fixes the number of vertices. We use their product, their endpoint strategy, their zero expansion and the shape of their criterion. Our proposed additions are direction-dependent first-dot rules, the family testing Dirichlet hypotheses, and explicit two-sided reversals. Adding a residue class to the first dot replaces zeta by Dirichlet L-functions and costs little.
+
+Differencing two counts so that the smooth main terms cancel and the zeros decide the lead is the standard maneuver of the prime race literature. See \href{https://arxiv.org/abs/1706.06394}{Devin, Chebyshev's bias for analytic L-functions} (preprint of 20 June 2017, published in \emph{Math. Proc. Cambridge Philos. Soc.} in 2019) for a general framework, and the survey of \href{https://arxiv.org/abs/1910.08983}{Ford and Konyagin, Chebyshev's conjecture and the prime number race} (conference proceedings of 2002, posted in 2019). The rules compared here are our own invention, and the two grid sizes are chosen examples rather than distinguished points. Weighted partitions, totient transforms and oscillation theorems have long histories. A targeted literature review cannot exclude an earlier equivalent formulation.
 
 The strongest next check would be an independent audit of the endpoint probability inequality, especially the high-angle part, and a reproduction of the large log counts with another implementation of the special functions.
 \section*{Reproduction and review}
@@ -231,6 +233,8 @@ The \href{https://github.com/phyous/math/tree/main/studies/paths}{study archive}
 \small\begin{enumerate}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \item J. Bureaux and N. Enriquez. \emph{On the number of lattice convex chains}. \href{https://arxiv.org/abs/1603.09587}{arXiv 1603.09587}.
 \item J. Bureaux and N. Enriquez. \emph{Convex lattice polygonal lines with a constrained number of vertices}. \href{https://arxiv.org/abs/1606.05062}{arXiv 1606.05062}.
+\item L. Devin. \emph{Chebyshev's bias for analytic L-functions}. \href{https://arxiv.org/abs/1706.06394}{arXiv 1706.06394}.
+\item K. Ford and S. Konyagin. \emph{Chebyshev's conjecture and the prime number race}. \href{https://arxiv.org/abs/1910.08983}{arXiv 1910.08983}.
 \item Anonymous. \emph{gln, statement specification}. \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637}{Challenge.lean, revision 2e2c0bfdd88e}. See the \href{https://github.com/phyous/math/tree/main/studies/source}{statement audit} for the assumptions in interpreting the export.
 \end{enumerate}
 \end{document}

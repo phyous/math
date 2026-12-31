@@ -25,8 +25,6 @@ tints = {
     "extension": "Stronger estimate",
     "equivalence": "Proposed equivalence",
     "independent": "Independent",
-    "observations": "Observations",
-    "replication": "Reproduction",
 }
 
 
@@ -147,11 +145,11 @@ def guide(c):
     points = [
         (
             "A conditional claim",
-            "For example, a proposed correspondence would tell us whether our 1,024 wave patterns exhaust every possibility at the chosen frequency. We can already distinguish those 1,024 patterns without that assumption.",
+            "For example, we can work out where a new pattern first appears on one curved surface. Two proposed results in number theory would extend the answer to a whole family of surfaces.",
         ),
         (
             "A stronger estimate",
-            "We can work out a weighted average over 102 directions by exact arithmetic. An extra assumption would help forecast what happens at much higher resolutions.",
+            "We can work out exactly how a gas simulation handles collisions on each grid. An extra assumption would say how fast it improves as the grid gets finer.",
         ),
         (
             "A proposed equivalence",
@@ -159,7 +157,7 @@ def guide(c):
         ),
         (
             "An independent calculation",
-            "The black hole, antenna, qubit control, ocean wave, crystal transport and geodesic studies use existing methods. The Roman report is a separate analysis of images and catalogues.",
+            "The black hole, robot swarm, timetable, ocean wave and crystal transport studies use existing methods, along with most of the others.",
         ),
         (
             "What Lean checks",
@@ -239,9 +237,7 @@ def bind(records, output, edition):
         positions.append(positions[-1] + len(src.pages))
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792), invariant=1)
-    replications = sum(d["relation"] == "replication" for d in records)
-    suffix = "s" if replications != 1 else ""
-    description = f"{len(records) - replications - 1} candidate findings, {replications} reproduction{suffix} and an observing report"
+    description = f"{len(records)} candidate findings, second edition"
     cover(c, description)
     guide(c)
     jumps = contents(c, records, positions)

@@ -18,3 +18,15 @@ The proof does not give the exact threshold of any particular short chain. Posit
 ## Additional check before inclusion
 
 We compared against the separate claims to the noiseless classification, including the Lean repository associated with problem A60. We have excluded that classification from our contribution. Two internal reviewers checked the construction after the change of question. A second calculation using numerical quadrature agreed with the rational bracket at 32, 64 and 128 nodes.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both agree that the theorem is correct as stated. One recomputed the threshold as 0.48484623706558 and rederived the noise factor and the positivity obstruction. A separate linear program over actual observation times found exact schedules at noise 0.45 to 0.47 for 6, 7 and 10 sites and none at 0.55 or 0.60 for 6 and 7 sites.
+
+What changed in the paper:
+
+- The abstract, the theorem section and the limitations now say that the limit concerns exactly equal odds. A short added calculation shows that a long spread of observation times keeps the odds within total variation $1/n$ of uniform at any noise level.
+- Corollary 5 of the Quantum4242 manuscript of 27 November 2026 is quoted with its bound, a standard deviation of at most $1/(25\sqrt N)$. It is the closest earlier result.
+- The paper of 12 December 2026 on an unknown readout delay is credited. Neither review had listed it at first.
+
+Still open: whether the same threshold holds on every length that can mix without noise. One review proposes a proof, and the linear program found exact schedules at noise 0.47 on 8 and 26 sites, which lie outside the families covered here. That proof has not been checked by a second reader and the paper does not use it. Independent expert review is also pending.

@@ -1,12 +1,14 @@
 ## Abstract
 
-A thin crescent isolates a small fraction of a planet but returns few photons. We solve the resulting phase-design problem for small albedo perturbations of degree $\ell$ on a diffusely reflecting sphere. For a fixed exposure budget, source Poisson noise and freely chosen illumination and viewing directions, the best worst-direction Fisher information is asymptotic to $0.76787926886\,\ell^{-4}$ in our units. Every maximizing phase has illuminated lune width $\delta\sim5.37448090455/\ell$ radians. Any fixed nondegenerate phase yields only order $\ell^{-5}$. We derive a universal scaling function in the shrinking crescent, certify its unique maximum, and show why fixed positive background removes the power gain.
+A thin crescent isolates a small fraction of a planet but returns few photons. Cowan et al. (2009) already noted that crescent phases should give the finest spatial detail, and that the small signal and the glare of the host star prevent this in practice. We solve the resulting phase-design problem for small albedo perturbations of degree $\ell$ on a diffusely reflecting sphere. For a fixed exposure budget, source Poisson noise and freely chosen illumination and viewing directions, the best worst-direction Fisher information is asymptotic to $0.76787926886\,\ell^{-4}$ in our units. Every maximizing phase has illuminated lune width $\delta\sim5.37448090455/\ell$ radians. Any fixed nondegenerate phase yields only order $\ell^{-5}$. We derive a universal scaling function in the shrinking crescent, certify its unique maximum, and show why fixed positive background removes the power gain. At degree 32 the ideal gain over a half-lit view is about 26. A background of only 1% of the half-lit count rate cuts it to about 3.4 at the same width, and to about 5.8 after widening the crescent to about 23 degrees.
 
 ## The observing question
 
 Imagine a small surface marking on a planet too distant to resolve into pixels. At full phase, bright and dark patches in a large area are averaged together. Near the dark phase only a narrow crescent is visible and illuminated, at the cost of a much fainter return. How much narrower should one go to see finer patterns?
 
 We study a benchmark where one can choose the pair of source and observer directions on the sphere. For a distant exoplanet on a prescribed orbit most of these geometries will be inaccessible. The result is an upper benchmark for such schedules and a design rule when illumination and viewing can be controlled. The resource is exposure time at fixed incident flux.
+
+The qualitative tradeoff is not new. Cowan et al. [4, §6] wrote in 2009 that observations at crescent phase would give the greatest spatial resolving power, but not in practice, because the flux is smaller and the planet is lost in the glare of its star. Farr et al. [5, §2] used a rule of thumb for the pixel map a given phase requires. The kernel is a lune of width $\pi-\alpha$ and at least three pixels should cross it, which gives $N_{\mathrm{side}}\gtrsim3/(\pi-\alpha)$. Neither paper has a noise model for this choice or an optimal width. We add the optimum under source photon noise, its constants, and a proof that a fixed background removes the gain in order. In this model the smaller flux alone does not defeat the crescent. A fixed background removes the gain in scaling, although a smaller gain can remain at a given degree.
 
 ## Model and result
 
@@ -146,7 +148,19 @@ The replay also computes finite-degree information by a different route. It inte
 | 63 | 5.3323 | 0.7441 | 0.01148 |
 | 128 | 5.3536 | 0.7560 | 0.00656 |
 
-At degree 32 the idealized narrow phase gives about 26 times the information per exposure of quadrature. The replay also checks the exact full-phase null for even degrees above two up to numerical tolerance. Lean verifies the large-$t$ square identity and bound, a series identity, the tail ratio and the truncated root sign tests. The harmonic limits and Bernstein certificates are separate.
+At degree 32 the idealized narrow phase gives about 26 times the information per exposure of quadrature.
+
+That factor assumes no background at all. The crescent about $9.5^\circ$ wide returns only 0.15% of the half-lit flux, so a small background matters. Let a known, steady background add Poisson counts at a stated fraction of the source rate at quadrature. The table gives the degree-32 information relative to quadrature under the same background.
+
+| Background | Gain at $9.5^\circ$ | Best gain | Best width |
+|---:|---:|---:|---:|
+| 0 | 25.7 | 25.7 | $9.5^\circ$ |
+| 1% | 3.4 | 5.8 | $23^\circ$ |
+| 10% | 0.42 | 2.3 | $45^\circ$ |
+
+This table was added in the revision of 31 December 2026. It comes from a separate numerical calculation with associated Legendre functions, and the best widths are numerical maxima on a fine grid with local refinement. It is not part of `check.py`.
+
+The replay also checks the exact full-phase null for even degrees above two up to numerical tolerance. Lean verifies the large-$t$ square identity and bound, a series identity, the tail ratio and the truncated root sign tests. The harmonic limits and Bernstein certificates are separate.
 
 Haggard and Cowan [1] already derive analytic reflected-light harmonics for arbitrary geometry. Cowan et al. [2] discuss missing modes, and Schwartz et al. [3] study the kernel geometry for inferring obliquity. We study a different quantity, the maximum information rate for each fine angular degree and its sharp large-degree phase law. The model assumes known geometry, static Lambert reflection and equal incident flux. Stellar angular size, occultation, an instrument's minimum separation, surface scattering and background can all matter at thin crescents. The optimized signal still declines rapidly with degree. The result does not guarantee a map from any particular planet's light curve.
 
@@ -155,3 +169,5 @@ Haggard and Cowan [1] already derive analytic reflected-light harmonics for arbi
 1. H. M. Haggard and N. B. Cowan, [Analytic reflected light curves for exoplanets](https://arxiv.org/abs/1802.02075), Eqs. (9)–(16) and Appendix A.
 2. N. B. Cowan, P. A. Fuentes and H. M. Haggard, [Light curves of stars and exoplanets](https://arxiv.org/abs/1304.6398), §§2–4.
 3. J. C. Schwartz et al., [Inferring planetary obliquity using rotational and orbital photometry](https://doi.org/10.1093/mnras/stw068), abstract and kernel geometry.
+4. N. B. Cowan et al., [Alien Maps of an Ocean-Bearing World](https://arxiv.org/abs/0905.3742), Astrophysical Journal 700, 915 (2009), §6.
+5. B. Farr, W. M. Farr, N. B. Cowan, H. M. Haggard and T. Robinson, [exocartographer: A Bayesian Framework for Mapping Exoplanets in Reflected Light](https://arxiv.org/abs/1802.06805), §2.

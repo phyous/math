@@ -17,3 +17,11 @@ The observable and prior measurements belong to [Pruessner and Moloney](https://
 ## Additional check before inclusion
 
 Checked that one trip and two trips use the winding convention of the comparison paper. The reflecting endpoint requires a stay at zero. The first two terms produce the stated recurrence and the parity asymptotic uses the next Gaussian term because the first coefficient vanishes. The continuum percentages remain predictions until the reflection rule is justified.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper again. Both accept the finite formula as proved and found no earlier formula for this distribution. Pruessner and Moloney measured it and wrote that the Möbius strip still awaited analytical treatment. The percentages are a different matter. They depend on the reflection rule in (3), and the public summary only said so in its last line.
+
+What changed. The abstract and the public finding now state that condition next to the number. We added a direct test of the rule. The commuting transfer and reversal matrices were diagonalized at widths six through eleven, in the sectors with zero, two, four and six defects. The lowest levels carry the assumed signs and multiplicities, up to level six with no defects. The calculation is described in the paper and is not part of check.py.
+
+Still open. A proof of the reflection rule at every level. Without it the limiting percentages, the exponents and the central limit law remain conditional.

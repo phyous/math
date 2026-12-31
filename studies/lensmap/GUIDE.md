@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lensmap) · [Full paper](../../docs/papers/lensmap.pdf) · [Source](../../studies/lensmap/paper.md) · [Lean](../../formal/Lensmap.lean)
 
-**25 · Gravitational lensing** · Research draft awaiting independent review
+**34 · Gravitational lensing** · Research draft awaiting independent review
 
-Gravity makes different parts of a wave arrive at different times. Suppose we know the exact wave signal as a background source travels along two paths. We found that we can recover the mass in front of it if the graph of travel time across those paths bends like a bowl, even with a flat bottom.
+Gravity makes different parts of a wave arrive at different times. Suppose we know the exact wave signal as a background source travels along two parallel paths. We found that we can recover the mass in front of it if the graph of travel time across those paths bends like a bowl, even with a flat bottom. Jun Tsuzurugi proved in November 2026 that without such a condition two different maps can give identical signals along any finite set of straight paths. The EDGE-Public collection proves this too, and Lin Tao has it for paths through one point. We add the two-path result and pairs whose matter is spread as thinly, and whose downward bend is as slight, as we like.
 
 ## What we found
 
-We show that two parallel paths can pin down the map if travel time curves upward across them. Allow even a tiny downward bend, and two different mass maps can give identical signals along as many straight paths as we choose.
+We prove that two parallel paths pin down a lens’s mass map if travel time curves upward across them. Tsuzurugi showed that different maps can agree along any finite set of straight paths. We show this even for very thin matter with only a tiny downward bend.
 
 ## Why it matters
 
@@ -22,7 +22,7 @@ Independent of the math release. We use travel-time distributions, exterior expa
 
 On each slice the observations give the widths of bands of equal or shorter travel time. Changing the mass while keeping those widths would force the same line segment to have two different slopes. We also constructed pairs of lenses with tiny downward bends where the two maps really are different.
 
-Earlier work had already shown ambiguity along any finite list of straight paths. We checked that construction and extended it to very low surface density. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
+We checked the earlier switching construction and extended it to very low surface density with controlled bending. A mirror argument from Tsuzurugi's paper shows that two paths at right angles are not enough, even for a true bowl. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
 
 [Read the argument](../../studies/lensmap/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

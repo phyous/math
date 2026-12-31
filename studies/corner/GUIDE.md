@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corner) · [Full paper](../../docs/papers/corner.pdf) · [Source](../../studies/corner/paper.md) · [Lean](../../formal/Corner.lean)
 
-**84 · Numerical integration** · Research draft awaiting independent review
+**02 · Numerical integration** · Research draft awaiting independent review
 
-Think of checking how a model looks from every possible angle. Some carefully chosen rotations can give exactly the same average as trying them all. We worked out the most complicated formulas you can average exactly when the samples come from one widely studied family of shapes.
+Think of checking how a model looks from every possible angle. Some carefully chosen rotations can give exactly the same average as trying them all. We worked out how far one widely studied family of samples can go. Part of the answer was known. Heo and Xu settled three dimensions in 2001. Sawa and Xu, Bajnok, and Tanino and coauthors built many of the best rules. We add the upper limits in four or more dimensions and the missing rules in dimensions 25 to 27 and 46 to 52.
 
 ## What we found
 
-When we average over all 3D rotations using a common family of symmetric samples, we can get every degree-six formula right. Some degree-seven formulas always fail. We found the exact limits in higher dimensions too.
+With positive weights, a common family of symmetric samples averages every degree-six rotation formula exactly, and some degree-seven formulas always fail. That answers a 2025 question of Tanino and coauthors. We also complete the limits in higher dimensions.
+
+[Open question · Problem 6.1](https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf#page=24)
 
 ## Why it matters
 
@@ -20,7 +22,7 @@ Independent. We used symmetric polynomials, Gaussian moments and rational certif
 
 ## Proof and calculations
 
-We found test formulas that give a negative average over the whole sphere while staying nonnegative at every permitted sample. No positive weights can repair that mismatch. We then built rules that reach the last possible degree and showed how to transfer them to smaller dimensions.
+We found test formulas that give a negative average over the whole sphere while staying nonnegative at every permitted sample. No positive weights can repair that mismatch. Rules that reach the last possible degree, some known and some new, show that the limits are exact. A projection carries them to smaller dimensions.
 
 Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
 
@@ -36,7 +38,7 @@ Checks all four separating polynomials by exact integer subdivision and all four
 
 ## What remains open
 
-Positive weights and points whose nonzero coordinates have equal magnitude apart from at most one exception. The rotation result uses polynomials in rotation matrix entries. We do not minimize sample counts.
+Positive weights only. Rules with some negative weights can go further. Every sample point has nonzero coordinates of equal magnitude apart from at most one exception. The rotation result uses polynomials in rotation matrix entries. We do not minimize sample counts.
 
 Independent review of the argument, evidence and priority is pending.
 

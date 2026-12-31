@@ -1,6 +1,6 @@
 ## Abstract
 
-Consider a coherent neutrino in one known mass state crossing a bounded stack of constant-density layers. We observe one flavor probability as a function of inverse energy. For any fixed maximum number of layers we prove a global two-sided $L^2$ estimate between the density profile and its full positive inverse-energy spectrum. The estimate needs no minimum width, density contrast, separation of spectral lines or small total matter effect. It applies to two states and to more states with distinct active gaps and a noncancelling detector coefficient. The proof recovers jumps recursively, then rules out loss of stability on profiles concentrating in vanishing layers. On every bounded spectral interval exact uniqueness still holds, but for at most $N$ layers the inverse cannot have a uniform Hölder exponent greater than $1/(4\lceil N/2\rceil)$. For 17 layers this ceiling is $1/36$.
+Consider a coherent neutrino in one known mass state crossing a bounded stack of constant-density layers. We observe one flavor probability as a function of inverse energy. For any fixed maximum number of layers we prove a global two-sided $L^2$ estimate between the density profile and its full positive inverse-energy spectrum. The estimate needs no minimum width, density contrast, separation of spectral lines or small total matter effect. It applies to two states, and to more states only under two conditions: the active mass gaps are distinct and a detector coefficient does not cancel to zero. It uses arbitrarily large inverse energy, which means arbitrarily low neutrino energy, and its constants are not computed. The proof recovers jumps recursively, then rules out loss of stability on profiles concentrating in vanishing layers. On every bounded spectral interval exact uniqueness still holds, but for at most $N$ layers the inverse cannot have a uniform Hölder exponent greater than $1/(4\lceil N/2\rceil)$. For 17 layers this ceiling is $1/36$. For two states at maximal mixing the ceiling is lower, $1/(4(N-1))$, or $1/64$ for 17 layers.
 
 ## Physical question and prior work
 
@@ -49,6 +49,10 @@ $$
 \tag{2}
 $$
 Consequently a uniform inverse estimate using a bounded band, whether with supremum or $L^2$ error, must have Hölder exponent at most $1/(2r_0)$. This is an upper bound on a possible exponent, with no matching positive estimate claimed.
+
+**Corollary.** For two states at maximal mixing, $q=(1,1)/\sqrt2$, the bound (2) holds with $2N-2$ in place of $r_0$. The Hölder exponent of a uniform inverse estimate on a bounded band is then at most $1/(4(N-1))$.
+
+The two exponents agree for $N=2,3$. The corollary is stronger for every $N\ge4$. It was added in the revision of 31 December 2026.
 
 ## Recovering the ordered layers
 
@@ -166,13 +170,19 @@ This follows from the ordered integral series for the density matrix, with each 
 
 The matched low-degree powers $k^j$ for $j\le N-2$ can be dropped from the **full** difference series by absolute convergence. Any remaining monomial needs $r\ge j+1\ge N$ and $r$ even. Thus $r\ge r_0$. Twice the exponential tail gives (2), with strict positivity by Theorem 1. This fixed-count construction uses a shrinking detector region in addition to the antipodal matching method. It explains why uniqueness from a finite window, which depends on analytic continuation, gives little protection against measurement error.
 
+For the corollary let $X$ exchange the two mass states. At maximal mixing $Xq=q$ and $XDX=(d_1+d_2)I-D$, so $X(kD+Vqq^{\mathsf T})X=-kD+Vqq^{\mathsf T}+k(d_1+d_2)I$. Hence $U(L,-k)$ equals $XU(L,k)X$ up to a scalar phase. The two detection probabilities from the two incident states add to one by unitarity, which gives
+$$
+P_V(-k)=1-P_V(k).
+$$
+Every difference $P_V-P_W$ is therefore odd in $k$. Its even derivatives at zero vanish without any matching. Apply Borsuk–Ulam to the $n_0=N-2$ **odd** derivatives of orders $1,3,\ldots,2N-5$ instead. The first power of $k$ that can remain is $k^{2N-3}$. A monomial of that degree or higher needs $r\ge2N-2$, and the exponential tail gives the stated order. For $N=2$ no matching is needed. In a separate high-precision calculation, explicit profile pairs for $N=4,5$ lost signal at measured orders 6.00 and 8.00 in $\epsilon$. That calculation is not part of `check.py`.
+
 ## Numerical controls and limitations
 
 The replay diagonalizes each real symmetric Hamiltonian directly with Jacobi rotations. A test case uses $D=\operatorname{diag}(0,1,3)$, incident middle state and $q=(2,2,1)/3$. The two gaps are 1 and 2. Layer widths $1,1,2$ from the detector and heights $2,0.5,1.5$ produce collisions at frequencies 2 and 4. Using 48 samples over one cycle starting at $k=2\pi\cdot12000$ gives heights within $2\times10^{-5}$ and a maximum coefficient consistency error below $7\times10^{-5}$. These very large inverse energies test the asymptotic identity. No experimental reach is implied. Reversal changes this signal.
 
 For complementary pulses on $[0,\epsilon/\sqrt2]$ and $[\epsilon/\sqrt2,\epsilon]$, the first moments match. The measured finite-window error at five frequencies scales with exponent about 4, consistent with the three-layer bound. For the concentrating single pulse the right side of (6) is $400\pi/6561$. Numerical integration to scaled frequency 250 differs by less than $0.001$.
 
-The full-band constants in (1) are nonconstructive and can depend on layer count and mixing. Unknown incident mixtures, electron fraction, coherence loss, energy resolution, backgrounds and finite statistics are outside the theorem. The practical warning comes from (2). Exact model identifiability alone does not make narrow geological structures observable.
+The full-band constants in (1) are nonconstructive and can depend on layer count and mixing. The estimate needs the whole axis of inverse energy. An experiment with a lowest usable energy is in the setting of Theorem 2, where only the weak control stated there can be hoped for. With three or more states Theorem 1 says nothing when two active gaps coincide or when $C_0=0$. Unknown incident mixtures, electron fraction, coherence loss, energy resolution, backgrounds and finite statistics are outside the theorem. The practical warning comes from (2). Exact model identifiability alone does not make narrow geological structures observable.
 
 ## References
 

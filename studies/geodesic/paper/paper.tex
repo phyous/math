@@ -8,7 +8,7 @@
 \begin{document}
 \byline{Bounded windows for geodesic spreading\\on hyperbolic three-manifolds}
 \begin{abstract}
-Start a unit-speed geodesic uniformly in a ball of radius $\delta$, with isotropic initial direction. On compact hyperbolic three-manifolds of increasing volume $V$, we give sufficient conditions for the position law to have a bounded total variation cutoff window about $\tfrac12\log(V/\delta)$. The first criterion allows spectral defects of order $(\log V)^{-2}$ and requires injectivity radius of order at least $(\log V)^{2/3}$ only at the center. An appendix extends this criterion to all real hyperbolic dimensions at least two. The second uses spherical density on normal covers. It gives an unconditional application to compact arithmetic congruence towers for every $\delta\le V^{-\beta}$ with fixed $\beta>0$.
+Start a unit-speed geodesic uniformly in a ball of radius $\delta$, with isotropic initial direction. On compact hyperbolic three-manifolds of increasing volume $V$, we give sufficient conditions for the position law to have a bounded total variation cutoff window about $\tfrac12\log(V/\delta)$. The first criterion allows spectral defects of order $(\log V)^{-2}$ and requires injectivity radius of order at least $(\log V)^{2/3}$ only at the center. An appendix extends this criterion to all real hyperbolic dimensions at least two. In dimension two it applies to random surfaces. With probability tending to one, a Weil--Petersson surface of genus $g$ has a bounded window from all centers outside a vanishing fraction of its area, uniformly in $\delta\le1$. The spectral and geometric inputs there are theorems of Hide, Macera and Thomas and of Monk. In dimension three we know of no family that meets the first criterion. The second criterion uses spherical density on normal covers. It gives an unconditional three-dimensional example, a compact arithmetic congruence tower, but only for a source that shrinks like a power of the volume, $\delta\le V^{-\beta}$ with fixed $\beta>0$. A fixed source radius on this tower is not covered.
 \end{abstract}
 
 \section{Statements and context}
@@ -35,7 +35,22 @@ For each fixed $\beta>0$ and $0<\delta\le V^{-\beta}$ there is a bounded window 
 \end{theorem}
 
 \newpage
-Bordenave and Mathien \cite[Theorems 1.2--1.4]{bm} prove a bounded window on a fixed manifold as the source shrinks, and relative cutoff in growing families under spectral assumptions. They explicitly anticipate joint limits. Our questions are the absolute width in a growing family and uniformity over the center. A close graph counterpart is the large-girth argument of Nestoridi and Sarnak \cite{ns}. We give a local bound at the spectral edge to avoid a loss growing with time, and a separate normal-cover argument for the shrinking-source regime.
+Bordenave and Mathien \cite[Theorems 1.2--1.4]{bm} prove a bounded window on a fixed manifold as the source shrinks, and relative cutoff in growing families under spectral assumptions. They remark that combining the two limits is not complicated, and do not carry it out. For typical surfaces they obtain a window of order at most $\log\log g$ \cite[end of \S2.2.3]{bm}. Our questions are the absolute width in a growing family and uniformity over the center. A close graph counterpart is the large-girth argument of Nestoridi and Sarnak \cite{ns}. We give a local bound at the spectral edge to avoid a loss growing with time, and a separate normal-cover argument for the shrinking-source regime.
+
+The following consequence of the appendix was added in the revision of 31 December 2026.
+
+\begin{corollary}\label{random}
+Let $X$ be a closed hyperbolic surface of genus $g$, drawn from the normalized Weil--Petersson measure, with area $V=4\pi(g-1)$. There is an absolute constant $C$ such that, with probability tending to one as $g\to\infty$, the following holds for all centers $x$ outside a set of area fraction $O(g^{-1/3})$ and all $0<\delta\le1$. With $T=\log(V/\delta)$,
+\[
+ d(T-u)\ge1-Ce^{-u}\quad(0\le u\le T),\qquad
+ d(T+u)\le C(1+u)e^{-u/4}\quad(u\ge0).
+\]
+\end{corollary}
+\begin{proof}
+Hide, Macera and Thomas \cite[Thm.~1.1]{hmt} prove $\lambda_1\ge\frac14-O(g^{-a})$ for some $a>0$ with probability tending to one. This exceeds $\frac14-(\log V)^{-2}$ for large $g$. Monk \cite[Cor.~3]{monk} proves, also with probability tending to one, that $\inj(x)\ge\frac16\log g$ outside a set of area fraction $O(g^{-1/3})$. This exceeds $(\log V)^{2/3}$ for large $g$. So the hypotheses of the appendix hold with $d=2$, $\rho=\frac12$ and $c=K=1$.
+\end{proof}
+
+Theorem~\ref{edge} asks for a near-optimal spectral gap. In dimension three no growing family of closed manifolds with this property is known to us, and Bordenave and Mathien report the same for their weaker hypothesis. The unconditional three-dimensional statement in this paper is therefore the one in Theorem~\ref{tower}, for shrinking sources.
 
 \section{Geometric and spectral estimates}
 By the triangle inequality, the support at time $t$ lies in the projection of a spherical shell of radii $(t-\delta)_+$ and $t+\delta$ in $\hyp$. Its volume is at most $C\delta e^{2t}$ by the radial density $4\pi\sinh^2 s$. Consequently
@@ -68,7 +83,6 @@ The cover calculation projects without overlaps because the radius-$s+\delta$ ba
 Integrate over $I$. On retaining only the real frequencies $r_j\ge1$, the factors $\int_I\sin^2(rs)\,\dd s$ are uniformly bounded below by continuity, strict positivity and their limit $|I|/2$ as $r\to\infty$.
 \end{proof}
 
-\newpage
 \section{A pointwise estimate at the spectral edge}
 \begin{lemma}\label{local}
 If $1\le A<\inj(x)$ then
@@ -124,6 +138,8 @@ Take the quaternion division algebra over $\mathbb Q(i)$ ramified precisely at $
 \begin{thebibliography}{9}\setlength\itemsep{0pt}\setlength\parskip{0pt}
 \bibitem{bm} C. Bordenave and J. Mathien, Cutoff for geodesic paths on hyperbolic manifolds, \emph{Commun. Math. Phys.} 407, 111 (2026). Corrected multiplier in \arx{2502.06325v2}.
 \bibitem{ns} E. Nestoridi and P. Sarnak, Bounded cutoff window for the non-backtracking random walk on Ramanujan graphs, \arx{2103.15176}.
+\bibitem{hmt} W. Hide, D. Macera and J. Thomas, Spectral gap with polynomial rate for Weil--Petersson random surfaces, \arx{2508.14874}.
+\bibitem{monk} L. Monk, Benjamini--Schramm convergence and spectrum of random hyperbolic surfaces of high genus, \arx{2002.00869}.
 \bibitem{voight} J. Voight, \emph{Quaternion Algebras}, Springer (2021), Thms.~14.6.1 and 38.4.3.
 \bibitem{agol} I. Agol, Finiteness of arithmetic Kleinian reflection groups, \arx{math/0512560}.
 \bibitem{gk} K. Golubev and A. Kamber, On Sarnak's density conjecture and its applications, \arx{2004.00373}.

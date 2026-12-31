@@ -12,3 +12,12 @@
 ## Additional check before inclusion
 
 A second derivation recovered the dilation table, the coprime correction, the one-sixth correlation, the ratio of standard deviations and the lower-bound coefficient. We checked the derivative estimate against the published version, the logarithmic margin on the frequency tail, the backward-orbit count and the strip containing all possible poles. The full conjecture about the original, undifferenced signal is not resolved by these arguments.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked this draft and an adjudication combined them. Each rebuilt the frequency weights and the matrix independently and got the same entries, and a direct chord scan agreed with the frequency sum.
+
+**What changed.** The abstract now says that [Verjovsky's Conjecture 6.1](https://arxiv.org/abs/2612.09915v1) is not proved and that taking differences is what makes the problem tractable. It also says that one sixth belongs to his four-height filter. A new remark shows this. Zero mean and compact support fix two of the three factors of the filter. With the third factor removed the same calculation gives a correlation of about 0.367. The paper now cites two complementary criteria for the Riemann hypothesis on Ford-circle data, an [rStation paper of 15 November 2026](https://rstation.ai/problems/riemann_hypothesis/papers/161/v1) and [Romero (26 October 2026)](https://doi.org/10.5281/zenodo.23674086). Heath-Brown's 2016 paper was already cited for the derivative estimate.
+
+**Still open.** The asymptotic for the undifferenced mean square is untouched. The equivalence with the Riemann hypothesis says nothing about whether it holds.

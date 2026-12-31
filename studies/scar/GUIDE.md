@@ -2,17 +2,17 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scar) · [Full paper](../../docs/papers/scar.pdf) · [Source](../../studies/scar/paper.md) · [Lean](../../formal/Scar.lean)
 
-**99 · Quantum dynamics** · Research draft awaiting independent review
+**30 · Quantum dynamics** · Research draft awaiting independent review
 
-The algorithm looks for a quantum state that returns to its original motion. After a short time step, it replaces the new state with the nearest simple one at the target energy. Allowing every site to change independently reveals a small twist that takes a long time to remove.
+The ScarFinder algorithm of Ren and coauthors looks for a quantum state that returns to its original motion. After a short time step, it replaces the new state with the nearest simple one at the target energy. Its authors report runs that converge and say they have no proof. We prove a rate for an idealized version close to a known answer. Allowing every site to change independently reveals a small twist that takes a long time to remove.
 
 ## What we found
 
-In a ring of quantum spins, the hardest small error for a search to fix is a twist spread around the ring. The search smooths it like heat spreading out. Doubling a long ring takes about four times as many steps to halve the error.
+In an idealized search on a ring of quantum spins, the slowest tiny error is a twist spread around the ring. With very short steps the search smooths it like heat spreading out. Doubling a long ring takes about four times as many steps to halve the error.
 
 ## Why it matters
 
-Testing a search on a small repeating pattern can hide its slowest error. The formula predicts how much work to budget when the search lets every spin move independently.
+The published convergence test on this chain repeats a two-site pattern, which cannot show the slow twist. The formula says what to expect in the ideal case when the search lets every spin move independently.
 
 ## Connection to the release
 
@@ -36,7 +36,7 @@ Checks bond and amplitude identities, rational leakage inequalities, finite summ
 
 ## What remains open
 
-Local convergence in an idealized product-state version of ScarFinder on one spin-one model. The timing law describes infinitesimal errors. It gives no guarantee for random starts or approximate tensor calculations.
+Tiny errors only, near one known repeating motion of one spin-one model, with steps of at most 1/80 in the model’s time units. The search is idealized. It keeps simple states with every site free, evolves them exactly and controls the energy exactly. The result gives no guarantee for random starts, longer steps or approximate tensor calculations.
 
 Independent review of the argument, evidence and priority is pending.
 

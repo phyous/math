@@ -2,7 +2,7 @@
 
 **29 December 2026 · Proposed derivation, pending independent review**
 
-**Current verification** · [11-page preprint](output/pdf/Kerr-verification.pdf) · [Review guide](publication/README.md) · [Exact forecasts](publication/forecast.json) · [Test output](publication/tests.log)
+**Current verification** · [12-page preprint](output/pdf/Kerr-verification.pdf) · [Review guide](publication/README.md) · [Exact forecasts](publication/forecast.json) · [Test output](publication/tests.log)
 
 The additional verification round recovered the four further B9 terms e³⁴ through e⁴⁰. The proposed leading angular terms at spin powers 22 through 25 matched a new finite-field calculation through e⁸. See the separate [B9 audit](publication/b9review/README.md), [radial construction](publication/referee/README.md) and [interpolation argument](publication/bounds/README.md) for the assumptions still requiring independent review. From a fresh copy run `sh publication/run.sh` to check both rounds. The remainder of this overview describes the first round.
 

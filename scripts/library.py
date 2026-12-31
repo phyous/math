@@ -12,6 +12,8 @@ release = "https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503
 tracker = "https://math.mit.edu/~drew/gln/"
 records = json.loads((root / "catalog.json").read_text())
 sources = json.loads((root / "sources.json").read_text())
+earlier = json.loads((root / "earlier.json").read_text())
+edition = f"{repo}/tree/{earlier['tag']}"
 groups = {
     "input": (
         "Conditional claims",
@@ -33,38 +35,40 @@ groups = {
         "Independent of the release",
         "These studies use existing mathematics. The release inspired the search. None of its proposed theorems is needed for these arguments.",
     ),
-    "replication": (
-        "Reproductions",
-        "Prior results",
-        "We later found earlier public solutions. We kept our derivations and checks here for comparison and excluded them from the research count.",
-    ),
-    "observations": (
-        "Telescope observations",
-        "Observational evidence",
-        "We added earlier work on real telescope images as a companion. The candidates still need follow-up.",
-    ),
 }
 
 
 # Each entry gives a plain-language starting point and a specific source for comparison.
 highlights = {
-    "kerr": (
-        "Black holes",
-        "A candidate formula predicts a piece of the angular momentum carried away by gravitational waves. An outside calculation agrees at all 23 places tested, including two beyond our checks.",
-        "Jordan’s comparison",
-        "https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md",
+    "dissipation": (
+        "Thermodynamics",
+        "A rule for combining two kinds of sensor readings to estimate how irreversible a process is, even when the sensor misses some changes.",
+        "Conjectured bound · C10",
+        "https://arxiv.org/pdf/2612.12007v1#page=16",
     ),
-    "antennas": (
-        "Antennas",
-        "Four layouts of 20 receivers keep every spacing from 1 to 72 after any one interior receiver fails. Try removing one in the demo.",
-        "Earlier design · Table 6",
-        "https://arxiv.org/pdf/2507.10706",
+    "corner": (
+        "Averaging over rotations",
+        "A common family of samples with positive weights can get every degree-six formula right and must miss some of degree seven.",
+        "Open question · Problem 6.1",
+        "https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf#page=24",
     ),
-    "echo": (
-        "Wave sensing",
-        "In one model, 1,024 wave patterns look identical to a grid of sensors. Comparing pairs of nearby readings tells all of them apart.",
-        "Where the release enters",
-        "https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#echo",
+    "timetable": (
+        "Repeating timetables",
+        "When a fixed number of events touch every rule, the best timetable can be found in polynomial time even if the period is a huge number.",
+        "Original question · Lindner and Reisch",
+        "https://doi.org/10.1007/s10951-021-00719-1",
+    ),
+    "queue": (
+        "Network switches",
+        "The exact worst-case price of a rule that must be perfect whenever its forecast is right.",
+        "Open question · Section 5",
+        "https://arxiv.org/abs/2604.26349",
+    ),
+    "dispatch": (
+        "Drone deliveries",
+        "Sending the farthest parcels first takes at most 57.74% more time than the best plan, even with different speeds and ranges.",
+        "Open question · Section 7",
+        "https://arxiv.org/abs/2407.16323",
     ),
     "formation": (
         "Robot swarms",
@@ -72,50 +76,31 @@ highlights = {
         "Open question 3",
         "https://arxiv.org/pdf/2304.02212v4#page=27",
     ),
-    "conecenters": (
-        "Wave imaging",
-        "We found a receiver layout where adding either of two sensors leaves a blind spot, but adding both eliminates it. This challenges one direction of a published conjecture.",
-        "Conjecture 3.3 · p. 1047",
-        "https://content.ems.press/assets/public/full-texts/serials/jst/7/4/15151/online/10.4171-jst-185.pdf#page=9",
+    "fixture": (
+        "League schedules",
+        "A league cannot keep repeats of home and away games to a minimum and also balance the order of opponents.",
+        "Earlier schedules",
+        "https://doi.org/10.1299/jamdsm.2022jamdsm0040",
     ),
-    "starbands": (
-        "Starspots",
-        "When different latitudes rotate at different speeds, one color can hide an entire spot pattern. Two suitable colors reveal the parts of the map that vary with longitude in our model.",
-        "Earlier work on stellar maps",
-        "https://arxiv.org/abs/2102.00007",
+    "orbitclock": (
+        "Orbits from one station",
+        "Nineteen readings of a changing pitch, at almost any times, can tell every eccentric orbit in the model apart.",
+        "Earlier work on Doppler data",
+        "https://arxiv.org/abs/1803.00650",
     ),
-    "dissipation": (
-        "Thermodynamics",
-        "We give a rule for combining two kinds of sensor readings to estimate how irreversible a process is, even when the sensor misses some changes.",
-        "Conjectured bound · C10",
-        "https://arxiv.org/pdf/2612.12007v1#page=16",
-    ),
-    "lattice": (
-        "Crystal grids",
-        "A test that detects a grid’s mirror image also leads to a new way to express a conjecture about how evenly different grids spread out.",
-        "The Ramanujan connection",
-        "https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#lattice",
-    ),
-    "ghost": (
-        "False stars",
-        "In a model camera, a false star stays visible however long we average the images. We calculated how bright that false signal can be.",
-        "Detector model",
-        "https://arxiv.org/abs/2208.10350",
-    ),
-    "selection": (
-        "Machine learning",
-        "For a linear model with six inputs, how much accuracy do you give up by training on just eight examples? We give an exact worst-case answer when you can choose and reweight them.",
-        "COLT 2025 · Question 2",
-        "https://proceedings.mlr.press/v291/hanneke25e.html",
+    "kerr": (
+        "Black holes",
+        "A formula for a piece of the angular momentum carried away by gravitational waves. An outside calculation agrees at all 23 places tested, including two beyond our checks.",
+        "Jordan’s comparison",
+        "https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md",
     ),
 }
 
 tallies = Counter(d["relation"] for d in records)
 linked = sum("statement" in d for d in records)
-studies = len(records) - tallies["observations"] - tallies["replication"]
-replications = str(tallies["replication"]) + (
-    " reproduction" if tallies["replication"] == 1 else " reproductions"
-)
+studies = len(records)
+# The earlier edition also held three reproductions and one observing report.
+minor = len(earlier["removed"]) - len(earlier["withdrawn"]) - 4
 
 
 def lean(k):
@@ -156,22 +141,22 @@ def count(k):
 
 
 def check():
-    assert set(highlights) <= {
-        d["id"] for d in records if d["relation"] not in {"replication", "observations"}
-    }
-    assert len(records) == len({d["id"] for d in records}) >= 19
-    assert set(tallies) == set(groups) and tallies["observations"] == 1
-    assert {d["id"] for d in records} == {
-        p.name for p in (root / "studies").iterdir() if p.is_dir() and p.name != "source"
-    }
-    assert {d["id"] for d in records} | {"collection"} == {
-        p.stem for p in (root / "docs/papers").glob("*.pdf")
-    }
+    ids = {d["id"] for d in records}
+    assert set(highlights) <= ids
+    assert len(records) == len(ids)
+    assert set(tallies) == set(groups)
+    assert not ids & set(earlier["removed"])
+    assert set(earlier["pointers"]) | {d["id"] for d in earlier["withdrawn"]} <= set(
+        earlier["removed"]
+    )
+    folders = {p.name for p in (root / "studies").iterdir() if p.is_dir()}
+    assert folders == ids | {"source"} | set(earlier["pointers"])
+    for k in earlier["pointers"]:
+        assert [p.name for p in (root / "studies" / k).iterdir()] == ["README.md"], k
+    assert ids | {"collection"} == {p.stem for p in (root / "docs/papers").glob("*.pdf")}
     for d in records:
         k = d["id"]
         assert (d["relation"] in ("input", "equivalence", "extension")) == ("statement" in d)
-        if d["relation"] == "replication":
-            assert d["precedent"].startswith("https://")
         assert (k in sources) == ("original" in d)
         for p in [
             lean(k),

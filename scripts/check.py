@@ -1,12 +1,10 @@
 """Local integrity checks. No network calls or scientific recomputations."""
 
-import csv
 import hashlib
 import os
 import re
 import subprocess as sp
 import sys
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -64,44 +62,6 @@ def verification():
                     "Quot.sound",
                 }, line
         print("Lean replay passed. Only standard axioms appeared.")
-    spec = spec_from_file_location("roman", root / "studies/roman/check.py")
-    roman = module_from_spec(spec)
-    spec.loader.exec_module(roman)
-    assert roman.lean_data() in Path("formal/Roman.lean").read_text()
-    roman.main()
-
-    def rows(s):
-        with (root / "studies" / s).open() as f:
-            return list(csv.DictReader(f))
-
-    for row in rows("antennas/census/reliability.csv")[:4]:
-        assert (
-            "[" + row["layout"].replace(" ", ",") + "]" in Path("formal/Antennas.lean").read_text()
-        )
-    ref = Path("formal/Cell.lean").read_text()
-    counts = [
-        r["upper_boxes"]
-        for r in rows("cell/grid.csv")
-        if r["size"] == "4" and r["choices"] != "tested"
-    ]
-    assert "[" + ",".join(counts) + "]" in ref
-    assert next(r["lo_ticks"] for r in rows("cell/bounds.csv") if r["case"] == "five") in ref
-    assert len(rows("waves/shell81.csv")) == 102
-    from collections import Counter
-    from fractions import Fraction
-
-    c = Counter(
-        (
-            tuple(sorted(abs(int(r[k])) for k in ["kx", "ky", "kz"])),
-            Fraction(r["weight"]) * 15052800,
-        )
-        for r in rows("waves/shell81.csv")
-    )
-    assert len(c) == 4
-    for ((x, y, z), num), n in c.items():
-        assert f"⟨{x},{y},{z},{n},{num}⟩" in Path("formal/Waves.lean").read_text()
-    assert rows("ring/survey.csv")[0]["p"] == "149"
-    print("Matched the Roman, antenna, shape and angular-sampling inputs.")
 
 
 if __name__ == "__main__":

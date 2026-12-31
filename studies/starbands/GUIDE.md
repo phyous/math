@@ -2,15 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starbands) · [Full paper](../../docs/papers/starbands.pdf) · [Source](../../studies/starbands/paper.md) · [Lean](../../formal/Starbands.lean)
 
-**102 · Stellar astronomy** · Research draft awaiting independent review
+**18 · Stellar astronomy** · Research draft awaiting independent review
 
-A distant star looks like a single point. A dark spot makes it dimmer as it comes into view, but several different spots can produce the same change in brightness. When the equator spins faster, each latitude leaves its own timing signal. Two colors can weight the edge of the star differently enough to separate those signals.
+A distant star looks like a single point. A dark spot makes it dimmer as it comes into view, but several different spots can produce the same change in brightness. When the equator spins faster, each latitude leaves its own timing signal. Two colors can weight the edge of the star differently enough to separate those signals. Harmon and Crews showed in 2000 that using several filters improves spot maps. We count exactly what a single filter misses in an ideal model.
 
 ## What we found
 
-A star’s equator can rotate faster than its poles. We found a spot pattern that stays hidden in one color even as the surface shifts. Two suitable filters reveal every part of the model map that varies with longitude.
-
-[Earlier work on stellar maps](https://arxiv.org/abs/2102.00007)
+A star’s equator can spin faster than its poles. For the linear law of dimming at a star’s edge, we count the spot patterns that stay hidden in one color even as the surface shifts. In theory, two suitable filters reveal every pattern that varies with longitude.
 
 ## Why it matters
 
@@ -18,7 +16,7 @@ A small change in how brightness fades at the edge of a star can decide whether 
 
 ## Connection to the release
 
-Independent of the math release. We use the latitude dependence of stellar rotation, polynomial identities and a grazing-angle expansion.
+Independent of the math release. The idea of combining filters comes from Harmon and Crews (2000) and Roettenbacher and colleagues (2011). We use the latitude dependence of stellar rotation, polynomial identities and a grazing-angle expansion.
 
 ## Proof and calculations
 
@@ -38,7 +36,7 @@ Checks the two-filter separation, a hidden degree-six pattern, the real mode cou
 
 ## What remains open
 
-A spherical star with a finite map carried by steady differential rotation. The filters must share a calibrated map. Latitude-only patterns stay constant in time. No inference about the resolution of real observations.
+A spherical star with a finite map carried by steady differential rotation. The count belongs to the linear law. With a standard quadratic law nothing is hidden through degree 8 and the first hidden pair is at degree 9. The filters must share a calibrated map. Latitude-only patterns stay constant in time. No inference about the resolution of real observations.
 
 Independent review of the argument, evidence and priority is pending.
 

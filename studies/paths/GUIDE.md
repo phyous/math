@@ -2,9 +2,9 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#paths) · [Full paper](../../docs/papers/paths.pdf) · [Source](../../studies/paths/paper/paper.tex) · [Lean](../../formal/Paths.lean)
 
-**14 · Discrete geometry** · Research draft awaiting independent review
+**46 · Discrete geometry** · Research draft awaiting independent review
 
-Draw a path across a square grid, making each line steeper than the last. We compared two rules for when you have to turn. Rule 3 gives more paths on every grid we counted from size 2 to 1,024. We found much larger grids where Rule 1 wins by a factor of more than 10¹⁵⁰. Then Rule 3 wins again.
+Draw a path across a square grid, making each line steeper than the last. We compared two rules for when you have to turn. Rule 3 gives more paths on every grid we counted from size 2 to 1,024. We found much larger grids where Rule 1 wins by a factor of more than 10¹⁵⁰. Then Rule 3 wins again. The two rules are our own choice and the two huge sizes were picked after an exploratory scan. The counting machinery is the work of Bureaux and Enriquez from 2016, who already tied the unrestricted count to the Riemann hypothesis.
 
 ## Why it matters
 
@@ -38,6 +38,6 @@ Counts paths under both rules for grid sizes 1 through 5 and proves progress of 
 
 ## What remains open
 
-Grid size means the number of squares along one side. For the huge grids we bounded the ratio of two counts. We have not determined the first grid where the lead changes. Every segment moves right, up or both.
+Grid size means the number of squares along one side. For the huge grids we bounded the ratio of two counts. We have not determined the first grid where the lead changes, and the two highlighted sizes were selected after an exploratory scan. Every segment moves right, up or both.
 
 Independent review of the argument, evidence and priority is pending.

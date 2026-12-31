@@ -1,6 +1,6 @@
 ## Abstract
 
-Keep the integer grid points visible from both ends of a unit horizontal segment. In the mathematical diffraction pattern of this set, almost all noncentral intensity in a shrinking disk lies **exactly on the vertical axis**. We obtain the first two coefficients of the disk intensity and an off-axis bound smaller than both terms. The calculation uses a correction to the local character in Theorem 1.1 of Kumar and Ospina. A $15$ by $15$ test changes an intensity factor from $(3+\sqrt5)/2$ to $(3-\sqrt5)/2$. For a Gaussian detector along the favored axis we prove an equivalence to the Riemann hypothesis. There is an additional term with a polynomial of degree nineteen that has to be retained in this test. The direction and disk results are unconditional.
+Keep the integer grid points visible from both ends of a unit horizontal segment. In the mathematical diffraction pattern of this set, almost all noncentral intensity in a shrinking disk lies **exactly on the vertical axis**. We obtain the first two coefficients of the disk intensity and an off-axis bound smaller than both terms. Concentration of light near the origin on rational rays is not new in itself. Keraitis (28 November 2026) shows it for the $k$-free points of $\mathbb Z^2$, a set defined from one viewpoint, as $k$ grows. There every rational ray keeps a share. New here is that two viewpoints at fixed depth leave a single axis. The calculation needs a small correction to the local character in Theorem 1.1 of Kumar and Ospina, an omitted inverse that matters only at composite denominators. A $15$ by $15$ test changes an intensity factor from $(3+\sqrt5)/2$ to $(3-\sqrt5)/2$. For a Gaussian detector along the favored axis we prove an equivalence to the Riemann hypothesis. It restates that hypothesis for one smoothed sum and proves nothing about the zeta function. There is an additional term with a polynomial of degree nineteen that has to be retained in this test. The direction and disk results are unconditional.
 
 ## The pattern and its local frequencies
 
@@ -10,7 +10,7 @@ $$
 $$
 Use the Fourier convention $\exp(-2\pi i\,u\cdot x)$. We measure diffraction intensity in units of the central peak $\rho^2$ and always remove the central peak itself.
 
-[Kumar and Ospina, Theorem 1.1](https://arxiv.org/abs/2606.30132v1) establish pure point diffraction for simultaneous visibility. The formula for the local frequency in that version needs a multiplier. We derive the intensities independently. Write a frequency in reduced form $u=a/q$, with $a=(l,k)$, $q>0$ and $\gcd(l,k,q)=1$. The nonzero candidates have squarefree $q$. For $p\mid q$ write $b_p$ for an inverse of $q/p$ modulo $p$. The normalized intensity is
+[Kumar and Ospina, Theorem 1.1](https://arxiv.org/abs/2606.30132v1) establish pure point diffraction for simultaneous visibility. The formula for the local frequency in that version needs a multiplier. This is an erratum-sized point and leaves the existence of pure point diffraction intact. On 31 December 2026 arXiv still listed only version 1, and we know of no published correction. We derive the intensities independently. Write a frequency in reduced form $u=a/q$, with $a=(l,k)$, $q>0$ and $\gcd(l,k,q)=1$. The nonzero candidates have squarefree $q$. For $p\mid q$ write $b_p$ for an inverse of $q/p$ modulo $p$. The normalized intensity is
 $$
  I(a/q)=\prod_{p\mid q} W_p\cos^2(\pi l b_p/p),
  \qquad W_p=\frac4{(p^2-2)^2}. \tag{1}
@@ -47,6 +47,10 @@ $$
  \end{aligned}\tag{2}
 $$
 In particular $J(1)>0$ and $2A(X)/D(X)=1-O((\log X)^{-3/2})$. Infinitely many other directions occur. Their combined share tends to zero. The same two coefficients, doubled, describe the whole disk with error $O((\log X)^{3/2})$ after rescaling.
+
+The qualitative statement has a short reason. On the vertical axis $l=0$, so every cosine in (1) equals one. Off the axis a typical factor averages about one half, and a denominator with many prime factors is damped many times. The work is in the coefficients on the axis and in an off-axis bound that is uniform over all directions.
+
+[Keraitis, §8](https://doi.org/10.5281/zenodo.24634041) treats a related set, the points of $\mathbb Z^2$ outside $p^k\mathbb Z^2$ for every prime $p$. As $k$ and the scale grow together, equation (32) there gives a rescaled limit near the origin carried by the union of the rational rays, and every such ray has positive weight. Section 8.2 there shows that the pattern is also anisotropic at fixed $k$. That set has one viewpoint and its phases are all trivial. With two viewpoints the phases in (1) suppress every direction but one.
 
 ### Counting along the axis
 
@@ -118,6 +122,8 @@ in dimension two for $0<\epsilon<1$. This proves (2).
 
 ## A smooth detector and the Riemann hypothesis
 
+This section rewrites the Riemann hypothesis as an error estimate for one smoothed sum. It gives no information on whether the hypothesis holds, and the results above do not use it.
+
 Consider the positive vertical ray with Gaussian weight instead of a disk cutoff,
 $$
  G(X)=\sum_{j,n\ge1}\frac{b_n}{n^4}e^{-(Xj/n)^2}.
@@ -181,6 +187,6 @@ These floating-point examples omit larger denominators. The limit in (2) include
 
 ## Comparisons and scope
 
-The one-source theory includes [Baake, Moody and Pleasants](https://arxiv.org/abs/math/9906132) and [Pleasants and Huck, Theorem 8](https://arxiv.org/abs/1112.1629). [Baake and Coons](https://arxiv.org/abs/1904.00279) and [Rome and Sofos, Theorems 1.1–1.2](https://arxiv.org/abs/1907.04845) study low-frequency diffraction of power-free integers in one dimension. We use their distinction between diffraction itself and the rate of decay near zero. Our geometry, local phases and second pole arise from simultaneous visibility in the plane. We rely on classical divisor summation, Euler products and upper-bound sieve weights. We do not claim a new general diffraction theorem for point sets.
+The one-source theory includes [Baake, Moody and Pleasants](https://arxiv.org/abs/math/9906132) and [Pleasants and Huck, Theorem 8](https://arxiv.org/abs/1112.1629). [Baake and Coons](https://arxiv.org/abs/1904.00279) and [Rome and Sofos, Theorems 1.1–1.2](https://arxiv.org/abs/1907.04845) study low-frequency diffraction of power-free integers in one dimension. We use their distinction between diffraction itself and the rate of decay near zero. Keraitis (28 November 2026) studies the plane near the origin for power-free points and finds rational rays, as described after (2). The correction to Kumar and Ospina's formula can be checked in minutes by summing over residues. We record it because the angular statement would fail without it. Our geometry, local phases and second pole arise from simultaneous visibility in the plane. We rely on classical divisor summation, Euler products and upper-bound sieve weights. We do not claim a new general diffraction theorem for point sets.
 
 The disk result takes the infinite-pattern limit before shrinking the detector. It does not assert a resolvable line in a finite sample with a particular angular blur. A mask blocking the vertical line would reject the leading signal. Equation (4) requires a Gaussian weight on that ray. The off-axis estimate in (2) cannot resolve its much smaller secondary pole.

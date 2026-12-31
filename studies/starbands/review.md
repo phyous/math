@@ -20,3 +20,16 @@ Run **python3 check.py**. Lean checks two-filter algebra, degree-six cancellatio
 ## Additional check before inclusion
 
 We checked the degree and parity reduction, the common-root argument, the logarithmic divergence at grazing incidence and the spectral edge formula. We also checked the scope of Taaki and colleagues’ work on a fixed map without differential rotation. The calibration statement requires a nonzero highest longitude order. It does not cover arbitrary independent brightness maps in different colors.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. Both found the count, the two-filter statement and the edge argument correct, and an independent high-precision rank test matched the count order by order.
+
+What the review found:
+
+* The count of hidden patterns holds only for a linear limb law. The paper did not say so. A numerical test of the quadratic law found nothing hidden at degrees 6 and 8 and one hidden pair at degree 10.
+* Three earlier papers were missing. Harmon and Crews (2000) and Roettenbacher et al. (arXiv:1009.2308) already used several filters to improve spot maps. Suto et al. (arXiv:2205.04836) gave the light curve of a small spot on a differentially rotating star.
+
+What changed: the abstract and introduction now credit this work and name the linear law. A new subsection treats the quadratic law. The numerical test had looked at even degrees only. We prove that nothing is hidden through degree 8 and that the first hidden pair is at degree 9.
+
+What is still open: the exact count for every quadratic law, two different quadratic laws, and maps whose contrast differs between filters. We read only the abstract of Harmon and Crews (2000).

@@ -1,6 +1,6 @@
 ## Abstract
 
-Take a rectangular mesh of wires, keep each bond with probability one half, and join the ends with a half twist. How many times do the surviving connected components wind around the band? We derive an exact finite transfer formula for the full winding count on a Möbius strip. With an explicit conjecture about the reflection parity of critical strip excitations, we obtain a parameter-free scaling distribution. It predicts a wrapping probability of 0.33701355 at square aspect, short-strip and long-strip asymptotics, and a central limit law for wide bands. It also gives a quantitative explanation for the effective exponents measured by Pruessner and Moloney. Checks include all 54,792 bond configurations on six small strips and 400,000 fresh simulations. The reflection conjecture remains open in this treatment.
+Take a rectangular mesh of wires, keep each bond with probability one half, and join the ends with a half twist. How many times do the surviving connected components wind around the band? Pruessner and Moloney measured this distribution in 2003 and left its analytic form open. We prove an exact finite transfer formula for the full winding count on a Möbius strip. The scaling limit is conditional. It assumes a standard but unproved rule for how critical strip excitations change sign under reflection. If the rule holds, the limit is a parameter-free distribution with wrapping probability 0.33701355 at square aspect, explicit short-strip and long-strip asymptotics, and a central limit law for wide bands. It would also explain the effective exponents that Pruessner and Moloney measured. Checks include all 54,792 bond configurations on six small strips and 400,000 fresh simulations. In transfer matrices of up to eleven rows, the lowest levels carry the assumed signs and multiplicities. The reflection rule remains open.
 
 ## The quantity being counted
 
@@ -128,7 +128,20 @@ Finally, fit $\log\Pr(N=n)$ from (4) against $1/r$ over the aspect grids in [1, 
 |4|29.3215|30.8199|30.93|31.08|
 |5|47.1239|50.4103|50.6|51.1|
 
-The last rows show why extrapolating a single effective rate can fail in either direction. The winding law can benchmark simulations of critical connectivity on nonorientable meshes. It gives no direct prediction of conductance, which also depends on resistance inside a connected cluster. The most useful independent next test would track the reflected transfer traces sector by sector as width grows, especially the signs above the lowest mode.
+The last rows show why extrapolating a single effective rate can fail in either direction. The winding law can benchmark simulations of critical connectivity on nonorientable meshes. It gives no direct prediction of conductance, which also depends on resistance inside a connected cluster.
+
+### Signs of the lowest levels
+
+This test was added in the revision of 31 December 2026. The operators $T$ and $R$ commute, since reversal maps odd positions to odd positions and even ones to even ones. Each eigenspace of $T$ in a sector $V_j$ therefore splits into a reflection-even and a reflection-odd part. Hypothesis (3) says that states at level $k$ carry the sign $(-1)^k$. It also fixes their number, the coefficient of $q^k$ in $(1-q^{2j+1})/\prod_{m\ge1}(1-q^m)$. We computed the leading eigenvalues $\Lambda$ of $T$ separately on the even and odd states at widths $W=6,7,8,9,10,11$. If $\Lambda_0$ is the largest in its sector, the scaled gap $-(W/\pi)\log(\Lambda/\Lambda_0)$ should approach the integer $k$. The next table lists $W=11$, with the sign found for each state.
+
+| Defects $2j$ | Expected number at $k=0,1,2,\ldots$ | Scaled gaps and reflection signs at $W=11$ |
+|---:|---|---|
+| 0 | 1, 0, 1, 1, 2, 2, 4 | 0+, 1.90+, 2.79−, 3.61+, 3.71+, 4.34−, 4.53−, 4.98+, 5.26+, 5.40+, 5.49+ |
+| 2 | 1, 1, 2, 2, 4 | 0+, 0.95−, 1.85+, 1.89+, 2.67−, 2.77−, 3.41+, 3.59+, 3.68+, 3.72+ |
+| 4 | 1, 1, 2, 3 | 0+, 0.89−, 1.71+, 1.81+, 2.45−, 2.63−, 2.73− |
+| 6 | 1, 1, 2, 3 | 0+, 0.81−, 1.53+, 1.67+, 2.16−, 2.39−, 2.56− |
+
+Every state listed has the predicted sign, and the states group with the predicted multiplicities. The gaps move toward the integers as the width grows. In the sector with two defects the first one is 0.886, 0.921, 0.940 and 0.947 at $W=6,8,10,11$. Higher levels overlap at these widths and we draw no conclusion from them. This supports the sign rule on its lowest levels. It does not prove (3), which concerns all levels in the limit. The calculation is separate from `check.py`.
 
 ## References
 

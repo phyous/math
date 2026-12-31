@@ -14,3 +14,11 @@ The number in radicals uses the equilibrium diagram in [1]. Its polynomial has c
 ## Additional check before inclusion
 
 We checked the −0.489 estimate in Fukś §6 and the equilibrium polynomial and transition in Kujala and Lukka. We examined the ancestry of adjacent empty gaps, the blocking argument at a renewal mark, the tree of dependencies used in the queue maximum and the size weighting that converts a group statistic to a per-car result. The exact density uses the earlier equilibrium analysis.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper again. Both accept the limit theorem and found no earlier proof for this rule. They found one weakness. The amplitude was given only as a random sampling estimate, 0.25852.
+
+What changed. The variance in the theorem is exactly 2, so the amplitude is the transition density divided by the square root of pi, which is 0.255624. The old figure was about one percent high, a deviation of about one standard error. A new appendix proves this. It counts the words read by the stack algorithm of Kujala and Lukka up to the first time the stack is empty, and differentiates their generating function. We checked the stack count against direct evolution on 5,189,303 small blocks, checked the derivatives by computer algebra, and ran 60 million blocks under the original rule. That run gave a variance of 2.0010 with standard error 0.0014. The two predicted values in the density window were recomputed with the exact variance.
+
+Still open. The appendix relies on the published correctness proof of the stack algorithm, supported here by the exhaustive comparison. The script check.py still prints the sampling estimate of the amplitude. That is a check and no longer the source of the number.

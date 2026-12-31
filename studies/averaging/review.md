@@ -12,3 +12,12 @@
 ## Additional check before inclusion
 
 We checked the order of removals in the splitting lemma. An intact prefix is used only to prove a suffix identity on all inputs. Removing the selected calls in reverse preserves the suffix despite earlier faults. The intact-copy upper bound needs preservation of the global sum and fixation of the mean. A whole-round failure has higher rank, explaining why that proof does not apply.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews accepted the deletion lemma. One checked the ten-line proof by hand, the other compiled an independent Lean development that proves the lemma for arbitrary one-direction actions and arbitrary targets and the exact $f+1$ cost law on any finite allowed graph with nonnegative edge costs. Neither review found prior art for the lemma in gossip, consensus, Kaczmarz or matrix-word vocabularies, including a sweep of 2026 deposits. Both made the same criticism, which the paper's own limits section already concedes: the model is self-posed, and the doubling applies only to silent loss with a fixed schedule, no feedback, no retries and no memory beyond the single value. If a pair could notice a miss and try again, one extra call would replace the doubling for a single miss. A scheme that stores more than one value needs its own analysis.
+
+What changed here. The abstract now states the failure model in full and credits Shi, Li, Johansson and Johansson (2016) by name for the fault-free minimum $nk/2$ that the factor $f+1$ multiplies. The public summary states the model as well. A last check restored the sentence order in the abstract, so that the claim about total call cost again refers to the factor $f+1$. It also removed a statement that any acknowledgement or running sum avoids the doubling, which is not proved here. No mathematical claim changed.
+
+Still open. The mixed model of lost rounds together with lost calls is not in this paper. One review reported that $g$ lost rounds and $f$ lost calls need $(f+1)k+g$ rounds for $g\le1$ and strictly more for $g\ge2$, which we have not checked and do not claim here. Retry feedback, auxiliary state and approximate answers remain outside the model.

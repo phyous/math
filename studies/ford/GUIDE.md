@@ -2,21 +2,21 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ford) · [Full paper](../../docs/papers/ford.pdf) · [Source](../../studies/ford/paper.md) · [Lean](../../formal/Ford.lean)
 
-**89 · Number theory** · Research draft awaiting independent review
+**36 · Number theory** · Research draft awaiting independent review
 
-Every fraction marks the center line of a circle. Fractions with larger denominators get smaller circles. A horizontal scan counts the part of the line inside the circles. Move it closer to the bottom and new circles come into view. We compared how the two readings change as we repeat that move.
+Every fraction marks the center line of a circle. Fractions with larger denominators get smaller circles. Move a horizontal scan closer to the bottom and new circles come into view. We compared how the two readings change as we repeat that move. In December 2026 Verjovsky conjectured how large the readings themselves are on average. We do not prove that. Looking at changes damps the smallest circles, which makes our question easier. Combining the lines another way would give another correlation.
 
 ## What we found
 
-We measured how much of a line falls inside a pattern of circles. A second reading combines four lines. As we move both scans through the pattern, the changes have a limiting correlation of just one sixth.
+We measured how much of a line falls inside a pattern of circles. A second reading, designed by Verjovsky, combines four lines. As both scans move, their changes have a limiting correlation of exactly one sixth. That value comes from his recipe, not the circles.
 
 ## Why it matters
 
-We can predict how the readings vary together. That also puts a number on the minimum fluctuation in each signal, a step toward a recent conjecture.
+We can predict how the readings vary together. That also puts a number on the minimum fluctuation in each signal. Verjovsky’s conjecture about the exact size of those fluctuations stays open.
 
 ## Connection to the release
 
-The one-sixth limit needs no new assumption. For much wider spacing, a bound on the average squared change in either reading is equivalent to the ordinary Riemann hypothesis, a case covered by the release.
+The one-sixth limit needs no new assumption. For much wider spacing, a bound on the average squared change in either reading is equivalent to the ordinary Riemann hypothesis, a case covered by the release. Romero and an rStation paper gave related tests in late 2026.
 
 **[The ordinary Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
 
@@ -42,7 +42,7 @@ Checks six algebraic statements, including the frequency weights, matrix constan
 
 ## What remains open
 
-We change the inverse square root of the scan height. Both the scan range and the spacing grow under a stated limit. The full conjecture for single readings remains open here.
+We study changes between nearby scans, which is easier than the readings themselves. We change the inverse square root of the scan height. Both the scan range and the spacing grow under a stated limit. The full conjecture for single readings remains open here.
 
 Independent review of the argument, evidence and priority is pending.
 

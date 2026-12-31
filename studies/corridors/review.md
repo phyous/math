@@ -12,3 +12,11 @@
 ## Additional check before inclusion
 
 We read the prediction in equation 31 of Dettmann and checked its normalization against the fixed-diameter tail law. We inspected the contour decay by dimension, the noncancellation argument at a zero of least height and the change in scale in the third-difference test. The result does not assert an equivalence for the fixed cubic three-dimensional lattice.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper again, and the unconditional half was rerun from scratch more than once. The reruns rebuilt the primitive shell coefficients, sampled the error at four points on each shell interval and checked the third-difference mechanism by hand. They reproduced the dimension-seven value near $-0.783$ at $u=m^{-1/2}$ with $m=4096$. The largest error on the sampled intervals stayed above the predicted floor near 0.038, and in dimension eight it grew like $u^{-1}$. Both reviews read equation (31) of Dettmann and agree that it is asserted for the cubic lattice with no restriction on the dimension, so the refutation from dimension seven up corrects a published suggestion. Neither review found an error in the Mellin half or in the two Jacobi identities.
+
+One review found a missing credit. Inaba and Inoue (16 May 2017) state an equivalence of the same shape for the $k$-th Riesz mean of $n/\psi(n)$, for some integer $k\ge2$. We now cite them where the averaged criterion is stated and in the sources. We also sharpened the abstract. Dimensions five and six are open, the two- and three-dimensional results cover a one-parameter family of rectangular lattices outside a countable set that we do not identify and so leave the square and cubic cells undecided, the long-time limit is taken first at each fixed diameter, and nothing here proves the Riemann hypothesis.
+
+Still open: dimensions five and six without averaging, the square and cubic cells in dimensions two and three, the optimal power in dimension eight, whether two averages are the fewest that work, and anything in a joint limit of time and diameter. One review also produced a supplementary oscillation estimate in dimension eight, on the scale of the square root of the double logarithm. We have not verified it and have not included it.

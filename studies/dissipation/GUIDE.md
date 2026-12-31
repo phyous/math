@@ -2,19 +2,19 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dissipation) · [Full paper](../../docs/papers/dissipation.pdf) · [Source](../../studies/dissipation/paper.md) · [Lean](../../formal/Dissipation.lean)
 
-**96 · Nonequilibrium physics** · Research draft awaiting independent review
+**01 · Nonequilibrium physics** · Research draft awaiting independent review
 
-Play a recording of a tiny machine backwards. If you can tell which way time runs, the machine is producing entropy. A sensor might record a particular stop, a switch between stops, or both. A switch can end one interval and start the next. Counting both intervals in full can overstate the evidence.
+Play a recording of a tiny machine backwards. If you can tell which way time runs, the machine is producing entropy. A sensor might record a particular stop, a switch between stops, or both. A switch can end one interval and start the next. Counting both intervals in full can overstate the evidence. A sensor that clicks at a switch without saying which way it went still records a switch, so its readings count half. In a simple three-stop example, treating those clicks as stops would double the true rate.
 
 ## What we found
 
-We proved a proposed rule for combining two kinds of readings. Count a pair of state visits in full. Give a pair involving a recorded jump half weight. The rule works even if many hidden changes happen in between.
+Maier, Kunz and Seifert proposed a rule to add up signs that time runs forward without overcounting. A pair of state visits counts in full. A pair with a recorded switch counts half. They proved a special case. We prove the rule however many changes stay hidden.
 
 [Conjectured bound · C10](https://arxiv.org/pdf/2612.12007v1#page=16)
 
 ## Why it matters
 
-Once the timing data are reliable, the rule gives a tighter minimum for entropy production than giving every pair half weight. That matters when a hidden process would be hard to reconstruct.
+Once the timing data are reliable, the rule gives a higher guaranteed minimum for the entropy production rate than giving every pair half weight. That matters when a hidden process would be hard to reconstruct.
 
 ## Connection to the release
 
@@ -38,7 +38,7 @@ Checks the finite bilinear identity for rational matrix data, the reverse-pair a
 
 ## What remains open
 
-Finite stationary Markov networks with a reverse for each jump. The bound uses ideal or correctly reconstructed detection statistics. It does not repair missing observations by itself or measure energy directly.
+Finite stationary Markov networks with a reverse for each jump. The result bounds an entropy production rate. Turning that into heat takes extra physical assumptions. The bound uses ideal or correctly reconstructed detection statistics. It does not repair missing observations by itself.
 
 Independent review of the argument, evidence and priority is pending.
 

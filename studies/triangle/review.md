@@ -18,3 +18,12 @@ Run `python3 check.py` for exact enumeration and direct field evaluations. The L
 ## Additional check before inclusion
 
 Checked that the real triple observable fixes a single branch of conjugation by connectedness and real analyticity. For an isosceles triangle with two long sides, the alternating imbalance forces linear growth on a second circle, which compact support excludes. Recomputed the unequal edge Gram ratios and checked the two weighted sky maps in real and reciprocal coordinates. The result needs an open two-dimensional set of scales and angles, and does not justify replacing that set with a long finite list.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked this draft and an adjudication combined them. The theorem and the eight-spot pair were confirmed. The triple products agree on random equilateral triangles to rounding error, and the unequal triangle separates them by 5/162.
+
+**What changed.** For almost every shape the theorem follows from a moment expansion, and the first version did not say so. The paper now says it in the abstract and proves it. It credits [Lachaume (2003)](https://arxiv.org/abs/astro-ph/0304259) and [Faraji and Broderick (2026)](https://arxiv.org/abs/2608.23690) for expansions of closure phase in image moments. We added a second proof through the logarithm of the Laplace transform. It covers every unequal shape in one paragraph. The earlier proof stays. An example with sides 1, 1 and 0.6807604831 shows why dividing out one coefficient at a time does not cover every shape.
+
+**Still open.** The data are ideal, with exact values over a continuous range of sizes and angles. We found no earlier statement of the classification, and nobody outside has confirmed that.

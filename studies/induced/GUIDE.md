@@ -1,18 +1,18 @@
-# Can different early universes make the same high notes?
+# When does a laser signal reveal the pulse that made it?
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induced) · [Full paper](../../docs/papers/induced.pdf) · [Source](../../studies/induced/paper.md) · [Lean](../../formal/Induced.lean)
 
-**71 · Gravitational-wave cosmology** · Research draft awaiting independent review
+**44 · Ultrafast optics** · Research draft awaiting independent review
 
-A pair of early ripples produces waves up to the sum of their frequencies. If two proposed histories disagree, we can pinpoint the highest wave frequency where the disagreement must still appear. A rapidly alternating difference can nevertheless leave almost no trace at any practical precision.
+The signal adds up products of the pulse with itself, weighted by the response of the apparatus. In principle two different pulses could give the same sum. We prove that an analytic weight that is nonzero at the edge cannot hide the first trace of a difference. The same theorem applies to gravitational waves from the early universe, where the upper half of the frequency range determines the source. Christian Balfagon announced that result on 28 December 2026, before us, together with a warning about stability. We add a written proof and an explicit example.
 
 ## What we found
 
-In an ideal early-universe model, just the upper half of the gravitational-wave frequency range determines the whole pattern of fluctuations that made the waves. Yet very different inputs can produce signals almost impossible to tell apart.
+An ultrashort laser pulse can be measured by mixing it with itself. We give a condition on the apparatus under which the full complex signal fixes the pulse up to its sign. It follows from a theorem we prove on convolutions with an analytic weight.
 
 ## Why it matters
 
-The result separates missing information from the need for extraordinary precision. The same proof tells optical researchers when an ultrashort laser pulse is determined up to a sign.
+Gerth and coauthors asked in 2013 which kinds of apparatus leave only this sign ambiguity. We answer part of that question. The condition also covers responses that do not split into one factor for each frequency.
 
 ## Connection to the release
 
@@ -22,7 +22,7 @@ Independent of the math release. We use Titchmarsh’s convolution theorem, comp
 
 We prove that weighting a convolution by an analytic response that is nonzero at the edge cannot erase the first signal. This also gives a condition for recovering a complex laser pulse up to sign. A specific polynomial response breaks uniqueness under a weaker condition.
 
-For two inputs differing up to 0.6 with shared cutoff 1, direct integration puts the edge of disagreement at 1.6. With 96 input oscillations the largest difference at eleven output frequencies is about four ten-billionths in normalized units.
+A polynomial response that is nonzero almost everywhere gives identical signals for two different pulses in 39 test slices. In the wave model, inputs that differ up to 0.6 and reach 1 give signals that differ up to 1.6. Balfagon’s code tests the same edges and finds the same constant.
 
 [Read the argument](../../studies/induced/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -36,7 +36,7 @@ Checks the geometric factor, the difference of two spectra, the edge substitutio
 
 ## What remains open
 
-An ideal radiation-era model with a compact spectrum and exact upper-band data. The optical result uses a known analytic response and complex measurements. Neither application promises stability in noise.
+The pulse result needs a known analytic response and the full complex signal, amplitude and phase. Measuring only the intensity is not covered. The gravitational-wave result assumes an ideal radiation era, a compact spectrum and exact data. Neither application promises stability in noise.
 
 Independent review of the argument, evidence and priority is pending.
 

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/corner.pdf) · [Review](review.md) · [Lean](../../formal/Corner.lean)
 
-When we average over all 3D rotations using a common family of symmetric samples, we can get every degree-six formula right. Some degree-seven formulas always fail. We found the exact limits in higher dimensions too.
+With positive weights, a common family of symmetric samples averages every degree-six rotation formula exactly, and some degree-seven formulas always fail. That answers a 2025 question of Tanino and coauthors. We also complete the limits in higher dimensions.
 
 ## Reproduce the checks
 
@@ -14,8 +14,8 @@ python3 check.py
 
 Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
 
-Positive weights and points whose nonzero coordinates have equal magnitude apart from at most one exception. The rotation result uses polynomials in rotation matrix entries. We do not minimize sample counts.
+Positive weights only. Rules with some negative weights can go further. Every sample point has nonzero coordinates of equal magnitude apart from at most one exception. The rotation result uses polynomials in rotation matrix entries. We do not minimize sample counts.
 
 Checks all four separating polynomials by exact integer subdivision and all four endpoint constructions by positive integer moment identities. Projection, symmetry and the interpretation for rotations use written arguments.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

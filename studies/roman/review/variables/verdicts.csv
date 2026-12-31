@@ -1,4 +1,0 @@
-ref,verdict,reason,fold_days,prior_alert
-leader,Strong periodic candidate,"Independent ZTF and Roman searches agree on a 3.43-hour photometric cycle. The Roman signal survives detector and filter checks. Older Pan-STARRS data do not clearly support a single stable period. Physical type and priority remain open.",0.14300503,
-dip,Recurrent dip with prior alert,"The ZTF light curve predicts the Roman dip window. A 2020 negative alert already flagged this source. Alternating minima favor a 1.09847-day fold, with a 0.54923-day alternative. An eclipsing binary is plausible.",1.09846910,ZTF20ackqgpa
-east,Unconfirmed brightness change,"The eastern source fades relative to its neighbor in two F106 visits. A same-detector comparison survives a quality cut. Other filters do not show a repeat, and archival optical measurements blend the pair. Cause and recurrence remain unknown.",,

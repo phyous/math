@@ -1,7 +1,0 @@
-# Exploratory error ranges
-
-Recorded 30 December 2026 at 15:46 UTC, after the first tests. The large positive contributions by Kepler objects in the catalogue could reflect sensitivity to a few periods near resonance. This is a follow-up, not part of the earlier primary comparison.
-
-Keep the same 3,477 rows if available. Exclude neither planet nor near-commensurate cases because they are influential. For each object with two-sided catalogue uncertainties on both duration and period, allow any value from nominal plus the reported lower error to nominal plus the reported upper error. When such a component is missing, report it separately and hold that component fixed in a full-sample sensitivity check. Also examine the complete cases alone. Do not reinterpret the table as a posterior or a simultaneous confidence set.
-
-Compare the nominal sample and every combination of the published error ranges. For each planet, bound the difference of the two miss probabilities throughout the rectangle in (period, duration). Sum planet-specific worst and best bounds. Look for an explicit sign reversal as well as a possible certificate of agreement. Include a separate check allowing period uncertainty only, and a second check for duration. Compare with independent sampled points. Report an inconclusive bound as such. Preserve the table fields, retrieval and unit checks. The uncertainty ranges are not a correction for the original discovery bias of the observations.

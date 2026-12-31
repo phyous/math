@@ -13,3 +13,15 @@ References are numbered as in the paper.
 ## Additional check before inclusion
 
 We checked the Hamiltonian and the repeating two-site restriction in the ScarFinder reference. We recomputed the energy differential, overlapping-bond bound and telescoping estimate. The moving-frame calculation keeps the terms coupling different magnetization sectors. The half-time law is for a transverse infinitesimal perturbation of a search algorithm with exact evolution and projection.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. They agree that the proof is correct and that the result is new, on a small question. One rechecked the first-order leakage formula and tested it up to 80 sites. The other ran the full nonlinear search on four and six sites with steps of 0.1 and found halving counts of 70 and 140, against 69.3 and 138.6 from the leading formula.
+
+What changed in the paper:
+
+- The abstract and the opening section now state the limits first. The rate holds for infinitesimal errors, steps of at most 1/80 and an idealized search with every site free.
+- The paper says that the published convergence test on this chain (Fig. 2 of the ScarFinder paper) repeats a two-site cell, which cannot show the slow twist, and uses steps of 0.2 or more. A short added calculation gives the rate on such a cell, which does not depend on the length of the ring. For steps of 0.1 it predicts 55.5 steps to halve an error, and a direct calculation gives 57 on both four and six sites.
+- The ScarFinder paper is quoted as saying that it has no proof of its Eq. (3). We prove a local version for one Hamiltonian.
+
+Still open: finite errors with a radius that does not shrink with the ring, longer steps, approximate tensor calculations and independent expert review.

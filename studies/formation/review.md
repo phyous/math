@@ -10,3 +10,13 @@
 ## Additional check before inclusion
 
 We compared the hypotheses with §§2 and 5 and §8, Problem 3 of Asahiro and Yamashita. We challenged the proof at partial launches, partial release of a reference orbit, the last two stacks and the translated-center trap on a line. At constant symmetry order the old assignment extends across a partial move. A drop in order restarts the construction only finitely often.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. Both followed the two lower bounds, the allocation lemma, the marker argument with partial moves and the termination argument, and found no gap. A separate enumeration gave $P(12,2,2)=8$.
+
+**What it found** · The paper did not credit [Bouzid and Lamani](https://arxiv.org/abs/1105.5817) (2011). Their Lemma 17 and Theorems 7 and 8 already give the rotation condition when robots start and finish at distinct positions. Their Lemma 16 is the synchronized polygon argument used in our second lower bound.
+
+**What changed** · The abstract, the model section, the lower bound section and the public summary now credit them and explain why their condition, taken over all starts with distinct positions, equals the second term of (1). We claim only the simultaneous treatment of stacks, multiplicities and arbitrary starts. The theorem and its proof did not change.
+
+**Still open** · The sufficiency proof is a long written argument. Lean and the finite tests check parts of it. The answer still contains the minimum over partitions $P(\lambda)$ instead of a closed formula. We have not read the journal version of Asahiro and Yamashita. A search found no other solution of their Problem 3.

@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#stump) · [Full paper](../../docs/papers/stump.pdf) · [Source](../../studies/stump/paper.md) · [Lean](../../formal/Stump.lean)
 
-**68 · Interpretable machine learning** · Research draft awaiting independent review
+**24 · Interpretable machine learning** · Research draft awaiting independent review
 
-Suppose you want two groups that a person can describe with one rule, like whether a reading exceeds a cutoff. Even if the computer chooses the best feature, the best cutoff and two new group centers, a few costly mistakes can be unavoidable.
+Suppose you want two groups that a person can describe with one rule, like whether a reading exceeds a cutoff. Even if the computer chooses the best feature, the best cutoff and two new group centers, a few costly mistakes can be unavoidable. Gamlath, Jia, Polak and Svensson bounded this price in 2021 for every power and any number of groups. With more groups the rule becomes a short list of questions. Their bounds leave the exact number open. We find it for two groups.
 
 ## What we found
 
-The best one-question split of a data set costs at most three times the best two-group fit under squared error. We proved that if you penalize large misses with fourth powers instead, the worst factor jumps to about 13.48.
+The best one-question split of a data set costs at most three times the best two-group fit under squared error, as Esfandiari and colleagues proved in 2021. With fourth powers we find a worst factor of about 13.48. Cost sums coordinate powers, with no outer root.
 
 ## Why it matters
 

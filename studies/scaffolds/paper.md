@@ -1,10 +1,10 @@
 ## Abstract
 
-A common rule for designing branching supports in 3D printing joins two struts as high as their angle limits permit. Does that rule minimize the total length of a tree? We prove a sharp threshold for an unobstructed row of overhang contacts. Up to $45^\circ$ from vertical the highest possible joins are optimal for a given ordered merge pattern. Above that angle even three contacts can prefer a later join. The pairing order still matters below the threshold. We give a quadratic-time algorithm choosing the pattern and number of plate attachments, and a four-contact example on which the nearest-pair sweep is suboptimal.
+A common rule for designing branching supports in 3D printing joins two struts as high as their angle limits permit. Does that rule minimize the total length of a tree? We prove a sharp threshold for an unobstructed row of overhang contacts in one vertical plane. Up to $45^\circ$ from vertical the highest possible joins are optimal for a given ordered merge pattern. Above that angle even three contacts can prefer a later join. The single row is essential. If one of three contacts moves out of the plane by an arbitrarily small amount, a later join can be shorter at every angle up to $45^\circ$. The pairing order still matters below the threshold. We give a quadratic-time algorithm choosing the pattern and number of plate attachments, and a four-contact example on which the nearest-pair sweep is suboptimal. The fixed-axis cone model and the ordered interval recurrence behind the algorithm are due to Buchin, Speckmann and Verbeek (2015). We found no earlier statement of the angle threshold for straight struts.
 
 ## Model and precedents
 
-[Vanek, García Galicia and Beneš, *Clever Support*, pp. 121–122](https://www.cs.purdue.edu/homes/bbenes/papers/Vanek14SGP.pdf) place the join at the highest intersection of two support cones and build a tree by a greedy sweep. They minimize total strut length while handling the surrounding mesh. [Cacace, Cristiani and Rocchi](https://arxiv.org/abs/1409.1714) consider the broader overhang problem and a level-set construction. In computational geometry [Buchin, Speckmann and Verbeek, pp. 658–659 and §3](https://pure.tue.nl/ws/files/3460233/707263322215746.pdf) discuss Euclidean Steiner arborescences and flux trees. The former have a right-angle cone after rotation, the latter orient each cone towards a fixed root. Here we have a constant vertical axis, a free set of roots anywhere on the plate, and a variable cone angle. Our contribution is a proof for the geometric placement rule in this setting, a counterexample beyond its range and an exact optimization over orders.
+[Vanek, García Galicia and Beneš, *Clever Support*, pp. 121–122](https://www.cs.purdue.edu/homes/bbenes/papers/Vanek14SGP.pdf) place the join at the highest intersection of two support cones and build a tree by a greedy sweep. They minimize total strut length while handling the surrounding mesh. [Cacace, Cristiani and Rocchi](https://arxiv.org/abs/1409.1714) consider the broader overhang problem and a level-set construction. In computational geometry [Buchin, Speckmann and Verbeek, pp. 658–659 and §3](https://pure.tue.nl/ws/files/3460233/707263322215746.pdf) discuss Euclidean Steiner arborescences and flux trees. The former have a right-angle cone after rotation, the latter orient each cone towards a fixed root. In §4.1 the same [journal article](https://doi.org/10.1007/s00453-013-9867-z) also defines arborescences whose edges stay in a cone of half-angle $\pi/4-\beta$ about a fixed axis, for any $|\beta|<\pi/4$, with a fixed root. So the cone model is not new. Their §4.2 orders the terminals and finds an optimal spiral tree by a recurrence over splits of each interval, when no terminal can reach another (Eq. (5) and Theorem 5, in $O(n^3)$ time). The recurrence for $F$ below has the same form. Each branch of a spiral tree has a length fixed by its progress towards the root [their Eq. (1)], so the first possible join is always best there (Lemma 7). A straight strut can be steeper than the limit, and this comparison is no longer automatic. Here we have a constant vertical axis, a free set of roots anywhere on the plate, straight struts and a variable cone angle. Our contribution is the proof of the placement rule up to $45^\circ$ for one row, counterexamples beyond that range and outside one row, and an $O(n^2)$ optimization over orders and feet.
 
 Let $t$ denote depth measured down from a horizontal reference. The plate is at $t=H$. Contacts $(x_i,t_i)$ lie in one vertical plane, with $0\le t_i<H$, $x_1<\cdots<x_n$. Write $v=\tan\alpha>0$ for the largest horizontal distance permitted per unit drop. Assume
 $$
@@ -89,6 +89,22 @@ $$
  (2-h)^2+(2+h)^2/v^2,
 $$
 with derivative $4(v^{-2}-1)$ at zero. It decreases for every $v>1$ while the angle remains feasible. This proves sharpness.
+
+## The single row is essential
+
+The theorem needs all contacts in one vertical plane. The following example was added in this revision. Let $0<v\le1$, $s=\sqrt{1+v^2}$ and $H=20/v$. Put three contacts at depth zero with horizontal positions $(0,0)$, $(2,0)$ and $(4,\epsilon)$. We show that for every sufficiently small $\epsilon>0$ no network with all joins as high as possible is shortest.
+
+First let $\epsilon=0$. A forest with two or more feet costs at least $2H=40/v$. Joining two neighbors first and then the third contact, each as early as possible, costs $H+(5s-2)/v$. Joining the outer pair first, or all three at once, costs $H+4s/v$. This is larger because $s<2$. Both are below $2H$. The strict inequalities persist for small $\epsilon$, so the best earliest-join network starts with one of the two neighboring pairs.
+
+Take either pair. Let $r$ be half its separation, $m$ its midpoint, $c$ the horizontal position of the third contact, and $u$ the horizontal unit vector normal to the line of the pair and pointing towards $c$. Move the first join to horizontal position $m+hu$ with small $h\ge0$, at depth $t(h)=\sqrt{r^2+h^2}/v$. Its two struts stay at the limiting slope. Write $D(h)=|c-m-hu|$. Since $D(0)>r$, the next join has depth $z(h)=(t(h)+D(h)/v)/2$, again with both struts at the limiting slope, and the last stem is vertical. The total length is
+$$
+ H+s\,t(h)+(2s-1)z(h).
+$$
+Since $t'(0)=0$, its derivative at $h=0$ is
+$$
+ -\frac{(2s-1)\,(c-m)\cdot u}{2vD(0)}<0 .
+$$
+A slightly later first join is therefore shorter, for both pairs and at every angle up to $45^\circ$. The saving tends to zero with $\epsilon$. At $v=3/4$ and $\epsilon=0.1$ this move saves about $0.0002$ out of $32.335$. The example shows that the rule is not exact off a row. It does not show that the loss is ever large.
 
 ## Checks and scope
 

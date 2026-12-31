@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heading) · [Full paper](../../docs/papers/heading.pdf) · [Source](../../studies/heading/paper.md) · [Lean](../../formal/Heading.lean)
 
-**103 · Statistical physics** · Research draft awaiting independent review
+**40 · Statistical physics** · Research draft awaiting independent review
 
-Suppose you know where a particle is and roughly which way it’s moving. Trace the path backwards from each plausible direction. If most of those paths can only have come from a small part of the surface, you still have a clue about the starting point.
+Suppose you know where a particle is and roughly which way it’s moving. Trace the path backwards from each plausible direction. If most of those paths can only have come from a small part of the surface, you still have a clue about the starting point. How long that clue lasts depends on how concentrated the errors in the reading are, and on the test. The usual wait is the time after which position alone gives almost nothing away. In our designed example a yes-or-no test loses its advantage after 2.47 times the usual wait, while rare spikes keep the squared error large until 2.95. Ordinary measurement errors need not separate the two tests. The estimate of how positions spread is due to Golubev and Kamber.
 
 ## What we found
 
-Knowing a particle’s direction, even imperfectly, can reveal where it started. In one model a yes-or-no test loses its advantage after 2.47 times the usual wait. Rare spikes keep the squared error large until 2.95 times that wait.
+An imperfect reading of a particle’s direction can still reveal where it started. For an error pattern built to separate two tests, one settles after 2.47 times the usual wait and the other after 2.95. This assumes a spectral bound not proved for all our surfaces.
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Checks the reverse-flight identity, finite weighted kernel and light-cell inequa
 
 ## What remains open
 
-Ideal motion on large negatively curved surfaces with a specified spectral bound. The two numbers use a particular uneven pattern of angular errors. With random long runs, a sharp transition can disappear altogether.
+Ideal motion on large negatively curved surfaces. For our example family the spectral bound is Selberg’s conjecture, which has been proved up to level 880. The two numbers belong to one designed pattern of angular errors. With random long runs, a sharp transition can disappear altogether.
 
 Independent review of the argument, evidence and priority is pending.
 

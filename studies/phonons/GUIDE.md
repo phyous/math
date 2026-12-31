@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#phonons) · [Full paper](../../docs/papers/phonons.pdf) · [Source](../../studies/phonons/paper.md) · [Lean](../../formal/Phonons.lean)
 
-**77 · Nonlinear lattice dynamics** · Research draft awaiting independent review
+**10 · Nonlinear lattice dynamics** · Research draft awaiting independent review
 
-A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model.
+A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model. The model assumes every allowed interaction really acts. If the springs have only a quartic correction, odd-numbered groups of waves do not interact. The 49-particle ring then keeps its extra laws until at least 14 waves.
 
 ## What we found
 
-In a vibrating chain, ignoring some interactions can make energy totals look fixed when they can change. We found the cutoff for every odd chain. A 49-particle ring needs interactions among nine waves.
+In a vibrating chain, ignoring some interactions can make energy totals look fixed when they can change. We found the cutoff for every odd chain if no allowed interaction has zero strength. A 49-particle ring then needs interactions among nine waves.
 
 ## Why it matters
 
@@ -36,7 +36,7 @@ Verifies the symmetry recurrence over rational coefficients, the sign imbalance 
 
 ## What remains open
 
-We count diagonal quadratic laws shared by all allowed exact resonances of odd periodic chains, starting at six waves. Some interactions can have zero strength in a specific chain. The result does not predict a relaxation time.
+We count diagonal quadratic laws shared by all allowed exact resonances of odd periodic chains, starting at six waves. We give the final count and where it is reached, not the count at every step. Interactions with zero strength in a specific chain can delay the cutoff. The result does not predict a relaxation time.
 
 Independent review of the argument, evidence and priority is pending.
 

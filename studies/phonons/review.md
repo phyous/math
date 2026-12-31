@@ -12,3 +12,17 @@ Admitting every signed resonance is deliberately more permissive than a specific
 ## Additional check before inclusion
 
 We checked that the prior paper singles out orders above five, that the signed indices can be oriented independently and that a cancelling pair can fix the momentum. We reviewed the special five-cycle split including the lower bound on q when it is a multiple of three. The order is the first complete one at or above six and refers to all resonances allowed by the equations. Vanishing physical coefficients would change the inference for a real chain.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. Both found the rule correct. A separate brute-force search agreed at the low orders it could reach, up to eight waves, for every odd length through 51 and for lengths 105, 147 and 165.
+
+What the review found:
+
+* The public summary did not say that the cutoff assumes nonzero interaction strengths. In a chain with only a quartic anharmonic term every odd-order process vanishes. The 49-particle ring then keeps its extra laws until at least 14 waves, not 9.
+* The source asked how the count changes at every order. This paper gives the final count and the order at which it is reached.
+* Lin, Zhang and Zhao (arXiv:2608.03180) report that exact resonances alone do not guarantee energy diffusion.
+
+What changed: the abstract, the main text and the public summary state the assumption. We added the short argument for 14 waves, and a note that the nine-wave strengths are nonzero in two chains with a cubic term.
+
+What is still open: the count at each order in between, whether 14 waves suffice for the quartic chain, interaction strengths at other lengths, and even lengths.

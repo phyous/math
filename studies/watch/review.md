@@ -13,3 +13,15 @@ A rank calculation on an unmeasured Hamiltonian would be insufficient on its own
 ## Additional check before inclusion
 
 We tested the distinction between changing skipped measurements and lost readouts. The proof for changing skips works because the product has a unique least-frequency term, and each finite admissible block therefore contracts. We checked the edge cases at side lengths three through nine, including the impossibility of an odd nine-step route on odd grids of size at least eleven.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both found the proofs complete. An exhaustive search found no shorter routes on small grids.
+
+What changed in the paper:
+
+- [Ruge Lin](https://github.com/GoGoKo699/Quantum-First-Detection-Cadence/blob/eb6571c7d9d23aceec3bbcd0931f648e38697a76/science/footprint.md) is credited for the count of $2n-2$ fixed sites on even grids, public since 3 December 2026. The first version did not cite it. The connected route, all odd grids and all results with skipped checks are not in that file.
+- A new section gives a lower bound on the waiting time. An explicit energy state vanishes on eight of the ten visits of the shortest route on an odd grid. With Gao's bound for repeated projections this shows that on a 101 by 101 grid the route needs more than 39 million ticks on average from a random site, and more than 78 million when one particular check is skipped on every pass. We checked the state, the inequality and the numbers again before adding them.
+- The abstract now says that ten steps describe one pass of a route that must be repeated.
+
+Still open: upper bounds on the waiting time, routes whose length grows with the grid, more than one skipped check on odd grids, and independent expert review. The question was posed by us and concerns eventual detection only.

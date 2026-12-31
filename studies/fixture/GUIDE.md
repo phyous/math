@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fixture) · [Full paper](../../docs/papers/fixture.pdf) · [Source](../../studies/fixture/paper.md) · [Lean](../../formal/Fixture.lean)
 
-**31 · Sports scheduling** · Research draft awaiting independent review
+**07 · Sports scheduling** · Research draft awaiting independent review
 
-A league wants to avoid long runs of home or away games. It also wants to spread out who faces a team right after a tough opponent. We found a way to improve that second measure while keeping the first at its best possible value.
+A league wants to avoid long runs of home or away games. It also wants to spread out who faces a team right after a tough opponent. The score for the second goal counts how often a team plays one opponent immediately after another, including the wrap between seasons. We found a way to improve that score while keeping venue repeats at their minimum.
 
 ## What we found
 
-We built a 20-team season with the minimum 18 repeats of a home or away assignment. It also cuts a published score for uneven opponent sequences from 1,172 to 896. We proved there is a limit to improving both measures at once.
+We built a 20-team season with the fewest possible venue repeats and none in round 2 or the last round. It scores 896 for uneven opponent sequences, where lower is better. The best published score we found for such seasons was 1,172. We also proved that large leagues cannot perfect both measures.
+
+[Earlier schedules](https://doi.org/10.1299/jamdsm.2022jamdsm0040)
 
 ## Why it matters
 
@@ -22,7 +24,7 @@ Independent. We use counting, circular order and an inequality for integer frequ
 
 Arrange the teams in a circle according to when they repeat a venue. Count how often consecutive opponents cross each half-circle split. A constraint on those crossings forces an imbalance even for very large leagues.
 
-The four saved seasons improve the published comparison at 14, 16, 18 and 20 teams. Two counting programs agree and a separate enumeration checks 117,600 pairs of transitions. Lean checks the complete 20-team season.
+The four saved seasons improve on the 2022 table of Xue, Ma and Shigeno for seasons of this kind at 14, 16, 18 and 20 teams. Two counting programs agree and a separate enumeration checks 117,600 pairs of transitions. Lean checks the complete 20-team season.
 
 [Read the argument](../../studies/fixture/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -36,7 +38,7 @@ Checks every fixture, venue restriction, break count and carry-over score of the
 
 ## What remains open
 
-The score counts how often a team plays one opponent immediately after another, including the wrap between seasons. It measures schedule balance. A lower score does not demonstrate improved match outcomes. The best possible score for 20 teams remains open here.
+We compare only seasons with the fewest venue repeats and none in round 2 or the last round. Seasons with more venue repeats can score lower. Çavdaroğlu and Atan published a 20-team season in 2022 that scores 506 with 44 repeats, against our 18. Our proven lower limit at 20 teams is 484, far below 896, so the best possible score remains open. The 42% figure may not be the best possible either. A lower score does not demonstrate improved match outcomes.
 
 Independent review of the argument, evidence and priority is pending.
 

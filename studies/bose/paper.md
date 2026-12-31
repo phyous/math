@@ -1,6 +1,6 @@
 ## Abstract
 
-Consider the canonical ideal Bose gas on growing closed hyperbolic surfaces. Count the particles in the fullest mode above the ground state and the length of the longest permutation cycle carrying an excited mode. We prove a joint lattice extreme-value law. The two maxima separate by $(4/\beta)\log\log V$ up to tight errors and become asymptotically independent even in the transition window for the ground population. The proof uses a shrinking window of the trace formula, an estimate for the probability of seeing both extremes in one mode and conditioning on the particle number. We give a test for exceptional eigenvalues, an unconditional family of compact arithmetic examples and a wider conditional application of Selberg's eigenvalue bound.
+Consider the canonical ideal Bose gas on growing closed hyperbolic surfaces. Count the particles in the fullest mode above the ground state and the length of the longest permutation cycle carrying an excited mode. We prove a joint lattice extreme-value law. The two maxima separate by $(4/\beta)\log\log V$ up to tight errors and become asymptotically independent even in the transition window for the ground population. The separation comes from a factor in the mean cycle count that is already visible in an identity of Holzmann and Krauth (1999). Independence holds only in the limit, which is approached very slowly. In a model spectrum at a fixed temperature the two records still have correlation 0.57 at area $V=10^5$, with tens of thousands of modes, and 0.38 at $V=e^{20}$. The proof uses a shrinking window of the trace formula, an estimate for the probability of seeing both extremes in one mode and conditioning on the particle number. We give a test for exceptional eigenvalues, an unconditional family of compact arithmetic examples and a wider conditional application of Selberg's eigenvalue bound.
 
 ## The two records
 
@@ -54,6 +54,8 @@ $$
 $$
 Here $O_{\Pr}(1)$ means bounded in probability. The integer thresholds in (3) retain the genuine rounding oscillation. A continuous Gumbel limit without a lattice correction would in general be wrong.
 
+Independence in (3) is a statement about the limit $V\to\infty$ only. The bound (9) on the overlap is only of order $(\log L)/L$ with $L=\log V$, and the correlations computed in the last section fall about that slowly. In the model spectra computed there, the two records remain strongly correlated at sizes one can simulate.
+
 For $f(r)=(\exp(\beta(1/4+r^2))-1)^{-1}$ and
 $d\nu(r)=r\tanh(\pi r)\,dr/(2\pi)$ on $[0,\infty)$, we also have
 $$
@@ -65,7 +67,7 @@ If $s\ge(1+\xi)L$ for fixed $\xi>0$, then $M_V=\rho_c V+o(\sqrt V)$. Thus in tha
 
 ### Relation to prior work
 
-Lemm and Siebert [1] use a spectral gap to prove condensation in interacting hyperbolic systems in the ground state. Sun [2] studies canonical cycles on the volume scale with a general mark law. The usual independence before conditioning, and the identification of permutation cycles with a marked Poisson system, are standard ingredients. The review [3] and [4] discuss fluctuation and occupation statistics. Our target is the joint behavior of two **excited** extremes on the logarithmic scale in growing compact curvature $-1$ geometry, including the effect of conditioning in the critical window. The ground mode would obscure these statistics. The proof covers a fixed positive temperature, a unique ground mode and no particle interactions.
+Lemm and Siebert [1] use a spectral gap to prove condensation in interacting hyperbolic systems in the ground state. Sun [2] studies canonical cycles on the volume scale with a general mark law. The usual independence before conditioning, and the identification of permutation cycles with a marked Poisson system, are standard ingredients. Holzmann and Krauth [10, Eq. (11)] showed for the canonical ideal gas that $k\langle m_k\rangle=\sum_i\Pr(n_i\ge k)$, where $m_k$ is the number of cycles of length $k$ and the sum runs over the one-particle states. The mean number of long cycles is thus smaller than the mean number of highly occupied states by roughly a factor of the cycle length. That factor is the source of the gap $\log L$ between $aQ$ and $aC$ above, and we claim no credit for it. Their identity concerns means. It does not give the joint law of the two maxima or their independence after the particle number is fixed. The review [3] and [4] discuss fluctuation and occupation statistics. Our target is the joint behavior of two **excited** extremes on the logarithmic scale in growing compact curvature $-1$ geometry, including the effect of conditioning in the critical window. The ground mode would obscure these statistics. The proof covers a fixed positive temperature, a unique ground mode and no particle interactions.
 
 ## A spectral window that shrinks with the area
 
@@ -183,6 +185,18 @@ With $\beta=4$, direct quadrature of (4) gives $\rho_c\approx0.00696774$ and $v_
 | 256 | 251 | 0.99523 | 0.98946 | 0.02622 |
 | 4096 | 4089 | 0.99970 | 0.99934 | 0.00210 |
 
+**How slowly the correlation fades.** We added the following numbers in revision. They are not part of the replay script. Take $\beta=4$ and independent modes spread with the plane density, so that $\Pr(Q<k,C<m)=\exp\bigl(V\int\log P_r(k,m)\,d\nu(r)\bigr)$, where $P_r(k,m)$ is the probability that a mode at $r$ has fewer than $k$ particles and no cycle of length $m$ or more. We computed $P_r$ exactly from the recurrence for the longest cycle of a random permutation and summed over all thresholds.
+
+| $\log V$ | Mean of $Q-C$ | Correlation of $Q$ and $C$ |
+|---:|---:|---:|
+| 11.5 | 1.01 | 0.57 |
+| 20 | 1.84 | 0.38 |
+| 50 | 3.11 | 0.19 |
+| 100 | 3.95 | 0.11 |
+| 300 | 5.17 | 0.05 |
+
+A direct simulation with 20,000 samples of the 33,994 lowest modes at $V=10^5$ gave correlation 0.57. Conditioning on $S\le M_V$, the critical window at $z=0$, changes it by about 0.01. With the 101,983 lowest modes at $V=3\times10^5$ both values were near 0.54. The modes left out are essentially empty. This is a model spectrum and not the spectrum of an actual surface. In a run of this size the longest excited cycle still carries much of the information about the fullest excited state, and the mean gap between them is about one particle.
+
 An integration by parts replacing $\tanh$ by $\operatorname{sech}^2$ gives a second heat integral. The computation supplies scale checks, without generating a compact surface spectrum. Lean checks the small-cycle recurrence, the exact seven-particle fraction and the algebra for the overlap and finite geometric moments. The spectral and distributional arguments remain written proofs.
 
 ## References
@@ -196,3 +210,4 @@ An integration by parts replacing $\tanh$ by $\operatorname{sech}^2$ gives a sec
 7. A. Selberg, *On the estimation of Fourier coefficients of modular forms*, Proc. Sympos. Pure Math. 8, 1965, pp. 1–15. See also [1, §2.2].
 8. M. Katz, M. Schaps and U. Vishne, [Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups](https://arxiv.org/abs/math/0505007), Theorem 6.1.
 9. V. Platonov and A. Rapinchuk, *Algebraic Groups and Number Theory*, 1994, Chapter 7, strong approximation.
+10. M. Holzmann and W. Krauth, [Transition temperature of the homogeneous, weakly interacting Bose gas](https://arxiv.org/abs/cond-mat/9905198), Physical Review Letters 83, 2687 (1999), Eq. (11).

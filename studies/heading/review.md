@@ -14,3 +14,11 @@ ArXiv, Crossref and GitHub searches covered geodesic cutoff, the authors and ide
 ## Additional check before inclusion
 
 We checked the spherical averaging estimate against Golubev and Kamber, Proposition 1.4. We recomputed the interpolation exponents, the mixed renewal normalization and the limiting probability with a hidden last-turn time. The no-turn observation theorem, different entropy thresholds and noisy direction channel address a different question from the position-only flight study. The numerical experiment samples the score in the probability bounds.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper again and agree on its value. One checked the bound with an unknown last-turn time, equation (8), which earlier readers had left open. The acceptance sets add up as stated, and the loss from smoothing cancels the gain in cell mass. No gap was found and no earlier result on a noisy heading was found.
+
+What changed. The two thresholds, 2.47 and 2.95, come from an error law built to separate the two tests. The abstract and the public text now say so. They also say that the spectral bound is Selberg's conjecture for the named family of surfaces. The paper now records what is known without it. Booker, Lee and Strömbergsson prove the bound up to level 880, so the finite inequalities hold for the surfaces of our family up to that level. The limits for large area stay conditional. The link to the companion flight study now points to the first edition, because that study is not in this one.
+
+Still open. One review outlined a route to the limits for a fixed starting point that uses Selberg's proved bound of 3/16 and a lattice count. It is not in the paper and nothing here relies on it.

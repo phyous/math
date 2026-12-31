@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#hall) · [Full paper](../../docs/papers/hall.pdf) · [Source](../../studies/hall/paper.md) · [Lean](../../formal/Hall.lean)
 
-**52 · Quantum Hall physics** · Research draft awaiting independent review
+**43 · Quantum Hall physics** · Research draft awaiting independent review
 
-A magnetic field changes which states an electron can occupy in a crystal model. We plot each allowed field setting against a number describing the Hall response in the first energy gap. Even a map with hundreds of thousands of points has surprisingly large holes. Adding a sparse diagonal of points changes the size of the largest one.
+A magnetic field changes which states an electron can occupy in a crystal model. We plot each allowed field setting against a number describing the Hall response in the first energy gap. Even a map with hundreds of thousands of points has surprisingly large holes. Adding a sparse diagonal of points changes the size of the largest one. The scale of the holes and their shape come from Blomer, Risager and Shparlinski in 2024. What is new here is a counting law that holds uniformly around any center at the critical scale, and the two exact constants it gives. Fujii and Kitaoka studied the covering question for a single prime cell size in 1997, and Erdős problem 445 is a close relative.
 
 ## What we found
 
-We found the size of the largest blank spot on a map of magnetic fields and quantum Hall labels. Doubling the precision requires roughly four times the maximum cell size. Even a thin diagonal of points changes the answer.
+Plotting magnetic fields against Hall labels leaves blank spots. Blomer, Risager and Shparlinski found how they scale. We find the constant. For large cell sizes up to Q the biggest blank disk has radius about 0.775/√Q, or 0.877/√Q with only sizes from Q/2 to Q.
 
 ## Why it matters
 
@@ -28,7 +28,7 @@ The sharp error estimate for the limiting density under a specified smooth weigh
 
 We enlarge a window around a possible hole, count the labels by a change of integer coordinates and show that the largest hole must form near one particular corner. The nearest diagonal and a curved boundary determine its size.
 
-We calculated 40 Hall labels directly from the quantum states and certified six bounds by covering the whole map in small squares. With cell sizes through 1,024 the scaled radius lies between 0.778921 and 0.780782. Its limit is about 0.774962.
+We calculated 40 Hall labels directly from the quantum states and certified six bounds by covering the whole map in small squares. With cell sizes through 1,024 the scaled radius lies between 0.778921 and 0.780782. Its limit is about 0.774962. With only sizes from 512 to 1,024 it is still about 1.7 percent below its limit. The computation is a consistency check. The constants come from the proof.
 
 [Read the argument](../../studies/hall/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

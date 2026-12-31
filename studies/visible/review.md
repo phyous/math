@@ -11,3 +11,12 @@ We checked [arXiv:2606.30132v1](https://arxiv.org/abs/2606.30132v1) at Theorem 1
 ## Additional check before inclusion
 
 Two additional internal readings checked the periodic character equation, the average over triples and its remainder, and the noncancellation argument at a zero of least height. We also checked the exceptional factor at prime two and that the local zero condition cannot hold on the boundary line. The comparison refers specifically to version 1 of the preprint.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked this draft and an adjudication combined them. Both confirmed the corrected local intensity by direct sums at composite denominators, and one checked the sieve over three factors, including its remainder.
+
+**What changed.** The missing inverse in [Kumar and Ospina, Theorem 1.1](https://arxiv.org/abs/2606.30132v1) is now presented as an erratum-sized correction that the main result needs, not as a headline. On 31 December 2026 arXiv still listed only version 1. The paper now credits [Keraitis (28 November 2026)](https://doi.org/10.5281/zenodo.24634041), whose section 8 shows concentration on rational rays near the origin for k-free points of the square grid as k grows. The new content is that two viewpoints at fixed depth leave a single axis, with two explicit coefficients and an off-axis bound. The section on the Riemann hypothesis now opens by saying that it is a reformulation and gives no information on the hypothesis.
+
+**Still open.** The off-axis bound is an upper bound. The paper does not claim that its power of the logarithm is best possible.

@@ -1,6 +1,6 @@
 ## Abstract
 
-Following a particle's exact position and heading preserves all information under deterministic geodesic flow. Following only its position can lose that information sharply. We analyze the intermediate experiment of an exact position and a heading corrupted by an arbitrary independent angular error. On hyperbolic surfaces with nonconstant spectrum above or at $1/4$, the transition in total variation is determined up to logarithmic slack by the probability of the realized error's angular cell at scale $e^{-t}$. We give matching entropy bounds for relative entropy and $L^q$, $1<q\le2$. A single fixed error law gives a Gaussian total variation cutoff at $2.46525\log V$ but a squared-error transition at $2.94954\log V$, where $V$ is surface area. With Pareto-distributed turns the observer need not know the time of the last turn. The same argument gives a dimension-dependent family of profiles without cutoff and a separate edge for increasing sensor precision.
+Following a particle's exact position and heading preserves all information under deterministic geodesic flow. Following only its position can lose that information sharply. We analyze the intermediate experiment of an exact position and a heading corrupted by an arbitrary independent angular error. We assume a hyperbolic surface whose nonconstant spectrum lies at or above $1/4$. For the arithmetic family named below this is Selberg's eigenvalue conjecture, which is open. Under this assumption the transition in total variation is determined up to logarithmic slack by the probability of the realized error's angular cell at scale $e^{-t}$. We give matching entropy bounds for relative entropy and $L^q$, $1<q\le2$. The total variation and squared-error tests can settle at different times. We show this with an error law built for the purpose, with independent base-four digits 0 and 3 of probabilities $1/4$ and $3/4$. It gives a Gaussian total variation cutoff at $2.46525\log V$ but a squared-error transition at $2.94954\log V$, where $V$ is surface area. These two numbers belong to that law and are not typical of measurement noise. The spectral estimate for position averages is due to Golubev and Kamber. With Pareto-distributed turns the observer need not know the time of the last turn. The same argument gives a dimension-dependent family of profiles without cutoff and a separate edge for increasing sensor precision.
 
 ## The observation
 
@@ -220,6 +220,8 @@ $$
 $$
 in coordinates related by $z\mapsto-1/(pz)$. The matrix is invertible for $\Re s>1/2$. Comparing incoming terms first for $\Re s>1$ gives the two cusp series by inversion, then by continuation. The level-one Fourier formula has just the constant residue at $s=1$ in this half-plane, since $\zeta(2s)$ has no zero there. Hence no nonconstant residual eigenfunction below $1/4$ remains. The stated cusp inequality therefore supplies the required full scalar spectral bound for this family. We have not verified the external release or proved that its full strength is necessary.
 
+Without the release, the status is as follows. Booker, Lee and Strömbergsson [9, Theorem 1.1] prove Selberg's bound for $\Gamma_1(N)$ with $N\le880$, hence for $\Gamma_0(p)$ at every prime $p\le880$. The finite inequalities of Theorem 1 and (8) are therefore unconditional on the surfaces of this family with $p\le880$. The limits as $V\to\infty$, including (6), (7), (11) and the two thresholds, remain conditional for this family.
+
 ## Comparisons and checks
 
 Entropy-based cutoff arguments are established in other models [6, 7]. Here the entropy comes from an external observation channel. A geodesic without turns, a fixed measurement error distribution and the growth of the observed surface alone already produce (6) and the separation of $L^q$ thresholds. For Pareto flights, replacing the measured state by its position in [3] discards the possibility of testing many plausible past locations by reversing the reported direction. That distinction changes even the existence of cutoff. Motion among hyperbolic obstacles [8] has a different turning process.
@@ -241,9 +243,10 @@ These tests measure ingredients of the inequalities. They give no direct measure
 
 1. K. Golubev and A. Kamber, [Cutoff on hyperbolic surfaces](https://arxiv.org/abs/1712.10149), Proposition 1.4 and §§4–5.
 2. C. Bordenave and J. Mathien, [Cutoff for geodesic paths on hyperbolic manifolds](https://arxiv.org/abs/2502.06325), §1 and Proposition 2.3.
-3. [Mixing profiles for heavy-tailed flights on congruence surfaces](https://github.com/phyous/math/blob/main/studies/flight/note.md), companion study, Arguments 1–2.
+3. [Mixing profiles for heavy-tailed flights on congruence surfaces](https://github.com/phyous/math/blob/2a69cc02db06853e50ecc0df968b2fc4c475c621/studies/flight/note.md), companion study in the first edition of this collection, Arguments 1–2.
 4. B. Basrak, [Limits of renewal processes and Pitman–Yor distribution](https://arxiv.org/abs/1504.03897), Theorem 1.1 and Corollary 3.1.
 5. H. Iwaniec, [Spectral Methods of Automorphic Forms](https://bookstore.ams.org/gsm-53/), 2nd ed., Eisenstein series and spectral decomposition.
 6. C. Lancia, F. R. Nardi and B. Scoppola, [Entropy-driven cutoff phenomena](https://arxiv.org/abs/1102.4517).
 7. J. Salez, [Modern aspects of Markov chains](https://arxiv.org/abs/2508.21055), §5.
 8. E. Orsingher, C. Ricciuti and F. Sisti, [Motion among random obstacles on a hyperbolic space](https://arxiv.org/abs/1510.02883).
+9. A. R. Booker, M. Lee and A. Strömbergsson, [Twist-minimal trace formulas and the Selberg eigenvalue conjecture](https://arxiv.org/abs/1803.06016), Theorem 1.1.

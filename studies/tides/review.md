@@ -10,3 +10,11 @@
 ## Additional check before inclusion
 
 We separately reconstructed the derivative along a uniform shell and the matching of mass and moment through the central cap. A second symbolic calculation recovered the same two resultants. A root count by Sturm sequences found no zeros in the open unit interval. We checked the direction of the comparison when density jumps downward, contact at the seam and the strict deficit for regular centers. The previous sharpness result below 35/39 is credited to the public manuscript.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again and agreed with it. Two separate optimizations over layered planets approached the curve from the allowed side and never crossed it. Ragazzo's paper and the EDGE-Public manuscript both leave this branch open, and both are credited.
+
+What changed: nothing in the paper. The public summary now names Ragazzo's bound and says how small the improvement is, at most about 0.14%.
+
+What is still open: elastic, frequency-dependent or relativistic interiors, and limits on the central density. The result does not change what we infer about any real planet.

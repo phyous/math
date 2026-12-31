@@ -2,17 +2,19 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dispatch) · [Full paper](../../docs/papers/dispatch.pdf) · [Source](../../studies/dispatch/paper.md) · [Lean](../../formal/Dispatch.lean)
 
-**91 · Delivery scheduling** · Research draft awaiting independent review
+**05 · Delivery scheduling** · Research draft awaiting independent review
 
-Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work.
+Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work. Chandran, Gajjala, Mehra and Rahul proved the 61.81% bound for drones in 2024 and asked whether it could be improved.
 
 ## What we found
 
-We proved that a simple dispatch rule needs at most 57.74% more time than the best schedule, even with different drone speeds and ranges. The old guarantee allowed 61.81% extra time.
+Sending the farthest parcels first never needs more than 57.74% extra time, even when drones differ in speed and range. Kovács proved this ceiling in 2010 for unlimited range. We proved that it survives range limits, where the old guarantee was 61.81%.
+
+[Open question · Section 7](https://arxiv.org/abs/2407.16323)
 
 ## Why it matters
 
-The dispatcher can assign each trip to the drone that would finish it first. We show that the same guarantee used for unlimited range still holds when some drones can only handle nearby deliveries.
+The dispatcher can assign each trip to the drone that would finish it first. The guarantee known for drones with unlimited range still holds when some drones can only handle nearby deliveries.
 
 ## Connection to the release
 
@@ -36,7 +38,7 @@ We verify the core inequalities comparing greedy and optimal loads, including th
 
 ## What remains open
 
-We answer a published question about the guarantee. The exact worst case remains open. Each trip serves one parcel and charging takes negligible time.
+We answer a published question about the guarantee. The number 57.74% is not ours. The exact worst case for this rule remains open between 54% and 57.74%, with or without range limits. More complex methods can guarantee less extra time in some cases. Each trip serves one parcel and charging takes negligible time.
 
 Independent review of the argument, evidence and priority is pending.
 

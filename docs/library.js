@@ -18,21 +18,10 @@
       .replace(/(?<=\d),(?=\d)/g, '');
   const extra = {
     kerr: 'Kerr B9 precession relativity gravity black holes spin eccentricity gravitational waves',
-    antennas: 'antenna arrays sensors receivers',
-    sky: 'universe microwave background cosmology topology',
-    cell: 'supercells lattices solids',
-    flight: 'random walks hyperbolic geometry',
     paths: 'lattice paths',
-    roman: 'telescope stars moving objects asteroids galaxies roman WFI 1400',
     rossby: 'Rossby ocean atmospheric waves',
     geodesic: 'random walks hyperbolic geometry geodesics',
-    pulses: 'qubits quantum control pulses',
     crystal: 'hyperkagome transport density conductivity',
-    billiards: 'billiard exits trap',
-    echo: 'sensors eigenvalue Maass pattern',
-    photon: 'photons harmonics thermal light',
-    ring: 'primes circular walks',
-    cadence: 'transits planets telescope cadence NASA exoplanets',
   };
   const cards = all('.card').map((el) => {
     const k = el.dataset.key,
@@ -54,7 +43,6 @@
   let savedOrder = order.value;
   function arrange() {
     let visible = cards.map(({ el }) => el);
-    if (order.value === 'recent') visible.reverse();
     if (order.value === 'curated') {
       visible.sort((a, b) => Number(a.dataset.featured) - Number(b.dataset.featured));
     }
@@ -146,6 +134,13 @@
       r.hidden = r !== current;
     });
     reading = current;
+    const moved = $('#moved');
+    const gone = JSON.parse(moved.dataset.removed).includes(key);
+    moved.hidden = !gone;
+    if (gone) {
+      moved.querySelector('a').href = moved.dataset.edition + '/studies/' + key;
+      window.scrollTo(0, 0);
+    }
     document.title = current ? current.querySelector('h1').textContent + ' · Math in the Wild' : title;
     if (current) {
       current.focus({ preventScroll: true });
@@ -171,7 +166,7 @@
         anchor.scrollIntoView({ block: 'center' });
       } else if (key === 'highlights') {
         $('#studies').scrollIntoView();
-      } else if (['release', 'studies', 'top'].includes(key)) {
+      } else if (['release', 'studies', 'changes', 'top'].includes(key)) {
         document.getElementById(key).scrollIntoView();
       } else if (prior) {
         window.scrollTo(0, 0);

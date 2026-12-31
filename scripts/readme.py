@@ -6,16 +6,18 @@ import sys
 from library import (
     check,
     count,
+    earlier,
+    edition,
     formal_files,
     groups,
     highlights,
     lean,
     linked,
     manuscript,
+    minor,
     proof,
     records,
     release,
-    replications,
     root,
     site,
     snapshot,
@@ -42,19 +44,17 @@ def anchor(g):
 
 def entry(i, d):
     k = d["id"]
-    asset = "Evidence" if k == "roman" else "Proof"
     heading = f"**{i:02} · {d['field']}**<br><br>[{d['title']}]({site}#{k})"
-    files = f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
+    files = f"[Paper](docs/papers/{k}.pdf) · [Proof](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
-    if "precedent" in d:
-        link += f"<br><br>[Earlier result]({d['precedent']})"
     if "followup" in d:
         claim += f"<br><br>[Outside calculation]({d['followup']})"
     return f"| {heading}<br><br>{files} | {claim} | {d['connection']}{link} |"
 
 
 def main_index():
+    credit = "\n".join(f"- {d['topic']}. [{d['by']}]({d['url']})" for d in earlier["withdrawn"])
     picks = "\n".join(
         f"| [{name}]({site}#{k}) | {note} | [{label}]({ref}) |"
         for k, (name, note, label, ref) in highlights.items()
@@ -63,11 +63,21 @@ def main_index():
 
 **[Browse the illustrated collection]({site})** · [Table of contents](#table-of-contents) · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Sources by study](REFERENCES.md) · [Reproduce the results](#reproduce-the-results)
 
-When should a telescope look for a planet? How far apart can you put antennas if one might break? What do gravitational waves carry away from a black hole’s orbit?
+How many programs does a robot swarm need? When can a repeating timetable be optimized? What do gravitational waves carry away from a black hole’s orbit?
 
-This collection by Philip Youssef with AI assistance includes **{studies} candidate findings**, {replications} and one observing report. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. [Reproductions](#reproductions) and the telescope report are separate. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
+This collection by Philip Youssef with AI assistance includes **{studies} candidate findings**. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. The black hole paper contains two related results. The studies run in a suggested order that reflects our own estimate of impact.
 
 > **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
+
+## What changed on 31 December 2026
+
+The first edition listed 100 candidate findings. Two AI-assisted reviews checked each one again, looked harder for earlier work and settled their disagreements against the sources. We kept {studies} findings. We corrected those papers, added missing credits and said more plainly what each one assumes.
+
+We removed {minor} results that were correct as far as we could tell but too minor to present as findings. We also removed the three reproductions and the telescope report. Ten more came out because someone else had published the main result first. The credit belongs to them.
+
+{credit}
+
+The [earlier edition]({edition}) keeps every paper and file from 30 December. A few folders under [studies](studies) hold only a pointer to it, because published papers link there.
 
 ## Start here
 
@@ -81,7 +91,7 @@ This collection by Philip Youssef with AI assistance includes **{studies} candid
 
 The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
 
-We asked what would follow **if specific statements hold**. Of the {studies} candidate findings, **{tallies["input"]}** use one of those assumptions for part of their result, **{tallies["extension"]}** gain a stronger prediction and **{tallies["equivalence"]}** propose a two-way link to a mathematical conjecture. The remaining **{tallies["independent"]}**, including the black hole work, use established mathematics.
+We asked what would follow **if specific statements hold**. Of the {studies} findings, **{tallies["input"]}** use one of those assumptions for part of their result, **{tallies["extension"]}** gain a stronger prediction and **{tallies["equivalence"]}** propose a two-way link to a mathematical conjecture. The remaining **{tallies["independent"]}**, including the black hole work, use established mathematics.
 
 The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here.
 
@@ -127,7 +137,7 @@ lake build
 python3 scripts/check.py --lean
 ```
 
-The second command checks archive hashes and selected inputs, runs each certificate afresh and inspects its axiom report. For example, `lean formal/Antennas.lean` verifies the four candidate antenna layouts directly. The full search establishing the upper bound uses separate software.
+The second command checks archive hashes and selected inputs, runs each certificate afresh and inspects its axiom report. For example, `lean formal/Fixture.lean` checks the league schedules directly. The general lower bound is a written argument.
 
 To replay one study or the full set of selected calculations, use
 
@@ -158,7 +168,7 @@ def guides():
 
 The {sum(len(formal_files(d["id"])) for d in records)} files below contain **{total} theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
-Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
+Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
 | Study | File and theorem count | What it proves and where the argument continues |
 |:---|:---|:---|
@@ -168,7 +178,6 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
         files = formal_files(k)
         links = " · ".join(f"[{p.name}](../{p.relative_to(root)})" for p in files)
         a += f"| [{i:02} · {d['field']}](../studies/{k}/GUIDE.md) | {links} ({count(k)}) | {d['lean']} |\n"
-        kind = "Evidence" if k == "roman" else "Proof and calculations"
         result = "\n\n## What we found\n\n" + d["finding"] if "replay" in d else ""
         if k in highlights and k != "kerr":
             _, _, label, ref = highlights[k]
@@ -189,12 +198,10 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 
 {d["connection"]}
 """
-        if "precedent" in d:
-            lines += f"\n[Prior result]({d['precedent']}) · We list this study as a reproduction.\n"
         if "statement" in d:
             lines += f"\n**[{d['theorem']}]({d['statement']})**\n\n{d['assumption']}\n\n[Full source map](../source/APPLICATIONS.md#{k}) · [What the statement audit checks](../source/README.md)\n"
         lines += f"""
-## {kind}
+## Proof and calculations
 
 {d["proof"]}
 
@@ -258,7 +265,7 @@ From the repository root, run `python3 scripts/replay.py {k}` and `lean {lean(k)
 
 {d["lean"]}
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.
 """
             put(f"studies/{k}/README.md", see)
         if k in sources:
@@ -279,12 +286,12 @@ def source_map():
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker]({tracker})
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the {linked} studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the {linked} studies with a concrete mathematical connection. The independent projects appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
 1. Each link opens a pinned section of the [specification]({release}) at revision `2e2c0bfdd88e`. The specification describes the targets. It contains placeholders. The separate proof exports have their own checks.
-2. The [audit scripts](README.md) inspect six declarations. Five contain results relevant to these studies. A sixth, [Results.words]({release}#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
+2. The [audit scripts](README.md) inspect six declarations. Four contain results relevant to these studies. Another, [Results.words]({release}#L37621-L37625), includes an existence clause for local data used by several other results. The trace checks that the predicates match.
 3. Reading an exported expression as an ordinary theorem in number theory takes additional work. Each study explains what it assumes. The finite checks use the [Lean files in this collection](../../formal/README.md). They are separate from the upstream verification.
 4. For a proposed equivalence, both directions require review. A finite experiment cannot establish the infinite bound.
 
@@ -311,24 +318,10 @@ A research question can come from a release even when its answer needs no new th
 def replay():
     scope = {
         "kerr": "Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.",
-        "antennas": "Stored optimal layouts, failure checks and signal simulation controls. The two full enumerations are separate.",
-        "pulses": "Rational certificates, block identities and a numerical benchmark.",
         "rossby": "Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.",
         "crystal": "Saved raw aggregates, identities and transport checks. Full sampling is separate.",
         "geodesic": "Typesets the analytic argument. Use the Lean file for the finite identities. The spectral estimates require mathematical review.",
-        "flight": "Simulated motion on the covering plane, different tail regimes and a coarse-observation control.",
-        "echo": "Geometry and classification checks, the rank certificate and numerical sensing experiments.",
-        "cell": "Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.",
-        "waves": "Moment and infeasibility witnesses, a second verifier and numerical checks.",
         "paths": "Small examples and interval bounds using two quadrature methods.",
-        "ring": "Curve data, group tests and statistics on the stored prime survey.",
-        "cavity": "Mode controls plus initial and held-out detector calculations. Requires a C++17 compiler.",
-        "sky": "Likelihood identities, mixed wavelengths, direct integration and counterexamples.",
-        "spin": "Polynomial recurrence, stored prime results and spin dynamics.",
-        "photon": "Harmonic bounds, limiting cases, inversion, calibration and finite examples.",
-        "cadence": "Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.",
-        "billiards": "Finite placement bounds, profiles, sign checks, rational rates and precision tests.",
-        "roman": "Recomputes selections and measurement summaries from tables. The linked image archive provides the full imaging workflow.",
     }
     a = """# Reproducing the research
 
@@ -338,16 +331,16 @@ def replay():
 
 1. Run `python3 scripts/check.py` with Python 3.11 or later. This verifies study manifests where supplied, checks the theorem registry and compares selected certificate inputs against the tables. Keep assertions enabled.
 2. With [Elan](https://github.com/leanprover/elan) installed, `lake build` builds the collection. Then `python3 scripts/check.py --lean` rechecks each Lean file separately, including axiom reports. The allowable standard axioms are `propext`, `Classical.choice` and `Quot.sound`.
-3. Install [uv](https://docs.astral.sh/uv/), a C++17 compiler, Node.js, [Tectonic](https://tectonic-typesetting.github.io/) and the tools above. Use a Unix shell with `shasum`. Run `python3 scripts/replay.py echo` for a single study, or `python3 scripts/replay.py` for the selected checks across all studies. By default the runner handles two studies at a time. Set `JOBS=1` for sequential execution. Logs go to `tmp/replay/`. The first run can download toolchains and Python packages.
+3. Install [uv](https://docs.astral.sh/uv/), a C++17 compiler, Node.js, [Tectonic](https://tectonic-typesetting.github.io/) and the tools above. Use a Unix shell with `shasum`. Run `python3 scripts/replay.py queue` for a single study, or `python3 scripts/replay.py` for the selected checks across all studies. By default the runner handles two studies at a time. Set `JOBS=1` for sequential execution. Logs go to `tmp/replay/`. The first run can download toolchains and Python packages.
 
-The commands below run inside temporary copies of the indicated study folders. The longer instructions linked in each heading include additional computations, such as the full array search and raw-data analysis. Some computations need substantial time or memory. The script tests the archived work. Its success establishes that the listed commands completed with their assertions enabled. Independent verification of the proofs and priority requires further work.
+The commands below run inside temporary copies of the indicated study folders. The longer instructions linked in each heading include additional computations, such as the full wave count and the black hole flux generation. Some computations need substantial time or memory. The script tests the archived work. Its success establishes that the listed commands completed with their assertions enabled. Independent verification of the proofs and priority requires further work.
 
 ## Rebuild the collection
 
 - `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
-- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection including the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses Pandoc, ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection, regenerates the figures, then binds those PDFs with the four earlier papers. It uses Pandoc, ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
 - `uv run --python 3.12 scripts/references.py --check` compares the [source index](REFERENCES.md) with the links embedded in all study PDFs. Update the [title list](press/titles.json) for any new or removed identifiers and omit `--check` to regenerate the index.
-- Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
+- Earlier articles retain their original PDFs and LaTeX sources. For those four see the study-specific manuscript instructions. The [pinned revisions](sources.json) identify the original projects.
 - `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
 - `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.
 - For browser tests install Playwright for Node.js with Chromium and WebKit, then serve the site as above. Run `node scripts/browser.cjs` to test the catalogue, navigation, calculators and layouts. Run `node scripts/preview.cjs` to refresh the sharing card from the local preview.
@@ -368,7 +361,24 @@ The papers and guide files document which assumptions are required. The [release
     put("REPRODUCE.md", a)
 
 
+def pointers():
+    names = {d["id"]: d for d in earlier["withdrawn"]}
+    for k in earlier["pointers"]:
+        note = "We removed this study because it was too minor to present as a finding."
+        if k in names:
+            d = names[k]
+            note = f"Its main result was published first by [{d['by']}]({d['url']})."
+        body = f"""# This study has moved
+
+{note}
+
+Its files, including the Lean check, are in the [earlier edition]({edition}/studies/{k}). See [what changed](../../README.md#what-changed-on-31-december-2026) and the [current collection](../../README.md).
+"""
+        put(f"studies/{k}/README.md", body)
+
+
 if __name__ == "__main__":
+    pointers()
     check()
     main_index()
     guides()

@@ -1,7 +1,0 @@
-# Catalogue check plan
-
-Written 30 Dec 2026 at 15:08 UTC, after solving the ideal case and before retrieving the archive table. This is an internal check plan, not a public preregistration.
-
-Primary test. Draw a row uniformly from transiting planets with period from 1 through 20 days and duration strictly between zero and 24 hours in NASA’s composite table, omitting missing or one-sided limits. Use each period and its listed duration, uniform unknown phase, 365 days, and count the chance of sampling fewer than three distinct transits. Compare 0, 4, 12 hours each day with 0, 8, 16. Inspect missed probability and difference in both percentage points and relative terms. A lower missed probability is a win on this catalogue. A reversal or negligible difference would weaken a general observing recommendation, while leaving the ideal asymptotic alone.
-
-Stress tests. Also test one event, narrower 1 to 10 and wider 1 to 50 day ranges, and 1,095 days on the primary period range. Include an uneven repeating schedule with 0, 1 and 12 hours. Compare with a nonrepeating alternative, one observation in each 8 hour slot with uniform independent timing from a fixed recorded seed, shared by all rows. Check sensitivity to a target’s individual contribution. If there are few influential planets, show that dependence. The catalogue was selected by past observing methods. These are simulated visits to known period-duration pairs, with ideal visibility, arbitrary phase, no noise, and no claim about a new planet or independent validation by an observatory.

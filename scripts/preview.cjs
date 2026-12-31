@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
   });
   await p.evaluate(async () => {
     document.querySelector('.intro p').textContent =
-      'From black hole orbits to planet shadows. Read the papers and explore the evidence.';
+      'From black hole orbits to robot swarms. Read the papers and explore the evidence.';
     document
       .querySelector('.intro')
       .insertAdjacentHTML(

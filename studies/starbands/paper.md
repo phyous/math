@@ -1,10 +1,12 @@
 ## Abstract
 
-A star rotating at different rates at different latitudes turns one rotational frequency into a band. We determine exactly what this adds to unresolved photometry for a finite spherical-harmonic map transported by latitude-squared shear. With linear limb darkening a single filter first misses a longitude-dependent pattern at degree six. For cutoff $L$ the real dimension lost among longitude-dependent modes is $(n-1)(n-2)$ for $n=\lfloor L/2\rfloor\ge2$, and zero below. Two distinct known linear limb laws recover all these modes even if the frequency bands overlap. A single four-coefficient Claret law also suffices when either half-integer intensity term is present. A visibility transition gives the extra information through a logarithmic singularity in a latitude kernel. We give a conditional recovery of inclination, shear and cutoff from the top spectral edge, and quantify how poorly conditioned some formally visible modes become.
+A star rotating at different rates at different latitudes turns one rotational frequency into a band. We determine exactly what this adds to unresolved photometry for a finite spherical-harmonic map transported by latitude-squared shear. With linear limb darkening a single filter first misses a longitude-dependent pattern at degree six. For cutoff $L$ the real dimension lost among longitude-dependent modes is $(n-1)(n-2)$ for $n=\lfloor L/2\rfloor\ge2$, and zero below. The count belongs to the linear law. With a standard quadratic law nothing longitude-dependent is hidden through degree eight, and the first hidden pair appears at degree nine. Two distinct known linear limb laws recover all these modes even if the frequency bands overlap. Harmon and Crews (2000) showed that using several filters improves spot maps. We make the gain exact in this model. A single four-coefficient Claret law also suffices when either half-integer intensity term is present. A visibility transition gives the extra information through a logarithmic singularity in a latitude kernel. We give a conditional recovery of inclination, shear and cutoff from the top spectral edge, and quantify how poorly conditioned some formally visible modes become.
 
 ## Geometry and question
 
 A spot at one latitude and a spot at another can have different rotation periods. Can a perfect record of the total light distinguish arbitrary brightness patterns carried by this motion? Luger et al. [1] analyze the large null space for static rotating maps and the influence of limb darkening. Santos et al. [2] examine spot signatures under differential rotation, including the law used here in their equation (8). The astrometric analysis of Taaki et al. [3] explicitly sets aside differential rotation. The recent multiband papers [4, 5] study photometry and astrometric shifts with a common rotation period. We consider **photometry alone** at one inclination under a specified nonzero shear. The key distinction is that the initial pattern is fixed in material coordinates while its different latitude circles slide past each other.
+
+Two earlier lines of work come closest. Harmon and Crews [7] showed in 2000, with synthetic light curves, that inverting several filters together improves the recovered spot map compared with a single filter. Roettenbacher et al. [8, §§1–2] used the different limb darkening in the B and V filters in this way to follow differential rotation on II Pegasi. That a second filter adds latitude information was known from this work. We add an exact count of what one filter misses under shear, and a proof that two known linear laws miss nothing in this model. Suto et al. [9, §2 and Appendix] give the Fourier coefficients of the light curve of one small spot on a differentially rotating star with quadratic limb darkening, and study what periodograms recover. They do not count invisible patterns.
 
 Let $z$ be the sine of latitude and $\phi$ longitude. Inclination $i$ is measured from the spin axis, with
 $$
@@ -49,7 +51,7 @@ $$
 W(\mu)=\mu_+\left[1-\sum_{j=1}^4 d_j(1-\mu_+^{j/2})\right]
 \tag{4}
 $$
-and $d_1$ or $d_3$ is nonzero. This includes arbitrary signs of the other coefficients. The algebraic statement does not require all coefficient choices to be physically realistic.
+and $d_1$ or $d_3$ is nonzero. This includes arbitrary signs of the other coefficients. The algebraic statement does not require all coefficient choices to be physically realistic. The remaining case $d_1=d_3=0$ is the quadratic law, or the linear law if also $d_4=0$. The quadratic law has invisible patterns too, but a different count, given below.
 
 **Theorem 3.** In the linear-law setting, suppose $L\ge4$ and $p_L\ne0$. Even if $L,i,\Omega_e,\Delta$ are unknown, they are determined by one light curve within this class. An exact record on any open time interval suffices in all three theorems.
 
@@ -158,6 +160,33 @@ p_3(z)=2u z(s^2-z^2)+5(1-u)c z^2 .
 $$
 It gives a degree-six map through (1). In this order (10) is proportional to the sum with masks $-5cz$ and $2(s^2-z^2)$, respectively. The two terms from (11) cancel identically. Replacing $u$ in the observation by $v$ leaves a multiple of $(v-u)z^2(s^2-z^2)$. Adding and subtracting a small multiple of the real pattern from a positive constant gives two strictly positive maps indistinguishable in the first filter.
 
+### The count depends on the limb law
+
+This subsection was added in the revision of 31 December 2026. The count (3) is special to the linear law. Consider the quadratic intensity law $1-u_1(1-\mu)-u_2(1-\mu)^2$. Including projected area it is
+$$
+W(\mu)=\alpha_1\mu_++\alpha_2\mu_+^2-u_2\mu_+^3,\qquad
+\alpha_1=1-u_1-u_2,\quad \alpha_2=u_1+2u_2 .
+$$
+We assume $\alpha_1,\alpha_2,u_2>0$.
+
+**Proposition.** For this quadratic law one exact light curve has no invisible longitude-dependent mode through degree eight. Invisible modes first appear at degree nine, in order four.
+
+*Proof.* Relation (8) covers $r=3$. The full-circle coefficients of $W$ at orders $m=1,2,3$ are respectively
+$$
+\pi a\left[\alpha_1+2\alpha_2b-u_2\left(3b^2+\tfrac34a^2\right)\right],\qquad
+\tfrac{\pi}{2}a^2(\alpha_2-3u_2b),\qquad
+-\tfrac{\pi}{4}u_2a^3 .
+$$
+None vanishes identically, so the argument for the two low orders now gives $p_1=p_2=p_3=0$. For $m\ge4$ all full-circle coefficients vanish and (9) also holds for $r=3$. With the normalization of (10), the reduced numerator becomes $Ep_++Op_-$, where
+$$
+E=\alpha_1A-\frac{6u_2}{s^2}(s^2-z^2)^2D_{3,m},\qquad O=\alpha_2B .
+$$
+The root count above applies to $P_{3,m}$ as well, so $D_{3,m}$ has degree exactly $m-4$. Hence $E$ has degree $m$ and the parity of $m$. The polynomial $O$ has degree $m-1$ and the opposite parity. Since $E(\pm s)=\alpha_1A(\pm s)\ne0$, the greatest common divisor $g$ of $E$ and $O$ divides $D_{2,m}$, whose degree is $m-3$. The null vectors are $p_-=(E/g)h$, $p_+=-(O/g)h$ for polynomials $h$ of the right parity. A nonzero one needs $\deg p_-\ge3$, so $m\le L-3$. For $L\le8$ this leaves $m=4,5$.
+
+At $m=5$ the bound $\deg p_-\le3$ forces $g$ to have degree two and $E/g$ to be odd of degree three. But $p_-$ is even, so $h$ is odd and the degree is at least four. At $m=4$ the only possible common root is $z=0$. The longitude integrals of $\mu_+$ and $\mu_+^3$ against $\cos4\phi$ on the equator are $-2s/15$ and $4s^3/35$. Hence $E(0)$ is a nonzero multiple of $-2\alpha_1s/15-4u_2s^3/35<0$, and $g=1$. Then $p_-$ is odd and $E$ even, so $h$ is odd and $\deg p_-\ge5$, which exceeds $L-4$. At $L=9$ the choice $h=z$ gives $p_-=zE$ and $p_+=-zO$, of degrees five and four. This is an invisible order-four pattern. $\square$
+
+For any $m\ge4$ every odd $h$ of degree at most $L-2m$ gives an invisible pattern $p_-=Eh$, $p_+=-Oh$. With $M=\lfloor(L+1)/2\rfloor\ge4$ the real loss is therefore at least $(M-3)(M-4)$. We computed exact rational ranks at $s=4/5$ for five pairs $(u_1,u_2)$, including the solar pair $(0.47,0.23)$ quoted in [9]. The loss equaled this bound at every degree through 16. That calculation is separate from `check.py`. We have not proved equality for all coefficients, and we have not treated two different quadratic laws.
+
 ## Fractional limb terms remove the ambiguity
 
 We prove Theorem 2. In (4) the powers of projected cosine are $1,3/2,2,5/2,3$. By (7), every term from the less visible circle is analytic in $\sqrt d$ near $d=0$. By (8) the same holds for the integer powers from the more visible circle.
@@ -219,3 +248,6 @@ Pole-on viewing gives only constants. For equator-on viewing, $K(z)=K(-z)$ and e
 4. EDGE-Public, [Exact orbital identifiability from multiband stellar photometry and astrometry](https://github.com/LUOLINGc325/EDGE-Public/blob/966754083afb10833d85582cd4d2590ecd8db476/papers/multiband-stellar-orbit-identifiability/paper.md), §§6.1 and 9, public manuscript.
 5. EDGE-Public, [Flat photometry and resonant astrometric motion](https://github.com/LUOLINGc325/EDGE-Public/blob/966754083afb10833d85582cd4d2590ecd8db476/papers/stellar-jitter-positive-realization/paper.md), §§7–8, public manuscript.
 6. F. A. Chishtie, M. I. Saeed and S. N. Goderya, [Analytical transit light curves for arbitrary power-law limb darkening](https://doi.org/10.1093/mnras/stag830), [open version](https://arxiv.org/abs/2506.18860), equation (2) for the Claret intensity law.
+7. R. O. Harmon and L. J. Crews, [Imaging Stellar Surfaces via Matrix Light-Curve Inversion](https://doi.org/10.1086/316882), Astronomical Journal 120, 3274 (2000). We read the abstract and the account of its method in [8].
+8. R. M. Roettenbacher, R. O. Harmon, N. Vutisalchavakul and G. W. Henry, [A Study of Differential Rotation on II Pegasi via Photometric Starspot Imaging](https://arxiv.org/abs/1009.2308), §§1–2.
+9. Y. Suto, S. Sasaki, Y. Nakagawa and O. Benomar, [Analytic model for photometric variation due to starspots on a differentially rotating star](https://arxiv.org/abs/2205.04836), equations (2) and (13), §2 and Appendix.

@@ -14,8 +14,8 @@ python3 check.py
 
 All 35,960 placements on an 8-by-4 grid were checked. There are eight winners. On a 5-by-5 grid with the same four sensors the preferred layout changes with jump length, as confirmed by all 12,650 choices.
 
-The theorem needs a uniform start, a regular graph and one detector per twice the degree. At a different density on a five-by-five grid the best layout changes with jump length.
+The theorem needs a uniform start, a regular graph and one detector for every 2d sites, where d is the number of neighbors of a site. We chose that density because the method gives an exact answer there. At a different density on a five-by-five grid the best layout changes with jump length. The result for every deadline covers ordinary steps only.
 
 Verifies the polynomial gap and degree-count identities. The energy bound, coverage argument and interval comparisons are separate.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corridors) · [Full paper](../../docs/papers/corridors.pdf) · [Source](../../studies/corridors/paper.md) · [Lean](../../formal/Corridors.lean)
 
-**69 · Kinetic theory** · Research draft awaiting independent review
+**12 · Kinetic theory** · Research draft awaiting independent review
 
-Some particles can travel a very long way by slipping through open lanes in a grid of obstacles. As the obstacles shrink, new lanes open in groups. We found that the resulting jumps can be too large for a proposed smooth prediction, even when that prediction gets the leading term right.
+Some particles can travel a very long way by slipping through open lanes in a grid of obstacles. As the obstacles shrink, new lanes open in groups. We found that the resulting jumps can be too large for a proposed smooth prediction, even when that prediction gets the leading term right. The two- and three-dimensional grids a physicist would care about stay undecided. There we settle a one-parameter family of stretched grids, with unidentified exceptions, and not the square or cubic cell. None of this proves the Riemann hypothesis.
 
 ## What we found
 
-We found a sharp split in a proposed prediction. On a four-dimensional grid the proposed accuracy is equivalent to the Riemann hypothesis. In seven or more dimensions it is impossible. In eight dimensions a small spread of obstacle sizes restores the link.
+Dettmann suggested in 2011 that the accuracy of a long-flight formula is tied to the Riemann hypothesis. On a four-dimensional grid they are equivalent. From dimension seven up that accuracy is impossible. In eight, averaging over obstacle sizes restores the link.
 
 ## Why it matters
 
@@ -42,7 +42,7 @@ Checks the exact third-difference cancellation for any list of open paths and th
 
 ## What remains open
 
-We analyze the long-flight probability in an ideal periodic model, first taking the long-time limit. We leave the unaveraged five- and six-dimensional cases open.
+We analyze the long-flight probability in an ideal periodic model. The order of limits matters. Time goes to infinity at each fixed obstacle size and the size shrinks only afterwards. We leave the unaveraged five- and six-dimensional cases open, and we do not decide the square or cubic cell in two and three dimensions.
 
 Independent review of the argument, evidence and priority is pending.
 

@@ -22,3 +22,12 @@ Run the command in the study guide. The direct numerator uses only the number of
 ## Additional check before inclusion
 
 A second internal reading checked Yelton’s local collision result and the equal-characteristic argument, simultaneous independence, the rank-uniform estimate in the Laplace calculation, the Gaussian comparison with unequal offsets and the injected-source threshold. We tested the predicted shared contribution at adjacent positions and the failure of the fixed-position law under reflection symmetry.
+
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked this draft and an adjudication combined them. Both reproduced the variances, cumulants and neighbor covariance numerically. No error was found in the limits.
+
+**What changed.** The summary could be read as a limit on the camera. It is a limit on one decoder. We compared two decoders on the same simulated frames. At mask length 16,381 with 59 frames, a source of rate 1.238 divided by the square root of the length was found in 0 of 500 trials by direct decoding and in 499 of 500 after dividing by the click rate of each shadow pattern. The paper now reports this and says so in the abstract. It also warns that the formula with counting noise is asymptotic. For three or four equal sources of rate log 3 it is undefined in every case we tabulated, and at lower rates it can be wrong by a factor of two. [Grove and Saad](https://arxiv.org/abs/2501.13330) are now cited for independent Sato–Tate laws for pairs of families.
+
+**Still open.** We have no usable finite-length formula for several sources, only a finite Gaussian calculation. The second decoder needs the positions of the known sources, and we make no optimality claim for it.

@@ -34,46 +34,6 @@
     get('ke-hole').setAttribute('cx', 170 - e * 80);
     return e.toFixed(2);
   });
-  const layouts = JSON.parse(get('ar-line').dataset.layouts);
-  const failed = control('ar', (i) => {
-    const layout = layouts[get('ar-layout').selectedIndex];
-    const live = layout.filter((_, j) => j !== i);
-    const gaps = new Set(live.flatMap((a) => live.filter((b) => b > a).map((b) => b - a)));
-    let markup = '<path d="M8 28H354" stroke="#92aaa4"/>';
-    layout.forEach((v, j) => {
-      const x = 9 + v * 4.77;
-      markup +=
-        j === i
-          ? '<path stroke="#ba5113" stroke-width="2.2" transform="translate(' +
-            x +
-            ' 16)" d="M-4 -4 4 4M4 -4 -4 4"/>'
-          : '<circle fill="#086754" cx="' + x + '" cy="28" r="2.1"/>';
-    });
-    for (let n = 0; n <= 72; n += 18)
-      markup +=
-        '<text x="' +
-        (9 + n * 4.77) +
-        '" y="49" font-size="12" fill="#3a5759" text-anchor="middle">' +
-        n +
-        '</text>';
-    get('ar-line').innerHTML = markup;
-    get('ar-grid').innerHTML = Array.from(
-      { length: 72 },
-      (_, j) =>
-        '<rect x="' +
-        (4 + ((19 * j) % 342)) +
-        '" y="' +
-        (4 + 19 * Math.floor(j / 18)) +
-        '" width="15" height="15" rx="2" fill="' +
-        (gaps.has(j + 1) ? '#057562' : '#bc4818') +
-        '"><title>Distance ' +
-        (j + 1) +
-        '</title></rect>',
-    ).join('');
-    get('ar-count').textContent = gaps.size + ' of 72';
-    return String(layout[i]);
-  });
-  get('ar-layout').addEventListener('change', failed);
   control('ge', (n) => {
     get('ge-result').textContent = '+' + ((n * Math.LN2) / 2).toFixed(3);
     const base = 89,

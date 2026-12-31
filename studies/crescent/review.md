@@ -10,3 +10,16 @@
 ## Additional check before inclusion
 
 We rederived the factor 36 in the scaling function from projected amplitude, photon count and the number of directions. We checked the two tail exclusions, the effect of a fixed background and the distinction between local numerical peaks and the global asymptotic result. Uniform rotations are an ideal upper benchmark. An observer on one orbit may not access them.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews checked the paper again. Both found the theorem and the constants correct. Two separate calculations agreed that the best width times the degree approaches 5.374.
+
+What the review found:
+
+* The closest earlier remarks were missing. Cowan et al. (arXiv:0905.3742, 2009) already said that crescent phases should give the best resolution and that low flux and glare defeat them in practice. Farr et al. (arXiv:1802.06805, 2018) gave a rule of thumb for map resolution as a function of phase.
+* The factor of 26 at degree 32 assumes no background light. A background of 1% of the half-lit count rate cuts it to about 3.4 at the same width and to 5.8 at the best new width of about 23 degrees.
+
+What changed: the abstract and introduction credit both papers. The background numbers now stand next to the factor of 26, with a short table that we recomputed for this revision.
+
+What is still open: a sharp law for the best width when the background is small but not zero, and any test with a real telescope or a real orbit.

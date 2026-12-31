@@ -14,8 +14,8 @@ python3 check.py
 
 We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.
 
-The programs must all be used, in any proportions. The model assumes exact positions, shared handedness and robots that complete moves between observations.
+The programs must all be used, in any proportions. The model assumes exact positions, shared handedness and robots that complete moves between observations. The full construction is a long written proof, and computer checks cover only parts of it.
 
 We verify the allocation arithmetic, progress after a partial move, the symmetry argument for two directions and the integer example.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

@@ -59,14 +59,14 @@ from eccentric equatorial Kerr orbits\par}
 \vspace{12pt}
 {\large Philip Youssef\enspace and\enspace GPT 6.3 Astra\textsuperscript{*}\par}
 \vspace{5pt}
-{\small 29 December 2026 \enspace$\cdot$\enspace Preprint for independent review\par}
+{\small 29 December 2026, revised 31 December 2026 \enspace$\cdot$\enspace Preprint for independent review\par}
 \end{center}
 \begingroup
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
 \footnotetext[1]{\,GPT 6.3 Astra is the AI collaborator on the derivations, code, internal checks and manuscript.}
 \endgroup
 \begin{abstract}
-We study the energy and axial angular momentum carried to infinity by gravitational waves from a nonspinning test body on a bound equatorial Kerr orbit. At relative 9.5 post-Newtonian order, we propose a closed form in eccentricity $e$ for the explicit ninth-power spin term in the angular momentum flux. An orbit average gives a polynomial in $e^2$ plus $(1-e^2)^{3/2}$ times a second polynomial. The result reproduces the published series through $e^{20}$ and agrees with a separate fixed-spin mode calculation through $e^{40}$. We also identify a logarithm of the precession frequency that can alter the leading power of orbital velocity at high spin orders. It predicts terms at $q^{21}v^{41}$ in angular momentum and $q^{23}v^{45}$ in energy, one post-Newtonian order earlier than a direct extrapolation of the low-order pattern. Finite-field tests support both predictions. The general rule remains conditional on the radial matching and the exclusion of other contributions at the same order.
+We study the energy and axial angular momentum carried to infinity by gravitational waves from a nonspinning test body on a bound equatorial Kerr orbit. At relative 9.5 post-Newtonian order, we propose a closed form in eccentricity $e$ for the explicit ninth-power spin term in the angular momentum flux. Castillo et al. gave this term as a series through $e^{20}$ and expected a closed form that their series was too short to establish. The form is a polynomial in $e^2$ plus $(1-e^2)^{3/2}$ times a second polynomial. It has twelve rational coefficients, one more than the published series can fix. An orbit average gives all twelve without a fit. The result reproduces the published series and agrees with a separate fixed-spin mode calculation through $e^{40}$. A second part, on which the first does not depend, concerns high powers of spin and is conditional. There we identify a logarithm of the precession frequency that can alter the leading power of orbital velocity at high spin orders. It predicts terms at $q^{21}v^{41}$ in angular momentum and $q^{23}v^{45}$ in energy, one post-Newtonian order earlier than a direct extrapolation of the low-order pattern. Finite-field tests support both predictions. The general rule remains conditional on the radial matching and the exclusion of other contributions at the same order.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -98,6 +98,8 @@ Q(x)={}&\frac{45115}{48}+\frac{34535}{16}x+\frac{82303}{128}x^2+
 \end{aligned}
 \end{equation}
 For example $F(0)=0$ and $F(1/2)\simeq -1446.490420904451$. The fractional power in $F$ arises from the radial period. The flux also retains the prefactor $(1-e^2)^{3/2}$ in Eq.~\eqref{eq:flux}.
+
+The source authors came close to this formula. Castillo et al. find closed forms by fitting their series with $P(e^2)+(1-e^2)^{1/2}Q(e^2)$ or $P(e^2)+(1-e^2)^{3/2}Q(e^2)$~\cite[Sec.~III]{castillo}. They accept a fit only if it reproduces every computed coefficient, and the forms they report have between one and eight coefficients to spare. For this term they write that a closed form likely exists but ``cannot be established'' with their expansions through $e^{20}$. Equation~\eqref{eq:polys} shows why. With degrees six and four, $P$ and $Q$ contain $7+5=12$ rational numbers. The published series supplies the eleven even coefficients from $e^0$ to $e^{20}$. These give eleven independent linear equations and leave a one-parameter family. The authors were thus one coefficient short of fixing the same twelve-parameter form. With the terms at $e^{22}$ and $e^{24}$ their own method would have found it and checked it once. What we add is a derivation that fixes all twelve numbers without further series terms, and the tests in Sec.~\ref{sec:checks}.
 
 \begin{figure}[htbp]
 \centering
@@ -349,6 +351,8 @@ The six eccentricities in Fig.~\ref{fig:b9}, two contour radii and two resolutio
 \section{Precession and the leading spin sequence}\label{sec:rule}
 The radial and mean azimuthal frequencies of a Newtonian ellipse coincide. For a bound eccentric Kerr orbit their difference measures the rate of periapsis precession. A quadrupole mode radiates at twice this difference. We propose that the logarithm of its frequency modifies the leading spin sequence.
 
+This part is separate from the ninth-power result and has a weaker status. The rule below is conditional. It rests on the radial matching and on the assumption that no other logarithm enters at the same order. At spin power nine the new branch would start only at $v^{29}$. Nothing in this section bears on the $q^9v^{19}$ coefficient, and a failure of the rule would leave Eq.~\eqref{eq:form} unchanged.
+
 \subsection{Proposed rule for both fluxes}
 In this section only, we use $a$ as an index, with $a=0$ for axial angular momentum and $a=1$ for energy. The black-hole spin still enters through $q$. Remove the prefactors $(32/5)(\mu^2/M)v^7D^{3/2}$ and $(32/5)(\mu/M)^2v^{10}D^{3/2}$ respectively, where $D=1-e^2$ and $0<e<1$. For explicit spin power $k$ the proposed first exponent of $v$ in the bracket is
 \begin{equation}\label{eq:rule}
@@ -448,9 +452,11 @@ The quadrupole second branch costs ten powers of $v$. A shifted polygamma of der
 The low-order horizon argument stops before a resonance. The larger degree bounds require the extended construction and are tested only at finite orders. The exclusion of other frequency logarithms at the order of Eq.~\eqref{eq:slow} remains an assumption. The tests cannot establish the rule for arbitrary $k$.
 
 \section{Discussion}\label{sec:conclusion}
-The closed form for $F(e)$ and the change in spin ordering admit separate tests. Both contributions are small in the weak field. Their effects on detector waveforms remain unquantified.
+The closed form for $F(e)$ and the change in spin ordering are separate claims and admit separate tests. The first concerns one coefficient, which several calculations reproduce. The second is a conditional rule checked at finitely many spin powers. Both contributions are small in the weak field. Their effects on detector waveforms remain unquantified.
 
-An independent calculation could extract the signed $e^{22}$ coefficient of the explicit $q^9v^{19}$ term using a different radial solver and the normalization of Sec.~\ref{sec:B9}. This first term beyond the published series resolves the one-parameter ambiguity in $P$ and $Q$ under the proposed degree bounds. A second check would compute either of the $e^4$ coefficients in Eqs.~\eqref{eq:ang} and~\eqref{eq:eng}, retaining all harmonics and treating the near-static frequency separately. Neither test has yet been replicated outside this project.
+An independent calculation could extract the signed $e^{22}$ coefficient of the explicit $q^9v^{19}$ term using a different radial solver and the normalization of Sec.~\ref{sec:B9}. This first term beyond the published series resolves the one-parameter ambiguity in $P$ and $Q$ under the proposed degree bounds. A second check would compute either of the $e^4$ coefficients in Eqs.~\eqref{eq:ang} and~\eqref{eq:eng}, retaining all harmonics and treating the near-static frequency separately. 
+
+Jordan~\cite{jordan} reported the first check on 30 December 2026. An expansion of the radial equation without the MST continued fraction gives $+107157425/16777216$ at $e^{22}$. It agrees with Eq.~\eqref{eq:form} through $e^{44}$, two terms beyond Table~\ref{tab:tail}, as does a fixed-spin calculation adapted from our code. The adapted code also reproduces the coefficients in Eqs.~\eqref{eq:ang} and~\eqref{eq:eng} when the formal constants are randomized. He had seen our predictions before the calculation, and his first route assumes the spin selection of Sec.~\ref{sec:selection}. A blind replication of either test is still open.
 
 \section*{Data and code availability}
 \phantomsection\addcontentsline{toc}{section}{Data and code availability}
@@ -473,5 +479,7 @@ Code, derivations, forecasts, inputs and test logs are available at \repo, inclu
 \href{https://doi.org/10.1103/PhysRevD.108.104016}{Phys. Rev. D \textbf{108}, 104016 (2023)}, \href{https://arxiv.org/abs/2308.13606}{arXiv:2308.13606}.
 \bibitem{lax} M. Laxman, \emph{Quasi-Keplerian parametrization of eccentric equatorial Kerr geodesics in harmonic coordinates through fifth post-Newtonian order},
 \href{https://arxiv.org/abs/2612.12376}{arXiv:2612.12376} (2026).
+\bibitem{jordan} B. Jordan, \emph{An independent radial check of B9 through $e^{44}$ and a slow harmonic that starts at $e^2$},
+\href{https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md}{follow-up report, dexes-org/skydex} (30 December 2026).
 \end{thebibliography}
 \end{document}

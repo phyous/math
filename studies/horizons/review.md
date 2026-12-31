@@ -9,3 +9,16 @@
 ## Additional check before inclusion
 
 Checked the direction of the slope restrictions before and after the plateau and the sign of the weighted difference after the crossing. The frozen optimum assumes the ordered solution exists. The new history is a numerical example at the original last-scattering epoch. The angular-scale failure must accompany any interpretation.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both accept the frozen theorem and the responding example. The 22.3% minimum was reproduced by a direct optimization, and the responding example by a separately written three-level recombination code. That code gives reductions of 7.00%, 7.02% and 7.01% for the sound, damping and equality lengths. With ionization frozen the same history gives only 5.1% for damping. We reran it for this revision. This answers the earlier remark that a second recombination code was missing.
+
+What changed in the paper:
+
+- The first version did not say that [Pedrotti 2026](https://arxiv.org/abs/2604.25813) presents about 15% as a stringent lower bound on the increase at last scattering. The paper now says so and says that the bound fails once ionization responds, with 8.05% in place of 15%.
+- The 24.3% peak near redshift 1689 now stands next to that number, in the abstract as well. The example has less extra expansion at last scattering and more of it earlier.
+- [Knox and Millea 2019](https://arxiv.org/abs/1908.03663), Appendix A, are credited for describing the ionization effect without calculating it, and Hou et al. for including it for extra neutrinos.
+- We added a test of Pedrotti's own logistic step. A 7% shorter damping length needs an amplitude of 0.119 with ionization recomputed and 0.181 with it frozen.
+
+Still open: a sharp minimum when ionization responds, perturbations, and a fit to data. The example misses the observed angular scale by about 7%, so it is a counterexample to a bound and not a candidate universe. Independent expert review is pending.

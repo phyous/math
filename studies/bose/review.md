@@ -14,3 +14,15 @@
 ## Additional check before inclusion
 
 A second internal reading checked the shrinking spectral window, the contribution of low modes, the joint exceedance and the particle-number conditioning. We checked the inverse-log-energy stress case and the finite seven-particle counterexample to exact independence. No experiment or compact-surface simulation is claimed.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both found the theorem correct. The heat constant, the overlap bound, the conditioning step and the exact test (10) were derived again. They differed on importance. One would have dropped the paper as standard tools applied to a question we posed ourselves. It stays as a small complete theorem with an unconditional family of examples.
+
+What changed in the paper:
+
+- The abstract, the theorem section and the numerical section now say that independence holds only in the limit and that the limit is very slow. In a model spectrum the two records have correlation 0.57 at area 100,000 and still 0.38 at area $e^{20}$. We computed the table from an exact formula for independent modes, and a separate calculation reproduced every row. A direct simulation confirmed the value at area 100,000.
+- The advice to people who simulate such gases is withdrawn. It does not apply at sizes a computer can reach.
+- Holzmann and Krauth (1999), Eq. (11), is credited as the source of the factor that separates the two records.
+
+Still open: one review drafted an argument that the law holds on all congruence covers of a fixed compact arithmetic base without Selberg's conjecture. It has had no outside review and is not used in the paper. No compact surface has been simulated. Independent expert review is pending.

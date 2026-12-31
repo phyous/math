@@ -1,10 +1,12 @@
 ## Abstract
 
-The spin-one XY chain in the ScarFinder study has an exact periodic product-state orbit. For a finite even ring, we analyze a local version of its search algorithm that retains independent site variables, uses exact unitary evolution and projects to the closest product state of the target mean energy. Near the balanced orbit each sufficiently short step contracts transverse errors. We prove a heat equation approximation for the derivative of the search with operator-norm error $O(\tau)$ uniform in ring length, phase and **all** iteration counts. The worst infinitesimal error takes $(2\log 2+O(\tau))/(4\tau^2\sin^2(\pi/N))$ iterations to halve. Long spatial twists therefore cost quadratically more iterations as the ring grows, a slowdown invisible to a two-site periodic search.
+The spin-one XY chain in the ScarFinder study has an exact periodic product-state orbit. For a finite even ring, we analyze a local version of its search algorithm that retains independent site variables, uses exact unitary evolution and projects to the closest product state of the target mean energy. Near the balanced orbit each sufficiently short step contracts transverse errors. We prove a heat equation approximation for the derivative of the search with operator-norm error $O(\tau)$ uniform in ring length, phase and **all** iteration counts. The worst infinitesimal error takes $(2\log 2+O(\tau))/(4\tau^2\sin^2(\pi/N))$ iterations to halve. Long spatial twists therefore cost quadratically more iterations as the ring grows. The result has a narrow scope. The rate concerns infinitesimal errors about a known orbit, evolution steps no longer than 1/80 in units of the inverse coupling, and an idealized search in which every site is free. The published convergence test of ScarFinder on this chain repeats a two-site cell, which cannot contain the slow twist, and uses much longer steps.
 
 ## The algorithmic question
 
-A quantum many-body scar is a special state, or a family of states, which avoids typical thermal behavior. Ren et al. [1] propose searching for such trajectories by alternating evolution with projection onto a simple class of states. Their spin-one XY example has a known exact target. They give convergence evidence, discuss failures away from the target and motivate a local improvement heuristic in §II. Their Fig. 2 uses a two-site repeating cell. We ask what a search allowing independent errors on **every** site would do near the same orbit.
+A quantum many-body scar is a special state, or a family of states, which avoids typical thermal behavior. Ren et al. [1] propose searching for such trajectories by alternating evolution with projection onto a simple class of states. Their spin-one XY example has a known exact target. They give convergence evidence, discuss failures away from the target and motivate a local improvement heuristic in §II. Their contraction statement, Eq. (3), says that evolution followed by projection reduces the weight of the thermalizing part. They write that they have no proof of it and do not expect it for an arbitrary Hamiltonian. We prove a local version for one Hamiltonian and an idealized projection.
+
+Their runs on this chain do not test our rate. Fig. 2 uses an infinite chain with a two-site repeating cell. The projection intervals are $0.2$ in Figs. 2(a) and 3, $0.2$ to $0.5$ in Fig. 2(b), $0.5$ in Fig. 9 and $2.0$ in Appendix B, all well above the $1/80$ allowed here. Figs. 3 and 9 start from random states and do not state the cell. The six-site ring of their Appendix B is cut into two halves and keeps the states of the halves whole. We ask what a search allowing independent errors on **every** site would do near the same orbit.
 
 Use $N\ge4$ even, indices modulo $N$, $\hbar=1$, and ordinary spin-one matrices with $S^z$ eigenvectors $|-\rangle,|0\rangle,|+\rangle$ of eigenvalues $-1,0,1$. Set $P^0=|0\rangle\langle0|$. As in [1, Eqs. (7)–(8)] at field one, take
 $$
@@ -46,6 +48,8 @@ $$
  n_{1/2}(t,\tau,N)=\frac{2\log 2+O(\tau)}{4\tau^2\sin^2(\pi/N)}.  \tag{2}
 $$
 The error in the numerator is uniform. In a joint limit $N\to\infty$, $\tau\to0$, the leading coefficient of $N^2/\tau^2$ is $\log 2/(2\pi^2)$. The derivative describes infinitesimal errors. We give no uniform radius of nonlinear convergence as $N$ grows.
+
+A two-site cell shows none of this. On fields that repeat every two sites, the only $x$ with zero mean alternates in sign, and $\Delta_N$ acts on it as $4$. The slowest rate then comes from the $z$ part, where $G=5/2$. By (1) the halving count at small steps is about $4\log2/(5\tau^2)$ for every ring length.
 
 ### Tangent space and the exact step
 
@@ -133,7 +137,7 @@ We formed the full spin matrices of dimensions 81 and 729. We compared the leaka
 
 The larger step is outside the sufficient range of (5). These checks probe the linearized dynamics. Lean checks bond cancellation, the amplitude and coercivity algebra, finite summation by parts and a scalar contraction identity. The operator estimates are written arguments.
 
-The slow mode needs independent spatial degrees of freedom. Restricting the search to a two-site repeating cell excludes this long-wavelength error. The theorem gives no guarantee about global convergence, large time steps, a fixed-bond tensor implementation, or the lifespan of an unprojected physical revival.
+The slow mode needs independent spatial degrees of freedom. Restricting the search to a two-site repeating cell excludes this long-wavelength error, so the published runs with that cell neither show it nor contradict it. The theorem gives no guarantee about global convergence, large time steps, a fixed-bond tensor implementation, or the lifespan of an unprojected physical revival.
 
 ## References
 

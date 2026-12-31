@@ -2,7 +2,7 @@
 
 **29 December 2026 · Internal research draft for independent scrutiny**
 
-[11-page preprint](../output/pdf/Kerr-verification.pdf) · [Forecast](forecast.json) · [Criteria fixed before running](protocol.md) · [Test output](tests.log) · [Larger truncations](stress.log)
+[12-page preprint](../output/pdf/Kerr-verification.pdf) · [Forecast](forecast.json) · [Criteria fixed before running](protocol.md) · [Test output](tests.log) · [Larger truncations](stress.log)
 
 ## Claims a reviewer can challenge separately
 

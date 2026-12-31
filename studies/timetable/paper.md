@@ -1,6 +1,6 @@
 ## Abstract
 
-The periodic event scheduling problem chooses repeating arrival and departure times subject to bounds on elapsed travel, transfer or separation times. Lindner and Reisch [1, §4.2.2] ask whether feasibility and optimization are polynomial for a fixed number of vertices covering every activity. We give affirmative algorithms running in $L^{O(k)}$ for cover size $k$ and $L^{O(2^d)}$ for the more general parameter tree-depth $d$, where $L$ is the binary input length. A common period may be exponentially large. Under the sparse exponential-time hypothesis, the exponents cannot be reduced to $o(k)$ or $o(2^d)$, even with an arbitrary parameter-dependent multiplier. We obtain the upper bounds by encoding the phases on a boundary using short pieces of one tight spanning tree. The lower bounds already hold for simple bipartite event graphs.
+The periodic event scheduling problem chooses repeating arrival and departure times subject to bounds on elapsed travel, transfer or separation times. Lindner and Reisch (2022) ask in [1, §4.2.2] whether feasibility and optimization are polynomial for a fixed number of vertices covering every activity. We give affirmative algorithms running in $L^{O(k)}$ for cover size $k$ and $L^{O(2^d)}$ for the more general parameter tree-depth $d$, where $L$ is the binary input length. A common period may be exponentially large. Under the sparse exponential-time hypothesis, the exponents cannot be reduced to $o(k)$ or $o(2^d)$, even with an arbitrary parameter-dependent multiplier. We obtain the upper bounds by encoding the phases on a boundary using short pieces of one tight spanning tree. The lower bounds already hold for simple bipartite event graphs. This revision writes out the tree-depth dynamic program with its correctness argument and sharpens the bound on its search length.
 
 ## Problem and prior work
 
@@ -36,18 +36,31 @@ A rooted forest of height $d$, counting vertices, witnesses tree-depth at most $
 
 For a node $v$ let $B=(b_1,\ldots,b_h=v)$ be the root-to-node chain. We need a short list of phase assignments on $B$ containing the restriction of one common optimal witness. Anchor $b_1$. In the tight tree, connect two members of $B$ whenever the path between them has no other member of $B$ inside it. The resulting graph on $B$ is connected. Take a tree of these links and orient it away from $b_1$.
 
-**Depth charge.** The link directed into $b_j$, $j\ge2$, contains at most $2^{d-j}+1$ original edges. Indeed, if there are internal vertices, they are connected after deleting $B$ and hence lie in one subtree branching away from $B$ or below its end. To have an edge to $b_j$ without passing through another chain vertex, that subtree must start strictly below $b_j$. It has height at most $d-j$. Apply the path bound to its internal vertices, then add the two endpoint edges. A direct link satisfies the bound as well.
+**Depth charge.** The link directed into $b_j$, $j\ge2$, contains at most $2^{d-j}$ original edges. Indeed, if there are internal vertices, they are connected after deleting $B$ and hence lie in one subtree branching away from $B$ or below its end. To have an edge to $b_j$ without passing through another chain vertex, that subtree must start strictly below $b_j$. It has height at most $d-j$. The internal vertices form a simple path inside that subtree, so the path bound gives at most $2^{d-j}-1$ of them and at most $2^{d-j}-2$ edges between them. Adding the two endpoint edges gives $2^{d-j}$. A direct link satisfies the bound as well.
+
+The bound is attained. Take a root, one child of it, and below that child a complete binary tree of height $d-2$. Join the root to the child by the path that runs through the binary tree in symmetric order, left subtree, parent, right subtree, so that consecutive vertices are comparable. Fixing every duration forces this one tight path, whose link into the child at depth two uses exactly $2^{d-2}$ edges.
 
 Thus the sum of link lengths is at most
 $$
-\sum_{j=2}^{h}(2^{d-j}+1)
-=2^{d-1}-2^{d-h}+h-1.
+\sum_{j=2}^{h}2^{d-j}=2^{d-1}-2^{d-h}.
 $$
-This sum charges repeated edges too. It avoids paying the maximum path length independently at every depth.
+This sum charges repeated edges too. It avoids paying the maximum path length independently at every depth. The replay and the Lean file enumerate with the weaker budget $2^{d-j}+1$ per link, whose total is $2^{d-1}-2^{d-h}+h-1$. That is still an upper bound on the true link length, so the enumeration there loses no witness and the exponent is unchanged.
 
 For each chain enumerate rooted link trees and, for the link entering $b_j$, all signed endpoint sums of the permitted length. Propagate from zero. There are at most $h^{O(h)}$ choices for the tree and at most $(1+4|A|)^{2^{d-1}-2^{d-h}+h-1}$ choices for the sums, allowing padding. Restricting to actual simple paths with interiors disjoint from the chain only reduces the list. Call the resulting assignments $S_v$.
 
-For $\sigma\in S_v$ compute the minimum subtree cost, charging each original arc to its deeper endpoint. The local cost of $v$ uses the phases in $\sigma$. For each child $u$ add the least table value over entries in $S_u$ extending $\sigma$. Discard impossible entries. There are no arcs between different child subtrees. Every finite answer is a consistent feasible timetable, while the one tight tree fixed above provides compatible optimal entries throughout. Even quadratic table joins keep the running time $L^{O(2^d)}$. Only binary modular arithmetic and weighted sums are needed.
+**The chain tables.** Process the nodes of the decomposition from the leaves upward. The ends of an arc are comparable, so each arc has a unique deeper endpoint and is charged there once. For a node $v$ with chain $B=(b_1,\ldots,b_h=v)$ and an assignment $\sigma\in S_v$ set
+$$
+D_v(\sigma)=c_v(\sigma)+\sum_{u\ \text{child of}\ v}\ \min\{D_u(\tau):\tau\in S_u,\ \tau\ \text{extends}\ \sigma\},
+$$
+where $c_v(\sigma)$ is the weighted cost of the arcs with deeper endpoint $v$ at the phases of $\sigma$, taking for each the least feasible duration. The entry is infinite when one of those arcs is infeasible or some child has no finite extending entry. The chain of a child is $B$ with one vertex appended, so extension just means agreeing on the first $h$ coordinates. The component's answer is the least $D_{b_1}(\sigma)$, and the instance's answer adds the components.
+
+**No entry is too small.** By induction from the leaves, a finite $D_v(\sigma)$ is the cost of actual phases on $B$ and on all vertices below $v$, agreeing with $\sigma$, summed over the arcs charged at $v$ or below. The arcs charged in the subtree of a child $u$ touch only that subtree and $B$. Phases chosen for different children therefore share no arc and agree with $\sigma$ on $B$, so they combine. At the root this gives a feasible timetable of the component with that cost.
+
+**The optimum is reached.** Let $y$ be the phases of the one tight-tree optimum fixed above, anchored at zero on the root $b_1$ of the decomposition. For every node $v$ the restriction $y_v$ of $y$ to its chain lies in $S_v$. Indeed the tree of links built above propagates $y_v$ from $b_1$, and the link into $b_j$ is a signed sum of at most $2^{d-j}$ tight bounds. The same $y$ is used at every node, so the restriction at a child extends the one at its parent. By induction from the leaves, $D_v(y_v)$ is at most the cost of $y$ on the arcs charged at $v$ or below. At the root this is the optimum. Hence the least root entry equals the optimum, and every root entry is infinite when the component is infeasible.
+
+An entry away from $y_v$ can exceed the best completion of that entry, because the lists are only guaranteed to contain the witness. The two paragraphs above do not need more. Table sizes are $|S_v|=L^{O(2^d)}$ and even quadratic joins keep the running time $L^{O(2^d)}$. Only binary modular arithmetic and weighted sums are needed.
+
+**Checks of this half.** The sharp depth charge, the recurrence and the two correctness paragraphs were added in this revision and still need a referee. Two independent implementations of the tables agree with exact solvers. One of those solvers eliminates phases by the generalized Chinese remainder theorem and uses no decomposition at all. The depth charge was tested against the attaining example.
 
 ## Why the exponents are necessary
 
@@ -67,7 +80,7 @@ The bit length and construction time are $\operatorname{poly}(n,s)2^{O(n/s)}$, s
 
 ## Audit and scope
 
-Python independently compares both algorithms with full period-grid enumeration on 480 small connected instances, including 30 infeasible cases. It tests every nonempty list for periods two through eight and 119 packed Boolean examples, 19 unsatisfiable. A 102-event instance with period $10^{15}+37$ reaches all 200 lower bounds without enumerating that period. The large-period case checks arithmetic and search behavior on a constructed instance. Lean checks the modular gap encoding, recognition of a sorted list by the gap tests, and the exact depth-charge sum.
+Python independently compares both algorithms with full period-grid enumeration on 480 small connected instances, including 30 infeasible cases. It tests every nonempty list for periods two through eight and 119 packed Boolean examples, 19 unsatisfiable. A 102-event instance with period $10^{15}+37$ reaches all 200 lower bounds without enumerating that period. The large-period case checks arithmetic and search behavior on a constructed instance. Lean checks the modular gap encoding, recognition of a sorted list by the gap tests, and the exact total of the weaker per-link budget $2^{d-j}+1$ used by the programs.
 
 These are structural complexity guarantees. Neither algorithm is expected to outperform mature optimization software on an arbitrary railway network. Feasibility here concerns the specified activity graph. Crew schedules, routing choices and uncertainty would require additional modeling.
 

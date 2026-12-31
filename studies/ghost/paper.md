@@ -1,6 +1,6 @@
 ## Abstract
 
-A binary photon counter records the presence of light in each frame. Two overlapping shadows can therefore add to less than their separate signals. For a cyclic quadratic-residue aperture with a fixed number of point sources we determine the distribution, extreme values and spatial dependence of the resulting false peaks under linear correlation decoding. Products of compact symplectic groups give the deterministic law. With independent counting noise we obtain an explicit Gumbel centering and a sharp worst-position threshold for a faint additional source. These are unconditional asymptotic results. A separate application of the proposed joint Sato–Tate statement gives the same one-position distribution across prime mask lengths for a density-one class of integer scenes. Symmetric scenes can violate that conclusion.
+A binary photon counter records the presence of light in each frame. Two overlapping shadows can therefore add to less than their separate signals. For a cyclic quadratic-residue aperture with a fixed number of point sources we determine the distribution, extreme values and spatial dependence of the resulting false peaks under linear correlation decoding. Products of compact symplectic groups give the deterministic law. With independent counting noise we obtain an explicit Gumbel centering and a sharp worst-position threshold for a faint additional source. The threshold belongs to the direct linear decoder and not to the camera. On the same frames, a decoder that first divides by the click rate of each open and closed pattern finds far fainter sources. The results are unconditional but asymptotic in the mask length, and with three or more sources the noise formula is often undefined, or badly off, at realistic lengths. A separate application of the proposed joint Sato–Tate statement gives the same one-position distribution across prime mask lengths for a density-one class of integer scenes. Symmetric scenes can violate that conclusion.
 
 ## What is recorded
 
@@ -77,7 +77,7 @@ $$
  \beta>4B+2s\sqrt{2/c}.
  \tag{2}
 $$
-For $0<\beta$ strictly below this value there are locations where the probability of recovery tends to zero. We use $1/\infty=0$. This is a worst-position threshold for the specified decoder. Estimating intensities first or fitting the known shadows by a nonlinear model changes the problem.
+For $0<\beta$ strictly below this value there are locations where the probability of recovery tends to zero. We use $1/\infty=0$. This is a worst-position threshold for the specified decoder. It is not a limit of the camera. Estimating intensities first or fitting the known shadows by a nonlinear model changes the problem, and a simple example below recovers much fainter sources from the same frames.
 
 ## How the false peaks arise
 
@@ -98,6 +98,8 @@ $$
 In particular $|L(u)|\le B$ by the Weil bound. At $a_i$ the singleton with that index gives the asserted main response. All other terms either retain distinct linear factors or lose a square leaving a nonempty set of factors. They contribute $O(1)$ in $Z$ units. All implied constants here can depend on the fixed rates and $k$.
 
 ## Why overlapping subsets give independent traces
+
+Independent limits for pairs of families are known. [Grove and Saad, Theorem 1.5 and Corollary 1.6](https://arxiv.org/abs/2501.13330) prove that a generic pair of one-parameter families of elliptic curves has two independent Sato–Tate laws in the limit of large prime fields, and they remark that experts know this from the work of Katz and Sarnak. We need the same independence for all the subsets at once, for curves of every genus that occurs, and with an error that stays controlled for growing powers.
 
 We give details because treating the correlations as independent random entries without a proof would give an unreliable extreme-value estimate. The curves share many branch points. We use the same local argument in two different fields.
 
@@ -237,7 +239,38 @@ At length 8,191 the maximum mean artifact was 0.486166 and the real mean peaks w
 | 32 | 0.879 | 0.878 | 0.846 |
 | 256 | 0.602 | 0.603 | 0.582 |
 
-The asymptotic expression is less accurate than the finite Gaussian diagnostic in this example. We give no finite-confidence calibration for an instrument. Partial mask coding, scattering, read noise, dead time between frames, drifting flux and subpixel source positions require separate models. In particular, recovering intensity from the no-click probability before decoding, as in [3], can remove the systematic effect in an ideal infinite exposure. Our limits quantify the cost of direct decoding.
+The asymptotic expression is less accurate than the finite Gaussian diagnostic in this example. We give no finite-confidence calibration for an instrument.
+
+### Where the limit formula fails
+
+This check and the next were added after a second review. The table above is the easy case of two sources. With three or four sources of rate $\log3$ and no background, the quantity under the root in the definition of $v$ is negative in every row of the next table, so (1) gives no number at all. For 128 frames it becomes positive only near $p\approx10^{10}$ for three sources and $p\approx10^{29}$ for four. At lower rates the root can be real and the value still wrong. For four sources of rate 0.3 at length 32,771 and 128 frames, (1) gives 0.71 where the simulated median is 0.36. The finite Gaussian diagnostic works in all these cases. The bound $B$ is also far from the maximum at these lengths. In the table, the mean column is the largest artifact in the exact mean image, the median column is the simulated median peak and the last column is the finite diagnostic.
+
+| Sources | Length | Frames | $B$ | Mean | Median | Gaussian |
+|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 8,191 | 256 | 1.75 | 1.33 | 1.40 | 1.39 |
+| 3 | 32,771 | 128 | 1.75 | 1.47 | 1.57 | 1.57 |
+| 4 | 32,771 | 128 | 4.25 | 2.54 | 2.60 | 2.61 |
+| 4 | 524,287 | 128 | 4.25 | 2.88 | 2.96 | 2.97 |
+
+The sources sit at $0,5,17$ and, for four, $40$. The medians use 200 repetitions, or 60 at the longest mask. For a real instrument use the exact mean image and a finite noise calculation, not the limit.
+
+### A better decoder on the same frames
+
+The systematic artifact depends only on which of the known sources reach a cell. Group the cells by their open and closed pattern for the $k$ known sources, let $\widehat m(x)$ be the average click rate over the group of cell $x$, and decode $\bar Y_x/\widehat m(x)$ in place of $\bar Y_x$. The normalized mean is then nearly flat without a new source, and $\sum_x\chi(x-u)=0$ removes it.
+
+We compared the two decoders on identical frames at length 16,381, with known sources at 17 and 113 of rate $\log3$, background 0.12 and 59 frames. A faint source of rate $\beta/\sqrt p$ was placed at a position where the old mean score is lowest. For these values (2) asks for $\beta$ near 3.13. The table counts exact localizations in 500 trials.
+
+| $\beta$ | Direct decoder | Pattern-normalized decoder |
+|---:|---:|---:|
+| 0.774 | 0 | 331 |
+| 1.238 | 0 | 499 |
+| 1.934 | 0 | 500 |
+
+So (2) measures the cost of direct decoding. It says nothing about the faintest source these frames can reveal. We make no optimality or priority claim for the second decoder. It needs the positions of the known sources, as does the search in the corollary.
+
+### What the model leaves out
+
+Partial mask coding, scattering, read noise, dead time between frames, drifting flux and subpixel source positions require separate models. In particular, recovering intensity from the no-click probability before decoding, as in [3], can remove the systematic effect in an ideal infinite exposure. Our limits quantify the cost of direct decoding.
 
 ## References
 
@@ -249,3 +282,4 @@ The asymptotic expression is less accurate than the finite Gaussian diagnostic i
 6. P. Deligne, [La conjecture de Weil II](https://doi.org/10.1007/BF02684780), Publications Mathématiques de l’IHÉS 52 (1980), Théorème 3.3.1.
 7. V. Chernozhukov, D. Chetverikov and K. Kato, [Central Limit Theorems and Bootstrap in High Dimensions](https://arxiv.org/abs/1412.3661), Proposition 2.1.
 8. V. Chernozhukov, D. Chetverikov and K. Kato, [Comparison and anti-concentration bounds for maxima of Gaussian random vectors](https://arxiv.org/abs/1301.4807), §2.
+9. B. Grove and H. Saad, [Hypergeometric Distributions and Joint Families of Elliptic Curves](https://arxiv.org/abs/2501.13330), Theorem 1.5, Corollary 1.6 and Remark 1.10.

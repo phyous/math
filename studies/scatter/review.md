@@ -20,3 +20,11 @@ We compared the objective with [harmonic-preserving discrete ordinates](https://
 ## Additional check before inclusion
 
 A second internal review checked every upper knot and the concavity test, including both indices that exceed the limit. It also checked the different sizes of diagonal and off-diagonal repairs near forward scattering and the normalization of the spherical cap estimate. We make no external validation claim.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper again and agree on its value. The pass that compared them also checked the limit proof, which neither had done in full. The inward shift, its nonzero coefficients and the repair of positivity near zero scattering hold as written. Only the convergence rates need the Riemann hypotheses. One review repeated the finite optimization without the symmetry reduction and agreed with the table.
+
+What changed. The public summary spoke of a pattern without saying which one. The abstract and the finding now say that it is the fourth-order signal after its constant and stress parts are removed. The raw fourth-order signal on a grid also carries those parts, and the rates do not describe its decay. Both places also say that the five exceptional grids are three shapes, because grids 40 and 52 are rescaled copies of 10 and 13.
+
+Still open. The rates are conditional and we do not claim that their powers are sharp. Nothing here bounds the viscosity of a gas.

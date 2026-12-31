@@ -1,8 +1,0 @@
-8877c7ea795aab5af1b892d4075718b2ac6d5c36be3914a2c45814faa4363803
-Declaration Results.riemann_hypothesis_standard_and_pairs
-Follow four right-hand And projections [15578680, 15578679, 15578678, 15578677, 15578676]
-Root name RiemannHypothesis at index 619213
-Distinct from MainClauses.ArithmeticGeometry.Selberg.RiemannHypothesis at index 634549
-Body expression 15578615
-(forall s Complex (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.8 (Eq Complex (riemannZeta #0) (OfNat.ofNat Complex {'ie': 286, 'natVal': '0'} (Zero.toOfNat0 Complex Complex.instZero))) (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.15 (Not (Exists Nat (fun n Nat (Eq Complex #2 (HMul.hMul Complex Complex Complex (instHMul Complex Complex.instMul) (Neg.neg Complex Complex.instNeg (OfNat.ofNat Complex {'ie': 1006, 'natVal': '2'} (instOfNatAtLeastTwo Complex {'ie': 1006, 'natVal': '2'} Complex.instNatCast RiemannHypothesis._proof_1))) (HAdd.hAdd Complex Complex Complex (instHAdd Complex Complex.instAdd) (Nat.cast Complex Complex.instNatCast #0) (OfNat.ofNat Complex {'ie': 962, 'natVal': '1'} (One.toOfNat1 Complex Complex.instOne)))))))) (forall x._@.Mathlib.NumberTheory.LSeries.RiemannZeta.1380004773._hygCtx._hyg.39 (Ne Complex #2 (OfNat.ofNat Complex {'ie': 962, 'natVal': '1'} (One.toOfNat1 Complex Complex.instOne))) (Eq Real (Complex.re #3) (HDiv.hDiv Real Real Real (instHDiv Real (DivInvMonoid.toDiv Real Real.instDivInvMonoid)) (OfNat.ofNat Real {'ie': 962, 'natVal': '1'} (One.toOfNat1 Real Real.instOne)) (OfNat.ofNat Real {'ie': 1006, 'natVal': '2'} (instOfNatAtLeastTwo Real {'ie': 1006, 'natVal': '2'} Real.instNatCast RiemannHypothesis._proof_1))))))))
-Claim only. Source proof and downstream arguments not checked here.

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/averaging.pdf) · [Review](review.md) · [Lean](../../formal/Averaging.lean)
 
-With 1,024 participants averaging their numbers in pairs, exact agreement needs ten rounds. We proved that tolerating one missed pair takes twenty rounds. If a failure always skips an entire round together, eleven suffice.
+People average their numbers in pairs. A missed call changes nothing and nobody is told. With 1,024 people an exact average needs ten rounds (Shi and coauthors, 2016). Tolerating one missed pair takes twenty. If a failure skips a whole round, eleven suffice.
 
 ## Reproduce the checks
 
@@ -18,4 +18,4 @@ Every pair may meet in the numerical example. Schedules are fixed, each particip
 
 Proves the arbitrary-length deletion bound from a redundancy condition and derives that condition from a rank-one response over rational coordinates. The round constructions are in the paper.
 
-The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
+The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. We revised the paper on 31 December 2026 with help from Claude.

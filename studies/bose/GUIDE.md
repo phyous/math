@@ -2,17 +2,17 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bose) · [Full paper](../../docs/papers/bose.pdf) · [Source](../../studies/bose/paper.md) · [Lean](../../formal/Bose.lean)
 
-**94 · Statistical physics** · Research draft awaiting independent review
+**45 · Statistical physics** · Research draft awaiting independent review
 
-One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three.
+One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three. Holzmann and Krauth showed in 1999 how the average number of long cycles follows from how full the states are. The gap between our two records comes from that relation. We add the joint law of the two records and their independence in the limit.
 
 ## What we found
 
-We compared the busiest excited state in a model gas with the longest exchange cycle among excited particles. The gap between their typical sizes grows very slowly. The fluctuations of the two records become independent.
+In an ideal gas on growing curved surfaces, we compared the busiest excited state with the longest excited exchange cycle. The gap grows very slowly. They become independent only in the limit. In models of a size one can simulate they stay strongly correlated.
 
 ## Why it matters
 
-A simulation may count exchange cycles as a way to track groups of particles. Near condensation, using the longest excited cycle as a stand-in for the busiest excited state can systematically miss the mark.
+Counting exchange cycles is one way to track groups of particles in a simulation. The theorem shows that the longest excited cycle and the busiest excited state are different records in the end. It gives no practical advice for simulations at sizes a computer can reach.
 
 ## Connection to the release
 
@@ -28,7 +28,7 @@ The proposed one-quarter bound, via Jacquet–Langlands transfer, excludes unusu
 
 We estimate how many states can hold a very large group. The chance that the same state sets both records shrinks. We then show that fixing the total particle count preserves that separation near condensation and above it.
 
-We checked every permutation through seven particles and 64 pairs of thresholds. For seven particles one joint probability is 91.77%, while multiplying its two probabilities gives 89.79%. Independence only emerges in the limit.
+We checked every permutation through seven particles and 64 pairs of thresholds. For seven particles one joint probability is 91.77%, while multiplying its two probabilities gives 89.79%. In a model with about 34,000 energy states the two records still had a correlation of 0.57. Independence only emerges in the limit.
 
 [Read the argument](../../studies/bose/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -42,7 +42,7 @@ Checks the seven-particle fraction, a small-cycle recurrence, finite geometric m
 
 ## What remains open
 
-An ideal, noninteracting gas at positive temperature on growing closed surfaces of curvature −1. Cycles refer to terms in a statistical calculation. Both records exclude the ground state.
+An ideal, noninteracting gas at positive temperature on growing closed surfaces of curvature −1. Cycles refer to terms in a statistical calculation. Both records exclude the ground state. The independence is a limit law and the approach to it is very slow.
 
 Independent review of the argument, evidence and priority is pending.
 

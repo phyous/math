@@ -12,3 +12,13 @@
 ## Additional check before inclusion
 
 Checked all three projection ranks in the four-reading lower bound. In the rank-one case the definite projection has dimension two and is onto, which permits the required adjustment while fixing the rotation difference. The interpolation proof requires matching angles on a circle and a stretched, calibrated ellipse. The comparison with prior range-only pose estimation distinguishes a universal layout from a generic pose.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews rederived the harmonic expansion, the inverse for the circle and ellipse, and all three rank cases of the four-reading lower bound. They found no error.
+
+**What it found** · The paper did not mention parallel platforms with redundant legs. The geometry is the same, with legs in place of distance readings. In that field it is known that extra legs lower the dimension of the set of singular poses, so the generic count of failures at five readings and none at six is no surprise.
+
+**What changed** · The abstract and the first section now say this and cite [Nawratil and Rasoulzadeh](https://arxiv.org/abs/1704.04677) and [Gosselin, Laliberté and Veillette](https://doi.org/10.1109/TRO.2015.2409433). We claim as new the failure of every four-reading layout, the five-reading layout that works at every pose, and the resulting fault budget. No theorem changed.
+
+**Still open** · An earlier statement of either result in the kinematics literature under other terms. We read only the abstract of Gosselin, Laliberté and Veillette. The guarantee still needs exact calibration on an unbounded floor.

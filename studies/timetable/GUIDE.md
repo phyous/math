@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#timetable) · [Full paper](../../docs/papers/timetable.pdf) · [Source](../../studies/timetable/paper.md) · [Lean](../../formal/Timetable.lean)
 
-**45 · Public transport** · Research draft awaiting independent review
+**03 · Public transport** · Research draft awaiting independent review
 
 A train might have to leave 4 to 8 minutes after another arrives. A few such times can connect the rules for a much larger network. We show how to pin down those key times by testing combinations where some rules are met exactly. The remaining events can then be scheduled separately.
 
 ## What we found
 
-We answered a published question about repeating schedules. If a fixed number of arrivals or departures touch every timing rule, the best timetable can be found in polynomial time, even with a very long repeat period.
+If a fixed number of arrivals or departures touch every timing rule, the best timetable can be found in polynomial time, even with a very long repeat period. This answers a question that Lindner and Reisch left open in 2022.
+
+[Original question · Lindner and Reisch](https://doi.org/10.1007/s10951-021-00719-1)
 
 ## Why it matters
 
@@ -20,7 +22,7 @@ Independent. We use graph decompositions, linear programming geometry and a coun
 
 ## Proof and calculations
 
-An optimal lifted timetable has a tree of activities at their bounds. Short paths in that tree suffice to enumerate the key times. A separate reduction gives conditional limits on how much the search exponent can improve.
+An optimal lifted timetable has a tree of activities at their bounds. Short paths in that tree suffice to enumerate the key times. A separate reduction gives conditional limits on how much the search exponent can improve. The wider tree-depth version is now written out with its correctness argument, and it agrees with two independent programs.
 
 Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks.
 
@@ -28,7 +30,7 @@ Two solvers agreed with exhaustive enumeration on 480 examples. A second check a
 
 ## What Lean checks
 
-Checks the modular intervals that enforce allowed timing choices and the sum that bounds the search at each tree depth. The algorithm and conditional complexity proof are on paper.
+Checks the modular intervals that enforce allowed timing choices and the total search budget at each tree depth. That budget allows one more step per link than the sharp bound now proved in the paper, so it is still valid. The algorithm and conditional complexity proof are on paper.
 
 * [Timetable.lean](../../formal/Timetable.lean) — `gap`, `choices`, `total`
 
@@ -36,7 +38,7 @@ Checks the modular intervals that enforce allowed timing choices and the sum tha
 
 ## What remains open
 
-One common repeat period. The exponent grows with the network structure, so a large network with many independent timing constraints can still be hard. The matching lower bounds assume a standard hypothesis about computation.
+One common repeat period. The exponent grows with the network structure, so a large network with many independent timing constraints can still be hard. The matching lower bounds assume a standard hypothesis about computation. We have not shown a speedup on a real railway network.
 
 Independent review of the argument, evidence and priority is pending.
 

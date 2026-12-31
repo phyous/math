@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#albedo) · [Full paper](../../docs/papers/albedo.pdf) · [Source](../../studies/albedo/paper.md) · [Lean](../../formal/Albedo.lean)
 
-**40 · Planetary science** · Research draft awaiting independent review
+**31 · Planetary science** · Research draft awaiting independent review
 
-An equatorial patch faces us more directly than one near a pole. We can swap heat between latitudes and adjust how much light the patches reflect. All the colors and brightnesses still match from our viewing angle, while the planets absorb different amounts of energy.
+An equatorial patch faces us more directly than one near a pole. We can swap heat between latitudes and adjust how much light the patches reflect. All the colors and brightnesses still match from our viewing angle, while the planets absorb different amounts of energy. The 2013 example had a gap of 5 points. The limit lies between 12.991 and 12.998 points. With only reflected light and total heat it would be 13.37, so a complete heat spectrum helps by only about 0.4 points.
 
 ## What we found
 
-Two model planets can look identical from Earth over a full orbit, even across the entire heat spectrum, yet absorb different shares of their sunlight. We narrowed the largest possible gap to between 12.991 and 12.998 percentage points.
+A planet’s reflected light can misstate how much sunlight it absorbs, as Cowan, Fuentes and Haggard showed in 2013. We find the largest possible error in an ideal model, even with the full heat spectrum at every phase. It is just under 13 percentage points.
 
 ## Why it matters
 
@@ -20,7 +20,7 @@ Independent of the math release. We use thermal spectral moments, rearrangement 
 
 ## Proof and calculations
 
-The spectrum fixes a distribution of temperatures at each dayside longitude, with no latitude labels. A rearrangement inequality bounds how much latitude swaps can change absorption. Two explicit maps attain the extremal construction.
+The spectrum fixes a distribution of temperatures at each dayside longitude, with no latitude labels. A rearrangement inequality bounds how much latitude swaps can change absorption. Two explicit maps attain the bound. A shorter argument gives the limit without spectra.
 
 All 40,320 permutations of eight latitude ranks reproduce the small-grid optimum. Exact bounds enclose the continuous optimum. A second pair that reflects between 10% and 90% locally still differs by more than nine percentage points.
 

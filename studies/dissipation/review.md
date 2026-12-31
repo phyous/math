@@ -11,3 +11,16 @@ Maier, Kunz and Seifert, arXiv:2612.12007v1, bottom right of p. 16, expressly le
 ## Additional check before inclusion
 
 We checked the final paragraph of Appendix C and inequality (C10) of Maier, Kunz and Seifert. Summing the rates of selected paths gives the factor aᵢ Hᵢⱼ bⱼ, even when a visible jump enters a monitored state. We expanded the quadratic identity and recalculated the triangle limit that forces the mixed coefficient. The bound assumes the appropriate waiting times and pair rates.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both agree that the paper proves the case that Maier, Kunz and Seifert left as a conjecture at the end of Appendix C, and that the three weights are the best possible. Identity (6), the vanishing cross terms and the count of jumps in (3) were rederived line by line. A separately written test on 3,965 random networks with lumped labels found no violation. On 31 December arXiv still showed only the first version of the source paper.
+
+What changed in the paper:
+
+- The abstract and the comparison with earlier work now say which case Maier, Kunz and Seifert proved and that the estimator, the weights and the reduction to (C10) are theirs.
+- A new paragraph explains that a detector that clicks without giving a direction still records a jump. Counting such clicks as state visits doubles the true rate on a driven triangle. The two-line calculation was added in this revision.
+- The paper now says that the bounded quantity is an entropy production rate, and that reading it as heat needs local detailed balance and a complete list of dissipative processes.
+- Wen's Theorem 3.1 of 26 November 2026 is credited as the closest earlier inequality for forward and backward hitting probabilities.
+
+Still open: independent expert review, the statistics of finite recordings, and priority. The conjecture is recent and someone else may have solved it at the same time.

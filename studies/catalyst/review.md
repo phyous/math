@@ -10,3 +10,18 @@
 ## Additional check before inclusion
 
 We checked how strict ordering survives ties by including only the receiving members of the tied set in a top subset. Cancelling adjacent labels preserves the product ratio and makes the final pairs disjoint. We also checked that the saturation example for an imperfect reset has negative cold heat and spends the helper’s initial state. The earlier unlimited-size argument is credited separately.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews read the paper independently and an adjudication compared them. Both found the theorems correct. One re-derived by hand the open-path count behind the $(d-1)$ factor in the law for imperfect return, and it holds. A separate linear program on random three-level bodies never exceeded that law, saturated it on a chain-shaped helper, and with exact return nothing beat $r$.
+
+The main finding concerns priority. [Ruge Lin's Theorem 1](https://github.com/GoGoKo699/Catalytic-Engine-Work/blob/bcfb86058db0fb3c6b5873fc8bb2534b0f3026c5/science/frontier.md), public since 27 December 2026, already gives the best efficiency at every catalyst size for a pair of two-level bodies, by the same proof. The first version of this paper did not cite it, and the first review missed it. The example with steps at 3 and 11 levels is Lin's theorem in other units. We withdraw it as a discovery.
+
+What changed in the paper:
+
+- The abstract and the section on earlier work credit Lin's Theorems 1 and 2 and say what remains new. That is bodies with any finite spectra, the size criterion for any full-rank diagonal state and the sharp cost of imperfect return.
+- The numerical section says that its two-level examples follow from Lin's theorem and gives the change of units.
+- A new paragraph shows that the best efficiency can come with almost no work. The bound is credited to an earlier public manuscript and the work values were computed again.
+- Two more public records are credited: the October 2026 proof that some finite catalyst always helps, and the note of 27 December 2026 that contains one direction of the size criterion.
+
+Still open: independent expert review, and the largest work available at the best efficiency for general bodies. The optimum for general bodies reuses Lin's argument, so the law for imperfect return is the strongest new part.

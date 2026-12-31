@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traffic) · [Full paper](../../docs/papers/traffic.pdf) · [Source](../../studies/traffic/paper.md) · [Lean](../../formal/Traffic.lean)
 
-**90 · Traffic flow and statistical physics** · Research draft awaiting independent review
+**14 · Traffic flow and statistical physics** · Research draft awaiting independent review
 
-Place cars randomly on a road made of squares. Cars can move either alone or in pairs. Below a certain density the road eventually clears. At that density the cars still approach full speed, but watching for twice as long gives only a modest improvement.
+Place cars randomly on a road made of squares. Cars can move either alone or in pairs. Below a certain density the road eventually clears. At that density the cars still approach full speed, but watching for twice as long gives only a modest improvement. Kujala and Lukka worked out the steady flow in 2002. Fukś measured how fast it is approached in 2004. We prove that rate and find the constant in front of it.
 
 ## What we found
 
-In a model where pairs of cars can move together, simulations in 2004 suggested a pattern at the first slowdown. We proved it. Late in the run, halving the gap to steady traffic flow takes about four times as many updates.
+In a traffic model where pairs of cars can move together, simulations by Fukś in 2004 suggested how fast the flow settles at the first slowdown. We prove that rate and find the exact size of the gap. Late in a run, halving it takes about four times the updates.
 
 ## Why it matters
 
@@ -20,9 +20,9 @@ Independent. We used random walks, renewal theory and conservation of empty spac
 
 ## Proof and calculations
 
-We track the empty spaces between cars. After a while most nearby cars belong to stable groups. Counting the shortages of space ahead of those groups turns the slowdown into a question about the largest value reached by a random walk.
+We track the empty spaces between cars. After a while most nearby cars belong to stable groups. Counting the shortages of space ahead of those groups turns the slowdown into a question about the largest value reached by a random walk. An exact count of the possible groups then gives the size of the gap.
 
-We compared two descriptions of a traffic update on 16,369 short circular roads. We also simulated 20 roads of 32,768 sites each. At update 512 they gave a scaled gap of 0.268, close to the 0.259 estimated from the random walk.
+We compared two descriptions of a traffic update on 16,369 short circular roads. We also simulated 20 roads of 32,768 sites each. At update 512 they gave a scaled gap of 0.268 with a sampling error of 0.013. The exact limit is 0.256.
 
 [Read the argument](../../studies/traffic/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -36,7 +36,7 @@ Checks how adjacent zero gaps travel, when a group can appear or vanish, the que
 
 ## What remains open
 
-A deterministic road model with random initial positions. We use the published steady flow result for the exact transition density. The decay law in terms of group statistics is derived here. Real driving behavior is outside the model.
+A deterministic road model with random initial positions. We use published results of Kujala and Lukka for the exact transition density and for counting the final groups of cars. The decay law itself is derived here. Real driving behavior is outside the model.
 
 Independent review of the argument, evidence and priority is pending.
 

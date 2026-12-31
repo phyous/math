@@ -1,6 +1,6 @@
 ## Abstract
 
-Imagine observing the same stellar image with every rotation and scale of a single telescope triangle. For a compact brightness distribution, exact pair correlations and the real part of the triple product suffice to identify the image up to translation and central inversion **if and only if the triangle is not equilateral**, in the sense of uniqueness for every image. An open set of scale and orientation already suffices. The proof tracks complex zeros along Fourier rays. When two sides tie for longest, a possible alternating zero imbalance at one radius would force unbounded growth at the next radius. For the exceptional geometry we exhibit two positive eight-point skies with identical pair powers and even identical complex equilateral triple products everywhere. One unequal triangle separates their real triple products by exactly $5/162$. The theorem addresses information content and does not assume that a finite, noisy observation provides a continuum.
+Imagine observing the same stellar image with every rotation and scale of a single telescope triangle. For a compact brightness distribution, exact pair correlations and the real part of the triple product suffice to identify the image up to translation and central inversion **if and only if the triangle is not equilateral**, in the sense of uniqueness for every image. An open set of scale and orientation already suffices. For almost every triangle shape this follows from a known kind of expansion, in which closure phase is written through the moments of the image. What we add is the complete classification of shapes, including those where that expansion loses terms, and an explicit counterexample for equilateral triangles. We give two proofs. The first tracks complex zeros along Fourier rays. When two sides tie for longest, a possible alternating zero imbalance at one radius would force unbounded growth at the next radius. The second, added in revision, uses the logarithm of the Laplace transform and takes one paragraph. For the exceptional geometry we exhibit two positive eight-point skies with identical pair powers and even identical complex equilateral triple products everywhere. One unequal triangle separates their real triple products by exactly $5/162$. The theorem addresses information content and does not assume that a finite, noisy observation provides a continuum.
 
 ## Question and measurement model
 
@@ -67,6 +67,31 @@ Choose $M$ containing both supports in the disk of radius $M$. On $|z|=R$, $\log
 
 Differentiating the normalized ratio at zero gives $h_1=i e_\theta\cdot(\bar x_2-\bar x_1)$, where $\bar x_j$ is the image centroid. The same translation therefore works in every direction. Uniqueness of Fourier transforms of finite measures proves the claim after accounting for the optional earlier inversion.
 
+## A shorter proof, and what a typical shape needs
+
+This section was added after a second review. It gives a shorter route from $B_1=B_2$ to the conclusion for every unequal shape, and it separates the easy part of the theorem from the rest.
+
+Let the edges have lengths $r_\ell$ and directions $\alpha_\ell$, $\ell=1,2,3$. For real $t$ put
+$$
+ L_j(t,\theta)=\log\int e^{t\,e_\theta\cdot x}\,d\mu_j(x),\qquad D=L_2-L_1 .
+$$
+The integrals are positive, so these functions are real analytic in $(t,\theta)$. The product identity continues to imaginary radius $\rho=-it$ and gives
+$$
+ \sum_{\ell=1}^3 D(r_\ell t,\theta+\alpha_\ell)=0 \tag{2}
+$$
+for all real $t,\theta$. Let $D_m(t)$ be the $m$th Fourier coefficient of $D(t,\theta)$ in $\theta$. It is real analytic in $t$. By (2) its Taylor coefficient of order $n$ at $t=0$ vanishes unless
+$$
+ S_{nm}=\sum_{\ell=1}^3 r_\ell^{\,n}e^{im\alpha_\ell}=0 . \tag{3}
+$$
+
+**Second proof of the uniqueness.** Fix $m$. If the lengths are not all equal, at least one of them occurs exactly once. Group (3) by distinct lengths. The coefficient of the single length has modulus one. Divide by the $n$th power of the largest length whose grouped coefficient is nonzero. The result tends to that coefficient as $n\to\infty$, so (3) holds for only finitely many $n$. Hence $D_m$ is a polynomial near zero and, by analyticity, on the whole real line. Both images lie in a disk of radius $M$, so $|D(t,\theta)|\le2M|t|$ and $|D_m(t)|\le2M|t|$. A polynomial with this bound is a multiple of $t$. As this holds for every $m$, $D(t,\theta)=t\,D(1,\theta)$, and differentiating at zero gives $D(t,\theta)=t\,e_\theta\cdot(\bar x_2-\bar x_1)$. The two Laplace transforms therefore differ by one translation. A compactly supported measure is determined by its Laplace transform. This covers two equal longest sides without a separate argument about zeros.
+
+**Typical shapes.** The Taylor coefficients of $L_j$ in $t$ are the cumulants of the image in each direction. If $S_{nm}\ne0$ whenever $n\ge2$, $|m|\le n$ and $n-m$ is even, then each order of the expansion for short baselines fixes the cumulants of that order, one order at a time. Almost every shape has this property. Indeed $S_{nm}$ is a real analytic function of the edges, and it is not identically zero for $n\ge2$, since it equals $2+(-1)^m2^n$ for collinear edges $1,1,-2$. Each zero set thus has measure zero, and there are countably many.
+
+Expansions of this kind are known. [Lachaume (2003), Eq. (10)](https://arxiv.org/abs/astro-ph/0304259) shows that the closure phase of a barely resolved source starts at third order, with the third central moment contracted against the three baselines. [Faraji and Broderick (24 August 2026), §§3.4–3.5](https://arxiv.org/abs/2608.23690) order the response of closure phase by image moments, with separate factors for the triangle. Neither paper states a uniqueness theorem or singles out the equilateral triangle.
+
+**Why the classification needs more.** Some unequal shapes do lose terms. For sides $1,1,x$ one has $S_{99}=0$ exactly when $3x^6-9x^4+10x^2-3=0$, which has a root $x=0.6807604831$ to ten decimals. At that triangle one ninth-order term drops out of the expansion, and the growth bound above is what excludes it. The equilateral triangle loses terms from second order on, starting with $(n,m)=(2,2)$ and $(3,1)$. The content of the theorem is that these losses are harmless for every unequal shape and fatal for the equilateral one.
+
 ## An exceptional pair of eight-spot skies
 
 Let $R$ rotate by $120^\circ$, $p=(1,0)$, $q=R^{-1}p$ and $w=2p+3q$. Define
@@ -110,7 +135,7 @@ $$
 
 Its Fourier transform vanishes on every measured circle and at the origin. It is nonzero elsewhere for some frequencies, since the multiplier is a nonzero polynomial and the transform of $g$ cannot vanish on a whole open set. Add a sufficiently small multiple to a radial probability density positive throughout the support of $h$. This preserves nonnegativity, flux and even the full complex measurements. Both images are centered and radial, so they cannot be related by the admitted symmetries. Finite sampling requires additional image assumptions.
 
-**Relation to earlier methods.** Closure-sign ambiguities and redundant pixel configurations appear in Bojer et al. [3]. One-dimensional system identification from complex bispectral slices has earlier precedents [4, 5]. Our claim concerns a two-dimensional compact image, only the real triple term and pair powers, and the classification of triangle shapes, including the case of two longest equal sides. The proof neither supplies a stable reconstruction algorithm nor establishes priority. In particular, Zmija et al. [1] report insufficient sensitivity to extract the stellar closure term in their data. A useful instrument check would compare the explicit pair after integrating over a real array’s baselines, exposure times and spectral channels.
+**Relation to earlier methods.** Closure-sign ambiguities and redundant pixel configurations appear in Bojer et al. [3]. One-dimensional system identification from complex bispectral slices has earlier precedents [4, 5]. Our claim concerns a two-dimensional compact image, only the real triple term and pair powers, and the classification of triangle shapes, including the case of two longest equal sides. Moment expansions of closure phase in the style of Lachaume [6] and of Faraji and Broderick [7], carried to all orders and combined with the pair powers, give the conclusion for almost every shape, as shown above. The proof neither supplies a stable reconstruction algorithm nor establishes priority. In particular, Zmija et al. [1] report insufficient sensitivity to extract the stellar closure term in their data. A useful instrument check would compare the explicit pair after integrating over a real array’s baselines, exposure times and spectral channels.
 
 ## References
 
@@ -119,3 +144,5 @@ Its Fourier transform vanishes on every measured circle and at the origin. It is
 3. Bojer et al., [Phase Retrieval in Incoherent Diffractive Imaging using higher-order photon correlation functions](https://arxiv.org/abs/2312.12168), discussion of closure-phase signs and equations (32)–(42).
 4. Petropulu & Pozidis, [Phase reconstruction from bispectrum slices](https://doi.org/10.1109/78.655441), abstract on two consecutive slices.
 5. Abeyratne, [Blind reconstruction of non-minimum-phase systems from 1-D oblique slices of bispectrum](https://doi.org/10.1049/ip-vis:19990643), abstract on single oblique slices.
+6. Lachaume, [On marginally resolved objects in optical interferometry](https://arxiv.org/abs/astro-ph/0304259), Astronomy & Astrophysics 400, 795 (2003), equations (9)–(10).
+7. Faraji & Broderick, [A General Response Theory for Closure Phases through Visibility Nulls and Image Structure](https://arxiv.org/abs/2608.23690), 24 August 2026, §§3.4–3.5.

@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cusp) · [Full paper](../../docs/papers/cusp.pdf) · [Source](../../studies/cusp/paper.md) · [Lean](../../formal/Cusp.lean)
 
-**44 · Phase transitions on curved surfaces** · Research draft awaiting independent review
+**20 · Phase transitions on curved surfaces** · Research draft awaiting independent review
 
-Picture two funnels joined at the wide end. Put a rule on the surface that forces opposite points to have opposite signs. Just past the threshold for a pattern to form, almost nothing changes in the middle. A strong pattern appears far out in each funnel. Move closer to the threshold and those patches slide even farther away.
+Picture two funnels joined at the wide end. Put a rule on the surface that forces opposite points to have opposite signs. Just past the threshold for a pattern to form, almost nothing changes in the middle. A strong pattern appears far out in each funnel. Move closer to the threshold and those patches slide even farther away. Berestycki, Berestycki and Schweinsberg already found this distance in a related problem about branching particles. The energy coefficient and the choice of signs are what we add.
 
 ## What we found
 
-On a curved surface with two long, narrowing ends, a new pattern first becomes strong near the tips. We found how far out to look and how much energy it saves. Two number theory claims would extend the result to a whole family.
+On some curved surfaces with long, narrowing ends, a new pattern first becomes strong near the tips. We found how much energy it saves and which tips take opposite signs. We prove this for eight surfaces. Two unproved claims would extend it to a whole family.
 
 ## Why it matters
 
@@ -16,7 +16,7 @@ A simulation that cuts off the tips too early can miss the transition altogether
 
 ## Connection to the release
 
-The Selberg bound rules out waves below the transition. A separate correspondence with finite representations rules out a wave exactly at it. Together they predict the exponential law throughout this family.
+The Selberg bound rules out waves below the transition. A separate correspondence with finite representations rules out a wave exactly at it. Together they predict the exponential law throughout this family. Eight small levels need neither claim. A theorem of Huxley and Otal covers seven of them and a direct argument covers level two.
 
 **[The Selberg bound and the eigenvalue ¼ correspondence](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37647-L37648)**
 
@@ -26,9 +26,9 @@ The family-wide law is equivalent to excluding cusp waves at or below the spectr
 
 ## Proof and calculations
 
-We cut the surface at increasing heights and estimate the energy on either side. Matching the limiting profiles to waves reflected by the center fixes both the energy coefficient and which ends take opposite signs. A separate argument settles the two-ended example.
+We cut the surface at increasing heights and estimate the energy on either side. Matching the limiting profiles to waves reflected by the center fixes both the energy coefficient and which ends take opposite signs. A separate argument settles the simplest two-ended example, and a classical theorem settles seven more levels.
 
-We checked the reflected waves by two methods at five levels and six numerical runs of the transition profile. For the simplest surface, the predicted energy gain divided by its exponential scale approaches 0.131921. The calculation checks the ingredients of this limit.
+We checked the reflected waves by two methods at five levels and six numerical runs of the transition profile. For the simplest surface, the predicted energy gain divided by its exponential scale approaches 0.131921. The calculation checks the ingredients of this limit. At level 6, which has four ends, two sign patterns compete. In direct numerical solutions the predicted pattern gained 6.703 times as much energy as its rival. The predicted limit is 6.705.
 
 [Read the argument](../../studies/cusp/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -42,7 +42,7 @@ Checks the rational tail estimate, amplitude optimization identity, fourth-power
 
 ## What remains open
 
-This is a mathematical model of a scalar field with a prescribed symmetry. The two-ended level-two example is unconditional. The prediction at every squarefree level needs a strict spectral bound. The limit is taken at fixed level.
+This is a mathematical model of a scalar field with a prescribed symmetry. The result is unconditional at levels 2, 3, 5, 6, 7, 11, 14 and 15. The prediction at every squarefree level needs a strict spectral bound. The limit is taken at fixed level.
 
 Independent review of the argument, evidence and priority is pending.
 

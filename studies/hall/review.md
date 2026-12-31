@@ -18,3 +18,11 @@ The model counts possible labels, without assigning experimental visibility to t
 ## Additional check before inclusion
 
 A second internal proof review inverted both frames and recalculated the zero-frequency progression, shifts, mixed variation, Jacobian and covering optimization. We clarified the difference between the support and positive pointwise density, and the rounding at zero. The limiting atom alone misses the sparse diagonal. Both the numerical test and the proof distinguish these cases.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews recomputed the covering radius independently, one by Delaunay circumcenters followed by a grid refinement and one by a periodic Voronoi calculation carried to 65,536 cell sizes. Both landed inside the six published enclosures and both found the axial worst case that the proof predicts. One review also tested the local formula directly at four rational centers at $Q=4096$, including the scaling of the atom by $1/P$, and found agreement to about one percent. Neither review found an error in the proofs.
+
+What changed. The abstract now says that the scale $Q^{-1/2}$ and the shape of the holes in this point set are due to Blomer, Risager and Shparlinski, and that the new content is the uniform local law and the two constants. We added the earlier covering theorem of Fujii and Kitaoka (1997) for a single prime modulus, the related paper of Fujii (1992), and Erdős problem 445 with Heath-Brown's exponent. We added Pouly (21 December 2026), who counts the same triples and bounds the mean square of the counting error over translates of a cube, which cannot bound the worst position. We also report that the upper-half enclosures are still about 1.7 percent below the limiting constant at $Q=1024$ and rise with the cutoff, so the table is consistent with the constants but does not confirm them.
+
+Still open. We read the covering theorem of the 1997 paper from page images of the scan. Of the 1992 paper we could read only the opening paragraph, so we state no theorem from it. A sharper correction at order $1/Q$ proposed by one review, zero for the full set and $-2/3$ for the upper half, is not claimed here. The physical reading of the map is unchanged: this counts labels and says nothing about gap widths.

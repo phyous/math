@@ -1,64 +1,18 @@
 ## Abstract
 
-Can two different spectra of primordial density fluctuations give exactly the same gravitational waves? We prove an upper-edge identity for Gaussian scalar-induced waves during radiation domination. Let $b$ be the highest input wavenumber in either of two compactly supported spectra, and let $a$ be the highest wavenumber where they differ. The highest output wavenumber where they differ is exactly $a+b$. Consequently ideal measurements on the upper octave alone determine the full input. We prove an analytic-weight convolution theorem that also gives a sufficient condition for uniqueness in an open laser pulse problem, with a counterexample to a weaker condition. Yet there are pairs of smooth positive spectra separated by a fixed integrated difference whose upper-octave wave spectra approach one another faster than every inverse power of the oscillation count. The uniqueness conclusion gives no stable inverse at finite precision.
+We prove an endpoint theorem for weighted convolutions. Take two or three complex integrable factors whose supports start at zero and a weight that is real analytic and nonzero at the origin. Then the support of the weighted convolution also starts at zero. Titchmarsh's theorem is the unweighted case. The theorem answers part of a question that Gerth et al. left open in 2013 for the measurement of ultrashort laser pulses. Suppose the response of the apparatus is known, symmetric and analytic, and that no two of its zeros are ordered strictly in both coordinates. Then the full complex signal determines the pulse up to its sign, also for responses that do not factor. A polynomial response shows that being nonzero almost everywhere is not enough. The result needs the complex signal, amplitude and phase. It says nothing about measurements of intensity alone. As a second application we prove an edge identity for gravitational waves induced by Gaussian scalar fluctuations during radiation domination. If the inputs reach up to $b$ and differ up to $a$, the outputs differ up to exactly $a+b$, so the upper octave determines the input. Balfagon [9] announced uniqueness from one octave, checked the same edge law numerically and warned about weak stability on 28 December 2026, before this draft. We claim only the proof given here and an explicit family of smooth inputs that stay apart while their upper-octave outputs approach one another faster than every inverse power of the oscillation count.
 
-## The physical question
+## What is known and what is new
 
-Fluctuations in the density of the early universe can generate gravitational waves at second order. Recent work uses a measured or simulated gravitational-wave background to reconstruct the fluctuations that produced it [1–3]. Appendix B of the LISA study [2] demonstrates why power can move between adjacent bins when only the low-frequency tail is observable. That result concerns limited frequency coverage and sensitivity. Here we study the complementary regime of exact access to the upper end, with the radiation history fixed.
+For ordinary convolution, Titchmarsh's theorem says that the first point of the support of $f*h$ is the sum of the first points of the supports of $f$ and $h$. It gives uniqueness up to sign when a function is recovered from its autoconvolution, because two solutions $X,Y$ satisfy $(X-Y)*(X+Y)=0$. With a weight inside the integral the Laplace transform no longer factors and the argument breaks down.
 
-Take bounded, measurable, nonnegative spectra $P,Q$ with support in a compact subinterval of $(0,\infty)$. Equality and support are understood up to measure zero. A sharp cutoff is allowed, but no finite-order edge behavior is assumed. We use the radiation-era, Gaussian, oscillation-averaged kernel of [1, equations 2.5–2.7] at sound speed $1/\sqrt3$, also expressed through the transfer function of [4, equation 26]. Suppress known common redshift and normalization factors. With $u=p/k$, $v=q/k$, set
+We use a weight in two places. The first is the measurement of an ultrashort laser pulse, where the weight is the response of the apparatus. Gerth et al. [7, after Theorem 4.2] write that it “seems to be an open problem” under which conditions on a nonconstant kernel the twofold solution survives. Our corollary gives a sufficient condition and the example after it shows that a natural weaker condition fails. A full characterization remains open.
 
-$$
-Y=\frac{u^2+v^2-3}{2uv},\qquad
-G=\frac{4v^2-(1+v^2-u^2)^2}{4u^2v^2},
-$$
-$$
-K(k,p,q)=\frac{3Y^2G^2}{k^2}
-\left[
-\left(1-\frac{Y}{2}\log\left|\frac{1+Y}{1-Y}\right|\right)^2+
-\frac{\pi^2Y^2}{4}\mathbf{1}_{u+v>\sqrt3}
-\right].
-$$
-
-The output is
-$$
-\Omega_P(k)=\iint_{|p-q|<k<p+q} K(k,p,q)P(p)P(q)\,dp\,dq.
-$$
-
-The logarithmic resonance is locally integrable in this setting. Our support proof works entirely in a corner away from resonance.
-
-## The edge identity
-
-For a nonzero integrable function let $b(f)$ be the essential upper endpoint of its support. Put $a=b(P-Q)$ and $b=b(P+Q)$.
-
-**Theorem.** If $P\ne Q$ then
-$$
-b(\Omega_P-\Omega_Q)=a+b.
-$$
-In particular, comparison with zero gives $b(\Omega_P)=2b(P)$. If $b$ is known, equality of the outputs on $(b+t,2b)$ is equivalent to equality of the inputs above $t$, for $0\le t<b$. A nonzero spectrum therefore fixes its own cutoff through the output edge if the latter is observed.
-
-The geometric factor is symmetric because
-$$
-4v^2-(1+v^2-u^2)^2=((u+v)^2-1)(1-(u-v)^2).
-$$
-By symmetry, $\Omega_P-\Omega_Q$ equals the same integral with product $f(p)h(q)$, where $f=P-Q$ and $h=P+Q$. This immediately gives the upper bound. For $k$ approaching $a+b$ from below, only $p$ near $a$ and $q$ near $b$ contribute. The lower triangle inequality is automatic there. At this corner $u+v=1$ with $u,v>0$, so $Y=-(1+uv)/(uv)<-1$. Writing $r=-1/Y$, the log bracket before squaring is $1-\operatorname{arctanh}(r)/r<0$. It follows that
-
-$$
-K(k,p,q)=(p+q-k)^2 H(k,p,q)
-$$
-
-near the corner with $H$ real analytic and strictly positive there. Set
-$x=a-p$, $y=b-q$, $t=a+b-k$ and $w=t-x-y$. The local difference is the density at $t=x+y+w$ of the product
-
-$$
-f(a-x)\,dx\,h(b-y)\,dy\,w^2\,dw
-$$
-
-weighted by $W(x,y,w)=H(a+b-x-y-w,a-x,b-y)$, on the nonnegative octant. Each unweighted factor starts at zero in support. Only the first may change sign. The following lemma proves that cancellation cannot remove any initial interval of output. This proves the theorem.
+The second is the production of gravitational waves by early density fluctuations, where the weight is the radiation-era transfer function. Here the headline is not ours. Balfagon [9] deposited the code for a manuscript titled “One-octave uniqueness and edge-dependent stability for scalar-induced gravitational waves” on 28 December 2026. It uses the same radiation-era kernel for Gaussian fluctuations. Its script verify.py takes inputs with upper edges 0.6 and 1 and finds a gap that closes as the fourth power of the distance to 1.6. Our edge control below uses the same edges and gives the same constant once the normalizations are matched. His archive also plots several stability rates, one of them only logarithmic, and reconstructs spectra from noisy synthetic data. A search of arXiv and Zenodo on 31 December 2026 found no public copy of the manuscript, so we cannot compare theorems or proofs. We claim no priority for one-octave uniqueness or for the instability warning. What we add on this side is a written proof of the edge identity for bounded measurable inputs and the explicit family in the last section.
 
 ## A convolution endpoint lemma with analytic weight
 
-The unweighted Titchmarsh convolution theorem [5] and unweighted autoconvolution results [6] are important precedents. A nonconstant weight prevents direct factorization of the Laplace transform. We prove the following form for **complex** factors, also useful in optics.
+The unweighted Titchmarsh convolution theorem [5] and unweighted autoconvolution results [6] are important precedents. We prove the following form for **complex** factors.
 
 **Lemma.** Let $m=2$ or $3$. Each $f_i$ is complex integrable on a bounded nonnegative interval, with zero in its essential support. Let $W$ be real analytic in the $m$ variables near the origin, possibly complex-valued, with $W(0)\ne0$. The density obtained by pushing forward
 $W(x)\prod_i f_i(x_i)\,dx$
@@ -106,7 +60,7 @@ by the derivative estimate and choice of $L,\eta$. The tail contributes $O(e^{-2
 
 ## A nonconstant kernel in laser pulse measurement
 
-Gerth et al. [7, after Theorem 4.2] ask which nonconstant kernels still allow only the global sign ambiguity for complex autoconvolution. Anzengruber et al. [8, Proposition 5] consider kernels that factor as a product of two single-frequency functions. The lemma supplies a condition allowing nonseparable kernels.
+Gerth et al. [7, after Theorem 4.2] ask which nonconstant kernels still allow only the global sign ambiguity for complex autoconvolution. Anzengruber et al. [8, Proposition 5] settle product kernels $W(x,y)=\kappa(x)\kappa(y)$ generated by a continuous function $\kappa$ with full support. The lemma supplies a condition allowing nonseparable kernels.
 
 For an unknown complex pulse spectrum $X\in L^2[0,1]$ extended by zero, observe the full complex output
 $$
@@ -124,11 +78,65 @@ J=(x-y)x(1-x)y(1-y),\quad
 W=(\partial_x-\partial_y)J,\quad X(x)=1+ix,\quad Y(x)=1-ix .
 $$
 This $W$ is a nonzero symmetric polynomial. Along each line $x+y=t$, $W$ is the derivative of $J(x,t-x)$ and the latter vanishes at both segment ends. The two input products differ by the constant $2it$ on that segment. Their outputs coincide, and even the input magnitudes coincide. The common output in $0<t<2$ is strictly negative, since integration by parts gives
-$-\int(x-y)^2 x(1-x)y(1-y)\,dx$ along the segment. This concerns complex data. Measuring only the magnitude of the output would change the problem.
+$-\int(x-y)^2 x(1-x)y(1-y)\,dx$ along the segment. Both the corollary and this example concern complex data. The amplitude and the phase of $A_W(X)$ must be known at every $t$. If only the magnitude or intensity of the output is recorded, neither statement applies. This is a real restriction. In the experiments behind [8, §1.1] the amplitude of the output was not measured reliably enough to be used.
+
+## Gravitational waves from scalar fluctuations
+
+Fluctuations in the density of the early universe can generate gravitational waves at second order. The rest of the paper applies the lemma to this process. Recent work uses a measured or simulated gravitational-wave background to reconstruct the fluctuations that produced it [1–3]. Appendix B of the LISA study [2] demonstrates why power can move between adjacent bins when only the low-frequency tail is observable. That result concerns limited frequency coverage and sensitivity. Here we study the complementary regime of exact access to the upper end, with the radiation history fixed.
+
+Take bounded, measurable, nonnegative spectra $P,Q$ with support in a compact subinterval of $(0,\infty)$. Equality and support are understood up to measure zero. A sharp cutoff is allowed, but no finite-order edge behavior is assumed. We use the radiation-era, Gaussian, oscillation-averaged kernel of [1, equations 2.5–2.7] at sound speed $1/\sqrt3$, also expressed through the transfer function of [4, equation 26]. Suppress known common redshift and normalization factors. With $u=p/k$, $v=q/k$, set
+
+$$
+Y=\frac{u^2+v^2-3}{2uv},\qquad
+G=\frac{4v^2-(1+v^2-u^2)^2}{4u^2v^2},
+$$
+$$
+K(k,p,q)=\frac{3Y^2G^2}{k^2}
+\left[
+\left(1-\frac{Y}{2}\log\left|\frac{1+Y}{1-Y}\right|\right)^2+
+\frac{\pi^2Y^2}{4}\mathbf{1}_{u+v>\sqrt3}
+\right].
+$$
+
+The output is
+$$
+\Omega_P(k)=\iint_{|p-q|<k<p+q} K(k,p,q)P(p)P(q)\,dp\,dq.
+$$
+
+The logarithmic resonance is locally integrable in this setting. Our support proof works entirely in a corner away from resonance.
+
+## The edge identity
+
+For a nonzero integrable function let $b(f)$ be the essential upper endpoint of its support. Put $a=b(P-Q)$ and $b=b(P+Q)$.
+
+**Theorem.** If $P\ne Q$ then
+$$
+b(\Omega_P-\Omega_Q)=a+b.
+$$
+The consequence that the upper octave fixes the input was announced by Balfagon [9]. In particular, comparison with zero gives $b(\Omega_P)=2b(P)$. If $b$ is known, equality of the outputs on $(b+t,2b)$ is equivalent to equality of the inputs above $t$, for $0\le t<b$. A nonzero spectrum therefore fixes its own cutoff through the output edge if the latter is observed.
+
+The geometric factor is symmetric because
+$$
+4v^2-(1+v^2-u^2)^2=((u+v)^2-1)(1-(u-v)^2).
+$$
+By symmetry, $\Omega_P-\Omega_Q$ equals the same integral with product $f(p)h(q)$, where $f=P-Q$ and $h=P+Q$. This immediately gives the upper bound. For $k$ approaching $a+b$ from below, only $p$ near $a$ and $q$ near $b$ contribute. The lower triangle inequality is automatic there. At this corner $u+v=1$ with $u,v>0$, so $Y=-(1+uv)/(uv)<-1$. Writing $r=-1/Y$, the log bracket before squaring is $1-\operatorname{arctanh}(r)/r<0$. It follows that
+
+$$
+K(k,p,q)=(p+q-k)^2 H(k,p,q)
+$$
+
+near the corner with $H$ real analytic and strictly positive there. Set
+$x=a-p$, $y=b-q$, $t=a+b-k$ and $w=t-x-y$. The local difference is the density at $t=x+y+w$ of the product
+
+$$
+f(a-x)\,dx\,h(b-y)\,dy\,w^2\,dw
+$$
+
+weighted by $W(x,y,w)=H(a+b-x-y-w,a-x,b-y)$, on the nonnegative octant. Each unweighted factor starts at zero in support. Only the first may change sign. The lemma with $m=3$ shows that cancellation cannot remove any initial interval of output. This proves the theorem.
 
 ## Instability, validation and limits
 
-Uniqueness on the upper octave can coexist with arbitrarily poor resolution. Normalize $b=1$. Let $S$ be a smooth positive bump on $(0.1,1)$ vanishing to infinite order at the endpoints and zero elsewhere. Let $d$ be a similar bump on $(0.24,0.55)$ bounded by one and put
+Uniqueness on the upper octave can coexist with arbitrarily poor resolution. A warning about stability is already in [9], in its title and in the rates plotted by rates.py. The following smooth family makes it concrete. Normalize $b=1$. Let $S$ be a smooth positive bump on $(0.1,1)$ vanishing to infinite order at the endpoints and zero elsewhere. Let $d$ be a similar bump on $(0.24,0.55)$ bounded by one and put
 
 $$
 P_n^\pm(p)=S(p)\left[1\pm0.8\,d(p)
@@ -141,7 +149,7 @@ for every integer $j>0$. Thus even measurements at every frequency in the band w
 
 The replay checks this construction at 11 wavenumbers and two quadrature resolutions. The integrated input differences at 2, 8 and 96 oscillations were 0.1092, 0.1074 and 0.1072. The corresponding largest sampled output gaps were $1.58\times10^{-4}$, $2.12\times10^{-5}$ and $4.16\times10^{-10}$. Amplitudes are dimensionless test normalizations.
 
-For an independent edge control take $Q=1$ on $[0.1,1]$ and zero outside, and set $P=Q+\mathbf{1}_{[0.35,0.6]}$. The output difference ends at 1.6. Writing $k=1.6-t$, the two factors at the corner are one and two. Since the integral of $(t-x-y)^2$ on the positive triangle $x+y\le t$ is $t^4/12$, the gap is asymptotic to $H(1.6,0.6,1)t^4/6$. Direct subtraction of two separately integrated spectra and integration of the clipped corner agree to within $2\times10^{-13}$ in five checks. At $t=10^{-4}$ the ratio to the leading approximation is 1.000169. The optical test separately verifies 39 identical output slices for the polynomial counterexample and a nonzero difference for the sinc kernel at $\lambda=1.5\pi$.
+For an edge control with the same edges as the test in [9], take $Q=1$ on $[0.1,1]$ and zero outside, and set $P=Q+\mathbf{1}_{[0.35,0.6]}$. The output difference ends at 1.6. Writing $k=1.6-t$, the two factors at the corner are one and two. Since the integral of $(t-x-y)^2$ on the positive triangle $x+y\le t$ is $t^4/12$, the gap is asymptotic to $H(1.6,0.6,1)t^4/6$. Direct subtraction of two separately integrated spectra and integration of the clipped corner agree to within $2\times10^{-13}$ in five checks. At $t=10^{-4}$ the ratio to the leading approximation is 1.000169. The leading constant is $H(1.6,0.6,1)/6=0.0232535$. The archive [9] prints 0.2790422 for twelve times the same quantity. The optical test separately verifies 39 identical output slices for the polynomial counterexample and a nonzero difference for the sinc kernel at $\lambda=1.5\pi$.
 
 Lean checks the kernel factorization, endpoint substitutions, product cancellation and optical symmetries. The complex-analysis lemma is a paper proof. The result assumes a compactly supported input, a fixed transfer function and ideal upper-end data. It does not resolve foregrounds, unknown expansion history, non-Gaussian additional terms, or the infrared-only observational ambiguity in [2].
 
@@ -155,3 +163,4 @@ Lean checks the kernel factorization, endpoint substitutions, product cancellati
 6. B. Hofmann, F. Werner and Y. Deng, [On uniqueness and ill-posedness for the deautoconvolution problem in the multi-dimensional case](https://arxiv.org/abs/2212.06534).
 7. D. Gerth et al., [Regularization of an autoconvolution problem in ultrashort laser pulse characterization](https://arxiv.org/abs/1301.6061), section 4.
 8. S. W. Anzengruber et al., [Variational regularization of complex deautoconvolution and phase retrieval in ultrashort laser pulse characterization](https://arxiv.org/abs/1508.00701), equations 6–9 and Proposition 5.
+9. C. Balfagon, [Reproducibility code for “One-octave uniqueness and edge-dependent stability for scalar-induced gravitational waves”](https://doi.org/10.5281/zenodo.25728658), Zenodo, 28 December 2026, README.md, verify.py and rates.py.

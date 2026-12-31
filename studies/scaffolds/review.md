@@ -10,3 +10,13 @@ Actual mesh obstructions, contact loads, finite strut thickness and load-depende
 ## Additional check before inclusion
 
 We checked that every extension above a leaf stays clear by the spacing inequality, that a binary refinement keeps the interval ordering and that the total drop adjustment counts the final join twice. The three-contact derivative has the claimed sign. We distinguished this free-plate length result from the separate force-cap problem for circular platforms.
+
+## Second review, 31 December 2026
+
+Two AI-assisted reviews tested the threshold with methods the paper does not use. One ran a constrained nonlinear optimization over every binary tree and every grouping into feet, and matched the interval formula to five digits in 14 cases with $v\le1$. It found shorter networks with lower joins at $v=1.25$, 1.5 and 2. The other differentiated the strut lengths directly and got the same threshold and the four-contact totals 60.25 and 59.
+
+**What it found** · The paper gave [Buchin, Speckmann and Verbeek](https://doi.org/10.1007/s00453-013-9867-z) too little credit. Their §4.1 has the fixed-axis cone model and their §4.2 has the ordered interval recurrence. It also did not say that the single row is essential. Three contacts at equal height, one of them slightly out of line, already break the highest-join rule at every angle up to 45°.
+
+**What changed** · The abstract, the precedents and the public summary now give that credit and state the single-row condition. A new section contains the three-contact example with its proof. We checked its lengths numerically at five angles and three displacements. The theorem and its proof did not change.
+
+**Still open** · The best networks for contacts spread over a plane, and how much length the highest-join rule can lose there. The gain in our example is tiny.

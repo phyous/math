@@ -1,7 +1,6 @@
 """Local, small visual tests for the earlier studies."""
 
-import json
-from math import cos, log, pi
+from math import log, pi
 
 from plots import choice, data
 
@@ -31,23 +30,6 @@ def kerr():
     )
 
 
-def antennas():
-    a = [list(map(int, r["layout"].split())) for r in data("antennas/census", "reliability")[:4]]
-    assert len(a) == 4 and all(len(row) == 20 and row[-1] == 72 for row in a)
-    return (
-        """<div class="choices">"""
-        + option("ar-layout", ["Layout " + x for x in "ABCD"], "Pick a layout")
-        + '''</div>
-    <svg id="ar-line" role="img" aria-label="The failed receiver is marked with a cross" viewBox="0 0 362 69" data-layouts="'''
-        + json.dumps(a)
-        + """"></svg>"""
-        + slider("ar", "Failed receiver position", 1, 18, 10, 1)
-        + """<div class="report"><div>Distances recovered <b id="ar-count"></b></div>
-    <svg viewBox="0 0 348 80" id="ar-grid" role="img" aria-label="Each green square represents one distance still covered"></svg>
-    <span>Each square is one distance, from 1 to 72.</span></div>"""
-    )
-
-
 def rossby():
     cases = []
     for r in data("rossby", "intervals"):
@@ -66,24 +48,6 @@ def rossby():
             )
         )
     return choice("ro", "Choose the largest allowed wave index", cases[::-1])
-
-
-def pulses():
-    cases = []
-    for model, values in [
-        ("Changes by step", [(4, 23 / 6), (5, 3.871944)]),
-        ("Fixed for each command", [(4, 91 / 30), (4, 2.670340)]),
-    ]:
-        rows = ""
-        for name, (n, v) in zip(["Quarter-turns", "V rotations"], values):
-            rows += f'<div class="pulse"><b>{name}</b><span>{n} pulse limit</span></div><div class="pulse-bars">'
-            for j in range(n):
-                rows += f'<i style="background:{"#077464" if j < 4 else "#ba581b"}"></i>'
-            rows += (
-                f'</div><span class="minor">Shortest average at this limit is {v:.3f} pulses</span>'
-            )
-        cases.append((model, rows))
-    return choice("pu", "How does the error change?", cases)
 
 
 def crystal():
@@ -125,54 +89,16 @@ def geodesic():
     )
 
 
-def roman():
-    keep = [r["ref"] for r in data("roman/data", "motion") if r["strict"] == "True"]
-    points = data("roman/data", "observations")
-    assert len(keep) == 9
-    choices = []
-    for name in keep:
-        pts = [a for a in points if a["ref"] == name]
-        y0 = float(pts[0]["dec"])
-        loc = [(-float(a["ra"]) * cos(y0 * pi / 180), float(a["dec"])) for a in pts]
-        x, y = zip(*loc)
-        scale = min(278 / (max(x) - min(x)), 142 / (max(y) - min(y)))
-        coords = [
-            (166 + scale * (a - (min(x) + max(x)) / 2), 96 - scale * (b - (min(y) + max(y)) / 2))
-            for a, b in loc
-        ]
-        m = sum(a["test"] == "Fit" for a in pts)
-        h = f'<svg viewBox="0 0 332 190" role="img" aria-label="{name}, {m} observations in the fit and {len(pts) - m} others"><rect x="1" y="1" width="330" height="188" rx="8" fill="#eef4ef"/><text x="17" y="26" fill="#43665c" font-size="12">N ↑</text>'
-        for (x, y), r in zip(coords, pts):
-            c = "#006d59" if r["test"] == "Fit" else "#cf6922"
-            h += f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.25" fill="{c}" stroke="#fff" stroke-width=".5"><title>{r["utc_est"][:16]} · {r["filter"]}</title></circle>'
-        h += (
-            "</svg>"
-            + f'<div class="legend"><span>{m} used in fit</span><span>{len(pts) - m} other positions</span></div>'
-        )
-        choices.append((name, h))
-    return choice("rm", "Select one of the nine tracks", choices)
-
-
 examples = {
     "kerr": (
         kerr,
         "Stretch the orbit",
         "The value is one correction in the formula, in the paper’s units. A negative value here does not tell you the total angular momentum loss. The oval illustrates the shape.",
     ),
-    "antennas": (
-        antennas,
-        "Take out one receiver",
-        "The slider visits all 18 interior positions in order. For each failure, we compute the distances between every pair left standing. The endpoints have to stay in place.",
-    ),
     "rossby": (
         rossby,
         "Compare the estimate with a count",
         "Each example counts trios above a threshold that grows with the box. Here the paper’s two inputs, L and x, have the same value.",
-    ),
-    "pulses": (
-        pulses,
-        "Switch the calibration error",
-        "The limit is the most pulses a run ever needs. The average can be lower because the experiment picks short sequences more often.",
     ),
     "crystal": (
         crystal,
@@ -183,10 +109,5 @@ examples = {
         geodesic,
         "Try a larger space",
         "Each doubling adds about 0.347 time units. The width shown is illustrative. The bound depends on how close to even you want the odds to be.",
-    ),
-    "roman": (
-        roman,
-        "Follow a moving point",
-        "These are positions measured in Roman images, with north up and east to the left. Each view uses its own scale. Some measurements overlap. A short series alone cannot identify an orbit.",
     ),
 }

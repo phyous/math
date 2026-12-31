@@ -1,19 +1,22 @@
 """Build the static collection. All text, charts and links are available on one page."""
 
+import json
 import sys
 from html import escape as e
 
 from additional import examples
 from library import (
     check,
+    earlier,
+    edition,
     groups,
     highlights,
     lean,
     linked,
+    minor,
     proof,
     records,
     release,
-    replications,
     repo,
     root,
     site,
@@ -22,8 +25,7 @@ from library import (
     tracker,
     url,
 )
-from plots import chart
-from signs_plot import signpanel
+from plots import paths
 
 icons = {
     "go": '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -68,8 +70,7 @@ def pdf(k, label="Read the paper", css="paper"):
 
 
 def eyebrow(i, d):
-    status = "Reproduction · " if d["relation"] == "replication" else ""
-    return f'<span class="tag"><b>{i:02}</b> {status}{e(d["field"])}</span>'
+    return f'<span class="tag"><b>{i:02}</b> {e(d["field"])}</span>'
 
 
 def card(i, d):
@@ -86,6 +87,9 @@ def card(i, d):
 
 
 def guide():
+    credit = "".join(
+        f"<li>{e(d['topic'])}. {xlink(d['url'], e(d['by']))}</li>" for d in earlier["withdrawn"]
+    )
     return f"""<section id="release" aria-labelledby="release-title">
     <div class="wrap explainer">
       <div><div class="kicker">The source</div>
@@ -95,13 +99,20 @@ def guide():
         <div class="links">{xlink(url("studies/source/APPLICATIONS.md"), f"See all {linked} connections")}{xlink(tracker, "Release verification status")}</div>
       </div>
       <div class="glossary">
-      <div><b>{tallies["input"]}<small>studies</small></b><div><h3>A question the release could settle</h3><p>We can tell 1,024 wave patterns apart. To say those are <em>all</em> the patterns at that frequency, we need a further result from number theory.</p><button data-rel="input">Conditional claims {ico("go")}</button></div></div>
-      <div><b>{tallies["extension"]}<small>studies</small></b><div><h3>A prediction on a much larger scale</h3><p>We checked which five sizes fit most model crystals. Extra assumptions help predict what happens when the fit has to be much tighter.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
-      <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>Can a crystal grid tell us something about prime numbers? We find cases where a prediction and a question in number theory each imply the other.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
+      <div><b>{tallies["input"]}<small>studies</small></b><div><h3>A question the release could settle</h3><p>On a curved surface with long, narrow ends, a new pattern appears near the tips first. Two further results from number theory would extend that to a whole family of surfaces.</p><button data-rel="input">Conditional claims {ico("go")}</button></div></div>
+      <div><b>{tallies["extension"]}<small>studies</small></b><div><h3>A stronger prediction</h3><p>We can measure how a gas simulation on a grid handles collisions. Extra assumptions say how fast it improves as the grid gets finer.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
+      <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>Can particles flying between tiny obstacles tell us something about prime numbers? We find cases where a prediction and a question in number theory each imply the other.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
       <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These studies use established mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
-      <div><b>{tallies["replication"]}<small>prior work</small></b><div><h3>Reproductions</h3><p>We found earlier solutions during our literature checks. You can compare the proofs here. We keep these outside the research count.</p><button data-rel="replication">Reproductions {ico("go")}</button></div></div>
-      <div><b>1<small>report</small></b><div><h3>A separate look at the sky</h3><p>We also included earlier work on images from the Roman Space Telescope. These observations have no mathematical dependence on the release.</p><a href="#roman">Telescope observations {ico("go")}</a></div></div>
       </div>
+    </div></section>
+    <section id="changes" aria-labelledby="changes-title">
+    <div class="wrap explainer">
+      <div><div class="kicker">31 December 2026</div>
+        <h2 id="changes-title">What we took out</h2>
+        <p>The first edition listed 100 candidate findings. Two AI-assisted reviews checked each one again. We kept {studies}, corrected them and added missing credits.</p>
+        <p>We removed {minor} results that were correct as far as we could tell but too minor to present as findings. We also removed the ten on this list because other people had published the main result first. The {xlink(edition, "earlier edition")} stays available.</p>
+      </div>
+      <div class="glossary"><div><b>{len(earlier["withdrawn"])}<small>credits</small></b><div><h3>Published first by others</h3><ul class="credits">{credit}</ul></div></div></div>
     </div></section>"""
 
 
@@ -116,13 +127,13 @@ def reader(i, d):
     else:
         title = d["chart"]
         caption = d["caption"]
-        graph = chart({"plot": k})
+        assert k == "paths", k
+        graph = paths()
     orig = xlink(d["original"], "Original explainer") if "original" in d else ""
     statement = ""
     if "statement" in d:
         statement = f"""<details class="origin"><summary>{e(d["theorem"])}</summary><p>{e(d["assumption"])}</p>
         <div class="links">{xlink(d["statement"], "Source statement")}{xlink(url("studies/source/APPLICATIONS.md") + "#" + k, "Source map")}</div></details>"""
-    supplement = signpanel() if k == "billiards" else ""
     nextd = records[i % len(records)]
     link_source = url(f"studies/{k}/GUIDE.md")
     extra = ""
@@ -140,10 +151,6 @@ def reader(i, d):
         <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
     if "followup" in d:
         extra += f'<h3>What happened next?</h3><p>{e(d["update"])}</p><div class="links">{xlink(d["followup"], "Read the outside calculation")}</div>'
-    if "precedent" in d:
-        extra += f'<div class="links">{xlink(d["precedent"], "Read the earlier result")}</div>'
-    if k == "roman":
-        extra = """<h3>What else is in the images?</h3><p>One source varies in brightness roughly every 3.43 hours. A pair of stars may be moving together. And the shapes of thousands of background galaxies show a small pattern around galaxy clusters. Each has a different follow-up test.</p>"""
     return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))}" tabindex="-1">
     <div class="wrap">
       <div class="backbar"><a href="#studies" class="return">{ico("left")} Back to studies</a><button class="copy">{ico("copy")}<span>Copy link</span></button></div>
@@ -151,7 +158,7 @@ def reader(i, d):
        <div class="read-intro">{eyebrow(i, d)}
         <h1 id="heading-{k}">{e(d["title"])}</h1>
         <p class="lead">{e(d["detail"])}</p>
-        <div class="links">{pdf(k, "Read the report" if k == "roman" else "Read the paper", "button")}{orig}</div></div>
+        <div class="links">{pdf(k, "Read the paper", "button")}{orig}</div></div>
        <div class="diagram"><figure class="chart"><h2>{e(title)}</h2>{graph}<figcaption>{e(caption)}</figcaption></figure></div>
        <div class="read-copy">
         {result}
@@ -160,10 +167,9 @@ def reader(i, d):
         <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>How the math release fits</h2><p>{e(d["connection"])}</p>
         {statement}<div class="links"><a class="ext" href="#release">About the release {ico("go")}</a></div></section>
        </div></div>
-      {supplement}
       <section class="evidence">
-        <div><div class="kicker">Review the evidence</div><h2>{"Data and methods" if k == "roman" else "Proof and calculations"}</h2><p>{e(d["proof"])}</p>
-        <div class="links">{xlink(link_source, "Study guide")}{xlink(url(proof(k)), "Argument" if k != "roman" else "Analysis")}{xlink(url("studies/" + k), "Data and code")}{xlink(url("REFERENCES.md") + "#refs-" + k, "Sources")}</div></div>
+        <div><div class="kicker">Review the evidence</div><h2>Proof and calculations</h2><p>{e(d["proof"])}</p>
+        <div class="links">{xlink(link_source, "Study guide")}{xlink(url(proof(k)), "Argument")}{xlink(url("studies/" + k), "Data and code")}{xlink(url("REFERENCES.md") + "#refs-" + k, "Sources")}</div></div>
         <div><div class="kicker">Formal verification</div><h2>What Lean checks</h2><p>{e(d["lean"])}</p>
         <div class="links">{xlink(url(lean(k)), "Lean files" if k == "kerr" else "Lean file")}{xlink(repo + "/blob/main/REPRODUCE.md", "Reproduce")}</div></div>
       </section>
@@ -173,7 +179,7 @@ def reader(i, d):
 
 
 def make():
-    desc = f"What we found, why it matters and how to check it. Explore {studies} candidate findings, {replications} and a report from the Roman Space Telescope."
+    desc = f"What we found, why it matters and how to check it. Explore {studies} candidate findings across physics, astronomy, engineering and mathematics."
     headline = "Math in the Wild · Philip Youssef"
     fields = ["Physics", "Astronomy", "Engineering", "Mathematics"]
     buttons = "".join(
@@ -220,13 +226,14 @@ def make():
 {xlink(repo, ico("github") + '<span>GitHub</span><span class="sr"> repository</span>', "git")}
 </div></nav></header>
 <main>
+<div id="moved" class="wrap" role="status" hidden data-removed="{e(json.dumps(earlier["removed"]))}" data-edition="{edition}"><p>That study is no longer in the collection. <a class="ext" href="{edition}">Read it in the earlier edition</a> or see <a href="#changes">what changed</a>.</p></div>
 <div id="home">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-body">
 <div class="intro">
 <div class="kicker">Open research <span>·</span> December 2026</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
-<p>When should a telescope look for a planet? What do gravitational waves carry away from an orbit? Explore {studies} candidate findings, {replications} and one report from the Roman Space Telescope.</p>
+<p>How many programs does a robot swarm need? What do gravitational waves carry away from an orbit? Explore {studies} candidate findings, each with its paper, its evidence and its limits.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>
 <div class="status">AI-assisted drafts · Independent review pending</div>
 </div>
@@ -236,13 +243,13 @@ def make():
     <noscript><img src="assets/kerr.svg" alt="An illustration of the shifting orbit of a small body around a black hole"></noscript>
     <button id="motion" type="button" aria-label="Pause orbit" title="Pause orbit">{ico("pause")}{ico("play")}</button>
   </div>
-  <figcaption><a href="#kerr"><span>Study 04</span> Gravitational waves {ico("go")}</a></figcaption>
+  <figcaption><a href="#kerr"><span>Study {next(i for i, d in enumerate(records, 1) if d["id"] == "kerr"):02}</span> Gravitational waves {ico("go")}</a></figcaption>
 </figure></div>
 </section>
 <section id="studies" aria-labelledby="index-title">
 <div class="wrap">
  <div class="shelf" id="highlights">
-   <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts · {replications} · 1 observing report</p></div>
+   <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts · <a href="#changes">What changed on 31 December</a></p></div>
    <div class="tools">
      <label class="find">{ico("search")}<input id="search" type="search" autocomplete="off" placeholder="Search studies" aria-label="Search studies"></label>
      <label class="select"><select id="relation" aria-label="Connection to the math release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
@@ -250,7 +257,7 @@ def make():
  </div>
  <div class="tabs" role="group" aria-label="Browse by collection or subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button><button data-topic="highlights" id="highlight-tab" aria-pressed="false">Highlights <small>{len(highlights)}</small></button>{buttons}</div>
  <div class="results"><div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
- <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="recent" selected>Newest first</option><option value="book">Book order</option><option value="subject">Field A–Z</option></select></div></div>
+ <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Suggested order</option><option value="subject">Field A–Z</option></select></div></div>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}
  </div>
@@ -264,7 +271,7 @@ def make():
 <footer>
  <div class="wrap">
    <div><a class="brand" href="#top">{logo()}Math in the Wild</a>
-    <p>Research by Philip Youssef with AI assistance. We ran our own checks. Independent review of the science and its novelty is still pending.</p>
+    <p>Research by Philip Youssef with AI assistance. We ran our own checks. Independent review of the science and its novelty is still pending. The suggested order reflects our own estimate of impact.</p>
    </div>
    <div class="footlinks">{pdf("collection", "Collected papers")}{xlink(repo + "/tree/main/formal", "What Lean verifies")}{xlink(repo, "GitHub")}{xlink(repo + "/issues/new", "Report an issue")}</div>
  </div>
