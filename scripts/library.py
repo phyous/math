@@ -46,6 +46,30 @@ highlights = {
         "Conjectured bound · C10",
         "https://arxiv.org/pdf/2612.12007v1#page=16",
     ),
+    "quadratures": (
+        "Quantum uncertainty",
+        "The sharp uncertainty limit at a fixed covariance, including when it can be reached and when states can only approach it.",
+        "Equation 29 · Walborn and Cerf",
+        "https://arxiv.org/abs/2612.43831v1",
+    ),
+    "radii": (
+        "Neutron stars",
+        "A two-solar-mass star raises the minimum radius of a lighter star in a simple fluid model only when both are on the same stable branch.",
+        "Compactness · Rezzolla and Ecker",
+        "https://doi.org/10.21468/SciPostPhys.20.1.014",
+    ),
+    "thaw": (
+        "Planetary climate",
+        "A stable climate cycle can give a positive estimate in a test for chaos after 12.5 million simulated years.",
+        "Figure 2 · Langbert, Apai and Malhotra",
+        "https://arxiv.org/abs/2607.12972v1",
+    ),
+    "tradewelfare": (
+        "Market design",
+        "With two equally likely seller costs, banning lotteries can cost as much as a quarter of the possible gains from trade in this model.",
+        "Bayesian case · Conitzer",
+        "https://arxiv.org/abs/2610.08795v1",
+    ),
     "altitude": (
         "Hypercube paths",
         "In every ordering of the edges of a cube there is a path of length at least one twentieth of the dimension, with no repeated vertices.",

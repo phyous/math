@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#orbitclock) · [Full paper](../../docs/papers/orbitclock.pdf) · [Source](../../studies/orbitclock/paper.md) · [Lean](../../formal/Orbitclock.lean)
 
-**16 · Celestial mechanics · Significant** · Research draft awaiting independent review
+**26 · Celestial mechanics · Significant** · Research draft awaiting independent review
 
 As a transmitter approaches, its signal shifts in pitch. As it recedes, the shift reverses. A single station rotating with a planet samples the motion from changing angles. We allow uncertainty in the planet’s mass, its rotation rate and the calibration of the signal.
 

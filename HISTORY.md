@@ -1,6 +1,6 @@
 # Edition history
 
-The [30 December 2026 edition](https://github.com/phyous/math/tree/edition-2026-12-30) contained 100 research candidates, three reproductions and a telescope report. After two AI-assisted assessments and a further check of disputed results, the [31 December revision](https://github.com/phyous/math/tree/43c5bde) carried 49 studies. The current catalogue also covers narrower results, with revisions and credits where needed. The tags describe estimated impact. Independent scientific review is still pending.
+The [30 December 2026 edition](https://github.com/phyous/math/tree/edition-2026-12-30) contained 100 research candidates, three reproductions and a telescope report. After two AI-assisted assessments and a further check of disputed results, the [31 December revision](https://github.com/phyous/math/tree/43c5bde) carried 49 studies. The [expanded catalogue](https://github.com/phyous/math/tree/afdd7d50791a295ab75e372f1a5f0176183cb566) brought back narrower results, corrected several claims and added new research, for 60 significant and 48 minor findings. The current catalogue adds further questions from recent papers and open problem lists. Each research question counts once. The tags describe estimated impact. Independent scientific review is still pending.
 
 ## Priority references
 

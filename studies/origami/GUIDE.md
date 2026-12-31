@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#origami) · [Full paper](../../docs/papers/origami.pdf) · [Source](../../studies/origami/paper.md) · [Lean](../../formal/Origami.lean)
 
-**71 · Mathematical origami · Minor** · Research draft awaiting independent review
+**82 · Mathematical origami · Minor** · Research draft awaiting independent review
 
 Take four creases in a row and pair up the remaining eight. Three switches operate inside the group of four and one inside each pair. Any combination works. Move that special group around the vertex and you get all twelve maximum arrangements.
 

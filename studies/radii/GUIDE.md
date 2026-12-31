@@ -1,0 +1,49 @@
+# Can weighing a heavy star tell us how small a lighter star can be?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radii) · [Full paper](../../docs/papers/radii.pdf) · [Source](../../studies/radii/paper.md) · [Lean](../../formal/Radii.lean)
+
+**06 · Relativistic stellar structure · Significant** · Research draft awaiting independent review
+
+On one stable branch, compactness rises with central pressure and the largest logarithmic radius slope at each compactness is set by matter with sound speed equal to the speed of light. Across branches, a lighter stable star can be more than 31 times as compact as the most massive stable star. There is no universal upper bound on that ratio.
+
+## What we found
+
+For a star of 1.4 solar masses that shares a stable sequence with a star of 2 solar masses, the sharp minimum radius is about 8.09 km. If the two stars can occupy different stable branches of the same equation of state, the limit falls to 5.84 km. In that case even a much heavier star gives no extra radius constraint.
+
+[Compactness · Rezzolla and Ecker](https://doi.org/10.21468/SciPostPhys.20.1.014)
+
+[Maximum-compactness conjecture · Rezzolla and Ecker](https://doi.org/10.21468/SciPostPhys.20.1.014)
+
+## Why it matters
+
+A precise mass is easier to obtain than a precise radius. Turning one star’s measured mass into a limit on another star’s radius requires knowing how the two equilibrium configurations are connected.
+
+The result identifies the branch information needed to turn an observed heavy star into a sharp radius constraint at every lower mass.
+
+## Connection to the release
+
+A differential equation for the change in radius turns the two-star constraint into a local inequality. A power series with a proved tail bound covers the full two-dimensional comparison region.
+
+## Proof and calculations
+
+An equilibrium perturbation also solves the radial oscillation equation at zero frequency. Matching each pressure level to a second family of stars bounds the change in radius. A smooth low-density outer layer can separately support very massive, diffuse stars.
+
+Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
+
+[Read the argument](../../studies/radii/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks the determinant cancellations, slope and comparison identities, pressure conversion and an algebraic implication of radial stability.
+
+* [Radii.lean](../../formal/Radii.lean) — `pulsationReduction`, `densityWronskian`, `densityJump`, `positiveCompactnessVariation`, `slopeField`, `chartDirection`, `linearPressure`, `comparisonForcing`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+These are mathematical limits for spherical nonrotating perfect fluids with no imposed crust or nuclear density scale. The example uses an extreme density contrast. Perturbations follow the equilibrium pressure law, with rapid conversion at any internal jumps.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

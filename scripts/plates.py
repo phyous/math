@@ -1505,4 +1505,6 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
         label(260, 294, "Defeats", p, 20)
         label(456, 294, "Extra results", q, 20)
     else:
-        raise ValueError(k)
+        from measurements import draw
+
+        draw(k, p, q, elem, point, glint, path, oval)

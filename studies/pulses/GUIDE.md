@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pulses) · [Full paper](../../docs/papers/pulses.pdf) · [Source](../../studies/pulses/paper/paper.tex) · [Lean](../../formal/Pulses.lean)
 
-**73 · Quantum computing · Minor** · Research draft awaiting independent review
+**84 · Quantum computing · Minor** · Research draft awaiting independent review
 
 The mix of sequences cancels the leading calibration bias in the statistics of a random rotation. In the quarter-turn model, every extra command of memory adds one pulse to the smallest worst-case budget. For the other six rotations, called V, the first step from no memory to one raises the budget from five to six.
 

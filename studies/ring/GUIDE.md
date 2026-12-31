@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ring) · [Full paper](../../docs/papers/ring.pdf) · [Source](../../studies/ring/paper/paper.tex) · [Lean](../../formal/Ring.lean)
 
-**105 · Combinatorics · Minor** · Research draft awaiting independent review
+**116 · Combinatorics · Minor** · Research draft awaiting independent review
 
 Walk around a circular board. Count the routes home and the routes to the opposite side. Round each count to the nearest multiple of the board’s size plus one and look at what’s left, including the sign. The two leftovers always agree on odd versus even in our test. Yet their signs matched only 50.03% of the time.
 

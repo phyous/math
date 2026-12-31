@@ -24,12 +24,68 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum information](studies/quadratures/README.md)
+
+`quadratures` · Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py &&
+python3 packets.py
+```
+
+### [Online scheduling and migration](studies/stepwise/README.md)
+
+`stepwise` · Checks 576 updates to the small-job calculation, enumerates 2,016 small placement problems and rounds 48 fractional joins by exact arithmetic. These are component tests.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Graph theory](studies/altitude/README.md)
 
 `altitude` · Compares the two-pass formula with 32,185 walk outcomes across 93 edge orders, including 2,311 outcomes with loops. Checks the deterministic search on two cubes.
 
 ```sh
 python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Quantum information](studies/randombases/README.md)
+
+`randombases` · Checks 144 Gaussian covariance blocks, 77 angular eigenrelations and an exact 2,187-outcome parent with all 21 prescribed marginals. A linear correction fails positivity at 129 outcomes.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Interfacial thermodynamics](studies/tolman/README.md)
+
+`tolman` · Eighteen spherical solutions give the predicted signs and magnitudes by two radius and energy tests. An independent square-gradient example checks 61 exact moments and 30 equilibrium solves.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 volume.py
+```
+
+### [Relativistic stellar structure](studies/radii/README.md)
+
+`radii` · Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Markov chain mixing](studies/burnin/README.md)
+
+`burnin` · Checks 15,625 exact products of contractions, 680 scalar moment comparisons on two grids and five random designs.
+
+```sh
+uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
@@ -51,6 +107,25 @@ uv run --python 3.12 challenge.py
 python3 check.py
 ```
 
+### [Mechanism design](studies/tradewelfare/README.md)
+
+`tradewelfare` · The exact checks cover 158 small searches, 675 graph contracts and 150 heterogeneous markets. Another 426 tests find a profitable misreport after breaking a lottery. Separate optimization software checked 168 instances.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Planetary climate dynamics](studies/thaw/README.md)
+
+`thaw` · The interval replay checks both cycles, phase fractions and the nonlinear experiment. A separate BDF comparison changes the five-interval estimate from about +31.76 to −0.74 by changing tolerances and sharing steps.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 check.py --bdf
+```
+
 ### [Quantum metrology](studies/precisiongap/README.md)
 
 `precisiongap` · Constructs Pauli operators and primal and dual matrices, checks graph powers through 125 parameters, tests conditional Gaussian covariances directly and verifies 140 nonuniform-state contractions.
@@ -66,6 +141,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Dependence modeling](studies/shrink/README.md)
+
+`shrink` · Checks all 124,800 small assignments in the bin experiment, the exact frame of 364 directions and an independent obstruction with 450 copies of each direction.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Statistical inference](studies/likelihood/README.md)
@@ -146,6 +230,15 @@ python3 check.py
 ### [Quantum mechanics](studies/virial/README.md)
 
 `virial` · Exact arithmetic checks the projected positive matrices, the low moments within one millionth of the kinetic endpoint, all rows in operator order and the full moment matrices in a second example.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Automata and query complexity](studies/starts/README.md)
+
+`starts` · Searches 73,490 reachable support configurations across 776 systems, checks 8,144 mixed traces, and enumerates adaptive transcripts from 28,561 hidden tables. Also tests recovery on two-type systems.
 
 ```sh
 python3 check.py &&
@@ -314,6 +407,15 @@ python3 challenge.py
 ```sh
 cd paper &&
 tectonic paper.tex
+```
+
+### [Special functions](studies/remainder/README.md)
+
+`remainder` · Integer bounds at two precisions enclose the derivatives. A separate rational certificate proves failure for all polygamma orders of at least 32 when no Bernoulli terms are kept.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Stellar astronomy](studies/starbands/README.md)

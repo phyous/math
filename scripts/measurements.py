@@ -1,0 +1,321 @@
+"""Data diagrams for the subsequent studies. Drawn in the 720 by 330 cover frame."""
+
+from html import escape
+from math import log, log2
+
+white = "#fff7de"
+dash = 'stroke-dasharray="6 6"'
+
+
+def draw(k, p, q, elem, point, glint, path, oval):
+    def label(x, y, t, c=white, size=21, anchor="middle", bold=False):
+        weight = "bold" if bold else "normal"
+        elem(
+            f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{c}" font-weight="{weight}" font-family="Helvetica,Arial,sans-serif" text-anchor="{anchor}">{escape(str(t))}</text>'
+        )
+
+    def box(x, y, w, h, col, alpha=1, r=0):
+        assert w >= 0 and h >= 0
+        elem(
+            f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" opacity="{alpha:.3f}" fill="{col}"/>'
+        )
+
+    def rule(y, l=80, r=660):
+        path([(l, y), (r, y)], white, 1, 0.3)
+
+    def horizontal(rows, title, denom=1):
+        label(360, 43, title, white, 23)
+        step = 227 / len(rows)
+        for i, (name, num, display) in enumerate(rows):
+            y = 68 + (i + 0.5) * step
+            label(163, y + 7, name, white, 21, "end")
+            box(183, y - 12, 386, 24, white, 0.1, 5)
+            box(183, y - 12, 386 * num / denom, 24, p if i == 0 else q, 0.87, 5)
+            label(677, y + 8, display, white, 23, "end", True)
+
+    if k == "shrink":
+        horizontal(
+            [(f"Rank {i}", 3 / i, f"{300 / i:.0f}%") for i in (3, 4, 6, 12)],
+            "Guaranteed fraction in large tables",
+        )
+    elif k == "radii":
+        samples = [
+            (0.25, 7.986),
+            (0.5, 4.9691),
+            (0.7, 3.91197),
+            (0.9, 3.21532),
+            (0.95, 3.05673),
+            (1, 2.82452),
+        ]
+
+        def sx(a):
+            return 79 + (a - 0.25) * 778
+
+        def sy(a):
+            return 260 - (a - 2) * 35.6
+
+        for a in (2, 4, 6, 8):
+            rule(sy(a), 75, 664)
+            label(57, sy(a) + 7, a, white, 19, "end")
+        for a in (0.25, 0.5, 0.7, 0.9, 1):
+            label(sx(a), 284, f"{a:.2f}", white, 18)
+        label(369, 315, "Lighter mass / heavier mass", white, 20)
+        path([(sx(x), sy(y)) for x, y in samples], p, 3.6)
+        path([(sx(0.25), sy(2.82452)), (sx(1), sy(2.82452))], q, 3, 1, dash)
+        for x, y in samples:
+            glint(sx(x), sy(y), 5, p)
+        label(300, 66, "One stable branch", p, 22, "start", True)
+        label(96, 221, "Any branch", q, 20, "start", True)
+        label(62, 25, "Radius / gravitational length", white, 18, "start")
+        label(sx(0.7) - 1, sy(3.912) - 20, "3.912", white, 19)
+        label(sx(0.7), sy(2.82452) + 24, "2.825", q, 18)
+    elif k == "remainder":
+        label(360, 36, "Scaled coefficients of the logarithm", white, 22)
+        rule(149, 61, 668)
+        label(49, 156, "0")
+        for i, (num, t) in enumerate(
+            [
+                (-0.03108733, "−0.03109"),
+                (0.00953212, "+0.00953"),
+                (0.02425694, "+0.02426"),
+            ]
+        ):
+            x = 159 + i * 201
+            top = 149 - num * 3060
+            col = q if num > 0 else p
+            box(x - 48, min(top, 149), 96, abs(top - 149), col, 0.31, 3)
+            path([(x - 48, top), (x + 48, top)], col, 4)
+            label(x, top + (-12 if num > 0 else 26), t, col, 22, "middle", True)
+            label(x, 307, f"Order {32 + i}", white, 21)
+    elif k == "starts":
+        label(70, 29, "Experiment scale for n = 4,096", white, 20, "start")
+        x0 = 108
+
+        def xx(u):
+            return x0 + 22 * u
+
+        def yy(v):
+            return 254 - 16.35 * log2(v)
+
+        for value, name in [(1, "n"), (12, "12 n"), (256, "256 n"), (4096, "4,096 n")]:
+            rule(yy(value), x0, 636)
+            label(96, yy(value) + 7, name, white, 18, "end")
+        path([(xx(12), 60), (xx(12), 254)], white, 1, 0.4, dash)
+        for i, name in [(0, "1"), (6, "64"), (12, "n"), (18, "64 n"), (24, "n²")]:
+            label(xx(i), 281, name, white, 18)
+        label(365, 315, "Maximum starting population", white, 20)
+        pts = []
+        for j in range(121):
+            b = 2 ** (12 - j / 10)
+            pts.append((xx(j / 10), yy(12 * b / log2(1 + b))))
+        path(pts, p, 4)
+        path([(xx(12), yy(12)), (xx(24), yy(12))], q, 3.5, 1, dash)
+        path(
+            [
+                (xx(12 + j / 10), yy(max(1, 12 / log2(1 + 2 ** (j / 10)))))
+                for j in range(121)
+            ],
+            p,
+            4,
+        )
+        glint(xx(12), yy(12), 5, q)
+        label(543, 177, "Threshold", q, 21, "middle", True)
+        label(253, 217, "Exact totals", p, 20, "middle", True)
+        path([(315, 217), (377, 217), (419, 227)], p, 1.4)
+    elif k == "tradewelfare":
+        label(360, 37, "Guaranteed gains from trade", white, 23)
+        y = lambda share: 260 - 795 * (share - 0.75)
+        for level in (1, 0.9, 0.8, 0.75):
+            rule(y(level), 100, 668)
+            label(87, y(level) + 7, f"{100 * level:.0f}%", white, 18, "end")
+        x = lambda n: 111 + 269 * log(n) / log(10)
+        points = []
+        d = 0
+        for n in range(1, 101):
+            if n > 1:
+                d += 1 / n
+            points.append((x(n), y(1 - d / (1 + 4 * d))))
+        path(points, p, 3.5)
+        path([(100, 260), (668, 260)], q, 2, 1, dash)
+        for n in (1, 2, 5, 10, 100):
+            px, py = points[n - 1]
+            glint(px, py, 4.9, p)
+            label(px, 285, n, white, 18)
+        label(400, 315, "Equally likely buyer types", white, 20)
+        label(241, 171, "83.33%", p, 20)
+        label(592, 228, "76.41%", p, 20)
+        label(519, 91, "Equal seller probabilities", white, 19)
+    elif k == "thaw":
+        label(360, 44, "Estimated growth per million years", white, 22)
+        mid = 355
+        path([(mid, 70), (mid, 251)], white, 2, 0.8)
+        for i, (end, t) in enumerate([(-0.72566, "−0.726"), (0.380013, "+0.380")]):
+            x = mid + end * 295
+            c = [p, q][i]
+            y = 113 + 99 * i
+            rule(y, 115, 596)
+            path([(mid, y), (x, y)], c, 6)
+            glint(x, y, 7, c)
+            label((x + mid) / 2, y - 23, ["5 intervals", "25 intervals"][i], white, 19)
+            label(
+                x + (-16 if not i else 16),
+                y + 8,
+                t,
+                c,
+                22,
+                "end" if not i else "start",
+                True,
+            )
+        label(mid, 281, "0", white, 23, "middle", True)
+        label(mid, 310, "Long-run exponent", white, 18)
+    elif k == "quadratures":
+        label(92, 32, "Extra entropy required (nats)", white, 21, "start")
+        for a in (0, 0.25, 0.50, 0.75):
+            rule(252 - a * 257, 93, 654)
+            label(78, 259 - a * 257, f"{a:g}", white, 18, "end")
+
+        def pt(d):
+            return 93 + 1110 * (d - 0.125), 252 - 257 * log(
+                d + 1 / (4 * d)
+            ) if d < 0.5 else 252
+
+        path([pt(0.125 + j / 400) for j in range(201)], p, 3.7)
+        for x in (0.125, 0.25, 0.375, 0.5, 0.625):
+            u, v = pt(x)
+            glint(u, v, 5, q)
+            label(u, 280, x, white, 18)
+        label(377, 314, "Smaller diagonal variance", white, 20)
+        label(431, 154, "0.223 nats at 0.25", q, 20)
+        path([(237, 189), (272, 147), (330, 147)], q, 1.4)
+    elif k == "tolman":
+        label(82, 32, "Equimolar radius minus radius of tension", white, 21, "start")
+        for a in (-0.3, 0, 0.3):
+            rule(157 - 255 * a, 83, 646)
+            label(68, 163 - 255 * a, f"{a:g}", white, 19, "end")
+        rows = (
+            (
+                q,
+                (
+                    0.36770968,
+                    0.34525950,
+                    0.33437054,
+                    0.32900068,
+                    0.32633327,
+                    0.32500380,
+                ),
+                "+0.324",
+            ),
+            (
+                white,
+                (
+                    -0.00107685,
+                    -0.0006339,
+                    -0.00032989,
+                    -0.00016673,
+                    -0.00008363,
+                    -0.00004191,
+                ),
+                "0",
+            ),
+            (
+                p,
+                (
+                    -0.28354163,
+                    -0.30307212,
+                    -0.31322884,
+                    -0.31841497,
+                    -0.32103633,
+                    -0.3223543,
+                ),
+                "−0.324",
+            ),
+        )
+        for c, row, limit in rows:
+            data = [(88 + j * 89, 157 - 255 * v) for j, v in enumerate(row)]
+            path(data, c, 3.2)
+            for u, v in data:
+                point(u, v, 4.8, c)
+            label(622, data[-1][1] + 7, limit, c, 21, "middle", True)
+        for i in range(6):
+            label(88 + i * 89, 279, 50 * 2**i, white, 18)
+        label(622, 279, "Limit", white, 18)
+        label(351, 312, "Radius parameter (model units)", white, 20)
+    elif k == "stepwise":
+        label(94, 33, "Change in refused work", white, 21, "start")
+        rounds = [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16, 24]
+        changes = [12410, 7898, 5025, 3189, 2039, 1293, 829, 522, 211, 91, 18, 0]
+        for a in (0, 4000, 8000, 12000):
+            rule(250 - a * 0.016, 102, 667)
+            label(90, 257 - a * 0.016, f"{a:,}", white, 18, "end")
+        data = [
+            (105 + 24 * (i - 1), 250 - a * 0.016)
+            for i, a in zip(rounds, changes, strict=True)
+        ]
+        path(data, p, 3.3)
+        for j, (x, y) in enumerate(data):
+            point(x, y, 4.7, q if j == 7 else p)
+        for v in [1, 4, 8, 12, 16, 20, 24]:
+            label(105 + 24 * (v - 1), 278, v, white, 18)
+        label(382, 313, "Offer round", white, 20)
+        label(470, 94, "522 units after 8 rounds", q, 21)
+        path([(273, 228), (298, 115), (335, 88)], q, 1.6)
+    elif k == "randombases":
+        label(98, 31, "Settings in units of d / ln(d)", white, 21, "start")
+
+        def ordinate(m):
+            return 242 - 185 * log(m / 0.15) / log(60 / 0.15)
+
+        for a in (0.2, 1, 5, 25, 50):
+            y = ordinate(a)
+            rule(y, 97, 663)
+            label(81, y + 6, f"{a:g}", white, 18, "end")
+        pairs = [
+            (1.1, 50.091644),
+            (1.25, 15.977233),
+            (1.5, 6.578563),
+            (2, 2.678347),
+            (3, 1.094417),
+            (5, 0.456097),
+            (10, 0.170201),
+        ]
+
+        def abscissa(r):
+            return 99 + 560 * log(r / 1.1) / log(10 / 1.1)
+
+        def coord(z):
+            cost = z - 1 - log(z)
+            return abscissa(z / cost), ordinate(cost)
+
+        path(
+            [
+                coord(1.702011 + (55.100808 - 1.702011) * ((500 - i) / 500) ** 2)
+                for i in range(501)
+            ],
+            p,
+            3.6,
+        )
+        for r, cost in pairs:
+            point(abscissa(r), ordinate(cost), 4.9, q)
+            if r != 1.25:
+                label(abscissa(r), 274, f"{r:g}", white, 18)
+        label(369, 310, "Visibility / projective threshold (log scales)", white, 20)
+        label(456, 80, "At twice threshold", white, 19)
+        label(456, 107, "2.678 × d / ln(d)", q, 21)
+        path([(266, 142), (314, 95), (354, 95)], q, 1.5)
+    elif k == "burnin":
+        horizontal(
+            [
+                (f"{dim:,} axes", pct, f"{pct:.1f}%")
+                for dim, pct in (
+                    (64, 3.2413),
+                    (128, 6.5707),
+                    (256, 12.3681),
+                    (512, 23.7488),
+                    (1024, 42.2783),
+                )
+            ],
+            "Distance lower bound after five steps",
+            100,
+        )
+    else:
+        raise ValueError(k)
