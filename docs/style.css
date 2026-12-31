@@ -1654,14 +1654,3 @@ html:not(.js) .visual {
 #moved p {
   margin: 0;
 }
-.credits {
-  margin: 8px 0 0;
-  padding-left: 18px;
-}
-.credits li {
-  margin: 7px 0;
-}
-
-#changes {
-  padding-bottom: 64px;
-}

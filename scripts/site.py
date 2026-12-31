@@ -13,7 +13,6 @@ from library import (
     highlights,
     lean,
     linked,
-    minor,
     proof,
     records,
     release,
@@ -87,9 +86,6 @@ def card(i, d):
 
 
 def guide():
-    credit = "".join(
-        f"<li>{e(d['topic'])}. {xlink(d['url'], e(d['by']))}</li>" for d in earlier["withdrawn"]
-    )
     return f"""<section id="release" aria-labelledby="release-title">
     <div class="wrap explainer">
       <div><div class="kicker">The source</div>
@@ -104,15 +100,6 @@ def guide():
       <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>Can particles flying between tiny obstacles tell us something about prime numbers? We find cases where a prediction and a question in number theory each imply the other.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
       <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These studies use established mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
       </div>
-    </div></section>
-    <section id="changes" aria-labelledby="changes-title">
-    <div class="wrap explainer">
-      <div><div class="kicker">31 December 2026</div>
-        <h2 id="changes-title">What we took out</h2>
-        <p>The first edition listed 100 candidate findings. Two AI-assisted reviews checked each one again. We kept {studies}, corrected them and added missing credits.</p>
-        <p>We removed {minor} results that were correct as far as we could tell but too minor to present as findings. We also removed the ten on this list because other people had published the main result first. The {xlink(edition, "earlier edition")} stays available.</p>
-      </div>
-      <div class="glossary"><div><b>{len(earlier["withdrawn"])}<small>credits</small></b><div><h3>Published first by others</h3><ul class="credits">{credit}</ul></div></div></div>
     </div></section>"""
 
 
@@ -226,7 +213,7 @@ def make():
 {xlink(repo, ico("github") + '<span>GitHub</span><span class="sr"> repository</span>', "git")}
 </div></nav></header>
 <main>
-<div id="moved" class="wrap" role="status" hidden data-removed="{e(json.dumps(earlier["removed"]))}" data-edition="{edition}"><p>That study is no longer in the collection. <a class="ext" href="{edition}">Read it in the earlier edition</a> or see <a href="#changes">what changed</a>.</p></div>
+<div id="moved" class="wrap" role="status" hidden data-removed="{e(json.dumps(earlier["removed"]))}" data-edition="{edition}"><p>That study is no longer in the collection. <a class="ext" href="{edition}">Read it in the earlier edition</a>.</p></div>
 <div id="home">
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-body">
@@ -249,7 +236,7 @@ def make():
 <section id="studies" aria-labelledby="index-title">
 <div class="wrap">
  <div class="shelf" id="highlights">
-   <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts · <a href="#changes">What changed on 31 December</a></p></div>
+   <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts</p></div>
    <div class="tools">
      <label class="find">{ico("search")}<input id="search" type="search" autocomplete="off" placeholder="Search studies" aria-label="Search studies"></label>
      <label class="select"><select id="relation" aria-label="Connection to the math release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>

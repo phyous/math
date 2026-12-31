@@ -166,7 +166,7 @@
         anchor.scrollIntoView({ block: 'center' });
       } else if (key === 'highlights') {
         $('#studies').scrollIntoView();
-      } else if (['release', 'studies', 'changes', 'top'].includes(key)) {
+      } else if (['release', 'studies', 'top'].includes(key)) {
         document.getElementById(key).scrollIntoView();
       } else if (prior) {
         window.scrollTo(0, 0);

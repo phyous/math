@@ -37,7 +37,7 @@ async function run(engine) {
       await page.evaluate((k) => {
         location.hash = k;
       }, k);
-      await page.waitForSelector(['studies', 'release', 'changes'].includes(k) ? '#' + k : '.reader.current#' + k);
+      await page.waitForSelector(['studies', 'release'].includes(k) ? '#' + k : '.reader.current#' + k);
     };
     const slide = (id, val) =>
       page.locator('#' + id).evaluate((s, v) => {
@@ -146,9 +146,9 @@ async function run(engine) {
     await page.waitForSelector('#moved:visible');
     assert.match(await page.locator('#moved a').first().getAttribute('href'), /studies\/antennas$/);
     assert.equal(await page.locator('#home').isVisible(), true);
-    await go('changes');
+    await go('release');
     assert.equal(await page.locator('#moved').isVisible(), false);
-    assert.equal(await page.locator('.credits li').count(), 10);
+    assert.equal(await page.locator('#changes, .credits, a[href="#changes"]').count(), 0);
     await go('geodesic');
     await slide('ge', 1);
     assert.equal(await see('#ge-result'), '+0.347');
