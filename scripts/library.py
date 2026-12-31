@@ -33,6 +33,11 @@ groups = {
         "Independent of the release",
         "These studies use existing mathematics. The release inspired the search. None of its proposed theorems is needed for these arguments.",
     ),
+    "replication": (
+        "Reproductions",
+        "Prior results",
+        "We later found earlier public solutions. We kept our derivations and checks here for comparison and excluded them from the research count.",
+    ),
     "observations": (
         "Telescope observations",
         "Observational evidence",
@@ -43,7 +48,10 @@ groups = {
 
 tallies = Counter(d["relation"] for d in records)
 linked = sum("statement" in d for d in records)
-studies = len(records) - tallies["observations"]
+studies = len(records) - tallies["observations"] - tallies["replication"]
+replications = str(tallies["replication"]) + (
+    " reproduction" if tallies["replication"] == 1 else " reproductions"
+)
 
 
 def lean(k):
@@ -95,6 +103,8 @@ def check():
     for d in records:
         k = d["id"]
         assert (d["relation"] in ("input", "equivalence", "extension")) == ("statement" in d)
+        if d["relation"] == "replication":
+            assert d["precedent"].startswith("https://")
         assert (k in sources) == ("original" in d)
         for p in [
             lean(k),

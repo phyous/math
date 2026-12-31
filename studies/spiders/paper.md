@@ -1,6 +1,8 @@
 ## Abstract
 
-A spider is a tree whose branches meet at a single hub. Each round we can activate one new vertex. Active vertices automatically notify all their neighbors after their own positive integer delays. We prove that, given the number of vertices and the maximum delay, a spider always finishes by the exact deadline for a path with all delays maximal. This answers the weighted spider question of Abdoli Masinan, Ataiy, Mehrabiun and Rahmani. The corresponding square-root bound fails for general trees. Our constructive proof uses a terminal packing in which every shortfall costs just one more source, with one exceptional family handled by shifting a source one step away from the hub.
+A spider is a tree whose branches meet at a single hub. Each round we can activate one new vertex. Active vertices automatically notify all their neighbors after their own positive integer delays. We prove that, given the number of vertices and the maximum delay, a spider always finishes by the exact deadline for a path with all delays maximal. This reproduces the exact bound already recorded by Lean4Human for the weighted spider question of Abdoli Masinan, Ataiy, Mehrabiun and Rahmani. The corresponding square-root bound fails for general trees. Our constructive proof uses a terminal packing in which every shortfall costs just one more source, with one exceptional family handled by shifting a source one step away from the hub.
+
+This study is a **reproduction**. The public [Lean4Human theorem `spider_burn_weighted`](https://github.com/lean4human/L4H-20261218-184148-25E5-VertexWeightedSpiderBurningBound/blob/29f2e3c5e4e7bfb2aa63239654888c4c51ac5e3a/lean/proofs/proposition/Modules/VertexWeightedSpiderBurning.lean) already proves the exact path-capacity bound. We learned of it during a later search. We present our derivation and simulations for comparison and exclude this study from the count of candidate discoveries.
 
 ## The question and result
 

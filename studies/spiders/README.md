@@ -1,8 +1,8 @@
-# Path-capacity deadlines for vertex-weighted spiders
+# Reproducing the path-capacity deadline for weighted spiders
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/spiders.pdf) · [Review](review.md) · [Lean](../../formal/Spiders.lean)
 
-If all branches meet at one hub, we proved that a line of the same size with the slowest allowed relays is always a worst case. With 29 locations and delays of at most six rounds, one new starting point per round reaches everyone within 13 rounds.
+We reproduced an earlier bound for spreading a message through a network with one hub. With 29 locations and delays of up to six rounds, one direct call per round reaches everyone in at most 13 rounds.
 
 ## Reproduce the checks
 

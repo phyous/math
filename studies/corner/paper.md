@@ -1,0 +1,152 @@
+## Abstract
+
+How far can positive spherical integration rules go if every point has only one exceptional coordinate magnitude among its nonzero coordinates? For ambient dimension $n$ the exact maximum degree is 17 at $n=3$, 13 at $n=4$, 11 at $5\le n\le27$, 9 at $28\le n\le52$, and 7 thereafter. This gives a negative answer to Tanino, Tamaru, Hirao and Sawa's Problem 6.1 for any number of proper orbits. We give four short separating polynomials and four constructive sets of orbits. The finite certificates use integer arithmetic. Projection transfers them between dimensions. For averaging over three-dimensional rotations using this family of unit quaternions, the maximum degree in the rotation matrix entries is six.
+
+## Question and conventions
+
+On $S^{n-1}$ use normalized surface measure. A positive rule of degree $t$ is a finite weighted sum of point evaluations, with strictly positive weights, exact for every polynomial in the coordinates of degree at most $t$. We allow any number of orbits of signed permutations of
+$$
+ v(s,x)=\frac{(\sqrt{x},\,1,\ldots,1,\,0,\ldots,0)}{\sqrt{s+x}},
+ \qquad 0\le s<n,\qquad x>0,
+$$
+with $s$ ones. Each orbit has one mass distributed equally among its distinct points. The ordinary corners occur at $x=1$. We use the square of the exceptional magnitude parameter in [Tanino, Tamaru, Hirao and Sawa, Eq. (1)](https://doi.org/10.5802/alco.441). Their Definition 2.2 requires positive weights. They prove the uniform bound 15 for $n\ge4$ in Theorem 3.1. Their [Problem 6.1, p. 1408](https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf) asks whether a weighted 15-design of this form on $S^3$ exists with more than five proper orbits. That paper also gives 13-design examples on $S^3$ and describes the known 17-design on $S^2$.
+
+**Theorem.** The exact maximum strength of a positive rule in this family is as follows. Here $n$ counts coordinates, one more than the dimension of the sphere.
+
+| Ambient dimension $n$ | Maximum degree |
+|:---|---:|
+| 3 | 17 |
+| 4 | 13 |
+| 5 through 27 | 11 |
+| 28 through 52 | 9 |
+| 53 and higher | 7 |
+
+In dimension two the degree is unbounded by regular polygons with a multiple of four vertices, aligned with the axes. Every point of the circle then has an allowed shape. In dimension one the two endpoints with equal weights integrate every polynomial.
+
+[Sawa and Xu, Theorem 3.6 and §§5–6](https://arxiv.org/abs/1108.3385) studied rules with one exceptional orbit and ordinary corners. Their examples include positive degree-nine rules on $S^{44}$ and degree-eleven rules on $S^{23}$. Their bound for the single exceptional orbit does not decide the general problem. We use their symmetric moment framework. The bounds below hold for arbitrary mixtures and the endpoint constructions use several exceptional orbits. We make no minimum-node assertion.
+
+## Why just a few dimensions suffice
+
+By sign symmetry odd powers in any coordinate integrate to zero. For degree $2k+1$ it suffices to integrate homogeneous polynomials of degree $2k$ exactly, since every lower even degree can be raised by multiplying by a power of $\sum u_i^2=1$. Symmetrizing gives precisely the symmetric homogeneous polynomials of degree $k$ in the variables $y_i=u_i^2$.
+
+**Projection lemma.** If the family attains degree $2k+1$ in dimension $N$, it attains that degree in every $n<N$. Keep the first $n$ coordinates $v$ of each point, delete zero projections and map $v$ to $v/\|v\|$. Multiply its original weight by $\|v\|^{2k}$ and normalize all new weights by their sum. Testing a homogeneous polynomial of degree $2k$ before normalization gives the high-dimensional average of that polynomial of $v$. Under uniform surface measure the projected direction is uniform and independent of radius by rotational symmetry. The same test with $\|v\|^{2k}$ shows the normalizing factor is its positive spherical expectation. Projection preserves the allowed shapes, including ordinary corners when the exceptional coordinate is lost. Permutation and sign symmetry in the retained coordinates is preserved.
+
+Thus an upper bound in a given dimension propagates upwards and a construction propagates downwards. In particular the upper bounds also preclude rules with unequal weights *within* an orbit or only a subset of its points, since symmetrization would give an orbit rule.
+
+## The moment formulas
+
+Use partitions $\lambda$ of $k$ into $r\le n$ positive parts. Put $m_j=\#\{i:\lambda_i=j\}$, $M=\prod_j m_j!$, $(a)_b=a(a-1)\cdots(a-b+1)$ and $D_{n,k}=\prod_{j=0}^{k-1}(n+2j)$. Write $m_\lambda(y)$ for the sum of all **distinct** monomials of this type. Then
+$$
+ B_\lambda=D_{n,k}\,\mathbb E\,m_\lambda(y)
+ =\frac{(n)_r}{M}\prod_{i=1}^r(2\lambda_i-1)!! .
+$$
+Indeed the direction and length of a standard Gaussian vector are independent, with even coordinate moments $(2j-1)!!$ and radial moment $D_{n,k}$ in degree $2k$. Counting distinct monomials gives $(n)_r/M$. At an allowed point the value equals $T_{\lambda,s}(x)/(s+x)^k$, where
+$$
+ T_{\lambda,s}(x)=\frac{(s)_r}{M}+
+        \frac{(s)_{r-1}}{M}\sum_{i=1}^r x^{\lambda_i}.
+$$
+The two terms distinguish whether the special coordinate is used. In the second term every occurrence of a repeated exponent is counted. These identities specify the entire calculation.
+
+## Four obstructions
+
+Take $P(y)=\sum_\lambda c_\lambda m_\lambda(y)$. The following lists give every coefficient, in the indicated order. For example $1123$ denotes the four parts $(1,1,2,3)$.
+
+* At $(n,k)=(4,7)$ the partitions are $7,16,25,34,115,124,133,223,1114,1123,1222$. Use
+$$
+ c=(0,1,-7,12,-15,59,-218,143,208,-592,1851).
+$$
+
+* At $(5,6)$ the partitions are $6,15,24,33,114,123,222,1113,1122,11112$. Use
+$$
+ c=(1,-8,19,-7,55,-120,583,-95,56,132).
+$$
+
+* At $(28,5)$ the partitions are $5,14,23,113,122,1112,11111$. Use
+$$
+ c=(0,640,-640,-622,744,-122,273).
+$$
+
+* At $(53,4)$ the partitions are $4,13,22,112,1111$. Use
+$$
+ c=(479,-138,222,-7,6).
+$$
+
+In each case the uniform mean is negative but the polynomial is nonnegative at every allowed point. The table reports the integer numerator of the mean and sizes of the following exact sign check, with leaves counted over $1\le s<n$. The axis $s=0$ gives $c_{(k)}x^k\ge0$ directly.
+
+| $n$ | Excluded degree $2k$ | $\sum c_\lambda B_\lambda$ | Maximum depth | Terminal lists |
+|---:|---:|---:|---:|---:|
+|4|14|$-12$|6|27|
+|5|12|$-15$|7|32|
+|28|10|$-1512$|10|170|
+|53|8|$-4929$|13|340|
+
+For clarity, here is a full finite certificate procedure. Start with $a_0,\ldots,a_k$ the coefficients in increasing order of $\sum c_\lambda T_{\lambda,s}(x)$, retaining zeros. Interpret the list as $H(X,Y)=\sum a_i X^iY^{k-i}$. If every entry is nonnegative, accept. Otherwise replace this list by two lists
+$$
+ L(a),\quad L(\operatorname{reverse}(a)),\qquad
+ L(a)_i=\sum_{j=0}^i \binom{k-j}{i-j} a_j .
+$$
+Test both children by the same procedure up to the displayed maximum depth, marking a failure if a negative entry remains there. These are exactly the coefficients of $H(X,X+Y)$ and $H(X+Y,X)$. For $X,Y\ge0$ these substitutions cover the whole quadrant, so acceptance proves nonnegativity on the continuum, including all endpoints. Each list in the table passes. The accompanying Lean calculation checks these integer inequalities directly from the partition coefficients. A separate rational Sturm calculation in the replay also verifies that after removing endpoint zeros and any double zeros at one there are no remaining positive roots in the nonzero restrictions.
+
+In the four-coordinate case the three starting lists are
+$$
+\begin{aligned}
+ &(0,1,-7,12,12,-7,1,0),\\
+ &(12,-128,390,-269,142,-29,2,0),\\
+ &(120,-1464,4968,-2619,598,-66,3,0).
+\end{aligned}
+$$
+Even allowing infinitely many choices of $x$ with a positive probability distribution cannot change the sign of their average. This excludes degree 14 and hence 15 on $S^3$, answering Problem 6.1 in the negative.
+
+For $n=3$ the elementary obstruction is
+$$
+ y_1y_2y_3\prod_{i<j}(y_i-y_j)^2.
+$$
+It vanishes at every allowed shape and is positive almost everywhere on the sphere, excluding degree 18. Together with projection the upper bounds are complete.
+
+## Matching constructions
+
+The following are **orbit parameters** $(s,x)$ in the above convention. All weights are specified by the exact linear system below. Small decimal values are included only to show the scale of the smallest mass.
+
+* At $(3,8)$ take
+$$
+ (0,1),(1,2),(1,3),(1,19),(2,1/7),(2,1),(2,5),(2,6),(2,22),(2,23).
+$$
+
+* At $(4,6)$ take
+$$
+ (0,1),(1,1),(1,7),(2,1/4),(2,1/3),(2,6),(2,7),(3,3),(3,4).
+$$
+
+* At $(27,5)$ take
+$$
+ (0,1),(1,1),(7,1/2),(12,7/2),(13,4),(24,8),(26,9).
+$$
+
+* At $(52,4)$ take
+$$
+ (14,2),(15,2),(49,10),(51,21/2),(51,11).
+$$
+
+Let $A_{\lambda j}=T_{\lambda,s_j}(x_j)$ for this list. Solve $Au=B$ by rational elimination and give orbit $j$ the mass
+$$
+ w_j=(s_j+x_j)^k u_j/D_{n,k}.
+$$
+By the moment equations these masses sum to one, testing $(\sum y_i)^k$. Each square system has full rank and its solution is strictly positive. The smallest masses in list order by dimension are approximately $0.002133,0.008041,0.00004141,0.02263$. The largest system has ten rows. For an alternative to solving, the Lean file stores integers $a_j,b_j,p_j$ with $x_j=a_j/b_j$ and $u_j=p_j b_j^k/d$ for one common denominator $d$ per rule. Its four equality tests verify positivity and $Au=B$ after clearing these denominators. The replay solves for the masses directly using individual monomials and also checks all lower moments.
+
+If specifically *unequal* weights are wanted, the listed rules are nonuniform. For projected rules one can perturb the exceptional coordinate of the last full-support orbit slightly while solving the same invertible system. Strict positivity persists by continuity. Choosing the perturbation to give a new projected shape and mixing the old and new projected rules with a sufficiently small positive mixing weight ensures nonuniformity.
+
+For $n\ge53$ it suffices to use ordinary corners. Choose $r=\lceil(n+4)/6\rceil$. Use points supported on $1,r,n$ equal-magnitude nonzero coordinates. Let $Z$ be the reciprocal of the support size. Then $\sum y_i^2=Z$ and $\sum y_i^3=Z^2$. Since $\sum y_i=1$, matching the expectations of these two quantities suffices for every symmetric polynomial of degree at most three in $y$. The targets are
+$$
+ \mu=\frac{3}{n+2},\qquad \nu=\frac{15}{(n+2)(n+4)} .
+$$
+For $x$ one of $1,1/r,1/n$ and $a,b$ the other two, use the mass
+$$
+ \frac{\nu-(a+b)\mu+ab}{(x-a)(x-b)}.
+$$
+This is quadratic interpolation at the three points applied to the specified moments. For $x=1$ positivity or zero requires $6r\ge n+4$, for $x=1/n$ it requires $3r\le n+4$, and for $x=1/r$ it follows from $(n-1)(n-2)\ge0$ after clearing denominators. The choice of $r$ meets all conditions. Omit any zero masses. This proves the remaining lower bound.
+
+## Consequence for rotations and limits
+
+A unit quaternion $u=(u_0,u_1,u_2,u_3)$ maps to a rotation $R$. The uniform sphere maps to the uniform rotation measure by invariance under quaternion multiplication. Entries of $R$ are quadratic, so the degree-13 rule integrates any polynomial of degree at most six in those entries. Conversely all the products $u_i u_j$ are affine in the entries of $R$. For instance $4u_0^2=1+\mathrm{tr}(R)$, $4u_i^2=1+2R_{ii}-\mathrm{tr}(R)$ for $i>0$, and the off-diagonal sums and differences give $4u_i u_j$ or $\pm4u_0u_k$. Exact degree seven in rotation entries would integrate our obstruction of degree 14 in $u$, which is impossible. Combining antipodal copies changes none of the averages.
+
+This is a restriction on the shape of the input quaternions. Other shapes, different sign conventions for weights, and rules exact only on particular polynomial subspaces are separate questions. The classification addresses possible accuracy without optimizing sample count. Large signed-permutation orbits can be expensive even when the list of representatives is short.

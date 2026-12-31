@@ -2,6 +2,8 @@
 
 A forward-scattering approximation compresses the dynamics of a constrained quantum spin chain to a single path through configuration space. Pandey and Bar Lev recently mapped its forward hopping strengths to a classical gas of rods. They asked whether the mapping also determines leakage from the path. We give a finite recursion and an analytic leakage profile for both open and periodic PXP chains. At any fixed interior fraction of flipped spins, the squared norm lost from the path under one Hamiltonian action grows linearly with system size. Its ratio to the squared ideal backward step falls as the inverse size. We prove strict positivity using two local arrangements with equal path weights and different backward amplitudes. This calculation determines the instantaneous coupling to omitted states. Long-time return probabilities also depend on their subsequent dynamics.
 
+**Reproduction.** Denis Titov already reported the same bulk leakage law for [both boundary conditions](https://github.com/DTitovAI/physics-commons-research/blob/563d525fde30008ce2590d627c0d23825837d576/pc-352-bulk-leakage/proof.md) and the [two endpoint constants](https://github.com/DTitovAI/physics-commons-research/blob/7ba8e5e2f10f3a188b8cf7e97a592d9479ac8ac5/proposal-4132-open-pxp/proof.md). We located those public proofs in a later search. We retain our calculation for comparison and exclude this result from the discovery count.
+
 ## Problem and main result
 
 Let $L=2M$ sites carry binary spins, with adjacent ones forbidden. The Hamiltonian is

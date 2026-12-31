@@ -105,5 +105,8 @@ def verification():
 
 
 if __name__ == "__main__":
+    import kerr_followup
+
     checked_files()
     verification()
+    kerr_followup.check()

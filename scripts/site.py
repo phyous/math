@@ -12,6 +12,7 @@ from library import (
     proof,
     records,
     release,
+    replications,
     repo,
     root,
     site,
@@ -66,7 +67,8 @@ def pdf(k, label="Read the paper", css="paper"):
 
 
 def eyebrow(i, d):
-    return f'<span class="tag"><b>{i:02}</b> {e(d["field"])}</span>'
+    status = "Reproduction · " if d["relation"] == "replication" else ""
+    return f'<span class="tag"><b>{i:02}</b> {status}{e(d["field"])}</span>'
 
 
 def card(i, d):
@@ -96,6 +98,7 @@ def guide():
       <div><b>{tallies["extension"]}<small>studies</small></b><div><h3>A prediction on a much larger scale</h3><p>We checked which five sizes fit most model crystals. Extra assumptions help predict what happens when the fit has to be much tighter.</p><button data-rel="extension">Stronger estimates {ico("go")}</button></div></div>
       <div><b>{tallies["equivalence"]}<small>studies</small></b><div><h3>Two ways to ask the same question</h3><p>We propose that certain error bounds would imply a form of the Riemann hypothesis, and vice versa. Testing examples still leaves the infinite case open.</p><button data-rel="equivalence">Proposed equivalences {ico("go")}</button></div></div>
       <div><b>{tallies["independent"]}<small>studies</small></b><div><h3>Inspiration for a new search</h3><p>These studies use established mathematics. The black hole calculation is one of them.</p><button data-rel="independent">Independent studies {ico("go")}</button></div></div>
+      <div><b>{tallies["replication"]}<small>prior work</small></b><div><h3>Reproductions</h3><p>We found earlier solutions during our literature checks. You can compare the proofs here. We keep these outside the research count.</p><button data-rel="replication">Reproductions {ico("go")}</button></div></div>
       <div><b>1<small>report</small></b><div><h3>A separate look at the sky</h3><p>We also included earlier work on images from the Roman Space Telescope. These observations have no mathematical dependence on the release.</p><a href="#roman">Telescope observations {ico("go")}</a></div></div>
       </div>
     </div></section>"""
@@ -127,6 +130,10 @@ def reader(i, d):
     if k == "kerr":
         extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. We found that this turning motion can make one effect of spin show up a whole step earlier in the calculation. The paper tests both predictions.</p>
         <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
+    if "followup" in d:
+        extra += f'<h3>What happened next?</h3><p>{e(d["update"])}</p><div class="links">{xlink(d["followup"], "Read the outside calculation")}</div>'
+    if "precedent" in d:
+        extra += f'<div class="links">{xlink(d["precedent"], "Read the earlier result")}</div>'
     if k == "roman":
         extra = """<h3>What else is in the images?</h3><p>One source varies in brightness roughly every 3.43 hours. A pair of stars may be moving together. And the shapes of thousands of background galaxies show a small pattern around galaxy clusters. Each has a different follow-up test.</p>"""
     return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))}" tabindex="-1">
@@ -157,7 +164,7 @@ def reader(i, d):
 
 
 def make():
-    desc = f"What we found, why it matters and how to check it. Explore {studies} mathematical studies and a report from the Roman Space Telescope."
+    desc = f"What we found, why it matters and how to check it. Explore {studies} candidate findings, {replications} and a report from the Roman Space Telescope."
     headline = "Math in the Wild · Philip Youssef"
     fields = ["Physics", "Astronomy", "Engineering", "Mathematics"]
     buttons = "".join(
@@ -210,7 +217,7 @@ def make():
 <div class="intro">
 <div class="kicker">Open research <span>·</span> December 2026</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
-<p>When should a telescope look for a planet? What do gravitational waves carry away from an orbit? Explore {studies} mathematical studies and one report from the Roman Space Telescope.</p>
+<p>When should a telescope look for a planet? What do gravitational waves carry away from an orbit? Explore {studies} candidate findings, {replications} and one report from the Roman Space Telescope.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>
 <div class="status">AI-assisted drafts · Independent review pending</div>
 </div>

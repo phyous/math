@@ -12,7 +12,9 @@ This gives a deadline and a schedule for activating a whole network even when th
 
 ## Connection to the release
 
-Independent of the proposed math release. We use discrete covering and integer inequalities.
+This comparison uses existing graph theory. A prior public proof covers the same result, so this study is excluded from the count of candidate findings.
+
+[Prior result](https://github.com/lean4human/L4H-20261218-184148-25E5-VertexWeightedSpiderBurningBound/blob/29f2e3c5e4e7bfb2aa63239654888c4c51ac5e3a/lean/proofs/proposition/Modules/VertexWeightedSpiderBurning.lean) · We list this study as a reproduction.
 
 ## Proof and calculations
 

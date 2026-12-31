@@ -8,11 +8,13 @@ Excite every other atom in a row, then allow individual atoms to switch only whe
 
 ## Why it matters
 
-We can now calculate the missing coupling for hundreds of sites without tracking every quantum configuration. This gives a way to test proposed fixes to models of atoms that nearly return to their starting pattern.
+We can calculate the missing coupling for hundreds of sites without tracking every quantum state. This helps test models of atomic chains that nearly return to their starting patterns.
 
 ## Connection to the release
 
-Independent of the math release. We use a recent hard-rod mapping for quantum spins and a known commutator identity.
+This reproduction uses the established mapping of a quantum spin chain to a gas of rods. Denis Titov reported the result earlier. The study is outside our discovery count.
+
+[Prior result](https://github.com/DTitovAI/physics-commons-research/blob/563d525fde30008ce2590d627c0d23825837d576/pc-352-bulk-leakage/proof.md) · We list this study as a reproduction.
 
 ## Proof and calculations
 

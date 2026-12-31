@@ -12,7 +12,9 @@ The same rule models particles sticking to a narrow surface. We show exactly whi
 
 ## Connection to the release
 
-Independent. We used random arrival times, local integrals and a recursion for empty columns.
+A previous public solution covers the same probability comparison. This reproduction uses arrival times and local integrals. It stays outside the discovery count.
+
+[Prior result](https://openrsi.foundation/openrsi-physics/commons/p/PC-090400/) · We list this study as a reproduction.
 
 ## Proof and calculations
 

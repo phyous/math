@@ -982,5 +982,117 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
                 else:
                     oval(x, y, 11, 11, white, 0, 1, 0.35)
             label(658, y + 8, str(7 + i), white, 26)
+    elif k == "clockwalk":
+
+        def sx(v):
+            return 75 + (v - 0.35) * 570 / 0.27
+
+        b = sx(0.484846237)
+        rect(75, 141, b - 75, 47, p, 0.28, 5)
+        rect(b, 141, 645 - b, 47, q, 0.28, 5)
+        path([(75, 165), (b, 165)], p, 3)
+        path([(b, 165), (645, 165)], q, 3)
+        path([(b, 64), (b, 241)], white, 1.7, 0.9, 'stroke-dasharray="6 5"')
+        label(b, 48, "≈ 0.485", white, 24)
+        for t, col, desc in [(0.45, p, "Possible"), (0.52, q, "Impossible")]:
+            glint(sx(t), 165, 8, col)
+            label(sx(t), 124, str(t), col, 20)
+            label(sx(t) + (-56 if t < 0.48 else 56), 230, desc, col, 22)
+        label(360, 292, "Timing uncertainty", white, 19)
+    elif k == "warehouse":
+        for x in (187, 533):
+            h = x - 101
+            for i in range(4):
+                for y in (80, 182):
+                    rect(h + 15 + 47 * i, y, 31, 48, p, 0.18, 3)
+            path([(h, 254), (h, 56), (h + 205, 56), (h + 205, 254), (h, 254)], p, 4, 0.95)
+            path([(h, 150), (x + 23, 150)], q, 4, 0.96)
+            path([(x - 8, 144), (x, 150), (x - 8, 156)], q, 2.5)
+            if x > 300:
+                path([(x + 23, 150), (x + 23, 163), (h, 163)], q, 4, 0.96)
+                path([(x - 53, 157), (x - 61, 163), (x - 53, 169)], q, 2.5)
+            glint(x + 23, 150, 7, q)
+            point(h, 254, 7, white)
+            label(h, 281, "Depot", white, 16)
+            label(x + 23, 32, "One way" if x < 300 else "Out and back", white, 20)
+        divider()
+    elif k == "crescent":
+        divider()
+        for x, angle, t in [(182, 90, "1×"), (534, 9.5, "25.7×")]:
+            oval(x, 149, 114, 114, p, 0, 1, 0.58, "#091722")
+            for d in (-64, -28, 28, 64):
+                w = sqrt(114**2 - d * d)
+                path([(x - w, 149 + d), (x + w, 149 + d)], p, 0.8, 0.28)
+            for r in (42, 82):
+                oval(x, 149, r, 114, p, 0, 1, 0.27)
+            boundaries = [
+                (x + 114 * cos(a * pi / 160) * f, 149 + 114 * sin(a * pi / 160))
+                for f, s in [(1, 1), (cos(angle * pi / 180), -1)]
+                for a in range(-80 * s, 81 * s, s)
+            ]
+            coords = " ".join(f"{u:.2f},{v:.2f}" for u, v in boundaries)
+            elem(f'<polygon points="{coords}" fill="{q}" stroke="{q}" stroke-width=".9"/>')
+            label(x, 302, t + " information", white, 21)
+    elif k == "flyby":
+        for x, n, t in [(135, 94, "One flyby"), (360, 118, "Two arcs"), (585, 121, "With spin")]:
+            label(x, 53, t, white, 20)
+            for j in range(121):
+                a, b = x + (j % 11 - 5) * 16, 158 + (j // 11 - 5) * 16
+                if j < n:
+                    point(a, b, 5.2, p if j < 94 else q)
+                else:
+                    oval(a, b, 4.6, 4.6, white, 0, 1.1, 0.62)
+            label(x, 285, str(n) + " / 121", white, 23)
+    elif k == "scaffolds":
+        divider()
+        for x in (181, 539):
+            xs = [x + 13.5 * (i - 3.5) for i in range(8)]
+            y = 49
+            rect(x - 104, 265, 208, 7, white, 0.52, 2)
+            rect(x - 68, 31, 136, 16, white, 0.18, 5)
+            for t in xs:
+                point(t, y, 4, white)
+            if x > 300:
+                for gap in (9, 18, 36):
+                    nxt = []
+                    for i in range(0, len(xs), 2):
+                        c = (xs[i] + xs[i + 1]) / 2
+                        path([(xs[i], y), (c, y + gap), (xs[i + 1], y)], q, 3)
+                        nxt.append(c)
+                    y += gap
+                    xs = nxt
+            for t in xs:
+                path([(t, y), (t, 265)], p if x < 300 else q, 3.1, 0.98)
+            label(x, 302, "192 units" if x < 300 else "47 units", white, 22)
+    elif k == "pickup":
+        divider()
+        for x, t in ((185, "Growing"), (535, "Fading")):
+            path([(x - 141, 169), (x + 141, 169)], white, 1, 0.48)
+            col = q if x == 185 else p
+            for sign in (-1, 1, 0):
+                trace = []
+                for i in range(501):
+                    v = i / 500
+                    amp = 112 * 12 ** (v - 1 if x == 185 else -v)
+                    trace.append((x - 141 + 282 * v, 169 + amp * (sign or sin(10 * pi * v))))
+                if sign:
+                    path(trace, col, 1.6, 0.62, 'stroke-dasharray="4 6"')
+                else:
+                    path(trace, col, 3.1, 0.96)
+            label(x, 35, t, col, 21)
+    elif k == "corner":
+        for i, (n, d) in enumerate(zip(("3", "4", "5–27", "28–52", "53+"), (17, 13, 11, 9, 7))):
+            x = 106 + 127 * i
+            rect(x - 43, 245 - d * 11, 86, d * 11, p if i != 1 else q, 0.76, 4)
+            label(x, 235 - d * 11, d, white, 22)
+            label(x, 274, n, white, 18)
+        label(360, 311, "Number of coordinates", white, 18)
+    elif k == "polyspectra":
+        for i, n in enumerate((2, 20, 30, 37)):
+            x = 135 + 150 * i
+            rect(x - 43, 52, 86, 200, white, 0.1, 5)
+            rect(x - 43, 252 - 5 * n, 86, 5 * n, p if i < 3 else q, 0.85, 4)
+            label(x, 240 - 5 * n, f"{n} / 40", white, 20)
+            label(x, 282, f"{12 * 2**i} points", white, 17)
     else:
         raise ValueError(k)

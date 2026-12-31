@@ -1,0 +1,39 @@
+# When do random products of frequencies reveal a whole signal?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polyspectra) · [Full paper](../../docs/papers/polyspectra.pdf) · [Source](../../studies/polyspectra/paper.md) · [Lean](../../formal/Polyspectra.lean)
+
+**85 · Signal processing** · Research draft awaiting independent review
+
+One way to describe a signal is by the frequencies it contains. Some instruments combine several of those frequencies in a single reading. If you pick combinations at random, a few frequencies can keep getting missed. We found that, for long signals in this model, the last missing frequency is usually the last thing standing in the way of recovery.
+
+## Why it matters
+
+The result tells us how many random measurements to budget and how much extra coverage is needed if some are lost. For real signals, opposite frequencies count as a pair.
+
+## Connection to the release
+
+Independent of gln. We answer the uniform-sampling version of Conjecture 5.1 of Bendory, Edidin and Kreymer.
+
+## Proof and calculations
+
+Each measurement constrains how the candidate frequencies can change together. We prove that almost all of them must follow the same shift rule. If only a few frequencies break that rule, a random measurement will usually single one of them out. That forces it back into agreement.
+
+We found a seven-frequency example where every frequency appears but a sign is still ambiguous. At first coverage, 37 of 40 trials succeeded for complex signals of length 96, compared with two of 40 at length 12. The guarantee concerns the limit as signals grow.
+
+[Read the argument](../../studies/polyspectra/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks three abelian-group identities, two singleton count inequalities and a covered seven-frequency counterexample with an extra sign ambiguity.
+
+* [Polyspectra.lean](../../formal/Polyspectra.lean) — `singleton`, `movePair`, `telescope`, `countIndicators`, `coveredException`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+Uniform ordered entries of fixed order at least three, with or without replacement. Asymptotic, noiseless, nonzero Fourier coefficients. Small cases can fail even after coverage.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

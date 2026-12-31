@@ -1,8 +1,8 @@
-# Strict occupancy dominance on every two-row adsorption ladder
+# Revisiting occupancy dominance on every two-row adsorption ladder
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/ladder.pdf) · [Review](review.md) · [Lean](../../formal/Ladder.lean)
 
-Nobody can sit directly opposite or beside another guest. At a ten-column table, filling every column has a 13.8% chance with random arrivals and 1.8% if all final layouts are equally likely. We proved the advantage for every length from three up.
+Nobody can sit opposite or next to another guest. We reproduced a result showing that picking one available seat at a time randomly beats picking a random finished layout at every meaningful headcount target.
 
 ## Reproduce the checks
 

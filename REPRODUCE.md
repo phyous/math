@@ -706,3 +706,67 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Quantum transport](studies/clockwalk/README.md)
+
+`clockwalk` · Two exact polynomial tests put the limiting standard deviation between 0.484846237 and 0.484846238. At 322 sites we separately verified a conservative finite guarantee using 1,008 choices of modes. A shortcut left 16 zero or repeated columns in a test that requires every remaining column to be distinct and nonzero.
+
+```sh
+python3 check.py
+```
+
+### [Warehouse logistics](studies/warehouse/README.md)
+
+`warehouse` · Two methods agree on all 19 sets of visited locations on a small warehouse map. We checked 662 ways of adding route fragments. In 42 cases adding just one copy would have broken the return-trip guarantee.
+
+```sh
+python3 check.py
+```
+
+### [Astronomical imaging](studies/crescent/README.md)
+
+`crescent` · We checked the optimum with rational arithmetic, then integrated finite examples another way. For patterns of degree 32, a crescent about 9.5 degrees wide gave 25.7 times the information of the half-lit view in the model.
+
+```sh
+python3 check.py
+```
+
+### [Space geodesy](studies/flyby/README.md)
+
+`flyby` · At degree ten one flight path detects 94 of 121 combinations. A second coplanar arc raises the number to 118. A known nonzero spin raises it to 121 for one arc. Exact arithmetic verifies these counts, and a slow-spin case shows how small the remaining signal can be.
+
+```sh
+python3 check.py
+```
+
+### [3D printing](studies/scaffolds/README.md)
+
+`scaffolds` · A separate search matched all 220 test cases. At four contacts the greedy rule used 60.25 units and the best arrangement used 59. At eight contacts an optimized tree used 47 units, compared with 192 for straight posts.
+
+```sh
+python3 check.py
+```
+
+### [Electrical engineering](studies/pickup/README.md)
+
+`pickup` · We tested 1,540 weighted networks and three sizes of close-packed coil. Reversing just one sign still failed on the seven-turn example, regardless of winding order. In the energy-consistent alternative, positive resistance makes every nonconstant mode decay.
+
+```sh
+python3 check.py
+```
+
+### [Numerical integration](studies/corner/README.md)
+
+`corner` · Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
+
+```sh
+python3 check.py
+```
+
+### [Signal processing](studies/polyspectra/README.md)
+
+`polyspectra` · We found a seven-frequency example where every frequency appears but a sign is still ambiguous. At first coverage, 37 of 40 trials succeeded for complex signals of length 96, compared with two of 40 at length 12. The guarantee concerns the limit as signals grow.
+
+```sh
+python3 check.py
+```

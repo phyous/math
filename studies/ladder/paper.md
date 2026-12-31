@@ -1,6 +1,8 @@
 ## Abstract
 
-On a two-row grid, choose an available site uniformly and permanently exclude its neighbors. Repeat until no move remains. We prove that the number of accepted sites strictly dominates, at every nontrivial threshold, the number in a uniformly chosen maximal independent set. This answers the ladder question in §5.5 of Higuita-Díaz, López and Roldán-Correa. The key estimate is local. Even after specifying which other columns are empty, the probability of an empty interior column in the sequential model is at most $1/3$. The constant is sharp from seven columns onward. An explicit renewal process turns the conditional bound into a finite-size comparison of the full distributions.
+On a two-row grid, choose an available site uniformly and permanently exclude its neighbors. Repeat until no move remains. We prove that the number of accepted sites strictly dominates, at every nontrivial threshold, the number in a uniformly chosen maximal independent set. This reproduces an answer to the ladder question in §5.5 of Higuita-Díaz, López and Roldán-Correa. The key estimate is local. Even after specifying which other columns are empty, the probability of an empty interior column in the sequential model is at most $1/3$. The constant is sharp from seven columns onward. An explicit renewal process turns the conditional bound into a finite-size comparison of the full distributions.
+
+**Reproduction.** The [Physics Commons record for PC-90400](https://openrsi.foundation/openrsi-physics/commons/p/PC-090400/) credits He with an earlier proof of the finite-ladder dominance result and reports stronger ratios between adjacent layers. We retain the argument below for its explicit conditional estimate and exclude the study from the discovery count.
 
 ## Statement
 

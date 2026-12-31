@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Illustrated explanations](https://phyous.github.io/math/) · [All imports](../Collection.lean)
 
-The 78 files below contain **324 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The 86 files below contain **362 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -85,3 +85,11 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | [75 · Black hole theory](../studies/hyperhole/GUIDE.md) | [Hyperhole.lean](../formal/Hyperhole.lean) (5) | Verifies four algebraic identities for the radial energy and two rational controls. Python certifies the transition brackets. |
 | [76 · Mechanism design](../studies/siting/GUIDE.md) | [Siting.lean](../formal/Siting.lean) (2) | Verifies the aggregate and individual inequalities behind the coalition bound for rational data. The metric argument and general lower bound are written proofs. |
 | [77 · Nonlinear lattice dynamics](../studies/phonons/GUIDE.md) | [Phonons.lean](../formal/Phonons.lean) (4) | Verifies the symmetry recurrence over rational coefficients, the sign imbalance bound and the two congruence obstacles for the exceptional five-wave cycle. The full classification uses a written proof. |
+| [78 · Quantum transport](../studies/clockwalk/GUIDE.md) | [Clockwalk.lean](../formal/Clockwalk.lean) (5) | Checks both sides of the nine-decimal bracket using integer polynomials, the phase identity, the rounding correction and two finite coverage counts. The limiting theorem is a written proof. |
+| [79 · Warehouse logistics](../studies/warehouse/GUIDE.md) | [Warehouse.lean](../formal/Warehouse.lean) (3) | We check the cost of adding extra trips, the final approximation bound and the two-product distance gap. |
+| [80 · Astronomical imaging](../studies/crescent/GUIDE.md) | [Crescent.lean](../formal/Crescent.lean) (5) | Checks the peak bracket’s two truncated series signs, a series coefficient identity, the alternating tail ratio and the far-tail algebra. |
+| [81 · Space geodesy](../studies/flyby/GUIDE.md) | [Flyby.lean](../formal/Flyby.lean) (4) | Checks the orbit polynomial, a harmonic degree-five witness, the rotating residual and slow-spin suppression arithmetic. |
+| [82 · 3D printing](../studies/scaffolds/GUIDE.md) | [Scaffolds.lean](../formal/Scaffolds.lean) (4) | We check the edge-length bound, the two-branch cancellation and the final threshold inequality for rational inputs. |
+| [83 · Electrical engineering](../studies/pickup/GUIDE.md) | [Pickup.lean](../formal/Pickup.lean) (4) | We check the counting identity, the trace estimate from leaf counts, the growth test and the winding-gap inequality. |
+| [84 · Numerical integration](../studies/corner/GUIDE.md) | [Corner.lean](../formal/Corner.lean) (8) | Checks all four separating polynomials by exact integer subdivision and all four endpoint constructions by positive integer moment identities. Projection, symmetry and the interpretation for rotations use written arguments. |
+| [85 · Signal processing](../studies/polyspectra/GUIDE.md) | [Polyspectra.lean](../formal/Polyspectra.lean) (5) | Checks three abelian-group identities, two singleton count inequalities and a covered seven-frequency counterexample with an extra sign ambiguity. |

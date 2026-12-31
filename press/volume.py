@@ -26,6 +26,7 @@ tints = {
     "equivalence": "Proposed equivalence",
     "independent": "Independent",
     "observations": "Observations",
+    "replication": "Reproduction",
 }
 
 
@@ -59,7 +60,7 @@ def frame(c, i, tag):
     text(c, 557, 35, f"{i:03}", 8.7, ink, 2, True)
 
 
-def cover(c, total):
+def cover(c, description):
     c.setFillColor(color(navy))
     c.rect(0, 0, 612, 792, stroke=0, fill=1)
     rng = random.Random(53)
@@ -121,7 +122,7 @@ def cover(c, total):
     line(c, 52, 724, 560, 724, "#436067")
     serif(c, 50, 640, "Math in the", 64, ivory)
     serif(c, 358, 640, "Wild", 64, gold, True)
-    text(c, 54, 599, f"{total} mathematical studies and an observational report", 15, ivory)
+    text(c, 54, 599, description, 14, ivory)
     text(c, 54, 575, "Philip Youssef     /     AI-assisted research", 11.2, "#BCDBD6")
     line(c, 52, 117, 560, 117, "#436067")
     text(c, 52, 92, "RESEARCH DRAFTS", 9.2, mint, 0, True)
@@ -238,7 +239,10 @@ def bind(records, output, edition):
         positions.append(positions[-1] + len(src.pages))
     buf = BytesIO()
     c = Canvas(buf, pagesize=(612, 792), invariant=1)
-    cover(c, len(records) - 1)
+    replications = sum(d["relation"] == "replication" for d in records)
+    suffix = "s" if replications != 1 else ""
+    description = f"{len(records) - replications - 1} candidate findings, {replications} reproduction{suffix} and an observing report"
+    cover(c, description)
     guide(c)
     jumps = contents(c, records, positions)
     c.save()
@@ -291,7 +295,7 @@ def bind(records, output, edition):
         {
             "/Title": "Math in the Wild | Collected studies",
             "/Author": "Philip Youssef with AI assistance",
-            "/Subject": f"{len(records) - 1} mathematical studies and an observational report. Research drafts, December 2026.",
+            "/Subject": f"{description}. Research drafts, December 2026.",
             "/Creator": "ReportLab, Tectonic and pypdf",
         }
     )

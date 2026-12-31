@@ -1,8 +1,8 @@
-# A positive leakage profile for forward scattering in the PXP chain
+# Revisiting the leakage profile for forward scattering in the PXP chain
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/blockade.pdf) · [Review](review.md) · [Lean](../../formal/Blockade.lean)
 
-A shortcut treats a row of quantum atoms as if it followed one path. We calculated how strongly the full model pushes it off that path. Halfway through, doubling the row roughly doubles the squared strength of that push.
+We reproduced a formula for how far an atomic chain strays from a simplified sequence of spin flips. The error survives as the chain grows, even though it shrinks relative to one ideal step.
 
 ## Reproduce the checks
 

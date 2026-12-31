@@ -14,6 +14,7 @@ from library import (
     proof,
     records,
     release,
+    replications,
     root,
     site,
     snapshot,
@@ -44,6 +45,10 @@ def entry(i, d):
     files = f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
+    if "precedent" in d:
+        link += f"<br><br>[Earlier result]({d['precedent']})"
+    if "followup" in d:
+        claim += f"<br><br>[Outside calculation]({d['followup']})"
     return f"| {heading}<br><br>{files} | {claim} | {d['connection']}{link} |"
 
 
@@ -54,7 +59,7 @@ def main_index():
 
 When should a telescope look for a planet? How far apart can you put antennas if one might break? What do gravitational waves carry away from a black hole’s orbit?
 
-These **{studies} mathematical studies and one observing report** bring together work by Philip Youssef with AI assistance. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each mathematical study once, regardless of the number of results it contains. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
+This collection by Philip Youssef with AI assistance includes **{studies} candidate findings**, {replications} and one observing report. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. [Reproductions](#reproductions) and the telescope report are separate. The black hole paper contains two related results. The Roman telescope report covers follow-up candidates.
 
 > **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
 
@@ -147,6 +152,8 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 
 {d["connection"]}
 """
+        if "precedent" in d:
+            lines += f"\n[Prior result]({d['precedent']}) · We list this study as a reproduction.\n"
         if "statement" in d:
             lines += f"\n**[{d['theorem']}]({d['statement']})**\n\n{d['assumption']}\n\n[Full source map](../source/APPLICATIONS.md#{k}) · [What the statement audit checks](../source/README.md)\n"
         lines += f"""
@@ -185,6 +192,12 @@ Independent review of the argument, evidence and priority is pending.
 
 1. [The proposed B9 formula](README.md#the-missing-angular-coefficient) predicts the spin-nine term as a function of orbital shape. Compare the [later forecasts](publication/forecast.json) to the [verification log](publication/tests.log).
 2. [The spin-order rule](family/combined.md) predicts when the orbit’s slow turn changes the leading power. See the [earlier review](output/pdf/Kerr-review.pdf) for the development of the argument and the [latest paper](output/pdf/Kerr-verification.pdf) for the updated tests.
+
+## An outside calculation
+
+On December 30, Brian Jordan reported [a radial calculation and a second reconstruction](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md) that match the B9 formula through e⁴⁴. The [published comparison table](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/code/independent-ode-check-e44-and-slow-21-branch/b9.csv) agrees in all 23 positions, including e⁴² and e⁴⁴ beyond our fixed-spin test. Jordan had seen the prediction and adapted some of our routines for one calculation. The blind test remains open.
+
+Run `python3 scripts/kerr_followup.py` from the root. This expands equations (2)–(3), checks our frozen forecast and compares the two later terms. It does not rerun Jordan’s physical model or establish the formula to all orders.
 """
         if "replay" in d:
             lines += "\n[Read the adversarial review](review.md)\n"
