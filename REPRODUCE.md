@@ -866,3 +866,35 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Neutrino tomography](studies/massscan/README.md)
+
+`massscan` · A separate three-state calculation recovered the heights of three layers within 0.00002 in model units, despite two exact frequency overlaps. We also checked the rapid loss of contrast in a limited energy window.
+
+```sh
+python3 check.py
+```
+
+### [Quantum dynamics](studies/scar/README.md)
+
+`scar` · For a six-site chain we applied the full 729-dimensional evolution. The hardest infinitesimal error fell by half after 8,874 iterations at step size 1/80. The leading formula predicted 8,872.28.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Communications](studies/queue/README.md)
+
+`queue` · We compared 1,048,576 pairs of actual and predicted streams with a separate optimizer. We included ties, surprises within a batch, two capacities and two ways of ending service.
+
+```sh
+python3 check.py
+```
+
+### [Astronomical imaging](studies/ghost/README.md)
+
+`ghost` · We checked 1,743 empty positions two ways and simulated 1,024 exposures at each of three frame counts. A target in the hardest spot moved from below to above the strongest false signal on the predicted sides of the threshold.
+
+```sh
+uv run --python 3.12 --with numpy==2.3.5 python check.py
+```

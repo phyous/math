@@ -70,5 +70,11 @@
   ],
   "lattice": [
     "\\section{Numerical checks and limits}"
+  ],
+  "scar": [
+    "\\section{Checks and scope}"
+  ],
+  "massscan": [
+    "\\section{Numerical controls and limitations}"
   ]
 }

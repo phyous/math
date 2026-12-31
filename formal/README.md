@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Illustrated explanations](https://phyous.github.io/math/) · [All imports](../Collection.lean)
 
-The 98 files below contain **428 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The 102 files below contain **449 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -105,3 +105,7 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | [95 · Swarm robotics](../studies/formation/GUIDE.md) | [Formation.lean](../formal/Formation.lean) (6) | We verify the allocation arithmetic, progress after a partial move, the symmetry argument for two directions and the integer example. |
 | [96 · Nonequilibrium physics](../studies/dissipation/GUIDE.md) | [Dissipation.lean](../formal/Dissipation.lean) (5) | Checks the finite bilinear identity for rational matrix data, the reverse-pair and energy expansions, and the final combination of bounds. The probability proof is written out. |
 | [97 · Celestial mechanics](../studies/orbitclock/GUIDE.md) | [Orbitclock.lean](../formal/Orbitclock.lean) (5) | Checks the distance elimination, pole parity, extremum and gain identities, and the resonant test geometry. The transcendence and sampling proofs are separate. |
+| [98 · Neutrino tomography](../studies/massscan/GUIDE.md) | [Massscan.lean](../formal/Massscan.lean) (4) | Checks the layer sum, removal of a known frequency collision, the parity bound on expansion order and example constants. The analytic estimates are separate. |
+| [99 · Quantum dynamics](../studies/scar/GUIDE.md) | [Scar.lean](../formal/Scar.lean) (5) | Checks bond and amplitude identities, rational leakage inequalities, finite summation by parts and a scalar contraction identity. The uniform operator estimates are proved in the paper. |
+| [100 · Communications](../studies/queue/GUIDE.md) | [Queue.lean](../formal/Queue.lean) (5) | We check the charging bounds for both endings, the tradeoff with an additive allowance and the loss forced by the first decision. |
+| [101 · Astronomical imaging](../studies/ghost/GUIDE.md) | [Ghost.lean](../formal/Ghost.lean) (7) | Checks finite product decomposition, the sign average, bracket algebra, all six collision witnesses, example constants and the recovery margin. The monodromy, probability limits and conditional transfer are written arguments. |

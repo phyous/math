@@ -1312,5 +1312,75 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             point(x, y, 5, q)
             point(x, y, 2, white)
         label(360, 302, "Observation time  →", white, 18)
+    elif k == "massscan":
+
+        def xpos(v):
+            return 120 + 61 * v
+
+        for freq in (2, 4):
+            x = xpos(freq)
+            path([(x, 54), (x, 273)], q, 1.8, 0.72, 'stroke-dasharray="4 6"')
+        for j, first in enumerate((1, 2, 4)):
+            y = 93 + 80 * j
+            path([(158, y), (640, y)], white, 1, 0.47)
+            label(42, y - 4, "Layer " + str(j + 1), white, 19, "start")
+            for f, col in ((first, p), (2 * first, q)):
+                x = xpos(f)
+                path([(x, y), (x, y - 42)], col, 4.4)
+                glint(x, y - 42, 5.2, col)
+        for f in range(1, 9):
+            label(xpos(f), 289, f, white, 17)
+        label(390, 318, "Frequency", white, 17)
+    elif k == "scar":
+        for i, (n, num, est, col) in enumerate([(4, 4439, 4436.14, p), (6, 8874, 8872.28, q)]):
+            y = 90 + 126 * i
+            r = 34
+            oval(88, y, r, r, col, 0, 1.3, 0.69)
+            for j in range(n):
+                glint(88 + r * sin(2 * j * pi / n), y + r * cos(2 * j * pi / n), 4.7, col)
+            rect(161, y - 11, 0.046 * num, 22, col, 0.64, 3)
+            label(162, y - 30, str(n) + " sites", white, 19, "start")
+            point(161 + 0.046 * est, y, 6, white)
+            label(182 + 0.046 * num, y + 7, f"{num:,}", white, 22, "start")
+        label(361, 302, "Iterations to halve the error", white, 19)
+    elif k == "queue":
+        for j in range(8):
+            x = 85 + 77 * j
+            col = q if j == 7 else p
+            rect(x - 28, 112, 56, 81, col, 0.88 if j == 7 else 0.24, 5)
+            label(x, 160, "8" if j == 7 else str(j + 1), "#0B1E29" if j == 7 else white, 24)
+            if j != 7:
+                path([(x - 26, 192), (x + 26, 113)], p, 2, 0.78)
+        path([(58, 206), (58, 224), (576, 224), (576, 206)], p, 1.8, 0.92)
+        label(318, 258, "Discard seven", white, 21)
+        path([(624, 105), (624, 65)], q, 2)
+        path([(616, 74), (624, 64), (632, 74)], q, 2)
+        label(624, 48, "Send", q, 20)
+        label(57, 91, "First in line", white, 18, "start")
+    elif k == "ghost":
+        for j, (name, peak) in enumerate(
+            [
+                ("1 frame", 3.231896),
+                ("32 frames", 0.878672),
+                ("256 frames", 0.602485),
+                ("Mean image", 0.4861656),
+            ]
+        ):
+            y = 62 + 67 * j
+            percent = 100 * peak / 45.2438
+            col = q if j == 3 else p
+            label(157, y + 7, name, white, 19, "end")
+            rect(180, y - 13, percent * 55, 26, col, 0.9, 3)
+            label(196 + 55 * percent, y + 7, f"{percent:.2f}%", white, 20, "start")
+        path(
+            [
+                (180 + 55 * 0.4861656 / 45.2438 * 100, 34),
+                (180 + 55 * 0.4861656 / 45.2438 * 100, 291),
+            ],
+            white,
+            1.5,
+            0.9,
+            'stroke-dasharray="4 5"',
+        )
     else:
         raise ValueError(k)
