@@ -6,6 +6,10 @@
 
 Slide one token along a line on the board. Tokens can never sit on spaces linked by a line. The catch is that even when a target is reachable, the board can force the players down a single route without a shortcut. The jump from two tokens to three changes how fast that route can grow.
 
+## What we found
+
+Two tokens can always reach a reachable goal within four moves per space. We built boards where three tokens need nearly the square of the number of spaces. One board with 9,210 spaces forces exactly 72,695 moves.
+
 ## Why it matters
 
 This answers a published question about the worst possible route. Even with just three objects, a planner that budgets a fixed number of moves per location can run out of steps before reaching a valid goal.

@@ -1,8 +1,8 @@
-# How the 24 applications connect to gln
+# How the 25 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 24 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 25 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -78,9 +78,21 @@ The family-wide law is equivalent to excluding cusp waves at or below the spectr
 
 [Evidence and limitations](../cusp/GUIDE.md) · [Full derivation](../../studies/cusp/paper.md) · [Illustration](https://phyous.github.io/math/#cusp)
 
+<a id="heading"></a>
+
+### 103 · Statistical physics
+
+**Selberg’s eigenvalue conjecture**
+
+At weight zero the proposed bound eliminates low nonconstant cusp modes on a family of prime-level surfaces. The paper treats the remaining spectrum separately. The bounds themselves apply to any surface satisfying the stated spectral condition.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../heading/GUIDE.md) · [Full derivation](../../studies/heading/paper.md) · [Illustration](https://phyous.github.io/math/#heading)
+
 ## Stronger estimates
 
-The example works on its own. Additional assumptions help predict what happens at a much larger scale.
+The core result stands on its own. Additional assumptions extend the prediction to a wider range or make it more precise.
 
 <a id="sky"></a>
 

@@ -6,6 +6,10 @@
 
 Imagine a particle hopping between four places. Changing how easy each hop is can produce a steady flow around loops. If we must pick the barrier settings before we know which flow is wanted, the pattern of links determines how many settings to prepare.
 
+## What we found
+
+We found an exact count from the wiring diagram. A pump with four states all connected to one another needs two preprogrammed barrier settings. Lock the three links to one hub and it needs three. The rule works for networks of any size.
+
 ## Why it matters
 
 A designer can tell which barriers need separate controls before building the pump, then adjust site energies to choose the flow. We also give a way to keep that flexibility if some settings become unavailable.

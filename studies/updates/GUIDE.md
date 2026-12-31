@@ -6,6 +6,10 @@
 
 A sensor gets 20 chances to send a reading every 30 seconds. It can send a burst, then slow down. Or it can alternate one- and two-second waits. On a link that usually switches between working and failing every second, alternating cuts the average age of the reading by 54%.
 
+## What we found
+
+In a model of a flaky radio link, changing only the order of a sensor’s waits cut the average age of the receiver’s information from 2.78 seconds to 1.28. We calculated when this schedule is optimal.
+
 ## Why it matters
 
 A sensor without a return channel can set its clock in advance. Our formula shows when a change in the cost of transmitting justifies reprogramming that clock.

@@ -6,6 +6,10 @@
 
 Suppose you want two groups that a person can describe with one rule, like whether a reading exceeds a cutoff. Even if the computer chooses the best feature, the best cutoff and two new group centers, a few costly mistakes can be unavoidable.
 
+## What we found
+
+The best one-question split of a data set costs at most three times the best two-group fit under squared error. We proved that if you penalize large misses with fourth powers instead, the worst factor jumps to about 13.48.
+
 ## Why it matters
 
 A single rule is easy to explain. If large mistakes are especially costly, even choosing the best feature and refitting both groups can leave a much larger penalty than squared error suggests.

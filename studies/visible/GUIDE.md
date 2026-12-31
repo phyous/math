@@ -6,6 +6,10 @@
 
 On a sheet of graph paper, pick two neighboring dots. Keep only dots that have an unobstructed sightline to both. If you shine a wave through that pattern, you get many tiny peaks. Zoom toward the middle, ignoring the central spot, and the peaks on one straight line carry nearly all the light.
 
+## What we found
+
+Keep the grid points you can see from two neighboring spots. We found a missing factor in a recent formula. With it, almost all the scattered light near the center of the ideal pattern falls on a line perpendicular to the two viewpoints.
+
 ## Why it matters
 
 A detector that masks one thin line can miss most of the signal. Leaving out the factor predicts a different distribution even at very large scales.

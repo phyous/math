@@ -6,6 +6,10 @@
 
 If a platform shakes after a move, a second well-timed push can cancel the vibration from the first. We asked how quickly a controller could cancel several different vibrations at once, including small errors in their predicted frequencies.
 
+## What we found
+
+We found the fastest way to split a command into smaller delayed copies for a family of vibration patterns. For four harmonics, nine copies cancel all four vibrations and their first-order sensitivity to frequency errors.
+
 ## Why it matters
 
 The four-mode command adds 23.2% less delay than combining the four individual filters in sequence. The proof rules out any faster choice of nonnegative delays and weights in that model.

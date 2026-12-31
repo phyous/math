@@ -6,6 +6,10 @@
 
 The computer needs a starting point. If we insist on starting at a crest of the first wave and a positive total water height, one combination disappears. Fixing only the first wave lets us see how the others pull it down.
 
+## What we found
+
+A numerical study missed one way to combine three standing waves. We recovered it in a finite wave model. At the spot where the first wave peaks, the other two pull the water below its resting level.
+
 ## Why it matters
 
 A solver that always starts with a positive water height and a positive first wave misses this pattern. Fixing the first wave alone lets researchers follow it.

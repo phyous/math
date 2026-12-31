@@ -6,6 +6,10 @@
 
 A detector sees rings when waves scatter from tiny crystals pointing in many directions. Changing the spacing between atoms shifts all the rings. Mixing several spacings can make square and triangular arrangements look identical, right down to the brightness of each ring.
 
+## What we found
+
+In our example a square crystal pattern and a triangular one have 13 identical rings. Only one has a 14th ring in the scan. We found exactly how far an ideal scan must go to tell them apart even when the spacing varies.
+
 ## Why it matters
 
 A short scan can make a pure sample look like the wrong crystal. The formula gives a benchmark for deciding how much of the pattern a measurement or simulation needs.

@@ -6,6 +6,10 @@
 
 Fiber layers make a panel stronger in some directions than others. The order of those layers matters, because layers near the outside do more of the work when the panel bends. We found the shortest stack in a four-angle family that preserves the balance even when stiffness varies with depth according to a cubic curve.
 
+## What we found
+
+We found a 128-ply design that keeps this balance under a family of stiffness changes through the panel. Our exhaustive search found no shorter design in the class. Without those changes, 48 plies suffice.
+
 ## Why it matters
 
 Designers get an exact layer order and a tradeoff. Every shortest design requires at least eight interfaces where fibers turn 90 degrees. Ours reaches that minimum.

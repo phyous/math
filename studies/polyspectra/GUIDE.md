@@ -6,6 +6,10 @@
 
 One way to describe a signal is by the frequencies it contains. Some instruments combine several of those frequencies in a single reading. If you pick combinations at random, a few frequencies can keep getting missed. We found that, for long signals in this model, the last missing frequency is usually the last thing standing in the way of recovery.
 
+## What we found
+
+We find that, for long signals, recovery usually becomes possible exactly when the last frequency first appears. Uniform sampling takes an extra logarithmic factor beyond a published conjecture.
+
 ## Why it matters
 
 The result tells us how many random measurements to budget and how much extra coverage is needed if some are lost. For real signals, opposite frequencies count as a pair.

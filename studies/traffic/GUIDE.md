@@ -6,6 +6,10 @@
 
 Place cars randomly on a road made of squares. Cars can move either alone or in pairs. Below a certain density the road eventually clears. At that density the cars still approach full speed, but watching for twice as long gives only a modest improvement.
 
+## What we found
+
+In a model where pairs of cars can move together, simulations in 2004 suggested a pattern at the first slowdown. We proved it. Late in the run, halving the gap to steady traffic flow takes about four times as many updates.
+
 ## Why it matters
 
 A short simulation can mistake a slow approach to steady flow for a lasting traffic jam. Our formula estimates that error and says how the required run time grows as the desired accuracy increases.

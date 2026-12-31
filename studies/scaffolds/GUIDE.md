@@ -6,6 +6,10 @@
 
 To hold up an overhang, you could print a separate post under every contact. Branching lets posts share a trunk. There are two decisions. Which branches should meet, and how far down should they meet? We found the angle where the usual rule for the second decision stops working.
 
+## What we found
+
+For a row of 3D print supports, joining branches as high as possible minimizes length for a fixed pairing up to 45° from vertical. Above that, even three supports can benefit from a lower join.
+
 ## Why it matters
 
 This gives a benchmark for slicer software. On one row of eight contacts the shortest branching support is 47 units long, compared with 192 for separate posts.

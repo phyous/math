@@ -6,6 +6,10 @@
 
 An equatorial patch faces us more directly than one near a pole. We can swap heat between latitudes and adjust how much light the patches reflect. All the colors and brightnesses still match from our viewing angle, while the planets absorb different amounts of energy.
 
+## What we found
+
+Two model planets can look identical from Earth over a full orbit, even across the entire heat spectrum, yet absorb different shares of their sunlight. We narrowed the largest possible gap to between 12.991 and 12.998 percentage points.
+
 ## Why it matters
 
 The data can leave the locations of hot patches uncertain. These pairs let researchers test how much a planet’s estimated energy budget depends on assumptions about its poles and equator.

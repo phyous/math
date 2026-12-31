@@ -6,6 +6,10 @@
 
 The algorithm looks for a quantum state that returns to its original motion. After a short time step, it replaces the new state with the nearest simple one at the target energy. Allowing every site to change independently reveals a small twist that takes a long time to remove.
 
+## What we found
+
+In a ring of quantum spins, the hardest small error for a search to fix is a twist spread around the ring. The search smooths it like heat spreading out. Doubling a long ring takes about four times as many steps to halve the error.
+
 ## Why it matters
 
 Testing a search on a small repeating pattern can hide its slowest error. The formula predicts how much work to budget when the search lets every spin move independently.

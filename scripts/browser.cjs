@@ -100,6 +100,29 @@ async function run(engine) {
         relation,
       );
     }
+    const featured = Number(await see('#highlight-tab small'));
+    assert.ok(featured > 0 && featured < studies.length);
+    await page.click('#highlight-tab');
+    assert.equal(await page.locator('.card:visible').first().getAttribute('data-key'), 'kerr');
+    assert.equal(await count(), featured);
+    assert.equal(new URL(page.url()).hash, '#highlights');
+    await page.click('.card[data-key=antennas] .primary');
+    await page.waitForSelector('#antennas.current');
+    await page.goBack();
+    await page.waitForSelector('#studies');
+    assert.equal(await count(), featured);
+    await page.click('#reset');
+    assert.equal(new URL(page.url()).hash, '#studies');
+    await page.goto(base + '#highlights');
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('#highlight-tab[aria-pressed=true]');
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.locator('#index-title').evaluate((el) => el.getBoundingClientRect().top >= -1));
+    assert.equal(await page.locator('#order').inputValue(), 'curated');
+    assert.equal(await count(), featured);
+    await page.click('[data-topic=""]');
+    assert.equal(new URL(page.url()).hash, '#studies');
+    assert.equal(await count(), studies.length);
     await page.fill('#search', 'Kerr');
     assert.equal(await count(), 1);
     await page.click('.card:visible .primary');
@@ -175,7 +198,7 @@ async function run(engine) {
         }
       }
     }
-    for (const width of [320, 390, 768, 1024, 1440]) {
+    for (const width of [320, 390, 690, 768, 1024, 1440]) {
       await sample(width);
       await go('studies');
       await page.evaluate(() => scrollTo(0, 0));
@@ -191,6 +214,7 @@ async function run(engine) {
           });
           assert.match(await trace.innerText(), /Source statement/);
         }
+        if (d.replay) assert.equal(await see('.reader.current .read-copy section:first-child p'), d.finding);
         await dimensions(width + ' ' + d.id);
         assert.equal(await page.locator('.reader:visible').count(), 1);
         assert.equal(
@@ -214,7 +238,7 @@ async function run(engine) {
     console.log(
       engine,
       studies.length +
-        ' deep links, 72 antenna outage scenarios, controls, search and five screen widths checked',
+        ' deep links, 72 antenna outage scenarios, highlights, controls, search and six screen widths checked',
     );
     assert.deepEqual(errors, []);
   } finally {

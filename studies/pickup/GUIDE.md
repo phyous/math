@@ -6,6 +6,10 @@
 
 Pluck a guitar string, then stop it. Without any more energy coming in, a passive coil should never produce a signal that keeps getting stronger. We found that a set of equations designed to model the coil allows exactly that, even when the model includes resistance.
 
+## What we found
+
+We found that the equations in a pickup preprint always predict at least one signal that grows by itself. Flipping a sign still fails on a common hexagonal arrangement. We give a version that conserves energy when resistance is zero.
+
 ## Why it matters
 
 An artificial growing signal can spoil a simulation of how the coil rings. Two exact checks can catch mistakes before a large model is fitted to data.

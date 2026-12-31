@@ -6,6 +6,10 @@
 
 Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer.
 
+## What we found
+
+In an ideal model one neutrino spectrum reveals the order and density of a bounded number of layers. Even layers that leave the same frequency in the signal can be separated. A limited energy range can hide large changes in thin layers.
+
 ## Why it matters
 
 This separates a limit of the measurement from a flaw in the reconstruction. In a three-layer example, halving the width of the region where the profiles differ cuts the signal difference about sixteenfold.

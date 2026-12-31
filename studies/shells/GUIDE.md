@@ -6,6 +6,10 @@
 
 Pick every dot on a sphere that lands exactly on a three-dimensional grid. Treat each dot as equally likely. In a gas simulation that looks like a fair way to choose where two particles go after a collision. A test based on the fourth power of direction shows the flaw. For 506,597 starting spheres we proved it persists even if you multiply the radius by any whole number.
 
+## What we found
+
+In a simulated collision, even an enormous grid can favor some directions. We proved that a specific bias survives every whole-number enlargement of more than half a million starting grids.
+
 ## Why it matters
 
 A simulation that must reproduce this average exactly can change the weights on directions. Simply making these spheres bigger can never get the error all the way to zero.

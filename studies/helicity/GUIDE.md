@@ -6,6 +6,10 @@
 
 Radio waves rotate as they pass through magnetized gas. We found that the rotation can mask the direction of the field’s twist even if we could look from every angle. In our simple model, whether a certain curve closes on itself decides when there are two possible answers.
 
+## What we found
+
+We found two magnetic fields that twist in opposite directions yet give identical polarized radio light at every wavelength and viewing angle. For a simple class of fields we proved exactly when this ambiguity appears.
+
 ## Why it matters
 
 Astronomers can check which assumptions supply the sign of a magnetic twist before using it to explain how cosmic magnetic fields grow.

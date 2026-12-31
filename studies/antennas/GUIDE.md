@@ -6,6 +6,8 @@
 
 A pair of receivers can measure a signal at the distance between them. We found four ways to place 20 receivers on a line so that even if one in the middle dies, every distance from 1 to 72 is still available. A published design reached 66.
 
+[Earlier design · Table 6](https://arxiv.org/pdf/2507.10706)
+
 ## Why it matters
 
 The longer span helped distinguish nearby signals in simulations, at the cost of a larger footprint.

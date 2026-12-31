@@ -6,6 +6,10 @@
 
 Excite every other atom in a row, then allow individual atoms to switch only when both neighbors are quiet. There are many possible orders. The shortcut groups them by how many atoms have switched. Two orders can land in the same group but have different ways back.
 
+## What we found
+
+We reproduced a formula for how far an atomic chain strays from a simplified sequence of spin flips. The error survives as the chain grows, even though it shrinks relative to one ideal step.
+
 ## Why it matters
 
 We can calculate the missing coupling for hundreds of sites without tracking every quantum state. This helps test models of atomic chains that nearly return to their starting patterns.

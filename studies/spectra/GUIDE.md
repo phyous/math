@@ -6,6 +6,10 @@
 
 Gas billions of light years away leaves dark lines in a quasar’s light. Changes in particle masses could shift them, and so could a drifting instrument. In a published list, we found three nearby lines that react very differently to a mass change. Comparing them can expose a shift that the instrument alone cannot explain.
 
+## What we found
+
+In a test of whether particle masses change over time, three lines matched the guarantee from eleven. Lose one particular line and the worst-case error rose from 0.98 to 23.72 parts per million under the same assumptions.
+
 ## Why it matters
 
 This gives observers a way to choose which molecular lines to protect from blending and which calibration errors to reduce before taking more spectra.

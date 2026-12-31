@@ -6,6 +6,8 @@
 
 We built a model where 1,024 different wave patterns all give the same reading at 1,024 separate spots. Mix the waves together and the sensors still agree. We found a way to tell the patterns apart by comparing readings just to either side of each spot.
 
+[Where the release enters](https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#echo)
+
 ## Why it matters
 
 Engineers can use this test case to catch a sensor layout that loses information even when every sensor works.

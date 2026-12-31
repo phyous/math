@@ -6,6 +6,10 @@
 
 Each extra number a model keeps about how a rock has been shaken has to live at many points underground. We found the smallest counts that work across a hundredfold range of frequencies. A fit at a handful of frequencies can miss the worst error in between.
 
+## What we found
+
+On a published test where absorption changes with frequency, five memory variables per model cannot hold the error below 0.1%. We proved that six suffice and gave the settings. We also found the minimum at three other accuracy levels.
+
 ## Why it matters
 
 A simulation team can choose how many extra values to store across a large grid before running the model. Tuning five values for longer cannot reach this target.

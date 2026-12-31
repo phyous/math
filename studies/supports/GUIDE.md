@@ -6,6 +6,10 @@
 
 To hold a load off center, the supports on that side have to push harder. Once those hit their limits, moving the load another inch can make balance impossible. We can now work out the safe region for every pair of missing supports at once.
 
+## What we found
+
+Eight evenly spaced supports can hold a load 35.35% of the way from center to rim even if any two fail. That’s optimal if each can carry half the load. With five degrees of placement error, the guarantee drops to about 28%.
+
 ## Why it matters
 
 We can calculate how much room remains for a shifting load and how accurately to position each support. Even the weakest direction can change when we change the force limit.

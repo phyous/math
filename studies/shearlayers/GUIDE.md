@@ -6,6 +6,10 @@
 
 Imagine that each layer splits a passing wave into fast and slow copies. The next layer splits both again. If we know the incoming direction, we can undo these steps one by one from a single two-component recording. For delays measured in whole ticks, we found the exact number of frequencies that guarantees success.
 
+## What we found
+
+In a model where rock layers split a wave into two pulses, seven frequency measurements suffice when their delays add up to at most seven clock ticks. No choice of six made in advance can guarantee the right answer.
+
 ## Why it matters
 
 Seismologists can use the examples to see whether software recovers the order of layers when the original pulse shape is unknown. They also show exactly when collecting more frequencies can resolve a false match.

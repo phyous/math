@@ -6,6 +6,10 @@
 
 As a transmitter approaches, its signal shifts in pitch. As it recedes, the shift reverses. A single station rotating with a planet samples the motion from changing angles. We allow uncertainty in the planet’s mass, its rotation rate and the calibration of the signal.
 
+## What we found
+
+We show that 19 readings at almost any choice of times can distinguish every eccentric orbit in this model, even with unknown gravity, station spin, gain and a constant frequency offset.
+
 ## Why it matters
 
 Uniqueness and precision can pull apart. Halving a short observation window can make the hardest combination of parameters about 512 times harder to measure.

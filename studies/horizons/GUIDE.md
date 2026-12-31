@@ -6,6 +6,10 @@
 
 The early universe left patterns whose sizes help us work out how fast it grew. A faster expansion can shrink these patterns. We tried to shrink three together while adding as little energy as possible when the universe became transparent.
 
+## What we found
+
+To shrink three early-universe lengths by 7%, a simplified calculation needs at least 22.3% of the total energy in a new component. When we let the gas react, a model with 14.35% achieved the same reductions.
+
 ## Why it matters
 
 A common simplification can rule out expansion histories too early. We also checked what a telescope would see. This example fails the observed angular size test and leaves the Hubble tension unresolved.

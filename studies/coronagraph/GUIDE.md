@@ -6,6 +6,10 @@
 
 A star can have bright spots anywhere on its surface. We let small amounts of the simplest light patterns through so they can cancel more complicated ones. For a planet at a chosen distance from the star, this spreads the remaining glare over several possible spot positions and cuts the worst leak.
 
+## What we found
+
+An ideal planet finder that mixes light waves before blocking them could pass about 1/34 as much worst-case starlight as the best filter that fully blocks the ten simplest patterns. Both keep half the planet light in the small-star limit.
+
 ## Why it matters
 
 The calculation gives designers a benchmark for trading planet light against glare from stars with unknown bright patches. It also shows how much an underestimated stellar radius can hurt.

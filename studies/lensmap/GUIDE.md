@@ -6,6 +6,10 @@
 
 Gravity makes different parts of a wave arrive at different times. Suppose we know the exact wave signal as a background source travels along two paths. We found that we can recover the mass in front of it if the graph of travel time across those paths bends like a bowl, even with a flat bottom.
 
+## What we found
+
+We show that two parallel paths can pin down the map if travel time curves upward across them. Allow even a tiny downward bend, and two different mass maps can give identical signals along as many straight paths as we choose.
+
 ## Why it matters
 
 A cap on the amount of matter per square mile can still miss this ambiguity. A reconstruction also needs to account for how gravity stretches the wave in different directions.

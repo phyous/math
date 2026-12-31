@@ -6,6 +6,10 @@
 
 Watching a spinning wheel under a flashing light can make it seem still. A particle that jumps randomly around a ring can fool a sensor in much the same way. Changing the interval between pictures brings out a signal that is almost invisible at the original interval.
 
+## What we found
+
+On an eight-stop ring, a 3-to-1 bias can hide from 60 trillion readings at a fixed interval. In our example, taking half the readings 5.63% farther apart makes 360 million enough to spot the drift.
+
 ## Why it matters
 
 When a sensor has a minimum delay, varying the time between readings can reveal a current far sooner than repeating the same measurement.

@@ -6,6 +6,10 @@
 
 Two planets can have the same mass and radius and still behave differently. Put more mass close to the surface and it takes more effort to change how fast the planet spins. A nearby moon also raises a bulge. If we know the first measurement, how small could the bulge be?
 
+## What we found
+
+We determine the missing part of a tidal limit for planets whose mass is spread relatively far from the center. The weakest possible response is approached by a dense interior surrounded by a uniform outer layer.
+
 ## Why it matters
 
 A proposed interior must fit the measured tide and moment of inertia at once. The new curve rules out combinations the earlier universal bound still allowed.

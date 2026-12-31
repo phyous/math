@@ -21,7 +21,7 @@ groups = {
     "extension": (
         "Stronger estimates",
         "A stronger prediction",
-        "The example works on its own. Additional assumptions help predict what happens at a much larger scale.",
+        "The core result stands on its own. Additional assumptions extend the prediction to a wider range or make it more precise.",
     ),
     "equivalence": (
         "Proposed equivalences",
@@ -45,6 +45,70 @@ groups = {
     ),
 }
 
+
+# Each entry gives a plain-language starting point and a specific source for comparison.
+highlights = {
+    "kerr": (
+        "Black holes",
+        "A candidate formula predicts a piece of the angular momentum carried away by gravitational waves. An outside calculation agrees at all 23 places tested, including two beyond our checks.",
+        "Jordan’s comparison",
+        "https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md",
+    ),
+    "antennas": (
+        "Antennas",
+        "Four layouts of 20 receivers keep every spacing from 1 to 72 after any one interior receiver fails. Try removing one in the demo.",
+        "Earlier design · Table 6",
+        "https://arxiv.org/pdf/2507.10706",
+    ),
+    "echo": (
+        "Wave sensing",
+        "In one model, 1,024 wave patterns look identical to a grid of sensors. Comparing pairs of nearby readings tells all of them apart.",
+        "Where the release enters",
+        "https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#echo",
+    ),
+    "formation": (
+        "Robot swarms",
+        "To line up 16 robots in three groups of 2, 12 and 2, eight programs suffice in the symmetric case. Move just one end farther away and it takes nine.",
+        "Open question 3",
+        "https://arxiv.org/pdf/2304.02212v4#page=27",
+    ),
+    "conecenters": (
+        "Wave imaging",
+        "We found a receiver layout where adding either of two sensors leaves a blind spot, but adding both eliminates it. This challenges one direction of a published conjecture.",
+        "Conjecture 3.3 · p. 1047",
+        "https://content.ems.press/assets/public/full-texts/serials/jst/7/4/15151/online/10.4171-jst-185.pdf#page=9",
+    ),
+    "starbands": (
+        "Starspots",
+        "When different latitudes rotate at different speeds, one color can hide an entire spot pattern. Two suitable colors reveal the parts of the map that vary with longitude in our model.",
+        "Earlier work on stellar maps",
+        "https://arxiv.org/abs/2102.00007",
+    ),
+    "dissipation": (
+        "Thermodynamics",
+        "We give a rule for combining two kinds of sensor readings to estimate how irreversible a process is, even when the sensor misses some changes.",
+        "Conjectured bound · C10",
+        "https://arxiv.org/pdf/2612.12007v1#page=16",
+    ),
+    "lattice": (
+        "Crystal grids",
+        "A test that detects a grid’s mirror image also leads to a new way to express a conjecture about how evenly different grids spread out.",
+        "The Ramanujan connection",
+        "https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#lattice",
+    ),
+    "ghost": (
+        "False stars",
+        "In a model camera, a false star stays visible however long we average the images. We calculated how bright that false signal can be.",
+        "Detector model",
+        "https://arxiv.org/abs/2208.10350",
+    ),
+    "selection": (
+        "Machine learning",
+        "For a linear model with six inputs, how much accuracy do you give up by training on just eight examples? We give an exact worst-case answer when you can choose and reweight them.",
+        "COLT 2025 · Question 2",
+        "https://proceedings.mlr.press/v291/hanneke25e.html",
+    ),
+}
 
 tallies = Counter(d["relation"] for d in records)
 linked = sum("statement" in d for d in records)
@@ -92,6 +156,9 @@ def count(k):
 
 
 def check():
+    assert set(highlights) <= {
+        d["id"] for d in records if d["relation"] not in {"replication", "observations"}
+    }
     assert len(records) == len({d["id"] for d in records}) >= 19
     assert set(tallies) == set(groups) and tallies["observations"] == 1
     assert {d["id"] for d in records} == {

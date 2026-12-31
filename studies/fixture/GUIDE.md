@@ -6,6 +6,10 @@
 
 A league wants to avoid long runs of home or away games. It also wants to spread out who faces a team right after a tough opponent. We found a way to improve that second measure while keeping the first at its best possible value.
 
+## What we found
+
+We built a 20-team season with the minimum 18 repeats of a home or away assignment. It also cuts a published score for uneven opponent sequences from 1,172 to 896. We proved there is a limit to improving both measures at once.
+
 ## Why it matters
 
 Organizers get a season they can use as a starting point. In large leagues, keeping venue repeats near their minimum forces the opponent-sequence score at least about 42% above perfect balance.

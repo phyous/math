@@ -303,6 +303,11 @@ def bind(records, output, edition):
     w.write(target)
     r = PdfReader(target)
     assert len(r.pages) == positions[-1]
+    for page in r.pages[:front]:
+        # A missing glyph in the standard PDF fonts can render as a Zapf square.
+        assert not set(page.extract_text()).intersection({"■", "�", "\x00"}), (
+            "Check front matter fonts"
+        )
     seen = 0
     for i, p in enumerate(r.pages):
         for annotation in p.get("/Annots", []):

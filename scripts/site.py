@@ -7,6 +7,7 @@ from additional import examples
 from library import (
     check,
     groups,
+    highlights,
     lean,
     linked,
     proof,
@@ -73,7 +74,7 @@ def eyebrow(i, d):
 
 def card(i, d):
     k = d["id"]
-    return f'''<article class="card" data-key="{k}" data-field="{d["topic"]}" data-link="{d["relation"]}">
+    return f'''<article class="card" data-key="{k}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-link="{d["relation"]}">
     <a class="primary" href="#{k}">
         <div class="art"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></div>
         {eyebrow(i, d)}
@@ -90,7 +91,7 @@ def guide():
       <div><div class="kicker">The source</div>
         <h2 id="release-title">What did the new math change?</h2>
         <p>The Langlands program connects questions about numbers with patterns in functions. A public project called {xlink(release, "gln")} posted proposed solutions to several long-standing problems, including some in that program.</p>
-        <p>We asked what would follow if specific claims held. In {linked} studies we found a connection. The strength of that connection varies. Our Lean files check selected steps in our work. The release has its own verification process.</p>
+        <p>We asked what would follow if specific claims held. In {linked} studies we found a connection. The other {tallies["independent"]} findings use established mathematics. Our Lean files check selected steps in our work. The release has its own verification process.</p>
         <div class="links">{xlink(url("studies/source/APPLICATIONS.md"), f"See all {linked} connections")}{xlink(tracker, "Release verification status")}</div>
       </div>
       <div class="glossary">
@@ -125,7 +126,14 @@ def reader(i, d):
     nextd = records[i % len(records)]
     link_source = url(f"studies/{k}/GUIDE.md")
     extra = ""
+    result = ""
+    compare = ""
+    if k in highlights and k != "kerr":
+        _, _, label, ref = highlights[k]
+        compare = f'<div class="links">{xlink(ref, e(label))}</div>'
     if "replay" in d:
+        result = f"<section><h2>What we found</h2><p>{e(d['finding'])}</p>{compare}</section>"
+        compare = ""
         extra = f'<div class="links">{xlink(url("studies/" + k + "/review.md"), "Read the adversarial review")}</div>'
     if k == "kerr":
         extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. We found that this turning motion can make one effect of spin show up a whole step earlier in the calculation. The paper tests both predictions.</p>
@@ -138,7 +146,7 @@ def reader(i, d):
         extra = """<h3>What else is in the images?</h3><p>One source varies in brightness roughly every 3.43 hours. A pair of stars may be moving together. And the shapes of thousands of background galaxies show a small pattern around galaxy clusters. Each has a different follow-up test.</p>"""
     return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))}" tabindex="-1">
     <div class="wrap">
-      <div class="backbar"><a href="#studies" class="return">{ico("left")} All studies</a><button class="copy">{ico("copy")}<span>Copy link</span></button></div>
+      <div class="backbar"><a href="#studies" class="return">{ico("left")} Back to studies</a><button class="copy">{ico("copy")}<span>Copy link</span></button></div>
       <div class="read-grid">
        <div class="read-intro">{eyebrow(i, d)}
         <h1 id="heading-{k}">{e(d["title"])}</h1>
@@ -146,7 +154,8 @@ def reader(i, d):
         <div class="links">{pdf(k, "Read the report" if k == "roman" else "Read the paper", "button")}{orig}</div></div>
        <div class="diagram"><figure class="chart"><h2>{e(title)}</h2>{graph}<figcaption>{e(caption)}</figcaption></figure></div>
        <div class="read-copy">
-        <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}</section>
+        {result}
+        <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}{compare}</section>
         <section><h2>What we checked</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
         <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>How the math release fits</h2><p>{e(d["connection"])}</p>
         {statement}<div class="links"><a class="ext" href="#release">About the release {ico("go")}</a></div></section>
@@ -154,7 +163,7 @@ def reader(i, d):
       {supplement}
       <section class="evidence">
         <div><div class="kicker">Review the evidence</div><h2>{"Data and methods" if k == "roman" else "Proof and calculations"}</h2><p>{e(d["proof"])}</p>
-        <div class="links">{xlink(link_source, "Study guide")}{xlink(url(proof(k)), "Argument" if k != "roman" else "Analysis")}{xlink(url("studies/" + k), "Data and code")}</div></div>
+        <div class="links">{xlink(link_source, "Study guide")}{xlink(url(proof(k)), "Argument" if k != "roman" else "Analysis")}{xlink(url("studies/" + k), "Data and code")}{xlink(url("REFERENCES.md") + "#refs-" + k, "Sources")}</div></div>
         <div><div class="kicker">Formal verification</div><h2>What Lean checks</h2><p>{e(d["lean"])}</p>
         <div class="links">{xlink(url(lean(k)), "Lean files" if k == "kerr" else "Lean file")}{xlink(repo + "/blob/main/REPRODUCE.md", "Reproduce")}</div></div>
       </section>
@@ -232,16 +241,16 @@ def make():
 </section>
 <section id="studies" aria-labelledby="index-title">
 <div class="wrap">
- <div class="shelf">
-   <h2 id="index-title">The studies</h2>
+ <div class="shelf" id="highlights">
+   <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts · {replications} · 1 observing report</p></div>
    <div class="tools">
      <label class="find">{ico("search")}<input id="search" type="search" autocomplete="off" placeholder="Search studies" aria-label="Search studies"></label>
      <label class="select"><select id="relation" aria-label="Connection to the math release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
    </div>
  </div>
- <div class="tabs" role="group" aria-label="Filter studies by subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button>{buttons}</div>
- <div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
- <div class="sort"><label for="order">Order</label><select id="order"><option value="recent">Newest first</option><option value="book">Book order</option><option value="subject">Field A–Z</option></select></div>
+ <div class="tabs" role="group" aria-label="Browse by collection or subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button><button data-topic="highlights" id="highlight-tab" aria-pressed="false">Highlights <small>{len(highlights)}</small></button>{buttons}</div>
+ <div class="results"><div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
+ <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="recent" selected>Newest first</option><option value="book">Book order</option><option value="subject">Field A–Z</option></select></div></div>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}
  </div>

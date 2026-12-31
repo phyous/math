@@ -6,6 +6,10 @@
 
 In this model, waves travel out from a black hole and reflect at the far edge of space. Cooling the hole far enough can turn a tiny disturbance into a growing wave. We tested two ways of reflecting it. One lets the growth start at a temperature about 49 times higher than the other.
 
+## What we found
+
+For a black hole with a negatively curved horizon in a model universe, changing how the field reflects at the edge of space shifts the critical temperature by a factor of 49.3.
+
 ## Why it matters
 
 We can now test numerical simulations against two tightly bounded temperatures. We also pinpoint when wrapping the horizon into a smaller surface can change the answer.

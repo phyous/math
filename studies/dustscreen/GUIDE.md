@@ -6,6 +6,10 @@
 
 Dust grains emit polarized light. Light from different clouds can cancel at one frequency and add up at another. In the worst case their sum looks exactly like the same polarization from the early universe in every measured band.
 
+## What we found
+
+Four dust clouds in our model can imitate the same tiny signal from the early universe at four microwave frequencies. With the dust limit we chose, they can hide about 7.665 nanokelvin even if we know their total brightness.
+
 ## Why it matters
 
 An extra frequency can help less than expected. In this test, adding 270 GHz reduces the ideal uncertainty to 2.722 nanokelvin, but barely helps at all with a 5 nanokelvin error allowance per channel.

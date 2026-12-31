@@ -6,6 +6,10 @@
 
 Imagine a particle hopping along a line. You can choose a random time to look, hoping that every position is equally likely wherever it started. But the clock adds its own random error. We calculated how much of that error even a carefully chosen schedule can tolerate as the line gets longer.
 
+## What we found
+
+On a long chain, choosing when to look can give each site equal odds. We found a clock-error limit near 0.485 in the model’s time units. Above it even the best choice of observation times fails.
+
 ## Why it matters
 
 It separates a problem you can fix by changing the observation schedule from one that requires a better clock. We also prove when random schedules can approach the limit.

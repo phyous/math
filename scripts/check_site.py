@@ -66,6 +66,7 @@ if __name__ == "__main__":
         validate(s, docs / "index.html")
     for f in [
         root / "README.md",
+        root / "REFERENCES.md",
         root / "REPRODUCE.md",
         root / "formal/README.md",
         root / "studies/source/APPLICATIONS.md",
@@ -76,6 +77,14 @@ if __name__ == "__main__":
     for f in docs.glob("*.css"):
         for url in re.findall(r'url\(["\x27]?([^"\x27\)]+)', f.read_text()):
             validate(url, f)
+    index = (root / "README.md").read_text()
+    references = (root / "REFERENCES.md").read_text()
+    glossary = (root / "studies/source/APPLICATIONS.md").read_text()
+    for d in records:
+        key = d["id"]
+        assert index.count(f"[{d['title']}]({site}#{key})") == 1, key
+        assert references.count(f'<a id="refs-{key}"></a>') == 1, key
+        assert glossary.count(f'<a id="{key}"></a>') == int("statement" in d), key
     for f in (docs / "assets").glob("*.svg"):
         ET.parse(f)
     for f in (docs / "papers").glob("*.pdf"):

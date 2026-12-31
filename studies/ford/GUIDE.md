@@ -6,6 +6,10 @@
 
 Every fraction marks the center line of a circle. Fractions with larger denominators get smaller circles. A horizontal scan counts the part of the line inside the circles. Move it closer to the bottom and new circles come into view. We compared how the two readings change as we repeat that move.
 
+## What we found
+
+We measured how much of a line falls inside a pattern of circles. A second reading combines four lines. As we move both scans through the pattern, the changes have a limiting correlation of just one sixth.
+
 ## Why it matters
 
 We can predict how the readings vary together. That also puts a number on the minimum fluctuation in each signal, a step toward a recent conjecture.

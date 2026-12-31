@@ -6,6 +6,10 @@
 
 Every round you can give one location the news directly. A location passes it to all its neighbors after its own delay. We worked out how to spend those direct calls, even when the branches are uneven and the hub is slow.
 
+## What we found
+
+We reproduced an earlier bound for spreading a message through a network with one hub. With 29 locations and delays of up to six rounds, one direct call per round reaches everyone in at most 13 rounds.
+
 ## Why it matters
 
 This gives a deadline and a schedule for activating a whole network even when the relays take different lengths of time. Several branching hubs can break the guarantee.

@@ -1382,5 +1382,58 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             0.9,
             'stroke-dasharray="4 5"',
         )
+    elif k == "starbands":
+        for x, col, txt in ((129, q, "One filter"), (389, p, "Two filters")):
+            point(x, 42, 7, col)
+            label(x + 20, 49, txt, white, 22, "start")
+        for j in (0, 30, 60, 90):
+            y = 251 - j * 1.76
+            path([(82, y), (661, y)], white, 1, 0.48 if not j else 0.14)
+        for x, level, v in [(174, 6, 2), (371, 12, 20), (568, 22, 90)]:
+            top = 251 - 1.76 * v
+            rect(x - 63, top, 57, 251 - top, q, 0.86, 1.5)
+            label(x - 34, top - 12, v, q, 24)
+            point(x + 34, 251, 6, p)
+            label(x + 34, 230, 0, p, 22)
+            label(x, 294, "Degree " + str(level), white, 22)
+    elif k == "heading":
+        # Horizontal axis measures time divided by log area.
+        for n in range(4):
+            x = 66 + 178 * n
+            path([(x, 43), (x, 247)], white, 1, 0.27)
+            label(x, 275, n, white, 21)
+        for y, ratio, msg, col in (
+            (109, 2.47, "Yes-or-no test", p),
+            (217, 2.95, "Squared error", q),
+        ):
+            stop = 66 + 178 * ratio
+            path([(66, y), (651, y)], white, 2, 0.33)
+            path([(66, y), (stop, y)], col, 5, 0.91)
+            for n in range(27):
+                x = stop + (646 - stop) * n / 27
+                point(x, y, 2.3, col, 0.45 * (1 - n / 27))
+            glint(stop, y, 9, col)
+            label(85, y - 24, msg, white, 24, "start")
+            label(stop, y - 25, f"{ratio:.2f}", col, 27)
+        label(358, 313, "Time  /  log area", white, 19)
+    elif k == "selection":
+        # Worst-case loss ratios, measured from zero, for six predictors.
+        for n, y in [(0, 239), (1, 139)]:
+            path(
+                [(66, y), (671, y)],
+                white,
+                1.25,
+                0.31 if not n else 0.57,
+                dash='stroke-dasharray="5 6"' if n else "",
+            )
+            label(46, y + 7, ("1×" if n else "0"), white, 17)
+        for j, mark in enumerate(("5/3", "3/2", "4/3", "7/6", "1")):
+            x = 128 + j * 119
+            color = p if j else q
+            y = 239 - 100 * (10 - j) / 6
+            rect(x - 33, y, 66, 239 - y, color, 0.82, 3)
+            label(x, y - 14, mark + "×", color, 24)
+            label(x, 272, j + 8, white, 21)
+        label(364, 309, "Training examples", white, 21)
     else:
         raise ValueError(k)

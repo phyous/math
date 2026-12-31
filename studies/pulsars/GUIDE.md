@@ -6,6 +6,10 @@
 
 The arrival times of pulses from distant stars respond to gravitational waves. For a finite set of stars, two skies of different strengths can give the same timing correlations. We found the special arrangements that let us recover the total without assuming a shape for the sky.
 
+## What we found
+
+In a common timing model, three pairs of pulsars pointing in exactly opposite directions along three perpendicular axes can measure the total power from any sky. Without opposite pairs, even perfect measurements can miss some power.
+
 ## Why it matters
 
 We can check whether an estimate of total power depends on the assumed sky map and which nearly opposite pairs cancel each other’s errors.

@@ -6,6 +6,10 @@
 
 One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three.
 
+## What we found
+
+We compared the busiest excited state in a model gas with the longest exchange cycle among excited particles. The gap between their typical sizes grows very slowly. The fluctuations of the two records become independent.
+
 ## Why it matters
 
 A simulation may count exchange cycles as a way to track groups of particles. Near condensation, using the longest excited cycle as a stand-in for the busiest excited state can systematically miss the mark.

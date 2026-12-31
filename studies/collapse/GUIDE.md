@@ -6,6 +6,10 @@
 
 Call the three neighboring pairs A, B and C. Alternate A and B a set number of times, then C and B just as many times. As we make these blocks longer, the allowed interval of rebound speeds shrinks. Doubling the block length eventually makes the interval about eight times narrower.
 
+## What we found
+
+Earlier simulations followed a family of four-ball collisions up to n = 125. We derived the exact range of bounciness that keeps each pattern going after small nudges, however long the pattern.
+
 ## Why it matters
 
 An idealized granular simulator can get stuck processing endlessly faster impacts. These formulas give exact test cases for telling a real feature of the model from a numerical glitch.

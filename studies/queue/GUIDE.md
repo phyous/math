@@ -6,6 +6,10 @@
 
 Imagine eight packets arriving before the switch can send one. The last is worth just a little more than the others. If a full batch of even better packets is about to arrive, sending that last one now is optimal. But reaching it means throwing away the first seven. What if the forecast is wrong?
 
+## What we found
+
+We prove that for a queue holding eight packets, every such rule can lose nearly seven eighths of the available value. We give a rule that always saves at least one eighth. The formula works for every queue size.
+
 ## Why it matters
 
 A designer can see the worst price of promising perfection. If packet values have a fixed ceiling, we also calculate how much extra loss must be allowed to get a stronger guarantee on long streams.

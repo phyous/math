@@ -6,6 +6,10 @@
 
 A grating splits light into waves that travel at different angles. Sometimes they line up again and the original pattern reappears without a lens. For nine waves, we found a grating spacing that brings them back together about eight times sooner than the conventional family of solutions. The shortcut vanishes at fifteen waves under the same phase tolerance.
 
+## What we found
+
+For nine waves, a repeating pattern can return in 244 wavelengths instead of 2,028. We found shorter paths for eleven and thirteen waves too. For fifteen or more, the usual sequence of phase turns wins.
+
 ## Why it matters
 
 Designers can check how short a lensless imaging system could be if they can choose the spacing of the repeating pattern.

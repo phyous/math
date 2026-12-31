@@ -6,6 +6,10 @@
 
 Turn a layered rod around between a hot wall and a cold one. Each layer now operates at a different temperature. We designed four ideal materials that all conduct poorly in one orientation, giving more than 21 times as much heat flow in the other.
 
+## What we found
+
+If every material’s ability to conduct heat changes linearly with temperature, a layered rod passes at most three times as much heat one way as the other. With U-shaped curves, the best ratio grows like the square of the number of materials.
+
 ## Why it matters
 
 The design tells researchers where each material’s conductivity should reach its minimum. It also shows why repeating the same layers cannot indefinitely increase the effect.

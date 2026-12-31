@@ -6,6 +6,10 @@
 
 Many grids use a single route from the substation to each home. A few extra cables let the operator switch between routes. A crowded cable wastes more power per home. Balancing those loads can require getting many choices right at once.
 
+## What we found
+
+We showed how a grid with few spare lines can hide a hard search problem. Even with identical cables and homes, picking switches to waste the least power can encode finding a group of people who all know each other.
+
 ## Why it matters
 
 A 2026 paper asked whether counting extra lines could make exact optimization tractable. Our result gives planners a reason to look for additional structure before promising a fast exact answer.

@@ -6,6 +6,10 @@
 
 Picture two funnels joined at the wide end. Put a rule on the surface that forces opposite points to have opposite signs. Just past the threshold for a pattern to form, almost nothing changes in the middle. A strong pattern appears far out in each funnel. Move closer to the threshold and those patches slide even farther away.
 
+## What we found
+
+On a curved surface with two long, narrowing ends, a new pattern first becomes strong near the tips. We found how far out to look and how much energy it saves. Two number theory claims would extend the result to a whole family.
+
 ## Why it matters
 
 A simulation that cuts off the tips too early can miss the transition altogether. Our formula says how far the model must extend and predicts which tips take opposite signs.

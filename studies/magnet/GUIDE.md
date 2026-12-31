@@ -6,6 +6,10 @@
 
 The two rings contain the same kinds of bonds in different orders. Every bulk measurement derived from the partition function agrees. With the field off, even averaging pairs at every distance leaves a tie. In a field, a single three-step comparison breaks it for all unequal bond strengths.
 
+## What we found
+
+Two arrangements of strong and weak bonds around 12 spins have identical bulk thermodynamics. We showed how to tell them apart at any positive finite temperature. Turn on a uniform field and compare spins three places apart.
+
 ## Why it matters
 
 We show why measuring every pair distance without a field can still miss the difference. Turning on a field and checking one distance can reveal which pattern a model magnet has.

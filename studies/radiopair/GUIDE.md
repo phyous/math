@@ -6,6 +6,10 @@
 
 A radio wave can take two paths through a cloud of charged gas. One path takes longer through space but less time through the gas. We found a profile where the delays cancel exactly, even as the source moves through a range of positions.
 
+## What we found
+
+We found a model cloud of charged gas that splits one radio wave into two bright paths with exactly equal arrival times at one frequency. The paths still interfere, leaving a curved pattern across nearby frequencies.
+
 ## Why it matters
 
 A search that looks only for a delayed copy of a pulse could miss this pair. The calculation predicts a different signature to look for in finely spaced radio channels.

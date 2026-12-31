@@ -6,6 +6,10 @@
 
 Two asteroids can have the same mass and spin inertia and still pull differently on a spacecraft. We found cases where their pull is identical at every point of a flyby, even with perfect instruments. If the asteroid turns at a known constant rate, the spacecraft samples more of the gravity pattern and the exact ambiguity disappears in a finite model.
 
+## What we found
+
+On one noncircular flyby past a stationary body, 27 of 121 independent combinations in a degree-ten gravity model can be completely invisible. Any known uniform spin removes this exact ambiguity in ideal continuous data.
+
 ## Why it matters
 
 We can separate blind spots caused by the path from signals too small to measure. In one slow-spin example a gravity difference is suppressed by more than a hundred billion times.

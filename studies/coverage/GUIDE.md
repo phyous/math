@@ -6,6 +6,10 @@
 
 Suppose only a few people have time to pass a message on. They each tell all their direct contacts once. We let a planner see the whole contact list before choosing the messengers. Even in the hardest connected group of a given size, how far can the news travel?
 
+## What we found
+
+We give an exact guarantee for every network size and budget. In a connected group of 100, choosing 35 people well always reaches at least 85 including the messengers. Some networks make 86 impossible.
+
 ## Why it matters
 
 The formula lets a planner set a minimum staffing level from group size alone. It also shows that the hardest networks at large budgets must contain many disjoint pairs of neighbors.

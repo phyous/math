@@ -6,6 +6,10 @@
 
 Take four creases in a row and pair up the remaining eight. Three switches operate inside the group of four and one inside each pair. Any combination works. Move that special group around the vertex and you get all twelve maximum arrangements.
 
+## What we found
+
+For 12 equally spaced creases meeting at a point, we found exactly 12 ways to choose seven independent switches. Each gives 128 valid fold patterns. An eighth switch is impossible. We proved the count for every even number of creases from six up.
+
 ## Why it matters
 
 A designer can check which choices stay compatible in every combination. This answers the cube case of a published question about counting origami flip graphs.

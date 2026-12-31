@@ -6,6 +6,10 @@
 
 A train might have to leave 4 to 8 minutes after another arrives. A few such times can connect the rules for a much larger network. We show how to pin down those key times by testing combinations where some rules are met exactly. The remaining events can then be scheduled separately.
 
+## What we found
+
+We answered a published question about repeating schedules. If a fixed number of arrivals or departures touch every timing rule, the best timetable can be found in polynomial time, even with a very long repeat period.
+
 ## Why it matters
 
 The algorithm checks combinations of tight timing rules. Making the clock more precise no longer forces a search through every extra tick.

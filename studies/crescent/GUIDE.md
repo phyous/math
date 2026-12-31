@@ -6,6 +6,10 @@
 
 Say all your telescope can measure is the total light from a planet. Seeing a big bright disk sounds ideal. But a bright patch and a dark patch can cancel out in the total. A thin crescent samples a narrower strip. We calculated when that extra detail is worth giving up most of the light.
 
+## What we found
+
+In an ideal experiment we find exactly how fast the best crescent should narrow as the target detail gets finer. For degree 32, it gives about 26 times as much information per exposure as a half-lit view.
+
 ## Why it matters
 
 The formula gives an exposure benchmark for mapping a distant surface from its total brightness. We also show when background light erases the advantage in scaling.

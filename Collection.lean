@@ -35,6 +35,7 @@ import formal.Formation
 import formal.Geodesic
 import formal.Ghost
 import formal.Hall
+import formal.Heading
 import formal.Helicity
 import formal.Horizons
 import formal.Hyperhole
@@ -74,6 +75,7 @@ import formal.Rossby
 import formal.Scaffolds
 import formal.Scar
 import formal.Scatter
+import formal.Selection
 import formal.Shadow
 import formal.Shaping
 import formal.Shearlayers
@@ -84,6 +86,7 @@ import formal.Slide
 import formal.Spectra
 import formal.Spiders
 import formal.Spin
+import formal.Starbands
 import formal.Stump
 import formal.Supports
 import formal.Talbot

@@ -6,6 +6,10 @@
 
 Everyone starts with one number. Two people meet, replace both numbers by their average, and move on. We want exactly the same final number for everyone without knowing which meeting failed. A missed pair can leave two people out of step. Skipping an entire round keeps everyone in sync.
 
+## What we found
+
+With 1,024 participants averaging their numbers in pairs, exact agreement needs ten rounds. We proved that tolerating one missed pair takes twenty rounds. If a failure always skips an entire round together, eleven suffice.
+
 ## Why it matters
 
 The two failure patterns need different schedules. A system that guarantees a whole round runs or skips together could use much less time to obtain the exact mean.

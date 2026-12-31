@@ -6,6 +6,10 @@
 
 Picture a microscopic heat engine with a helper that can occupy a few different states. Each cycle starts with the same hot and cold systems. At the end the helper must have exactly the same state it started in. The question is how much of the heat coming in could become work.
 
+## What we found
+
+We found the best possible efficiency for a helper with any given number of states. In one example, three states raise efficiency from half to two thirds. Even the best ten-state helper can’t improve on that. The next gain takes eleven.
+
 ## Why it matters
 
 The calculation tells a designer when a larger helper is worth considering. It also puts a sharp limit on how much an imperfect reset can distort the result.

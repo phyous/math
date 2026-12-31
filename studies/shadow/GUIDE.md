@@ -6,6 +6,10 @@
 
 A rotating star gives light from different strips of its surface slightly different colors. As a planet passes, the missing light can tell us what blocked each strip. In our model seven perfect measurements can distinguish three opaque bands from any translucent alternative. We built a pair that shows just how perfect the measurements might have to be.
 
+## What we found
+
+In our model, seven perfect spectra can distinguish three opaque bands from any translucent alternative. Yet two masks that differ by nearly half the opacity on average change the signal by less than one part in ten billion over the tested patch.
+
 ## Why it matters
 
 A rotating star can reveal what blocks different strips of its surface. The calculation shows why even a mathematically unique ring pattern may be impossible to distinguish in a noisy spectrum.

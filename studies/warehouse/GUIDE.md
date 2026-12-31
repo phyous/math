@@ -6,6 +6,10 @@
 
 Imagine that the same product sits on a dozen different shelves. You may need part of the stock from several of them. The route has to collect the whole order and return to the depot. We proved a way to set a limit on the extra walking while still picking everything, even when the quantities are enormous.
 
+## What we found
+
+We give a way to get as close as requested to the shortest walk while collecting every item. For a fixed number of product types and corridors, even huge quantities can stay written as numbers.
+
 ## Why it matters
 
 A warehouse can split one product across many shelves. The guarantee allows a little extra walking while keeping the quantities exact.

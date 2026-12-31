@@ -6,6 +6,12 @@
 
 Distances between points stay the same in a mirror. We also measure how two energy sums respond when we stretch and shear the grid. Taking the signed area between their gradients gives a number that changes sign in the mirror.
 
+## What we found
+
+We found a test that can tell a crystal grid from its mirror image. Combining its averages over many cell sizes with a constant lets us approximate any shape statistic of finite variance in mean square.
+
+[The Ramanujan connection](https://github.com/phyous/math/blob/main/studies/source/APPLICATIONS.md#lattice)
+
 ## Why it matters
 
 One fixed test can reveal the slowest possible loss of shape information as cells are averaged. It also gives a precise way to test a prediction from number theory.

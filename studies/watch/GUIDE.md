@@ -6,6 +6,10 @@
 
 In a quantum model a particle can spread out in a wave and still have exactly zero chance of appearing in certain places. We designed the shortest repeating routes that leave it nowhere to hide, even when a different check fails on each trip. On even grids, entire waves can fit along individual diagonals.
 
+## What we found
+
+On a 99-by-99 wraparound grid a ten-step loop is enough to detect every starting state eventually, even if one check is skipped on each pass. On a 100-by-100 grid the shortest reliable loop takes 200 steps. Interference creates invisible diagonals on even grids.
+
 ## Why it matters
 
 The result tells experiment designers when a short scan can rule out a permanently hidden state. It also shows how the choice of timing can defeat a good scan.

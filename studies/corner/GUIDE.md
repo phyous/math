@@ -6,6 +6,10 @@
 
 Think of checking how a model looks from every possible angle. Some carefully chosen rotations can give exactly the same average as trying them all. We worked out the most complicated formulas you can average exactly when the samples come from one widely studied family of shapes.
 
+## What we found
+
+When we average over all 3D rotations using a common family of symmetric samples, we can get every degree-six formula right. Some degree-seven formulas always fail. We found the exact limits in higher dimensions too.
+
 ## Why it matters
 
 For calculations that average over orientations, our test tells you when adding more samples of the same shapes can never fix the error. We also give exact sample recipes at each limit.

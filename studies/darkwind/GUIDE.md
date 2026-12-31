@@ -6,6 +6,10 @@
 
 A detector sees particles moving relative to it. Changing the assumed particle speeds can imitate a change in mass. The small extra motion from Earth’s spin gives us a second way to change the detector’s speed and test whether those explanations still agree.
 
+## What we found
+
+In an ideal experiment, different particle masses can look identical over a year of Earth’s orbit. We showed how including Earth’s daily spin can distinguish them, even if we don’t know how fast the particles are moving.
+
 ## Why it matters
 
 The result isolates which part of the motion carries the mass information. In one simulation, changing a measured number by ten parts per million shifted the estimated mass by more than 1%.

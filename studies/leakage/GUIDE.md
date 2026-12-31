@@ -6,6 +6,10 @@
 
 Imagine a battery and a flywheel. The flywheel loses energy faster, so spending it early makes sense. But the battery can only deliver so much power at once. We calculated how much flywheel energy has to survive for the peaks the battery cannot handle alone.
 
+## What we found
+
+For two energy stores that leak at different rates, one reserve target is enough to handle every demand a perfect forecast could cover. With only 16 possible messages, the sharp worst-case buffer is 6.25% of the faster-leaking store’s energy.
+
 ## Why it matters
 
 A planner can replace the detailed demand forecast with one reserve target. Every extra bit in the message halves the worst-case energy buffer.

@@ -6,6 +6,10 @@
 
 A magnetic field changes which states an electron can occupy in a crystal model. We plot each allowed field setting against a number describing the Hall response in the first energy gap. Even a map with hundreds of thousands of points has surprisingly large holes. Adding a sparse diagonal of points changes the size of the largest one.
 
+## What we found
+
+We found the size of the largest blank spot on a map of magnetic fields and quantum Hall labels. Doubling the precision requires roughly four times the maximum cell size. Even a thin diagonal of points changes the answer.
+
 ## Why it matters
 
 This tells simulation designers how large a magnetic cell they need to cover the label map at a target resolution. Counting how many samples they have can give a misleading answer.

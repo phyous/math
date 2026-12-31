@@ -6,6 +6,10 @@
 
 Start with an empty table. Each guest chooses a legal seat at random until nobody else can sit. A second model gives equal chances to every layout where nobody else fits. Both models can end in exactly the same layouts, yet they give very different odds of a full table.
 
+## What we found
+
+Nobody can sit opposite or next to another guest. We reproduced a result showing that picking one available seat at a time randomly beats picking a random finished layout at every meaningful headcount target.
+
 ## Why it matters
 
 The same rule models particles sticking to a narrow surface. We show exactly which way a uniform model of final arrangements biases the chance of high coverage, even for small samples.

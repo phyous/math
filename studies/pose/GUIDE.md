@@ -6,6 +6,10 @@
 
 Each tag measures its distance to one fixed point. A circle on both sides would make two opposite turns look alike when the centers line up. Stretch just the anchors into an ellipse and five readings separate the turns, even away from the center.
 
+## What we found
+
+Four distances always leave some robot positions or headings ambiguous. Five can work everywhere with a special design. We put tags on the robot in a circle and matching anchors in the room on an ellipse.
+
 ## Why it matters
 
 A robot could take nine measurements and recover its position and heading even if two readings are completely wrong. We proved no fixed layout can give that guarantee with fewer readings.

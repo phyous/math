@@ -6,6 +6,10 @@
 
 Imagine placing three telescopes at the corners of an equilateral triangle, then changing its size and turning it every which way. We built two arrangements of eight bright spots that always give that triangle the very same readings. With exact measurements over a continuous range of sizes and angles, breaking the symmetry removes this ambiguity.
 
+## What we found
+
+Two different patterns of eight bright spots give the same readings to every equilateral telescope triangle. In the ideal model, any other shape can distinguish all compact images up to a shift or a half-turn.
+
 ## Why it matters
 
 An array can measure many directions while retaining a blind spot from symmetry. We give a specific pair of test images that one unequal triangle distinguishes.

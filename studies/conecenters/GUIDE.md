@@ -6,6 +6,12 @@
 
 Each receiver averages a signal over expanding spheres. On this cone, two kinds of patterns can cancel out of every reading. At one added sensor the first kind becomes visible. A second sensor then detects the other kind. If the object fits in a known ball, even one carefully placed sensor at the edge can suffice.
 
+## What we found
+
+We found a cone of receivers with a blind spot. Adding either of two sensors still leaves something invisible. Adding both rules out every hidden object. This contradicts one direction of a published conjecture as printed.
+
+[Conjecture 3.3 · p. 1047](https://content.ems.press/assets/public/full-texts/serials/jst/7/4/15151/online/10.4171-jst-185.pdf#page=9)
+
 ## Why it matters
 
 The rule tells us where a new receiver supplies missing information and where extra receivers merely repeat the same measurement.

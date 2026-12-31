@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Illustrated explanations](https://phyous.github.io/math/) · [All imports](../Collection.lean)
 
-The 102 files below contain **449 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
+The 105 files below contain **464 theorem declarations**. The two Kerr files come from the earlier black hole project. The other studies have one file each. A theorem can be a small algebraic step or a finite verification using specific data. The count describes the size of this check suite.
 
 Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. Run `python3 scripts/check.py --lean` to repeat the checks, compare selected values with the archived tables and inspect `#print axioms` for every theorem. The script rejects proof placeholders and nonstandard axioms. None of these files imports the gln release.
 
@@ -109,3 +109,6 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
 | [99 · Quantum dynamics](../studies/scar/GUIDE.md) | [Scar.lean](../formal/Scar.lean) (5) | Checks bond and amplitude identities, rational leakage inequalities, finite summation by parts and a scalar contraction identity. The uniform operator estimates are proved in the paper. |
 | [100 · Communications](../studies/queue/GUIDE.md) | [Queue.lean](../formal/Queue.lean) (5) | We check the charging bounds for both endings, the tradeoff with an additive allowance and the loss forced by the first decision. |
 | [101 · Astronomical imaging](../studies/ghost/GUIDE.md) | [Ghost.lean](../formal/Ghost.lean) (7) | Checks finite product decomposition, the sign average, bracket algebra, all six collision witnesses, example constants and the recovery margin. The monodromy, probability limits and conditional transfer are written arguments. |
+| [102 · Stellar astronomy](../studies/starbands/GUIDE.md) | [Starbands.lean](../formal/Starbands.lean) (4) | Checks the two-filter separation, a hidden degree-six pattern, the real mode count and the inclination identity. The integral and singularity proofs are separate. |
+| [103 · Statistical physics](../studies/heading/GUIDE.md) | [Heading.lean](../formal/Heading.lean) (5) | Checks the reverse-flight identity, finite weighted kernel and light-cell inequalities, a sum of volume bounds and the precision calculation. The spectral and probability arguments are written out. |
+| [104 · Statistics](../studies/selection/GUIDE.md) | [Selection.lean](../formal/Selection.lean) (6) | We verify six inequalities for the dimension reduction, graph rounding, exceptional four-dimensional fit and variance bound. |

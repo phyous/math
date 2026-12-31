@@ -6,6 +6,12 @@
 
 Play a recording of a tiny machine backwards. If you can tell which way time runs, the machine is producing entropy. A sensor might record a particular stop, a switch between stops, or both. A switch can end one interval and start the next. Counting both intervals in full can overstate the evidence.
 
+## What we found
+
+We proved a proposed rule for combining two kinds of readings. Count a pair of state visits in full. Give a pair involving a recorded jump half weight. The rule works even if many hidden changes happen in between.
+
+[Conjectured bound · C10](https://arxiv.org/pdf/2612.12007v1#page=16)
+
 ## Why it matters
 
 Once the timing data are reliable, the rule gives a tighter minimum for entropy production than giving every pair half weight. That matters when a hidden process would be hard to reconstruct.

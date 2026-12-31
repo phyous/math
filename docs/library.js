@@ -49,10 +49,15 @@
     reading = null,
     anchor = null;
   const order = $('#order'),
-    shelf = $('.cards');
+    shelf = $('.cards'),
+    curated = $('#order [value="curated"]');
+  let savedOrder = order.value;
   function arrange() {
     let visible = cards.map(({ el }) => el);
     if (order.value === 'recent') visible.reverse();
+    if (order.value === 'curated') {
+      visible.sort((a, b) => Number(a.dataset.featured) - Number(b.dataset.featured));
+    }
     if (order.value === 'subject') {
       visible.sort((a, b) =>
         a
@@ -65,11 +70,22 @@
   order.addEventListener('change', arrange);
   arrange();
   function apply() {
+    if (topic === 'highlights' && curated.hidden) {
+      savedOrder = order.value;
+      curated.hidden = false;
+      order.value = 'curated';
+      arrange();
+    } else if (topic !== 'highlights' && !curated.hidden) {
+      order.value = savedOrder;
+      curated.hidden = true;
+      arrange();
+    }
+    $('#index-title').textContent = topic === 'highlights' ? 'Highlights' : 'The studies';
     const words = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;
     for (const { el, text } of cards) {
       el.hidden = !!(
-        (topic && el.dataset.field !== topic) ||
+        (topic === 'highlights' ? el.dataset.featured === '0' : topic && el.dataset.field !== topic) ||
         (filter.value && el.dataset.link !== filter.value) ||
         !words.every((word) => text.includes(word))
       );
@@ -83,9 +99,16 @@
     reset.hidden = !active;
     $('.empty').hidden = n > 0;
   }
+  function markShelf() {
+    if (topic === 'highlights' || location.hash === '#highlights') {
+      const target = topic === 'highlights' ? '#highlights' : '#studies';
+      history.replaceState(history.state, '', target);
+    }
+  }
   for (const t of tabs)
     t.addEventListener('click', () => {
       topic = t.dataset.topic;
+      markShelf();
       apply();
     });
   input.addEventListener('input', apply);
@@ -98,6 +121,7 @@
   }
   reset.addEventListener('click', () => {
     clear();
+    markShelf();
     input.focus({ preventScroll: true });
   });
   for (const link of all('[data-rel]'))
@@ -132,9 +156,21 @@
       $('.skip').href = '#' + key;
     } else {
       $('.skip').href = '#studies';
-      if (prior && anchor && (key === 'studies' || !key) && !anchor.closest('.card').hidden) {
+      const returning = prior && anchor && (['studies', 'highlights', ''].includes(key));
+      if (key === 'highlights' && topic !== 'highlights') {
+        filter.value = '';
+        input.value = '';
+        topic = 'highlights';
+        apply();
+      } else if (topic === 'highlights' && key === 'studies' && !returning) {
+        clear();
+      }
+      if (returning && !anchor.closest('.card').hidden) {
+        markShelf();
         anchor.focus({ preventScroll: true });
         anchor.scrollIntoView({ block: 'center' });
+      } else if (key === 'highlights') {
+        $('#studies').scrollIntoView();
       } else if (['release', 'studies', 'top'].includes(key)) {
         document.getElementById(key).scrollIntoView();
       } else if (prior) {

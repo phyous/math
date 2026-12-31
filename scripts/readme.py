@@ -8,6 +8,7 @@ from library import (
     count,
     formal_files,
     groups,
+    highlights,
     lean,
     linked,
     manuscript,
@@ -20,6 +21,7 @@ from library import (
     snapshot,
     sources,
     studies,
+    tallies,
     tracker,
 )
 from replay import tests
@@ -41,7 +43,7 @@ def anchor(g):
 def entry(i, d):
     k = d["id"]
     asset = "Evidence" if k == "roman" else "Proof"
-    heading = f"**[{i:02} · {d['field']}]({site}#{k})**"
+    heading = f"**{i:02} · {d['field']}**<br><br>[{d['title']}]({site}#{k})"
     files = f"[Paper](docs/papers/{k}.pdf) · [{asset}](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
@@ -53,9 +55,13 @@ def entry(i, d):
 
 
 def main_index():
+    picks = "\n".join(
+        f"| [{name}]({site}#{k}) | {note} | [{label}]({ref}) |"
+        for k, (name, note, label, ref) in highlights.items()
+    )
     a = f"""# Math in the Wild
 
-**[Browse the illustrated collection]({site})** · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Reproduce the results](#reproduce-the-results)
+**[Browse the illustrated collection]({site})** · [Table of contents](#table-of-contents) · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Sources by study](REFERENCES.md) · [Reproduce the results](#reproduce-the-results)
 
 When should a telescope look for a planet? How far apart can you put antennas if one might break? What do gravitational waves carry away from a black hole’s orbit?
 
@@ -63,15 +69,27 @@ This collection by Philip Youssef with AI assistance includes **{studies} candid
 
 > **Research drafts.** We checked the arguments and computations within the project. Independent review of correctness and novelty is still pending. The [Lean files](formal/README.md) prove specific statements. Each guide explains the limits of that proof.
 
+## Start here
+
+[Explore these {len(highlights)} highlights]({site}#highlights) or [jump to all {len(records)} entries](#table-of-contents). The last column points to the original question, a benchmark, a comparison or the mathematical assumption behind the result.
+
+| Study | What we found | Compare with |
+|:---|:---|:---|
+{picks}
+
 ## What came from the math release?
 
 The [anonymous gln release]({release}) includes proposed solutions to several long-standing problems. Some belong to the Langlands program, which connects questions about numbers to patterns in functions. Others, such as the claim about differential equations, have their own history.
 
-We asked what would follow **if specific statements hold**. The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here. See [Andrew Sutherland’s verification tracker]({tracker}) for the external checks.
+We asked what would follow **if specific statements hold**. Of the {studies} candidate findings, **{tallies["input"]}** use one of those assumptions for part of their result, **{tallies["extension"]}** gain a stronger prediction and **{tallies["equivalence"]}** propose a two-way link to a mathematical conjecture. The remaining **{tallies["independent"]}**, including the black hole work, use established mathematics.
+
+The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces their assumptions to [six declarations](studies/source/README.md) in the release. Interpreting those statements in each scientific setting requires additional arguments. The release’s proofs are separate from the Lean files here.
+
+[Andrew Sutherland’s tracker]({tracker}) reported six passes and two checks with no verdict on December 30, 2026. The two checks could not handle the export size. These checks compare the proofs with the formal statements. Whether those statements express the intended mathematical claims is a separate question.
 
 ## Table of contents
 
-Choose a field to open its explanation. The study numbers match the [printed collection](docs/papers/collection.pdf). This index groups the same studies by their connection to the release.
+Select a question to open its illustrated explanation. The study numbers match the [printed collection](docs/papers/collection.pdf). This index groups the same studies by their connection to the release.
 
 """
     a += (
@@ -81,9 +99,24 @@ Choose a field to open its explanation. The study numbers match the [printed col
         )
         + "\n"
     )
+    header = "| Study and files | What we found and why it matters | How the release enters |\n|:---|:---|:---|\n"
     for g, (name, _, explain) in groups.items():
-        a += f"\n### {name}\n\n{explain}\n\n| Study and files | What we found and why it matters | How the release enters |\n|:---|:---|:---|\n"
-        a += "\n".join(entry(i, d) for i, d in enumerate(records, 1) if d["relation"] == g) + "\n"
+        a += f"\n### {name}\n\n{explain}\n\n"
+        items = [(i, d) for i, d in enumerate(records, 1) if d["relation"] == g]
+        if g == "independent":
+            topics = ["Astronomy", "Engineering", "Mathematics", "Physics"]
+            a += (
+                " · ".join(
+                    f"[{t} ({sum(d['topic'] == t for _, d in items)})](#{t.lower()})"
+                    for t in topics
+                )
+                + "\n"
+            )
+            for t in topics:
+                a += f"\n#### {t}\n\n" + header
+                a += "\n".join(entry(i, d) for i, d in items if d["topic"] == t) + "\n"
+        else:
+            a += header + "\n".join(entry(i, d) for i, d in items) + "\n"
     a += """
 ## Reproduce the results
 
@@ -109,7 +142,7 @@ The [replay guide](REPRODUCE.md) gives the dependencies, scope and exact command
 
 * [Studies](studies) contains the manuscripts, proofs, experiments and archived data. The [Kerr review package](studies/kerr/publication) also includes the forecasts, tests and reconstruction bounds.
 * [Formal checks](formal/README.md) lists the exact coverage of each Lean certificate, including both original Kerr files.
-* [Sources](sources.json) records the Git commits used for earlier public projects. [The release audit](studies/source/README.md) links the statement export and its checksums.
+* [Sources by study](REFERENCES.md) lists the papers linked by arXiv identifier or DOI, including cross-references between studies. [Project history](sources.json) records the Git commits used for earlier public projects. [The release audit](studies/source/README.md) links the statement export and its checksums.
 * [Publishing guide](REPRODUCE.md#rebuild-the-collection) explains how to update the [catalogue](catalog.json), the book and the [static site](docs). This index and the study guides are generated from that catalogue.
 
 The original manuscripts keep their bylines. Philip Youssef directed the research. AI systems helped derive arguments, write code, run checks and draft text. A second computation within this project can expose a mistake, but independent replication and review are still needed. Please [open an issue](https://github.com/phyous/math/issues/new) with a counterexample, a reference to earlier work or a reproduction report.
@@ -136,13 +169,17 @@ Use `lake build` at the root or `lean formal/Antennas.lean` for a single file. R
         links = " · ".join(f"[{p.name}](../{p.relative_to(root)})" for p in files)
         a += f"| [{i:02} · {d['field']}](../studies/{k}/GUIDE.md) | {links} ({count(k)}) | {d['lean']} |\n"
         kind = "Evidence" if k == "roman" else "Proof and calculations"
+        result = "\n\n## What we found\n\n" + d["finding"] if "replay" in d else ""
+        if k in highlights and k != "kerr":
+            _, _, label, ref = highlights[k]
+            result += f"\n\n[{label}]({ref})"
         lines = f"""# {d["title"]}
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
 **{i:02} · {d["field"]}** · Research draft awaiting independent review
 
-{d["detail"]}
+{d["detail"]}{result}
 
 ## Why it matters
 
@@ -308,7 +345,8 @@ The commands below run inside temporary copies of the indicated study folders. T
 ## Rebuild the collection
 
 - `python3 scripts/readme.py` regenerates the indexes and study guides from [catalog.json](catalog.json). Use `--check` to verify the checked-in copies.
-- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection including the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 press/build.py` typesets the papers prepared for this collection including the Roman report, regenerates the figures, then binds those PDFs with the six earlier papers. It uses Pandoc, ReportLab, pypdf and Tectonic. With a populated TeX cache, add `--offline` to avoid TeX downloads. Use `--bind-only` to build the volume from existing PDFs. The script checks all internal links after binding.
+- `uv run --python 3.12 scripts/references.py --check` compares the [source index](REFERENCES.md) with the links embedded in all study PDFs. Update the [title list](press/titles.json) for any new or removed identifiers and omit `--check` to regenerate the index.
 - Earlier articles retain their original PDFs and LaTeX sources. For those six see the study-specific manuscript instructions. The [pinned revisions](sources.json) also identify the Roman source archive.
 - `python3 scripts/site.py` writes the static landing page using the same catalogue. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` to preview it at <http://127.0.0.1:8000/>. GitHub Pages serves `/docs` from the main branch.
 - `python3 scripts/art.py` redraws the study covers. `python3 scripts/check_site.py` checks all internal links in the generated pages, the cover files and the dimensions of the sharing image. Each illustration is a schematic. The interactive figures explain their data and assumptions.

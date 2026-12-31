@@ -6,6 +6,10 @@
 
 Suppose a city picks sites by asking people where they live. If it tries too hard to minimize total travel, someone can benefit a lot by giving a false address. We can bound that temptation by adding a last stretch of travel at each site. The closer the planner gets to the lowest total mileage, the bigger the worst incentive to lie becomes.
 
+## What we found
+
+In a rule for choosing two sites we cut the upper limit on one customer’s gain from lying from about 11.2 times to four. No group can all cut their trips by more than a factor of seven.
+
 ## Why it matters
 
 A planner can choose how close to minimum total travel to aim. We proved that as the allowed excess shrinks, the worst possible incentive to lie grows inversely with it, for a fixed number of sites.

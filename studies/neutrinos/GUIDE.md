@@ -6,6 +6,10 @@
 
 Count neutrinos and antineutrinos moving through a small part of a simulated merger. One group fans out sideways and the other vertically. If we average only the directions, we lose that distinction. A table of how much the particles spread in each direction can recover it.
 
+## What we found
+
+In our example, neutrinos and antineutrinos have the same total count and average direction. Keeping just a few more numbers about their angular spread proves that over 87% of each distribution cannot be matched to the other.
+
 ## Why it matters
 
 Merger simulations often discard directional detail. The bound shows when the saved numbers alone force a crossing, a signal used to flag possible rapid changes in neutrino flavor.

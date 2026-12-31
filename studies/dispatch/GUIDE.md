@@ -6,6 +6,10 @@
 
 Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work.
 
+## What we found
+
+We proved that a simple dispatch rule needs at most 57.74% more time than the best schedule, even with different drone speeds and ranges. The old guarantee allowed 61.81% extra time.
+
 ## Why it matters
 
 The dispatcher can assign each trip to the drone that would finish it first. We show that the same guarantee used for unlimited range still holds when some drones can only handle nearby deliveries.

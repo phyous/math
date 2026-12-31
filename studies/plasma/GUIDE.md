@@ -6,6 +6,10 @@
 
 A radio beam passing through charged gas bends and slows. In our models, one of the heights where the beam meets a particular refractive radius moves by 766 meters. Even so, every beam through the gas agrees in direction, phase and travel time at one frequency. The first change in delay as we vary the frequency tells the models apart.
 
+## What we found
+
+We built two model atmospheres that give the same radio measurements at one frequency. The same optical condition occurs 766 meters higher in one of them. We proved how changes with frequency can reveal the difference.
+
 ## Why it matters
 
 A survey could measure how delay changes with frequency to distinguish layers that a more precise single-frequency timing measurement would still confuse.

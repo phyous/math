@@ -6,6 +6,10 @@
 
 A pair of early ripples produces waves up to the sum of their frequencies. If two proposed histories disagree, we can pinpoint the highest wave frequency where the disagreement must still appear. A rapidly alternating difference can nevertheless leave almost no trace at any practical precision.
 
+## What we found
+
+In an ideal early-universe model, just the upper half of the gravitational-wave frequency range determines the whole pattern of fluctuations that made the waves. Yet very different inputs can produce signals almost impossible to tell apart.
+
 ## Why it matters
 
 The result separates missing information from the need for extraordinary precision. The same proof tells optical researchers when an ultrashort laser pulse is determined up to a sign.

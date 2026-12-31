@@ -6,6 +6,10 @@
 
 After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns. Accounting for that overlap exposes the limits of a physically allowed probability rule.
 
+## What we found
+
+On five of 75 grids a gas simulation can make a pattern fade faster or slower than continuous scattering allows. We found exactly which settings cause this and proved the effect disappears as directions fill the sphere evenly.
+
 ## Why it matters
 
 Simulation designers can tell whether a target pair of rates is possible before tuning collision probabilities. Even two grids with the same number of directions can give very different limits.

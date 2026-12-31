@@ -6,6 +6,12 @@
 
 Picture a screen with tiny holes in front of a row of sensors. Each star casts a different pattern through the holes. Two photons hitting the same sensor in one frame still produce just one click. Adding up the clicks as if the patterns combined perfectly can make an empty spot look bright.
 
+## What we found
+
+In our simulated camera, averaging 256 frames brought the biggest false peak down from 7.1% to 1.3% of a real peak. Even with all counting noise averaged away, about 1.1% remained. We found a formula for that effect.
+
+[Detector model](https://arxiv.org/abs/2208.10350)
+
 ## Why it matters
 
 A longer exposure can leave a small false source in the same spot. The formula tells an instrument designer when correcting the detector response could help more than collecting additional frames.

@@ -6,6 +6,10 @@
 
 On a Möbius strip, following the edge brings you back after two trips around the band. A loop along its center can close after one. Our counting rule keeps track of both, even if several separate loops survive the random cuts.
 
+## What we found
+
+Join the ends of a square mesh after randomly cutting half the wires on average. We predict a 33.7% chance of a loop around a half-twisted band, compared with 36.4% for a plain cylinder.
+
 ## Why it matters
 
 The calculation gives teams a way to check if their simulations handle a change of topology correctly, down to the rare cases with several separate loops.

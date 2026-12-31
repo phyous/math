@@ -6,6 +6,10 @@
 
 Imagine a ring of clocks where each one ticks a little later than the last. The delays add up to one full turn. Break a link and the ends start to catch up. Even if you reconnect just before the ends are half a turn apart, the remaining motion can still erase the wave.
 
+## What we found
+
+A wave of timing differences runs once around a ring of coupled clocks. Break a link and the wave starts to unwind. We proved that the last chance to restore it comes about three quarters of a coupling time before the ends are half a turn apart.
+
 ## Why it matters
 
 Two repairs made on the same side of the apparent halfway mark can leave different waves. The formula predicts the change and gives a test for simulators of coupled oscillators.

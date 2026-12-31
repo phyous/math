@@ -6,6 +6,10 @@
 
 A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model.
 
+## What we found
+
+In a vibrating chain, ignoring some interactions can make energy totals look fixed when they can change. We found the cutoff for every odd chain. A 49-particle ring needs interactions among nine waves.
+
 ## Why it matters
 
 A model of the 49-particle chain limited to eight waves leaves three extra conservation laws. We can now tell in advance how far an exact-resonance calculation must go to avoid this source of artificial restrictions.

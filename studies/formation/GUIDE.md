@@ -6,6 +6,12 @@
 
 Two robots running the same program at the same spot might never separate. A perfectly symmetric group might also keep turning copies of itself in lockstep. We found that checking those two obstacles is enough to determine how many different programs the group needs.
 
+## What we found
+
+We give an exact test for any target with at least two sites. For 16 robots, putting 12 in the middle and two at each end takes eight programs. Move one end farther away and it takes nine.
+
+[Open question 3](https://arxiv.org/pdf/2304.02212v4#page=27)
+
 ## Why it matters
 
 The test tells a designer which patterns are impossible with a given set of programs, even if every robot can see the whole group. We also give a way to achieve the minimum.

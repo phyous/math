@@ -6,6 +6,10 @@
 
 Stand at a grid point and draw a circle through other points. Draw an arrow to each one. To look for a preference along an axis, double each arrow’s angle from horizontal. If the new arrows add to zero, the ring passes that test. Other angle multipliers detect different patterns.
 
+## What we found
+
+Points on a circular slice of a flat grid can look evenly spread and still favor some directions. We proved this tiny imbalance survives a growing set of tests on almost all occupied rings for a broad family of grids.
+
 ## Why it matters
 
 Computer models use evenly weighted directions to imitate a smooth circle. An average can look right and still have a systematic error. Our result tells designers when exact cancellation is too much to expect.

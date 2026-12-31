@@ -6,6 +6,10 @@
 
 One person divides a row of jobs, the other chooses a share. We require a strong form of fairness. If someone would prefer the other share, setting aside any single job from their own must remove that envy. The exact worst-case handover count depends on the ratio of the two job sizes as judged by the divider.
 
+## What we found
+
+If one person treats each job as either one or three units of work, we proved that three handovers always suffice on a line and four on a loop. Sometimes every one is necessary. The other person can have different preferences.
+
 ## Why it matters
 
 The first person divides and the other chooses. The number of handovers depends on the relative weights of the jobs, even if the list is very long. Any envy disappears on setting aside any one task from the heavier share.

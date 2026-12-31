@@ -6,6 +6,10 @@
 
 Picture a machine with 993 routers, each directly wired to just 31 or 32 others. We asked whether all 492,528 pairs can still reach each other in four cable crossings. We accounted for routes that fail together because they use a common cable.
 
+## What we found
+
+If every cable independently has a 55% chance of failing, we proved a better than 93.3% chance that every pair of routers in this network can still communicate in four steps or fewer. At 52% failure, the guarantee rises above 99.5%.
+
 ## Why it matters
 
 A network designer gets a guaranteed probability for the entire layout. Counting backup routes alone can be misleading because several routes can depend on the same first cable.

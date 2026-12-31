@@ -6,6 +6,10 @@
 
 A small load cycle can finish inside a much bigger one. Even after many more readings, the monitor needs to remember which cycles are still open. We counted exactly how many histories a later reading can tell apart.
 
+## What we found
+
+A fatigue monitor with 4,096 stress levels needs 4,095 bits of history to track a quadratic wear model exactly. For a fixed convex replacement curve that can overestimate total wear by up to 1%, the minimum is just 176 bits.
+
 ## Why it matters
 
 Engineers can choose how much history a controller keeps while limiting the error on nested load cycles, including unfinished ones.

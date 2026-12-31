@@ -6,6 +6,10 @@
 
 Some particles can travel a very long way by slipping through open lanes in a grid of obstacles. As the obstacles shrink, new lanes open in groups. We found that the resulting jumps can be too large for a proposed smooth prediction, even when that prediction gets the leading term right.
 
+## What we found
+
+We found a sharp split in a proposed prediction. On a four-dimensional grid the proposed accuracy is equivalent to the Riemann hypothesis. In seven or more dimensions it is impossible. In eight dimensions a small spread of obstacle sizes restores the link.
+
 ## Why it matters
 
 As obstacles shrink, whole sets of new paths open at once. We can tell when these jumps overwhelm the signal a simulation is looking for and how averaging can recover it.
