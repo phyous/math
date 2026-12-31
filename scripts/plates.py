@@ -852,5 +852,135 @@ def draw_plate(k, p, q, rng, elem, point, glint, path, oval):
             if i:
                 path([(x0 - 142, 260), (x0 + 99, 19)], q, 2.8)
             label(x0, 302, ("Larger obstacles", "Smaller obstacles")[i], white, 19)
+    elif k == "visible":
+        divider(334)
+        counts = 0
+        for i, j in product(range(15), repeat=2):
+            good = not ((i % 3 < 2 and j % 3 == 0) or (i % 5 < 2 and j % 5 == 0))
+            counts += int(good)
+            point(
+                60 + 16 * i,
+                45 + 16 * j,
+                4.8 if good else 2.4,
+                p if good else white,
+                0.96 if good else 0.22,
+            )
+        assert counts == 161
+        label(172, 302, "161 of 225 cells", p, 18)
+        label(526, 66, "Intensity numerator", white, 20)
+        for j, (val, col, name) in enumerate(
+            [(2.618034, q, "Printed"), (0.381966, p, "Direct count")]
+        ):
+            y = 131 + 96 * j
+            label(379, y - 11, name, col, 19, "start")
+            label(670, y - 11, f"{val:.3f}", white, 20, "end")
+            rect(379, y, 291, 23, white, 0.08, 4)
+            rect(379, y, 291 * val / 2.618034, 23, col, 0.95, 4)
+    elif k == "induced":
+        rect(360, 40, 284, 230, p, 0.07, 5)
+        for j in range(5):
+            x = 76 + 142 * j
+            path([(x, 40), (x, 270)], white, 1, 0.29, 'stroke-dasharray="4 7"')
+            label(x, 298, f"{j / 2:g}")
+        for y, start, stop, name, col in [
+            (85, 0.35, 0.6, "Where inputs differ", q),
+            (166, 0.1, 1, "Full input", p),
+            (247, 0, 1.6, "Where signals can differ", q),
+        ]:
+            label(80, y - 18, name, col, 19, "start")
+            rect(76 + 284 * start, y, 284 * (stop - start), 11, col, 0.84, 5)
+            point(76 + 284 * stop, y + 5.5, 7, col)
+            label(91 + 284 * stop, y + 12, f"{stop:g}", white, 20, "start")
+    elif k == "slide":
+        for j, (n, name, col) in enumerate(
+            [(36840, "Two tokens  ·  upper bound", p), (72695, "Three tokens  ·  forced moves", q)]
+        ):
+            y = 91 + j * 134
+            label(65, y - 21, name, white, 21, "start")
+            label(656, y - 20, f"{n:,}", col, 27, "end")
+            path([(69, y + 16), (655, y + 16)], white, 1, 0.32)
+            for v in range(19):
+                x = 69 + 586 * v / 18
+                point(x, y + 16, 2.4, white, 0.6)
+            path([(69, y + 16), (69 + 586 * n / 72695, y + 16)], col, 5, 0.84)
+            glint(69 + 586 * n / 72695, y + 16, 8, col)
+        label(360, 299, "Board size  ·  9,210 spaces")
+    elif k == "spiders":
+        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            path([(228, 165), (228 + 132 * a, 165 + 132 * b)], white, 2, 0.5)
+            for idx in range(1, 7):
+                x, y = 228 + a * idx * 22, 165 + b * idx * 22
+                if (a, idx) == (1, 1):
+                    glint(x, y, 7, q)
+                    oval(x, y, 10, 10, q, 0, 1, 0.9)
+                elif idx <= (5 if a == 1 else 3):
+                    point(x, y, 6, p)
+                else:
+                    oval(x, y, 6, 6, white, 0, 1.5, 0.8, fill="#08141d")
+        point(228, 165, 6, p)
+        for j, (name, col) in enumerate(
+            [("First call", q), ("Reached", p), ("Still waiting", white)]
+        ):
+            y = 100 + 65 * j
+            if j == 2:
+                oval(480, y, 7, 7, white, 0, 1.5, 0.8)
+            else:
+                point(480, y, 7, col)
+            label(506, y + 7, name, white, 21, "start")
+    elif k == "ladder":
+        for j, holes in enumerate([(), (3, 7)]):
+            y = 101 + j * 146
+            col = (p, q)[j]
+            label(78, y - 49, f"{10 - len(holes)} guests", col, 20, "start")
+            rect(76, y - 5, 568, 10, white, 0.12, 5)
+            used = 0
+            for i in range(1, 11):
+                x = 99 + 58 * (i - 1)
+                if i in holes:
+                    rect(x - 20, y - 42, 40, 84, q, 0.1, 18)
+                for r in (0, 1):
+                    z = y - 25 + 50 * r
+                    if i not in holes and r == used % 2:
+                        point(x, z, 12, col)
+                    else:
+                        oval(x, z, 12, 12, white, 0, 1.3, 0.45)
+                if i not in holes:
+                    used += 1
+    elif k == "hyperhole":
+        for y, name, c, v in [(92, "Neumann", p, 0.3812056), (217, "Dirichlet", q, 0.0077327)]:
+            label(72, y - 20, name, c, 23, "start")
+            label(648, y - 20, f"{v:.5f}", white, 23, "end")
+            rect(72, y, 576, 26, white, 0.11, 3)
+            rect(72, y, v * 1440, 26, c, 0.96, 3)
+        for j in range(5):
+            x = 72 + 144 * j
+            path([(x, 254), (x, 263)], white, 1, 0.6)
+            label(x, 288, f"{j / 10:g}", white, 17)
+    elif k == "siting":
+        for idx, (name, n, col) in enumerate(
+            [
+                ("Earlier individual bound", 3 / (2 - sqrt(3)), white),
+                ("One customer", 4, p),
+                ("Group guarantee", 7, q),
+            ]
+        ):
+            y = 74 + 95 * idx
+            label(65, y - 14, name, col, 20, "start")
+            label(655, y - 13, ("11.20" if idx == 0 else str(n)) + " ×", white, 23, "end")
+            rect(65, y, 590, 20, white, 0.08, 4)
+            rect(65, y, 590 * n / 12, 20, col, 0.83, 4)
+    elif k == "phonons":
+        for i, n in enumerate((35, 63, 49)):
+            y = 76 + 90 * i
+            label(57, y + 7, f"{n} particles", white, 21, "start")
+            for j in range(9):
+                x = 220 + 44 * j
+                if j < 7:
+                    point(x, y, 11, p)
+                elif j < 7 + i:
+                    glint(x, y, 11, q)
+                else:
+                    oval(x, y, 11, 11, white, 0, 1, 0.35)
+            label(658, y + 8, str(7 + i), white, 26)
     else:
         raise ValueError(k)

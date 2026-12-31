@@ -1,8 +1,8 @@
-# How the 18 applications connect to gln
+# How the 20 applications connect to gln
 
 [All studies](../../README.md) · [Technical audit](README.md) · [Declaration traces](clauses.txt) · [External verification tracker](https://math.mit.edu/~drew/gln/)
 
-A research question can come from a release even when its answer needs no new theorem. Here we list the 18 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
+A research question can come from a release even when its answer needs no new theorem. Here we list the 20 studies with a concrete mathematical connection. The independent projects and the telescope observations appear in the [full index](../../README.md#table-of-contents).
 
 ## How to read the links
 
@@ -245,3 +245,27 @@ The proposed accuracy for long free flights through a four-dimensional cubic gri
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../corridors/GUIDE.md) · [Full derivation](../../studies/corridors/paper.md) · [Illustration](https://phyous.github.io/math/#corridors)
+
+<a id="visible"></a>
+
+### 70 · Mathematical diffraction
+
+**The ordinary Riemann hypothesis**
+
+The detector estimate after subtracting two explicit terms holds precisely under the ordinary Riemann hypothesis. It concerns a Gaussian response on the positive vertical ray. The main direction result and the correction do not require that hypothesis.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../visible/GUIDE.md) · [Full derivation](../../studies/visible/paper.md) · [Illustration](https://phyous.github.io/math/#visible)
+
+<a id="hyperhole"></a>
+
+### 75 · Black hole theory
+
+**Selberg’s eigenvalue conjecture**
+
+For either reflection rule, having exactly the same onset as the plane on every mean-zero principal congruence horizon is equivalent to the classical weight-zero Selberg bound. The two plane values use no conjecture.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../hyperhole/GUIDE.md) · [Full derivation](../../studies/hyperhole/paper.md) · [Illustration](https://phyous.github.io/math/#hyperhole)

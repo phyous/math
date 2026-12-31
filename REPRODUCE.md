@@ -642,3 +642,67 @@ python3 check.py
 ```sh
 python3 check.py
 ```
+
+### [Mathematical diffraction](studies/visible/README.md)
+
+`visible` · We counted 161 allowed cells in a 15-by-15 test. The two predicted intensity numerators are about 0.382 and 2.618. A direct calculation at 1,189 frequencies agrees with the correction. Lean verifies the polynomial disagreement exactly.
+
+```sh
+python3 check.py
+```
+
+### [Gravitational-wave cosmology](studies/induced/README.md)
+
+`induced` · For two inputs differing up to 0.6 with shared cutoff 1, direct integration puts the edge of disagreement at 1.6. With 96 input oscillations the largest difference at eleven output frequencies is about four ten-billionths in normalized units.
+
+```sh
+python3 check.py
+```
+
+### [Combinatorial reconfiguration](studies/slide/README.md)
+
+`slide` · The replay checks every legal triple and every move on boards up to 21,306 spaces. Dropping one digit of the labeling creates 432 positions where only 288 were intended, including branches in the path.
+
+```sh
+python3 check.py
+```
+
+### [Network scheduling](studies/spiders/README.md)
+
+`spiders` · Simulations checked every arm partition for 2 to 24 locations across delay bounds up to the network size, then 1,500 larger instances with varied delays. A published four-hub example breaks the guarantee.
+
+```sh
+python3 check.py
+```
+
+### [Statistical mechanics](studies/ladder/README.md)
+
+`ladder` · Two independent calculations agree for every pattern through ten columns. Exact integration checks the conditional bound and every headcount comparison through fourteen columns. The proof covers all lengths.
+
+```sh
+python3 check.py
+```
+
+### [Black hole theory](studies/hyperhole/README.md)
+
+`hyperhole` · Exact integer interval arithmetic checks both sides of each transition and two further pairs for wrapped horizons. The two plane thresholds are about 0.381206 and 0.007733 times the temperature at zero mass parameter.
+
+```sh
+python3 check.py
+```
+
+### [Mechanism design](studies/siting/README.md)
+
+`siting` · The replay tries 1,560,000 ordered changes of address on a line and a ring. It also finds a joint move that eliminates one trip entirely while giving the other participant only a modest saving.
+
+```sh
+python3 check.py
+```
+
+### [Nonlinear lattice dynamics](studies/phonons/README.md)
+
+`phonons` · The calculation recovers four published counts for interactions of up to five waves. It checks the constructive bound through 101 particles. In six cases an exhaustive search at one order lower shows exactly which restrictions would still be left.
+
+```sh
+python3 check.py
+```

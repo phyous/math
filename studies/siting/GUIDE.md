@@ -1,0 +1,39 @@
+# How much can a customer save by falsely reporting where they live?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#siting) · [Full paper](../../docs/papers/siting.pdf) · [Source](../../studies/siting/paper.md) · [Lean](../../formal/Siting.lean)
+
+**76 · Mechanism design** · Research draft awaiting independent review
+
+Suppose a city picks sites by asking people where they live. If it tries too hard to minimize total travel, someone can benefit a lot by giving a false address. We can bound that temptation by adding a last stretch of travel at each site. The closer the planner gets to the lowest total mileage, the bigger the worst incentive to lie becomes.
+
+## Why it matters
+
+A planner can choose how close to minimum total travel to aim. We proved that as the allowed excess shrinks, the worst possible incentive to lie grows inversely with it, for a fixed number of sites.
+
+## Connection to the release
+
+Independent of the proposed math release. We use metric inequalities and counting weighted assignments.
+
+## Proof and calculations
+
+Compare customers using the same site. Even after a coordinated change of addresses, at least one of the sites receiving those customers has as much demand as it had on the submitted reports. Its average travel bounds the saving of one participant. A second example, with many people in one place, forces large gains if the planner insists on nearly optimal travel.
+
+The replay tries 1,560,000 ordered changes of address on a line and a ring. It also finds a joint move that eliminates one trip entirely while giving the other participant only a modest saving.
+
+[Read the argument](../../studies/siting/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Verifies the aggregate and individual inequalities behind the coalition bound for rational data. The metric argument and general lower bound are written proofs.
+
+* [Siting.lean](../../formal/Siting.lean) — `collective`, `member`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+The rule permits an extra access leg at each site and counts it as travel. The group bound protects at least one participant in every attempted joint deviation. It allows others to gain more.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

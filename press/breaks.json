@@ -28,5 +28,14 @@
   ],
   "pump": [
     "\\section{Prior work}"
+  ],
+  "slide": [
+    "\\section{Adversarial checks}"
+  ],
+  "hyperhole": [
+    "\\section{Context and limits}"
+  ],
+  "phonons": [
+    "\\section{Exact checks and limits}"
   ]
 }

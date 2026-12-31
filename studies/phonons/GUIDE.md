@@ -1,0 +1,39 @@
+# How many interacting waves must a model include to tell which energy totals stay fixed?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#phonons) · [Full paper](../../docs/papers/phonons.pdf) · [Source](../../studies/phonons/paper.md) · [Lean](../../formal/Phonons.lean)
+
+**77 · Nonlinear lattice dynamics** · Research draft awaiting independent review
+
+A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model.
+
+## Why it matters
+
+A model of the 49-particle chain limited to eight waves leaves three extra conservation laws. We can now tell in advance how far an exact-resonance calculation must go to avoid this source of artificial restrictions.
+
+## Connection to the release
+
+Independent. We used roots of unity, finite Fourier analysis and momentum conservation.
+
+## Proof and calculations
+
+Pair waves traveling in opposite directions. A trigonometric identity turns the remaining relationships into sums of points on a circle. The largest prime dividing the number of particles fixes a basic cost. Satisfying the rule for momentum can require up to two more waves.
+
+The calculation recovers four published counts for interactions of up to five waves. It checks the constructive bound through 101 particles. In six cases an exhaustive search at one order lower shows exactly which restrictions would still be left.
+
+[Read the argument](../../studies/phonons/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Verifies the symmetry recurrence over rational coefficients, the sign imbalance bound and the two congruence obstacles for the exceptional five-wave cycle. The full classification uses a written proof.
+
+* [Phonons.lean](../../formal/Phonons.lean) — `sextet_symmetry`, `coset_imbalance`, `shifted_opposites`, `shifted_same`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+We count diagonal quadratic laws shared by all allowed exact resonances of odd periodic chains, starting at six waves. Some interactions can have zero strength in a specific chain. The result does not predict a relaxation time.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

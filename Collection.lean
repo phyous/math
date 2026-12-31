@@ -24,6 +24,9 @@ import formal.Geodesic
 import formal.Hall
 import formal.Helicity
 import formal.Horizons
+import formal.Hyperhole
+import formal.Induced
+import formal.Ladder
 import formal.Laminate
 import formal.Leakage
 import formal.Lensmap
@@ -32,6 +35,7 @@ import formal.Mobius
 import formal.Neutrinos
 import formal.Origami
 import formal.Paths
+import formal.Phonons
 import formal.Photon
 import formal.Plasma
 import formal.Polarfly
@@ -53,8 +57,11 @@ import formal.Shadow
 import formal.Shaping
 import formal.Shearlayers
 import formal.Shells
+import formal.Siting
 import formal.Sky
+import formal.Slide
 import formal.Spectra
+import formal.Spiders
 import formal.Spin
 import formal.Stump
 import formal.Supports
@@ -64,6 +71,7 @@ import formal.Traps
 import formal.Triangle
 import formal.Twist
 import formal.Updates
+import formal.Visible
 import formal.Watch
 import formal.Waves
 import studies.kerr.formal.Certificate
