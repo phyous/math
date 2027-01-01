@@ -837,5 +837,76 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i, (v, *_) in enumerate(data):
             label(sx(i), 274, v, white, 20)
         label(276, 310, "Gate dimension", white, 20)
+    elif k == "current":
+        samples = [
+            (10, 6.706450408),
+            (12, 38.75821073),
+            (16, 1651.565694),
+            (20, 75113.63584),
+            (24, 3520451.437),
+            (32, 8.193879474e9),
+        ]
+
+        def sx(t):
+            return 114 + 23.5 * (t - 10)
+
+        def sy(v):
+            return 252 - 19.7 * log10(v)
+
+        label(43, 33, "Noise / proposed ceiling", white, 21, "start")
+        for v, name in [(1, "1×"), (1e3, "1,000×"), (1e6, "1M×"), (1e9, "1B×")]:
+            rule(sy(v), 107, 667)
+            label(94, sy(v) + 6, name, white, 19, "end")
+        path([(sx(t), sy(v)) for t, v in samples], p, 3.5)
+        for t, v in samples:
+            label(sx(t), 280, t, white, 19)
+            glint(sx(t), sy(v), 5.4, p)
+        label(sx(20) - 10, sy(75113.63584) - 17, "75,114×", q, 21, "end", True)
+        label(sx(32) - 14, sy(8.193879474e9) - 11, "8.19 billion×", q, 21, "end", True)
+        label(373, 315, "Energy scale", white, 20)
+    elif k == "fusion":
+        D = [3, 6, 12, 24, 48, 96]
+
+        def sx(i):
+            return 111 + 106 * i
+
+        def sy(v):
+            return 248 - 343 * v
+
+        label(53, 32, "Three-level success probability", white, 20, "start")
+        for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5]:
+            rule(sy(v), 94, 666)
+            label(80, sy(v) + 6, f"{v:.0%}", white, 19, "end")
+        path([(94, sy(0.5)), (666, sy(0.5))], q, 3, 1, dash)
+        label(659, sy(0.5) - 12, "Ceiling 50%", q, 20, "end", True)
+        data = [(sx(i), sy((d - 1) * (d - 2) / (2 * d * d))) for i, d in enumerate(D)]
+        path(data, p, 3.4)
+        for i, (x, y) in enumerate(data):
+            glint(x, y, 5.2, p)
+            label(x, 276, D[i], white, 19)
+        label(637, sy(0.484484) + 33, "48.45%", p, 20, "end", True)
+        label(373, 313, "Input dimension, log scale", white, 20)
+    elif k == "subsidy":
+
+        def sx(x):
+            return 105 + 550 * x
+
+        def sy(v):
+            return 247 - 1390 * v
+
+        label(54, 33, "Expected shortfall in welfare", white, 20, "start")
+        for v in [0, 0.04, 0.08, 0.12]:
+            rule(sy(v), 93, 665)
+            label(80, sy(v) + 6, f"{v:.2f}", white, 19, "end")
+        shape = [
+            (sx(z), sy(z * (1 - z) * min(z, 1 - z)))
+            for z in [j / 140 for j in range(141)]
+        ]
+        path(shape, p, 3.6)
+        for z in (0, 0.25, 0.5, 0.75, 1):
+            glint(sx(z), sy(z * (1 - z) * min(z, 1 - z)), 5.5, p)
+            label(sx(z), 275, f"{z:.0%}", white, 19)
+        label(400, 61, "Peak 0.125", q, 21, "start", True)
+        label(375, 311, "Chance a bidder values service at 3", white, 20)
     else:
         raise ValueError(k)

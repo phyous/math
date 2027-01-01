@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heading) · [Full paper](../../docs/papers/heading.pdf) · [Source](../../studies/heading/paper.md) · [Lean](../../formal/Heading.lean)
 
-**87 · Statistical physics · Significant · 3/5** · Research draft awaiting independent review
+**90 · Statistical physics · Significant · 3/5** · Research draft awaiting independent review
 
 Suppose you know where a particle is and roughly which way it’s moving. Trace the path backwards from each plausible direction. If most of those paths can only have come from a small part of the surface, you still have a clue about the starting point. How long that clue lasts depends on how concentrated the errors in the reading are, and on the test. The usual wait is the time after which position alone gives almost nothing away. In our designed example a yes-or-no test loses its advantage after 2.47 times the usual wait, while rare spikes keep the squared error large until 2.95. Ordinary measurement errors need not separate the two tests. The estimate of how positions spread is due to Golubev and Kamber.
 

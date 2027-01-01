@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#stepwise) · [Full paper](../../docs/papers/stepwise.pdf) · [Source](../../studies/stepwise/paper.md) · [Lean](../../formal/Stepwise.lean)
 
-**20 · Online scheduling and migration · Significant · 4/5** · Research draft awaiting independent review
+**23 · Online scheduling and migration · Significant · 4/5** · Research draft awaiting independent review
 
 For each accuracy ε, there is a deterministic algorithm with makespan at most (1+ε) times optimum and migration at most f(ε)p on every arrival or departure of work p. The factor does not depend on machine count, speeds or job sizes.
 

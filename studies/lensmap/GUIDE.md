@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lensmap) · [Full paper](../../docs/papers/lensmap.pdf) · [Source](../../studies/lensmap/paper.md) · [Lean](../../formal/Lensmap.lean)
 
-**82 · Gravitational lensing · Significant · 3/5** · Research draft awaiting independent review
+**85 · Gravitational lensing · Significant · 3/5** · Research draft awaiting independent review
 
 Gravity makes different parts of a wave arrive at different times. Suppose we know the exact wave signal as a background source travels along two parallel paths. We found that we can recover the mass in front of it if the graph of travel time across those paths bends like a bowl, even with a flat bottom. Jun Tsuzurugi proved in November 2026 that without such a condition two different maps can give identical signals along any finite set of straight paths. The EDGE-Public collection proves this too, and Lin Tao has it for paths through one point. We add the two-path result and pairs whose matter is spread as thinly, and whose downward bend is as slight, as we like.
 

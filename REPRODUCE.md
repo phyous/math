@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Nonequilibrium transport](studies/current/README.md)
+
+`current` · A full interval solve at affinity 2 and energy scale 20 gives a noise ratio between 75,113 and 75,114 times the conjectured ceiling. With affinity 0.001 and scale 24 the ratio is already above two.
+
+```sh
+uv run check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Quantum estimation](studies/pauligain/README.md)
 
 `pauligain` · Two calculations check a sign that reverses between random states and channels, including all 12 unordered odd quadruples through degree 12 in a commuting example. A numerical experiment compares certificates for 64 simulated gates.
@@ -109,6 +118,15 @@ python3 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
+### [Mechanism design](studies/subsidy/README.md)
+
+`subsidy` · Checks 75,332 threshold cases and 144 projections, and solves the three-bidder ascending auction exactly at 99 probabilities.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Online network design](studies/canopy/README.md)
 
 `canopy` · Checks 4,110 tree cuts and 872 arrival prefixes, including a separate stress test with shorter budgets.
@@ -143,6 +161,16 @@ python3 challenge.py
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Quantum optics](studies/fusion/README.md)
+
+`fusion` · Checks 62,720 optical records exactly, plus 64 four-port choices and 3,267 Fourier port assignments. An optional test checks 6,602 more records and 5,440 random-matrix label tuples.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 --with numpy==2.6.0 python check.py --numeric &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Statistical learning](studies/oracle/README.md)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bridge) · [Full paper](../../docs/papers/bridge.pdf) · [Source](../../studies/bridge/paper.md) · [Lean](../../formal/Bridge.lean)
 
-**04 · Radiative transport · Significant · 5/5** · Research draft awaiting independent review
+**05 · Radiative transport · Significant · 5/5** · Research draft awaiting independent review
 
 At fixed scattering anisotropy below one, the scaled midpoint depth follows a Maxwell law. A shortcut that accounts for absorption by flight count underestimates the total return but can overestimate the light reaching a distant receiver by an exponentially growing factor.
 

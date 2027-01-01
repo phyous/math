@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#eshelby) · [Full paper](../../docs/papers/eshelby.pdf) · [Source](../../studies/eshelby/paper.md) · [Lean](../../formal/Eshelby.lean)
 
-**17 · Elasticity and geometric analysis · Significant · 4/5** · Research draft awaiting independent review
+**20 · Elasticity and geometric analysis · Significant · 4/5** · Research draft awaiting independent review
 
 After rescaling to equal spread in all directions, the mismatch in any one direction is less than three times the average for a nonellipsoid. This prevents a small set of directions from hiding a different shape.
 

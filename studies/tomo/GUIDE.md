@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tomo) · [Full paper](../../docs/papers/tomo.pdf) · [Source](../../studies/tomo/paper.md) · [Lean](../../formal/Tomo.lean)
 
-**19 · Quantum tomography · Significant · 4/5** · Research draft awaiting independent review
+**22 · Quantum tomography · Significant · 4/5** · Research draft awaiting independent review
 
 The two bounds narrow the known interval at every fixed intermediate rank exponent. At fixed accuracy, polynomial rank needs only a polynomial factor more copies than pure states. All measurement settings in the new algorithm can be chosen before collecting data.
 

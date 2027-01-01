@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scaffolds) · [Full paper](../../docs/papers/scaffolds.pdf) · [Source](../../studies/scaffolds/paper.md) · [Lean](../../formal/Scaffolds.lean)
 
-**96 · 3D printing · Minor · 2/5** · Research draft awaiting independent review
+**99 · 3D printing · Minor · 2/5** · Research draft awaiting independent review
 
 To hold up an overhang, you could print a separate post under every contact. Branching lets posts share a trunk. There are two decisions. Which branches should meet, and how far down should they meet? We found the angle where the usual rule for the second decision stops working. The search over groupings follows a method that Buchin, Speckmann and Verbeek published in 2015 for drawing flow maps with curved branches. The 45° threshold for straight struts is our addition.
 

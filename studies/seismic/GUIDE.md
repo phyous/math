@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#seismic) · [Full paper](../../docs/papers/seismic.pdf) · [Source](../../studies/seismic/paper.md) · [Lean](../../formal/Seismic.lean)
 
-**28 · Statistical seismology · Significant · 4/5** · Research draft awaiting independent review
+**31 · Statistical seismology · Significant · 4/5** · Research draft awaiting independent review
 
 With only earlier events, the rule flagged about 66 of 80. We found a separate association in Indonesia and a way to correct a bias in how scores are compared when large events restart the count.
 

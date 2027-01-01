@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shearlayers) · [Full paper](../../docs/papers/shearlayers.pdf) · [Source](../../studies/shearlayers/paper.md) · [Lean](../../formal/Shearlayers.lean)
 
-**108 · Seismology · Minor · 2/5** · Research draft awaiting independent review
+**111 · Seismology · Minor · 2/5** · Research draft awaiting independent review
 
 The recorded pulse can have an unknown shape. Only the relative size and phase of the two components are used. At seven specified frequencies an error of 0.01 between two eligible models can grow to just over 0.026 between measurements, on a scale from zero to one.
 

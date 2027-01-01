@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polarfly) · [Full paper](../../docs/papers/polarfly.pdf) · [Source](../../studies/polarfly/paper.md) · [Lean](../../formal/Polarfly.lean)
 
-**104 · Computer networks · Minor · 2/5** · Research draft awaiting independent review
+**107 · Computer networks · Minor · 2/5** · Research draft awaiting independent review
 
 Picture a machine with 993 routers, each directly wired to just 31 or 32 others. We asked whether all 492,528 pairs can still reach each other in four cable crossings. We accounted for routes that fail together because they use a common cable.
 
