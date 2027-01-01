@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#origami) · [Full paper](../../docs/papers/origami.pdf) · [Source](../../studies/origami/paper.md) · [Lean](../../formal/Origami.lean)
 
-**164 · Mathematical origami · Minor · 9/20** · Research draft awaiting independent review
+**148 · Mathematical origami · Minor · 9/20** · Research draft awaiting independent review
 
 Take four creases in a row and pair up the remaining eight. Three switches operate inside the group of four and one inside each pair. Any combination works. Move that special group around the vertex and you get all twelve maximum arrangements.
 
@@ -11,6 +11,10 @@ Take four creases in a row and pair up the remaining eight. Three switches opera
 For 12 equally spaced creases meeting at a point, we found exactly 12 ways to choose seven independent switches. Each gives 128 valid fold patterns. An eighth switch is impossible. We proved the count for every even number of creases from six up.
 
 [Hull et al. · Open Problem 1](https://arxiv.org/abs/2203.14173)
+
+**Finite result · Exact certificate**
+
+Direct cube enumeration checks the count for twelve equally spaced creases. The arrangement restrictions are part of the statement.
 
 ## Why it matters
 

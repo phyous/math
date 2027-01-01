@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#verdict) · [Full paper](../../docs/papers/verdict.pdf) · [Source](../../studies/verdict/paper.md) · [Lean](../../formal/Verdict.lean)
 
-**132 · Computational social choice · Significant · 13/20** · Research draft awaiting independent review
+**108 · Computational social choice · Minor · 11/20** · Research draft awaiting independent review
 
 If a contender finished at or above the average, a shortest proof can always use a single rival or the average of all rivals except one. A scan of the table decides which wins. Below the mean it is enough to reveal just over half the contender’s games as losses.
 
@@ -12,13 +12,17 @@ In a five-team league, proving that one particular rival finished ahead can requ
 
 [Source question · disclosure costs](https://arxiv.org/abs/2608.23446)
 
+**Written proof · Examples only**
+
+Small tournaments check the algorithm. The proof uses the common number of decisive games per pair. The corresponding one-game Copeland case follows as a corollary.
+
 ## Why it matters
 
 A league or voting system can justify a loss with the fewest possible disclosures even when different rivals might finish ahead in different completions.
 
-**Potential impact 13/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 1/4
+**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
 
-A quadratic-time method finds the shortest way to prove a team lost. It saves 100 disclosures in a five-team example, answering a published question under equal schedules with individually reportable results.
+An exact formula resolves a minimum-disclosure question for uniform tournaments. The working assumptions exclude ties within games, partial seasons and unequal schedules. Real disclosure costs remain untested.
 
 The best certificate depends on how results are recorded. This count is specific to equal schedules and individually disclosable binary results.
 

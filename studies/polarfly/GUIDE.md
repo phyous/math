@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polarfly) · [Full paper](../../docs/papers/polarfly.pdf) · [Source](../../studies/polarfly/paper.md) · [Lean](../../formal/Polarfly.lean)
 
-**145 · Computer networks · Minor · 11/20** · Research draft awaiting independent review
+**158 · Computer networks · Minor · 9/20** · Research draft awaiting independent review
 
 Picture a machine with 993 routers, each directly wired to just 31 or 32 others. We asked whether all 492,528 pairs can still reach each other in four cable crossings. We accounted for routes that fail together because they use a common cable.
 
@@ -12,11 +12,15 @@ If each cable fails independently with 55% probability, the chance every pair in
 
 [Bollobás · random graph diameter](https://doi.org/10.1090/S0002-9947-1981-0621971-7)
 
+**Written proof · Partial check**
+
+Exact small networks test the counting method. The large network estimate requires independent link failures under the specified model.
+
 ## Why it matters
 
 A network designer gets a guaranteed probability for the entire layout. Counting backup routes alone can be misleading because several routes can depend on the same first cable.
 
-**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 A whole-network guarantee of 97.3% replaces one selected failure trajectory. The figure covers a single 993-router layout at 55% independent link loss. It gives no throughput guarantee under correlated outages.
 

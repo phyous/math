@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#randombases) · [Full paper](../../docs/papers/randombases.pdf) · [Source](../../studies/randombases/paper.md) · [Lean](../../formal/Randombases.lean)
 
-**74 · Quantum information · Significant · 14/20** · Research draft awaiting independent review
+**69 · Quantum information · Significant · 13/20** · Research draft awaiting independent review
 
 For m independent random bases with m log(d)/d approaching c, the largest compatible visibility times m approaches the root z ≥ 1 of z − 1 − log(z) = c. A spectral test and an explicit joint simulation attain the same limit.
 
@@ -12,11 +12,15 @@ At twice the threshold visibility for steering with all projective measurements,
 
 [Huang, Open questions, §8](https://doi.org/10.5281/zenodo.25527029)
 
+**Written proof · Partial check**
+
+The finite parent measurement and covariance calculations check the ingredients. The random-setting threshold is a limit for a specified noise model.
+
 ## Why it matters
 
 A short list of measurements can hide steering even when a shared state is clear enough to reveal it. The result predicts how long a random list must be in high dimension.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 A matching simulation and witness give the sharp random-setting count for steering near the projective threshold. This is a large-dimension result for white noise, with the optimal designed constant open.
 

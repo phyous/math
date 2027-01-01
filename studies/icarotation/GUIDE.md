@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#icarotation) · [Full paper](../../docs/papers/icarotation.pdf) · [Source](../../studies/icarotation/paper.md) · [Lean](../../formal/Icarotation.lean)
 
-**115 · Signal separation · Significant · 13/20** · Research draft awaiting independent review
+**101 · Signal separation · Minor · 11/20** · Research draft awaiting independent review
 
 The exact exponential rate agrees with the November conjecture. A pilot can learn the unknown kurtosis while retaining the sharp sample requirement, even as the signals approach Gaussian distributions.
 
@@ -12,11 +12,15 @@ With two sensors and equally spaced mixing lines, adding one independent source 
 
 [Xiao et al., Appendix A.7, conjecture on page 17](https://arxiv.org/abs/2611.11852v1)
 
+**Written proof · Partial check**
+
+Integration and Hermite coefficients test constants in the asymptotic argument. The sample estimate concerns a specified estimator with evenly spaced planar directions.
+
 ## Why it matters
 
 The mixing angle is uniquely identifiable in principle. As more sources overlap, every fixed-order moment eventually loses all information about that angle.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 11/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 The sharp exponential sample law with its leading factor settles the proposed exponent for the existing estimator. Exact planar spacing and the specified source family restrict transfer.
 

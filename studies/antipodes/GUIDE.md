@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#antipodes) · [Full paper](../../docs/papers/antipodes.pdf) · [Source](../../studies/antipodes/paper.md) · [Lean](../../formal/Antipodes.lean)
 
-**95 · Information theory · Significant · 14/20** · Research draft awaiting independent review
+**50 · Information theory · Significant · 14/20** · Research draft awaiting independent review
 
 Each batch adds one to its own size as a factor. Multiply those factors and subtract one to get the largest dimension. With bounded sensitivity, the amount of noise the fewest yes-or-no answers can tolerate jumps as the dimension passes a power of two minus one.
 
@@ -12,11 +12,15 @@ Ten measurements can improve on guessing zero for a ball of 1,023 dimensions if 
 
 [Ullrich · sign measurements](https://arxiv.org/abs/2610.33781)
 
+**Written proof · Partial check**
+
+Finite sign histories test the batch construction. The proof concerns a strict gain over guessing the center, however small that gain may be.
+
 ## Why it matters
 
 The formula gives the exact penalty for grouping measurements, even if the grouped instruments report real numbers and the sequential ones return only yes or no.
 
-**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 The exact batch boundary and sharp noise scale go beyond earlier scalar counts. The guaranteed improvement over guessing zero may be arbitrarily small.
 

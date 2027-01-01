@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#belt) · [Full paper](../../docs/papers/belt.pdf) · [Source](../../studies/belt/paper.md) · [Lean](../../formal/Belt.lean)
 
-**64 · Solar system gravity · Significant · 14/20** · Research draft awaiting independent review
+**122 · Solar system gravity · Minor · 9/20** · Research draft awaiting independent review
 
 A weighted combination of responses at four radii retains at least 99.98% of the best worst-case linear sensitivity in the numerical model. On the same data, applying a 16-layer fit to an inner-edge shell gives only 85.3% coverage at a published trial mass. Correcting that fit for all radii yields a limit of 4.53 × 10²¹ kg.
 
@@ -12,11 +12,15 @@ A new analysis of 183,497 Gaia transits gives a nominal 95% limit of about 2.97 
 
 [Tsai, Constraints on the Radial Distribution of Dark Matter from Gaia DR4 Asteroid Orbits, equation (8) and Supplement S8.4](https://arxiv.org/abs/2612.31722v1)
 
+**Reanalysis · Data replay**
+
+The archived transit analysis checks the profile bound under five choices of model. The inferred mass limit is sensitive to calibration and is not a detection.
+
 ## Why it matters
 
 A thin shell attracts an asteroid only on the portion of its orbit outside the shell. A test calibrated on thick layers can miss a concentrated mass near an edge.
 
-**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 Extends a finite-bin gravity test to arbitrarily thin shells with a measured gain on Gaia data. It gives a reusable bound, but the inferred mass limit shifts substantially with the calibration and force model.
 

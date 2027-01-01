@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#qubitnoise) · [Full paper](../../docs/papers/qubitnoise.pdf) · [Source](../../studies/qubitnoise/paper.md) · [Lean](../../formal/Qubitnoise.lean)
 
-**117 · Quantum information · Significant · 13/20** · Research draft awaiting independent review
+**126 · Quantum information · Minor · 9/20** · Research draft awaiting independent review
 
 A second proposed score, for failure to commute, rises from 1.224 to 1.288 even with only a 2 percent chance of flipping phase and a smaller eigenvalue of 0.001. We characterize every qubit channel that permits an unbounded increase in either score.
 
@@ -12,11 +12,15 @@ One proposed score says yes. A random phase flip raises it from 0.93 to 1.80 for
 
 [Meunson and Deesuwan · conjecture 15](https://arxiv.org/abs/2606.31205)
 
+**Written proof · Numerical test**
+
+High-precision evaluation tests the phase-flip counterexample. The unbounded increase follows from taking a limit at nearly pure states for two specific proposed scores.
+
 ## Why it matters
 
 The amount of useful information cannot increase when the same noisy operation is applied to both preparations. This test shows why the proposed score can mislead, even at orders close to one.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 A qubit phase flip defeats both proposed monotonicities and a channel classification locates unbounded failures near purity. This excludes two candidate scores from some uses in quantum inference.
 

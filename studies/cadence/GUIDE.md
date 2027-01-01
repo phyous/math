@@ -2,11 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cadence) · [Full paper](../../docs/papers/cadence.pdf) · [Source](../../studies/cadence/paper/paper.tex) · [Lean](../../formal/Cadence.lean)
 
-**169 · Exoplanet surveys · Minor · 9/20** · Research draft awaiting independent review
+**157 · Exoplanet surveys · Minor · 9/20** · Research draft awaiting independent review
 
 A daily schedule can pass over the same brief transit again and again. In a simulation, the uneven schedule missed 0.7996% on average, compared with 0.9124% for even spacing and 0.3100% with visits randomized within eight-hour blocks.
 
 [Zhang and Cui · Eq. 3](https://github.com/DelicateNorman/three-window-escape/blob/a93a2e64252e4ce3324f5e05d9590cb5e62a6e59/proof.pdf)
+
+**Equivalence · Model simulation**
+
+The schedule comparison simulates a fixed planet catalogue. The number-theory equivalence concerns a separate limiting question. Changing a few systems can reverse the mean gain.
 
 ## Why it matters
 

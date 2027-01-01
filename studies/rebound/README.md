@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/rebound.pdf) · [Review](review.md) · [Lean](../../formal/Rebound.lean)
 
-When just two gravitating bodies meet, their relative momentum runs beyond every fixed bound at the collision. Afterward the probability follows the classical continuation in which the pair emerges along its incoming ray. This remains true when the other bodies move.
+In the semiclassical limit we can follow probability through isolated collisions of two moving bodies. In the plane, for some other force laws, two preparations with identical incoming data can leave in different directions.
 
 ## Reproduce the checks
 

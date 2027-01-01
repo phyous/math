@@ -2,9 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ring) · [Full paper](../../docs/papers/ring.pdf) · [Source](../../studies/ring/paper/paper.tex) · [Lean](../../formal/Ring.lean)
 
-**181 · Combinatorics · Minor · 4/20** · Research draft awaiting independent review
+**183 · Combinatorics · Minor · 4/20** · Research draft awaiting independent review
 
 Walk around a circular board. Count the routes home and the routes to the opposite side. Round each count to the nearest multiple of the board’s size plus one and look at what’s left, including the sign. The two leftovers always agree on odd versus even in our test. Yet their signs matched only 50.03% of the time.
+
+**Conditional extension · Data replay**
+
+The empirical frequency is a count for the chosen walk. The prediction for the limiting distribution is conditional. The parity identity alone does not give it.
 
 ## Why it matters
 
@@ -30,7 +34,7 @@ Each count is tied to a curve. Knowing the distribution for each curve separatel
 
 The argument connects walks with six curves and checks why their joint symmetry group splits.
 
-The paired equations look almost identical. We used two small primes to distinguish all 15 pairs, and checked 7,218 individual answers by counting routes another way. Adding back the trivial paths changed the finite numbers but left the prediction intact.
+Using all 78,461 rows gives an eighth moment of 103.898. Restricting to the 78,068 rows without any zero gives 104.088. The program checks both conventions. The survey cannot establish a limiting distribution.
 
 [Read the argument](../../studies/ring/note.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

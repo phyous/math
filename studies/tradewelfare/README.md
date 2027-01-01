@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/tradewelfare.pdf) · [Review](review.md) · [Lean](../../formal/Tradewelfare.lean)
 
-With two equally likely production costs, a deterministic sale can always capture three quarters of the possible gains from trade. Even a single product can come arbitrarily close to losing the other quarter, while a lottery recovers nearly everything.
+With two equally likely seller costs shared across all variants, a deterministic Bayesian mechanism can guarantee three quarters of efficient gains. Larger finite markets approach that worst case. Smaller markets can have a better guarantee.
 
 ## Reproduce the checks
 

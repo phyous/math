@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#vortex) · [Full paper](../../docs/papers/vortex.pdf) · [Source](../../studies/vortex/paper.md) · [Lean](../../formal/Vortex.lean)
 
-**25 · Fluid dynamics · Significant · 16/20** · Research draft awaiting independent review
+**113 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 For a profile that repeats up to rotation, the proof gives sharp powers for ordinary and optimal sampling. It shows how rare the paths carrying most of the absolute signal are. A separate bound places a strict minimum on the average growth rate of strain.
 
@@ -12,13 +12,17 @@ If a Navier–Stokes flow approaches a Type I singularity under the stated bound
 
 [OpenAI · Navier–Stokes V, equations (1.6)–(1.7)](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+Smooth model vortices test variance formulas. The lower bound for singular flows assumes a Type I event. Sharper exponents use a proposed returning example.
+
 ## Why it matters
 
 Turbulence calculations have found rapidly rising sampling error when tracing vorticity. A few rare, large contributions could in principle be sampled more often. Opposing contributions leave a second source of error.
 
-**Potential impact 16/20** · Research 4/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Separates rare large contributions from sign cancellation and gives a cost that even ideal independent sampling cannot avoid. The sharp exponents require a returning collapse, and other algorithms remain outside the lower bound.
+The proof separates rarity from cancellation for an ideal sampling method under a singularity hypothesis. No such flow is constructed, and the lower bound does not cover all numerical methods.
 
 The proof distinguishes two mechanisms of large sampling error and bounds the one that even ideal independent importance sampling cannot remove.
 

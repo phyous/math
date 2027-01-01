@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#gravitylens) · [Full paper](../../docs/papers/gravitylens.pdf) · [Source](../../studies/gravitylens/paper.md) · [Lean](../../formal/Gravitylens.lean)
 
-**01 · Inverse gravimetry · Significant · 19/20** · Research draft awaiting independent review
+**57 · Inverse gravimetry · Significant · 13/20** · Research draft awaiting independent review
 
 At a fixed inertial origin, use the highest angular harmonics of the potential through order 2n + 1 and their first two time derivatives. The complete list determines every velocity at generic positions and masses. With the lower orders supplied, 2n + 1 generic acceleration combinations handle all velocities, and n + 1 handle all radial velocities. For generic states, 7n + 1 scalar combinations in total suffice. Almost every layout of size 7n fails on an open set.
 
@@ -12,11 +12,15 @@ Yes, up to turning the whole system over. For n interacting bodies in a generic 
 
 [OpenAI, Tidal observation and steering, Theorem 2.1 and pp. 6–8](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026/paper.pdf)
 
+**Written proof · Exact certificate**
+
+Intervals certify competing fits in an example. The generic count uses mutual attraction and a dimension argument. A global reflection remains indistinguishable.
+
 ## Why it matters
 
 Projecting gravity onto a plane hides each source’s height and can make even its mass ambiguous. Mutual attraction between the sources reveals which heights fit together. With enough readings this works even when all bodies are instantaneously at rest.
 
-**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Mutual attraction resolves a separate mirror ambiguity for each body, even at rest. Sharp measurement counts and a stability proof give new design targets for inverse problems. The theorem requires an isolated system and ideal data.
 

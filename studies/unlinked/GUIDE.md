@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#unlinked) · [Full paper](../../docs/papers/unlinked.pdf) · [Source](../../studies/unlinked/paper.md) · [Lean](../../formal/Unlinked.lean)
 
-**31 · Statistical identifiability · Significant · 16/20** · Research draft awaiting independent review
+**28 · Statistical identifiability · Significant · 14/20** · Research draft awaiting independent review
 
 With d independent non-Gaussian predictors and all moments, at most d! different lists of absolute weights can occur. Smooth strongly log-concave laws attain this number even after the weights are sorted. With only finite variance the largest possible dimension is d minus two for d at least two.
 
@@ -12,11 +12,15 @@ Two predictors allow at most eight coefficient vectors. With three or more, even
 
 [Balabdaoui, Slawski and Steffani, closing conjecture on pages 11–12](https://arxiv.org/abs/2507.14986v1)
 
+**Written proof · Partial check**
+
+The interval boxes support the construction with three predictors. The two-predictor ceiling and the smooth continuum require the functional argument for independent variables.
+
 ## Why it matters
 
 Knowing the exact predictor and response distributions can still leave different regression weights after accounting for sign changes and relabeling.
 
-**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 With two predictors, at most eight explanations fit the separate data sets. With three, infinitely many can fit. This changes what researchers can infer even from perfect population data. The result assumes independent predictors.
 

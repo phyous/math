@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pose) · [Full paper](../../docs/papers/pose.pdf) · [Source](../../studies/pose/paper.md) · [Lean](../../formal/Pose.lean)
 
-**47 · Robotics · Significant · 16/20** · Research draft awaiting independent review
+**54 · Robotics · Significant · 14/20** · Research draft awaiting independent review
 
 Each tag measures its distance to one fixed point. A circle on both sides would make two opposite turns look alike when the centers line up. Stretch just the anchors into an ellipse and five readings separate the turns, even away from the center. Engineers who build moving platforms on legs already know that extra legs make bad poses rarer, so it is no surprise that a typical set of five fails somewhere and a typical set of six does not. What we add is that every set of four fails and that this special set of five never does.
 
@@ -10,11 +10,15 @@ Each tag measures its distance to one fixed point. A circle on both sides would 
 
 Four distances always leave some robot positions or headings ambiguous. Five can work everywhere with a special design. We put tags on the robot in a circle and matching anchors in the room on an ellipse.
 
+**Written proof · Partial check**
+
+The replay tests a redundant design and a few exact poses. The proof of impossibility with four readings also needs the geometric dimension argument and a degeneracy analysis.
+
 ## Why it matters
 
 A robot could take nine measurements and recover its position and heading even if two readings are completely wrong. We proved no fixed layout can give that guarantee with fewer readings.
 
-**Potential impact 16/20** · Research 3/4 · Practice 3/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
 
 Five well-placed distances recover every planar position and heading. Every layout with four misses some. The matching design and impossibility proof settle the measurement count for perfectly calibrated equipment.
 

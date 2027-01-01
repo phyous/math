@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#forecast) · [Full paper](../../docs/papers/forecast.pdf) · [Source](../../studies/forecast/paper.md) · [Lean](../../formal/Forecast.lean)
 
-**58 · Online algorithms and stochastic packing · Significant · 15/20** · Research draft awaiting independent review
+**35 · Online algorithms and stochastic packing · Significant · 14/20** · Research draft awaiting independent review
 
 For optimum M≥2 and sampled fraction 0<p<1, the worst expected excess with optimal decisions is of order 1+min(M,√(M(1−p)/p)). With random arrivals the upper bound is O(√M) for known length and O(√M log^(3/4)(2+M)) for unknown length.
 
@@ -12,11 +12,15 @@ Pack a random fraction first, then accept the rest in any order. To make the ave
 
 [Darmasubramanian et al., Theorem 1.3 and Appendix F (December 2026)](https://arxiv.org/abs/2612.34286v1)
 
+**Written proof · Examples only**
+
+Exhaustive short lists stress the packing strategy. The matching lower and upper rates use the rule that sampled items must be permanently packed first.
+
 ## Why it matters
 
 A list can contain huge numbers of tiny items. The number of bins needed gives a different measure of how much information a preview provides.
 
-**Potential impact 15/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 The tight sampling threshold relates avoidable bins to optimal packing size and sample fraction. The sharp curve assumes irreversible sample-first packing. Efficient packing pays an extra logarithmic term.
 

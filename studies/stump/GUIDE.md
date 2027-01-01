@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#stump) · [Full paper](../../docs/papers/stump.pdf) · [Source](../../studies/stump/paper.md) · [Lean](../../formal/Stump.lean)
 
-**103 · Interpretable machine learning · Significant · 14/20** · Research draft awaiting independent review
+**52 · Interpretable machine learning · Significant · 14/20** · Research draft awaiting independent review
 
 Suppose you want two groups that a person can describe with one rule, like whether a reading exceeds a cutoff. Even if the computer chooses the best feature, the best cutoff and two new group centers, a few costly mistakes can be unavoidable. Gamlath, Jia, Polak and Svensson bounded this price in 2021 for every power and any number of groups. With more groups the rule becomes a short list of questions. Their bounds leave the exact number open. We find it for two groups.
 
@@ -10,11 +10,15 @@ Suppose you want two groups that a person can describe with one rule, like wheth
 
 The best one-question split of a data set costs at most three times the best two-group fit under squared error, as Esfandiari and colleagues proved in 2021. With fourth powers we find a worst factor of about 13.48. Cost sums coordinate powers, with no outer root.
 
+**Written proof · Exact certificate**
+
+Interval bounds certify the fourth-power constant. The optimization argument treats a single threshold and weighted additive losses across coordinates.
+
 ## Why it matters
 
 A single rule is easy to explain. If large mistakes are especially costly, even choosing the best feature and refitting both groups can leave a much larger penalty than squared error suggests.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 The sharp two-cluster threshold cost changes behavior above squared loss, with a certified fourth-power factor above 13.48. This covers one split and additive coordinate powers.
 

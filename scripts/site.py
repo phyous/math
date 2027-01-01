@@ -6,7 +6,7 @@ from hashlib import sha256
 from html import escape as e
 
 from additional import examples
-from impact import AXES, breakdown
+from impact import AXES, breakdown, evidence
 from library import (
     active_series,
     check,
@@ -103,6 +103,7 @@ def card(i, d):
     {eyebrow(i, d, "card")}
     <h3><a class="primary" href="#{k}">{e(d["title"])}</a></h3>
     <p>{e(d["finding"])}</p>
+    <div class="scope-line">{e(evidence(d))}</div>
     <div class="card-foot"><a href="#{k}" tabindex="-1" aria-hidden="true">Read the story {ico("go")}</a>{xlink("papers/" + k + ".pdf", 'Paper <span class="sr">' + e(d["field"]) + ", PDF</span>", "pdf-link")}</div>
     </article>'''
 
@@ -159,8 +160,8 @@ def reader(i, d):
     if (root / "studies" / k / "challenge.py").is_file():
         extra += f'<div class="links">{xlink(url("studies/" + k + "/challenge.py"), "Separate computational check")}</div>'
     if k == "kerr":
-        extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. We found that this turning motion can make one effect of spin show up a whole step earlier in the calculation. The paper tests both predictions.</p>
-        <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
+        extra = f"""<h3>What else turned up?</h3><p>The point where the orbit comes closest to the black hole slowly shifts. A separate conjecture predicts that this turning motion can make one effect of spin appear a full order earlier. The paper tests finitely many orders.</p>
+        <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}{xlink(url("studies/kerr/boundary.md"), "Direct horizon test")}</div>"""
     if "sourceLink" in d and k not in highlights:
         extra += f'<div class="links">{xlink(d["sourceLink"], e(d["sourceLabel"]))}</div>'
     extra += f'<h3>Potential impact · {d["impactRating"]}/20</h3><p class="score-line">{breakdown(d)}</p><p>{e(d["impactReason"])}</p>'
@@ -182,19 +183,20 @@ def reader(i, d):
        <div class="read-intro">{eyebrow(i, d, "reader")}
         <h1 id="heading-{k}">{e(d["title"])}</h1>
         <p class="lead">{e(d["detail"])}</p>
+        <div class="scope-summary"><strong>{e(evidence(d))}</strong><p>{e(d["scopeNote"])}</p></div>
         <div class="links">{pdf(k, "Read the paper", "button")}{orig}</div></div>
        <div class="diagram"><figure class="chart"><h2>{e(title)}</h2>{graph}<figcaption>{e(caption)}</figcaption></figure></div>
        <div class="read-copy">
         {result}
         <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}{compare}</section>
-        <section><h2>What we checked</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
+        <section><h2>What the checks cover</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
         <section><div class="kicker">{e(badge)}</div><h2>{e(heading)}</h2><p>{e(d["connection"])}</p>
         {statement}<div class="links">{more}</div></section>
        </div></div>
       <section class="evidence">
         <div><div class="kicker">Review the evidence</div><h2>Proof and calculations</h2><p>{e(d["proof"])}</p>
         <div class="links">{xlink(link_source, "Study guide")}{xlink(url(proof(k)), "Argument")}{xlink(url("studies/" + k), "Data and code")}{xlink(url("REFERENCES.md") + "#refs-" + k, "Sources")}</div></div>
-        <div><div class="kicker">Formal verification</div><h2>What Lean checks</h2><p>{e(d["lean"])}</p>
+        <div><div class="kicker">Formal checks</div><h2>What Lean checks</h2><p>{e(d["lean"])}</p>
         <div class="links">{xlink(url(lean(k)), "Lean files" if k == "kerr" else "Lean file")}{xlink(repo + "/blob/main/REPRODUCE.md", "Reproduce")}</div></div>
       </section>
       <div class="read-end"><div class="status">AI-assisted research draft · Independent review pending</div>{pdf(k, "Full paper")}</div>
@@ -264,7 +266,7 @@ def make():
 <div class="intro">
 <div class="kicker">Open research <span>·</span> January 2027</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
-<p>How far can a path through a cube go if its edges must be crossed in order? Can noise make two quantum states seem easier to tell apart? Explore {significant} significant findings and {minor} minor ones, each with its paper, evidence and limits.</p>
+<p>How accurately can a set of rotations represent every view? How long a path can you trace through a cube if you must follow its edges in order? Explore {significant} significant findings and {minor} minor ones, each with its paper, evidence and limits.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>
 <div class="status">AI-assisted drafts · Independent review pending</div>
 </div>
@@ -274,7 +276,7 @@ def make():
     <noscript><img src="assets/kerr.svg" alt="An illustration of the shifting orbit of a small body around a black hole"></noscript>
     <button id="motion" type="button" aria-label="Pause orbit" title="Pause orbit">{ico("pause")}{ico("play")}</button>
   </div>
-  <figcaption><a href="#kerr"><span>Study {next(i for i, d in enumerate(records, 1) if d["id"] == "kerr"):02}</span> Gravitational waves {ico("go")}</a></figcaption>
+  <figcaption><a href="#kerr"><span>Study {next(i for i, d in enumerate(records, 1) if d["id"] == "kerr"):02}</span> A proposed formula for gravitational waves {ico("go")}</a></figcaption>
 </figure></div>
 </section>
 <section id="studies" aria-labelledby="index-title">{anchors}
@@ -297,7 +299,7 @@ def make():
  <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Impact</option><option value="research">Future research</option><option value="practice">Practical use</option><option value="advance">Advance</option><option value="reach">Reach</option><option value="subject">Field A–Z</option><option value="recent">Newest first</option></select></div></div>
  <details class="grading">
  <summary>How we assess impact</summary>
- <p>Tap, hover over or focus a badge to see the four scores and the evidence behind them. Use the Order menu to start with the kind of impact you care about. Each scale runs from 0 to 4.</p>
+ <p>Tap, hover over or focus a badge to see the four scores and the evidence behind them. Use the Order menu to start with the kind of impact you care about. Each scale runs from 0 to 4. We rate the contribution that remains after crediting prior work.</p>
  <dl class="criteria">
   <div><dt>Research</dt><dd>What can others study next? A 3 resolves a substantive question or enables a new line of work. A 4 removes a barrier across several lines.</dd></div>
   <div><dt>Practice</dt><dd>What changes in an experiment, design or decision? A 3 gives a usable method with a quantified benefit. A 4 needs evidence from real use.</dd></div>
@@ -305,7 +307,8 @@ def make():
   <div><dt>Reach</dt><dd>Where else does the result apply? We count one example as 0, a narrow class as 1, a subfield as 2, a broad field as 3 and distinct fields as 4.</dd></div>
  </dl>
  <p>We double the higher of Research and Practice, double Advance, then add Reach. A foundational theorem and a practical tool can each earn <strong>20/20</strong>.</p>
- <p><strong>Significant</strong> requires at least 13 points, a 3 or higher in Research or Practice, and at least 2 in Advance. Other findings are <strong>Minor</strong>. One question counts once.</p>
+ <p><strong>Significant</strong> requires at least 13 points, a 3 or higher in Research or Practice, and at least 3 in Advance. Other findings are <strong>Minor</strong>. One question counts once.</p>
+ <p>The line below each finding pairs the kind of argument with the scope of the calculation. A partial check tests one part of the argument. Open the study for the exact limits of each test and Lean proof. A conditional extension has a separate result that stands on its own. An unverified proposal or a conclusion that depends entirely on an open claim stays Minor.</p>
  <p>Scores estimate potential impact if the claims hold. They give no measure of certainty, citations or independent validation. Peer review and priority checks remain open. {xlink(url("REVIEW.md") + "#how-we-rate-impact", "Full scoring guide")}</p>
  </details>
  <div class="cards">

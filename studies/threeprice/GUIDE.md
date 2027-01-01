@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#threeprice) · [Full paper](../../docs/papers/threeprice.pdf) · [Source](../../studies/threeprice/paper.md) · [Lean](../../formal/Threeprice.lean)
 
-**51 · Algorithms · Significant · 15/20** · Research draft awaiting independent review
+**119 · Algorithms · Minor · 9/20** · Research draft awaiting independent review
 
 A geometric bound prices the two inputs separately after charging for their shared data. This makes room for a longer retained suffix, so the algorithm has less work to do when recovering the answer.
 
@@ -12,13 +12,17 @@ The time exponent for deciding whether three integers sum to zero falls from 1.8
 
 [Priyam Awasthi, public scalene comparison and parameter choices](https://github.com/priyam-awasthi/3sum-scalene-1814633/tree/8ec29a7f006accc378752110369f87edff382235)
 
+**Written proof · Partial check**
+
+The local checks cover interpolation and cost accounting. A linked Lean submission addresses the competition statement. The reported bound has already been improved.
+
 ## Why it matters
 
 The problem asks for just one bit, yet the fastest known guarantees depend on the cost of large tables of intermediate sums. Two exact matches between table indices let an algorithm avoid some of that cost.
 
-**Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Lowers a competitive deterministic exponent. A later 3SUM paper credits this method for retaining three separate costs and claims a further improvement. The large fixed constants leave practical speed unresolved.
+The separate treatment of three costs lowered the exponent by about 0.000052. A later paper credits the method and improves the number. There is no demonstrated runtime gain.
 
 The result improves a contested time bound for integer 3SUM by keeping the unequal costs of two matched inputs through the final geometric estimate.
 

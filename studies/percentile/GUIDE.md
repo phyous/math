@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#percentile) · [Full paper](../../docs/papers/percentile.pdf) · [Source](../../studies/percentile/paper.md) · [Lean](../../formal/Percentile.lean)
 
-**157 · Voting theory · Minor · 10/20** · Research draft awaiting independent review
+**142 · Voting theory · Minor · 9/20** · Research draft awaiting independent review
 
 We found the exact cutoffs between unbounded cost, a factor of five and a factor of three for any fixed shortlist and any nonincreasing rank scores. With four sites and two approvals the cutoffs are two thirds and seven ninths.
 
@@ -12,11 +12,15 @@ For four sites and two approvals per voter, an eligible winner can be five times
 
 [Source comparison · approval and veto](https://arxiv.org/abs/2507.17981)
 
+**Written proof · Examples only**
+
+Finite score vectors and geometric constructions test the extremes. The bound uses the specified percentile, number of sites and approval count.
+
 ## Why it matters
 
 A public service choosing a site by rankings may care about travel for people far from the site. The guarantee changes with both the size of the shortlist and how many ranks receive points.
 
-**Potential impact 10/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 The exact cutoffs for a fixed number of sites let a planner check a vote’s worst-case travel guarantee. The factors were known in wider settings, and this applies to a particular set of eligible winners.
 

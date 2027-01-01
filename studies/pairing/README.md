@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/pairing.pdf) · [Review](review.md) · [Lean](../../formal/Pairing.lean)
 
-Across markets with the same underlying preferences, changes in type populations alone can reveal both what each match is worth and how private tastes vary. No transfers need to be observed.
+When exact population shares are known across sufficiently varied markets with common preferences, the pattern of matches and singles can identify both match values and differences in private tastes, up to a normalization. No payment data are required.
 
 ## Reproduce the checks
 
@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py pairing` and `lean form
 uv run --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 python check.py --lp && uv run --python 3.12 challenge.py
 ```
 
-Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
+Tests of small linear programs and synthetic markets check selected comparisons. The finest grid recovers central probabilities within 0.002 in the simulation. These examples do not measure the worst-case rate or sampling error.
 
 The model assumes a connected graph with at least two allowed pairings, transferable utility, stable surplus and tastes, observable singles and population-level tables. The finite guarantee uses designed population mixes and uniform overlap. It does not cover sampling error from a finite group of people without a separate error model.
 

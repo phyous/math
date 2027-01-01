@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kasner) · [Full paper](../../docs/papers/kasner.pdf) · [Source](../../studies/kasner/paper.md) · [Lean](../../formal/Kasner.lean)
 
-**26 · Mathematical relativity · Significant · 16/20** · Research draft awaiting independent review
+**65 · Mathematical relativity · Significant · 13/20** · Research draft awaiting independent review
 
 The result holds on closed Kasner universes as well as local balls, for derivative orders from six up to an explicit threshold, excluding the threshold. The application to the attracting interior proposed in December is conditional.
 
@@ -12,11 +12,15 @@ In explicit collapsing vacuum geometries, arbitrarily small initial disturbances
 
 [OpenAI, Vacuum gravitational collapse V, §§1.5 and 87.2, Proposition 87.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Gaussian packets test the gain. The constraint and gauge argument applies to explicit collapsing solutions. The disturbance may change with the chosen observation time.
+
 ## Why it matters
 
 A growth calculation on coordinate equations can accidentally measure a relabeling of space or data that violate Einstein’s constraints. A scalar measured in a region located by a geodesic tests whether the effect is physical.
 
-**Potential impact 16/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 A scalar test survives the vacuum constraints, including on closed Kasner universes. This opens questions about rough stability and gauge effects in collapse. The waves depend on the final time, and the proposed attracting geometry remains conditional.
 

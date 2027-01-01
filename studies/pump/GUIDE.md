@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pump) · [Full paper](../../docs/papers/pump.pdf) · [Source](../../studies/pump/paper.md) · [Lean](../../formal/Pump.lean)
 
-**114 · Stochastic thermodynamics · Significant · 14/20** · Research draft awaiting independent review
+**100 · Stochastic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
 
 Imagine a particle hopping between four places. Changing how easy each hop is can produce a steady flow around loops. If we must pick the barrier settings before we know which flow is wanted, the pattern of links determines how many settings to prepare.
 
@@ -12,11 +12,15 @@ A four-state pump with every pair connected can produce all small loop currents 
 
 [Goel · Theorem 2.2](https://doi.org/10.5281/zenodo.25169472)
 
+**Written proof · Partial check**
+
+Exact ranks check small control programs. The construction for general networks concerns small loop currents under the allowed changes of transition rates.
+
 ## Why it matters
 
 Counting the available current directions does not tell us how much can flow in one cycle. The reachable region can be bounded even when site rates have no fixed ceiling.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 With some pump controls frozen, counting all possible currents is insufficient. The new test finds how many preset controls can produce them. It guarantees only small currents unless rates can be arbitrarily high.
 

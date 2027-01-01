@@ -3,7 +3,7 @@
 import re
 import sys
 
-from impact import breakdown
+from impact import breakdown, evidence
 from library import (
     active_series,
     check,
@@ -50,7 +50,7 @@ def anchor(g):
 def entry(i, d):
     k = d["id"]
     heading = f"**{i:02} · {d['field']}** · {d['impact'].title()} · {d['impactRating']}/20<br><br>[{d['title']}]({site}#{k})"
-    files = f"[Paper](docs/papers/{k}.pdf) · [Proof](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
+    files = f"{evidence(d)}<br><br>[Paper](docs/papers/{k}.pdf) · [Evidence](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
     if "followup" in d:
@@ -83,7 +83,7 @@ For earlier files see the [archive]({edition}). For the current versions and the
 
 **[Browse the illustrated collection]({site})** · [Table of contents](#table-of-contents) · [Collected papers · PDF]({site}papers/collection.pdf) · [Lean index](formal/README.md) · [Sources by study](REFERENCES.md) · [Reproduce the results](#reproduce-the-results)
 
-How many programs does a robot swarm need? When can a repeating timetable be optimized? What do gravitational waves carry away from a black hole’s orbit?
+How accurately can a set of rotations represent every view? How far can a path go on a hypercube? What changes when a forecast accidentally sees the event it predicts?
 
 This collection by Philip Youssef with AI assistance includes **[{significant} significant findings]({site}#significant)** and **[{minor} minor findings]({site}#minor)**. Each study has a full manuscript, its supporting calculations and a description of what Lean checked. We count each research question once. The black hole paper contains two related results. The studies run in a suggested order that reflects our own estimate of impact.
 
@@ -91,7 +91,7 @@ This collection by Philip Youssef with AI assistance includes **[{significant} s
 
 ## Assessing impact
 
-Each finding has four scores from 0 to 4 for research it enables, practical use, advance over prior work and reach. We double the larger of Research and Practice, double Advance and add Reach, for up to 20 points. Significant findings need at least 13, including at least 3 in Research or Practice and at least 2 in Advance. Other findings are Minor. Each study guide gives the reasoning and limitations. These are editorial estimates of potential impact if the claims hold. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
+Each finding has four scores from 0 to 4 for research it enables, practical use, advance over prior work and reach. We double the larger of Research and Practice, double Advance and add Reach, for up to 20 points. Significant findings need at least 13, including at least 3 in Research or Practice and at least 3 in Advance. Results that depend entirely on an unverified input and proposed formulas stay Minor. We score a conditional extension by what survives without that input. Each study guide gives the reasoning and limitations. These are editorial estimates of potential impact if the claims hold. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
 
 ## Start here
 
@@ -208,6 +208,10 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 {d["detail"]}{result}
 
+**{evidence(d)}**
+
+{d["scopeNote"]}
+
 ## Why it matters
 
 {d["why"]}
@@ -263,7 +267,9 @@ Independent review of the argument, evidence and priority is pending.
 
 ## An outside calculation
 
-On December 30, Brian Jordan reported [a radial calculation and a second reconstruction](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md) that match the B9 formula through e⁴⁴. The [published comparison table](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/code/independent-ode-check-e44-and-slow-21-branch/b9.csv) agrees in all 23 positions, including e⁴² and e⁴⁴ beyond our fixed-spin test. Jordan had seen the prediction and adapted some of our routines for one calculation. The blind test remains open.
+On December 30, Brian Jordan reported [a radial calculation and a second reconstruction](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md) that match the B9 formula through e⁴⁴. The [published comparison table](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/code/independent-ode-check-e44-and-slow-21-branch/b9.csv) agrees in all 23 positions, including e⁴² and e⁴⁴ beyond our fixed-spin test. Jordan had seen the prediction. The radial calculation assumes the continued ingoing boundary condition and the selection of explicit spin powers. The fixed-spin calculation adapts some of our wave and orbit routines. Both test the subsequent algebra. Independent verification of the full physical reduction remains open.
+
+Our [physical boundary test](boundary.md) shoots outward from the horizon at ordinary subextremal spins. It checks a first derivative of a radial modulus at eight points. It does not extract the spin-nine coefficient. Run `uv run --python 3.12 shooting.py` here to reproduce the test.
 
 Run `python3 scripts/kerr_followup.py` from the root. This expands equations (2)–(3), checks our frozen forecast and compares the two later terms. It does not rerun Jordan’s physical model or establish the formula to all orders.
 """
@@ -341,7 +347,7 @@ A research question can come from a release even when its answer needs no new th
 
 def replay():
     scope = {
-        "kerr": "Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks and Lean. Full flux generation is separate.",
+        "kerr": "Both verification rounds, the stored wave calculations, reconstruction bounds, orbit checks, direct horizon shooting and Lean. Full flux generation is separate.",
         "pulses": "Rational certificates, block identities and a numerical benchmark.",
         "rossby": "Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.",
         "crystal": "Saved raw aggregates, identities and transport checks. Full sampling is separate.",

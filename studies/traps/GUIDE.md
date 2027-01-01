@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traps) · [Full paper](../../docs/papers/traps.pdf) · [Source](../../studies/traps/paper.md) · [Lean](../../formal/Traps.lean)
 
-**139 · Random walks · Minor · 11/20** · Research draft awaiting independent review
+**133 · Random walks · Minor · 9/20** · Research draft awaiting independent review
 
 Four sensors monitor a grid where a particle moves randomly. Some steps can jump over a sensor, and the particle can also restart somewhere new. One layout minimizes average waiting time for all those possibilities at once in this model.
 
@@ -10,11 +10,15 @@ Four sensors monitor a grid where a particle moves randomly. Some steps can jump
 
 On an eight-by-four grid with wraparound edges, eight of 35,960 layouts win for every jump pattern in our model. Put detectors on one color of a checkerboard so each square of the other color touches exactly one detector.
 
+**Finite result · Exact certificate**
+
+Complete enumeration certifies the eight winners on the small torus. The further construction assumes the specified movement rule and grid geometry.
+
 ## Why it matters
 
 The same layout works even if the search keeps restarting or the detectors respond slowly. For ordinary steps it cuts the average wait from 9.73 time units for random placement to 6.5.
 
-**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 In the grid example the optimal detectors cut the average wait from 9.73 to 6.5 across ordinary walks. The same layout handles a family of jumps, but the proof depends on a specially chosen density and uniform starts.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#duplex) · [Full paper](../../docs/papers/duplex.pdf) · [Source](../../studies/duplex/paper.md) · [Lean](../../formal/Duplex.lean)
 
-**63 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
+**118 · Celestial mechanics · Minor · 9/20** · Research draft awaiting independent review
 
 Fix either reading’s code and the other codes still carry the full raw output weights of a universal machine. Extremely large readings at either end can also coexist with a bounded opposite end.
 
@@ -12,13 +12,17 @@ In an idealized system of six or more gravitating bodies, the probability that t
 
 [OpenAI · Newtonian gravity IV, Theorems 6.1 and 8.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+Orbits and coding examples test the readout. The realization in a gravitational system uses a proposed orbit construction with specified parameters.
+
 ## Why it matters
 
 Fixing both quantities removes the variable used to connect past and future in a recent gravity preprint. The new argument recovers the agreement probability and many other comparisons on those same levels.
 
-**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Recovers random agreement probabilities on fixed levels and distinguishes two ways of selecting extreme orbits. It assumes the proposed Newtonian construction and leaves the full pair law open.
+The proof separates two recording conventions for rare orbits. The physical realization relies on the source’s construction. It gives no finite-precision method of obtaining an undecidable answer.
 
 Recovers random agreement probabilities and distinguishes extreme conditioning in the two time directions on fixed levels. It depends on the proposed encounter construction and leaves full pair universality open.
 

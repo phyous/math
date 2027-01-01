@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radii) · [Full paper](../../docs/papers/radii.pdf) · [Source](../../studies/radii/paper.md) · [Lean](../../formal/Radii.lean)
 
-**38 · Relativistic stellar structure · Significant · 16/20** · Research draft awaiting independent review
+**39 · Relativistic stellar structure · Significant · 14/20** · Research draft awaiting independent review
 
 On one stable branch, compactness rises with central pressure and the largest logarithmic radius slope at each compactness is set by matter with sound speed equal to the speed of light. Across branches, a lighter stable star can be more than 31 times as compact as the most massive stable star. There is no universal upper bound on that ratio.
 
@@ -14,11 +14,15 @@ For a star of 1.4 solar masses that shares a stable sequence with a star of 2 so
 
 [Maximum-compactness conjecture · Rezzolla and Ecker](https://doi.org/10.21468/SciPostPhys.20.1.014)
 
+**Written proof · Exact certificate**
+
+Interval arithmetic checks the two-dimensional sign lemma and radius brackets. The comparison theorem uses a model of causal fluids. A bound across masses requires a common stable branch.
+
 ## Why it matters
 
 A precise mass is easier to obtain than a precise radius. Turning one star’s measured mass into a limit on another star’s radius requires knowing how the two equilibrium configurations are connected.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 A sharp radius floor holds along one stable branch, yet a lighter stable star can be over 31% smaller across branches. This changes how a mass constraint is used for ideal spherical fluids with unconstrained density jumps.
 

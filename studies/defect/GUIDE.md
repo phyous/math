@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#defect) · [Full paper](../../docs/papers/defect.pdf) · [Source](../../studies/defect/paper.md) · [Lean](../../formal/Defect.lean)
 
-**03 · Fluid dynamics · Significant · 19/20** · Research draft awaiting independent review
+**14 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Two nearly equal frequencies can leave a slow shear after the initial waves fade. Repeating the construction backwards keeps the initial norm bounded even when the later velocity at time one is arbitrarily large. The result also gives a counterexample to the quantitative estimate in Du and Zhou's preprint.
 
@@ -12,13 +12,17 @@ A large periodic velocity stays smooth if its curl error in the specified norm i
 
 [OpenAI, Navier–Stokes V, §§3–4 on preparing a target flow](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional extension · Partial check**
+
+Stress identities test the construction. The sufficient regularity estimate and short-time preparation stand separately. Transfer of a singularity needs a stable target that actually becomes singular.
+
 ## Why it matters
 
 An exact curl eigenfield decays by diffusion alone. Measuring how far that conclusion extends tests a proposed route to regularity for large three-dimensional flows.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-Gives a regularity scale, shows where an earlier estimate fails and permits arbitrary flow preparation from one bounded set. Actual singularities require separate assumptions.
+A curl-error bound gives regularity. Outside that scale the preparation result shows how an apparently small defect can have a large effect. This does not give a blowup threshold.
 
 The result identifies an error scale that separates a uniform regularity guarantee from unrestricted growth and trajectory approximation, with a conditional implication for singularities.
 

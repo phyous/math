@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induction) · [Full paper](../../docs/papers/induction.pdf) · [Source](../../studies/induction/paper.md) · [Lean](../../formal/Induction.lean)
 
-**04 · Magnetohydrodynamics · Significant · 19/20** · Research draft awaiting independent review
+**120 · Magnetohydrodynamics · Minor · 9/20** · Research draft awaiting independent review
 
 When magnetic diffusivity matches viscosity, vorticity supplies an extra growing mode. Near that value, staying close to the fluid collapse has probability zero under every nondegenerate joint Gaussian law. Just inside a stable interval, both fields can become singular in the coupled equations. Under a rank-four hypothesis this occurs on an open set of launches.
 
@@ -12,13 +12,17 @@ Given a repeating fluid collapse of the specified kind, a range of magnetic diff
 
 [OpenAI, Robust blowup in unforced 3D Navier–Stokes V, Theorem 1.5 and §7](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+Fourier sums test transfer identities. Actual coupled collapse requires a returning velocity profile and spectral hypotheses. The test gives no example of such a profile.
+
 ## Why it matters
 
 In a conducting fluid, the magnetic field pushes back on the flow. Treating it as a passive tracer can predict more magnetic energy than the system has.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-The theorem identifies when a magnetic field can become singular with a collapsing fluid despite feedback, opening a coupled stability problem. Actual examples depend on a returning profile whose construction remains unchecked here.
+The transfer identifies a possible range of diffusivities for coupled collapse. Both the velocity input and the required mode behavior need independent justification before this describes an actual solution.
 
 The result connects a recent fluid collapse construction to simultaneous magnetic and velocity blowup with full feedback, conditional on the fluid profile.
 

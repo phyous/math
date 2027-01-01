@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#matroid) · [Full paper](../../docs/papers/matroid.pdf) · [Source](../../studies/matroid/paper.md) · [Lean](../../formal/Matroid.lean)
 
-**61 · Online selection · Significant · 14/20** · Research draft awaiting independent review
+**115 · Online selection · Minor · 9/20** · Research draft awaiting independent review
 
 Several explanations of a random sample can be indistinguishable. Counting only how they differ on the bits that reveal information makes the guarantee stronger. A second estimate adds hypothetical observations to bound the cost of missed items.
 
@@ -12,13 +12,17 @@ With one practice draw per option, a selector can guarantee at least 1/17,970 of
 
 [Priyam Awasthi, previous one-sample proof and 1/20669 certificate](https://github.com/priyam-awasthi/matroid-prophet-20669/tree/024ab44d5bf6503bb16478b0b13a23ef60d17880/Submission/Sampled)
 
+**Written proof · Partial check**
+
+The finite tests cover small families and the overload comparison. The linked formal entry concerns the guarantee in the specified one-sample model.
+
 ## Why it matters
 
 An online selector may have to choose links before knowing which other links will arrive. The method handles any matroid constraint, including a rule against forming cycles.
 
-**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-A way to count only distinguishable hypotheses raises a universal one-sample guarantee by 15.02%. The guarantee remains small and makes no promise about policy runtime.
+The same algorithm with a sharper count and revised parameters raises the guaranteed fraction by about 15% relative to the previous certificate. The fraction is still small and no efficient implementation follows.
 
 The guarantee improves for every finite matroid in the single-sample benchmark while keeping the same number of practice draws and random bits.
 

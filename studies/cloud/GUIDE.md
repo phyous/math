@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cloud) · [Full paper](../../docs/papers/cloud.pdf) · [Source](../../studies/cloud/paper.md) · [Lean](../../formal/Cloud.lean)
 
-**21 · Random waves · Significant · 16/20** · Research draft awaiting independent review
+**58 · Random waves · Significant · 13/20** · Research draft awaiting independent review
 
 The older sufficient test eventually fails for every fixed positive strength. Its largest passing strength shrinks like the inverse fourth root of the logarithm. The proof estimates pressure during the first decay and bounds the remaining random stress at every scale.
 
@@ -12,11 +12,15 @@ With probability one, a large enough cutoff gives a smooth flow for all time eve
 
 [Enciso, Peralta-Salas and Romaniega, §§3–6 on random knotted fields](https://arxiv.org/abs/2006.15033)
 
+**Written proof · Partial check**
+
+Spherical moments test local statistics. The almost-sure regularity claim uses concentration over a particular random ensemble and a cutoff depending on the sample.
+
 ## Why it matters
 
 A random field can contain arbitrarily complex knots and very large local speeds. Cutting it down to a finite region disturbs the balance that would otherwise let it decay by diffusion alone.
 
-**Potential impact 16/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 Links the abundance of knotted random waves to smooth finite-energy evolution and shows how far a nonlinear test misses the regular regime. The proof gives an asymptotic guarantee for a specific ensemble.
 

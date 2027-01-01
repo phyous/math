@@ -2,11 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flight) · [Full paper](../../docs/papers/flight.pdf) · [Source](../../studies/flight/paper/paper.tex) · [Lean](../../formal/Flight.lean)
 
-**171 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
+**160 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
 
 Imagine a particle moving on a curved surface and occasionally picking a new direction. If very long straight runs are common enough, the cloud spreads almost as fast as geometry allows. We worked out how much time the turns add, including the point where the pattern changes.
 
 [Golubev and Kamber · Theorem 1.2](https://arxiv.org/abs/1712.10149)
+
+**Conditional extension · Model simulation**
+
+The simulation illustrates how coarse bins hide slow mixing. The bound for a wider class requires an additional spectral estimate.
 
 ## Why it matters
 

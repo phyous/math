@@ -14,7 +14,7 @@ python3 check.py
 
 We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
 
-We answer a published question about the guarantee. The number 57.74% is not ours. The exact worst case for this rule remains open between 54% and 57.74%, with or without range limits. More complex methods can guarantee less extra time in some cases. Each trip serves one parcel and charging takes negligible time.
+This extends Kovács’s LPT bound to expanding eligibility. It leaves the best factor open. We also give counterexamples to the trial-success assertions for two other algorithms, which use different rules.
 
 We verify the core inequalities comparing greedy and optimal loads, including the two exceptional weights.
 

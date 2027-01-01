@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pauligain) · [Full paper](../../docs/papers/pauligain.pdf) · [Source](../../studies/pauligain/paper.md) · [Lean](../../formal/Pauligain.lean)
 
-**67 · Quantum estimation · Significant · 14/20** · Research draft awaiting independent review
+**23 · Quantum estimation · Significant · 14/20** · Research draft awaiting independent review
 
 At fixed confidence the optimal count scales as D divided by ε² log(2 + D ε²), for target dimension D and additive error ε. For random gates D is the square of the gate dimension. Requiring physical channels also improves the worst sensitivity to errors in all Pauli expectations by a factor of order √log D.
 
@@ -12,11 +12,15 @@ For a typical random target, fixed-accuracy fidelity estimation needs about the 
 
 [Fawzi, Oufkir and Salzmann, Proposition 4 and equation (111)](https://doi.org/10.1103/qd1c-1fk9)
 
+**Written proof · Partial check**
+
+The sign and moment calculations support the proof. The matching sample bounds use an argument over random targets and do not bound classical processing time.
+
 ## Why it matters
 
 Each test consumes a fresh copy of the unknown state or one use of a channel. Previous bounds for random states left a logarithmic gap in how many tests are necessary.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 The proof closes a gap in the number of binary quantum tests needed and identifies when the savings disappear. It covers random states and gates, with no limit on the cost of later computation.
 

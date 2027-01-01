@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#motions) · [Full paper](../../docs/papers/motions.pdf) · [Source](../../studies/motions/paper.md) · [Lean](../../formal/Motions.lean)
 
-**11 · Symplectic geometry · Significant · 18/20** · Research draft awaiting independent review
+**03 · Symplectic geometry · Significant · 16/20** · Research draft awaiting independent review
 
 In D dimensions it suffices that the Cartesian square of the set have zero (D−1)-dimensional Hausdorff measure. Every prescribed continuous motion of a compact set this thin can be followed arbitrarily closely with arbitrarily small Hofer length. A separate endpoint theorem gives the sharp box-dimension threshold for squeezing the set itself.
 
@@ -12,11 +12,15 @@ In a phase-space ball, removing a sufficiently thin closed set still leaves room
 
 [Yann Guggisberg and Fabian Ziltener, nonbarrier conjecture, pages 9–10](https://arxiv.org/abs/2408.17444)
 
+**Written proof · Partial check**
+
+Integral and motion identities test examples. The nonbarrier result for every thin closed set uses the dimension and avoidance argument.
+
 ## Why it matters
 
 Preserving the Hamiltonian structure usually limits how sets can move. The result proves a conjecture about when those limits still allow nearly all the space to be used.
 
-**Potential impact 18/20** · Research 4/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
+**Potential impact 16/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
 
 Resolves the nonbarrier conjecture and gives both low-cost motion and endpoint squeezing tests. The exact width threshold for ball complements is still open.
 

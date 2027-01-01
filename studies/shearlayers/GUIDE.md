@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shearlayers) · [Full paper](../../docs/papers/shearlayers.pdf) · [Source](../../studies/shearlayers/paper.md) · [Lean](../../formal/Shearlayers.lean)
 
-**133 · Seismology · Significant · 13/20** · Research draft awaiting independent review
+**99 · Seismology · Significant · 13/20** · Research draft awaiting independent review
 
 The recorded pulse can have an unknown shape. Only the relative size and phase of the two components are used. At seven specified frequencies an error of 0.01 between two eligible models can grow to just over 0.026 between measurements, on a scale from zero to one.
 
@@ -12,11 +12,15 @@ An aligned first layer can be invisible. After removing that ambiguity and combi
 
 [Harris, Ammann and Chang · layer synthesis](https://doi.org/10.1364/JOSA.54.001267)
 
+**Written proof · Partial check**
+
+Small stacks illustrate the reconstruction and pairs of aliases. The argument for any six frequencies uses the seven-tick model and the equivalences among layers.
+
 ## Why it matters
 
 Two stacks can match at every measured frequency and predict perpendicular waves elsewhere. The sharp sample count tells us when exact matches force agreement throughout the band.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Seven frequencies suffice for a seven-tick delay budget, and no six can guarantee recovery. That sets a measurement target despite an unknown source spectrum. Noise, loss and departures from the delay grid can defeat it.
 

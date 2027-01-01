@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#transport) · [Full paper](../../docs/papers/transport.pdf) · [Source](../../studies/transport/paper.md) · [Lean](../../formal/Transport.lean)
 
-**23 · Stochastic fluid dynamics · Significant · 16/20** · Research draft awaiting independent review
+**112 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The noise must reach a minimum frequency or intensity as the allowed initial norm grows. One fixed initial flow has positive probability of breakdown under every such finite system. The fixed-system obstruction extends to countably many sufficiently smooth currents.
 
@@ -12,13 +12,17 @@ Conditional on a reported stable deterministic singularity, every fixed finite s
 
 [OpenAI · Navier–Stokes V, Lemma 7.6 and Theorem 1.5](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+Checks of frequency shifts and shear projections do not test collapse. The probability bound requires a stable deterministic singularity and a specified strong-solution model.
+
 ## Why it matters
 
 A theorem of Agresti gives a way to choose random currents for high-probability regularity on subcritical balls. The new bounds identify how concentration restricts that choice and why a strict exponent matters.
 
-**Potential impact 16/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-If the stable deterministic collapse holds, it limits regularization by random currents in three ways, including a necessary frequency or intensity scale. The proof gives no matching sufficient rate or conclusion for rough spatial coefficients.
+Under a proposed deterministic stability property this gives a necessary scale for random transport to prevent collapse. It supplies no sufficient rate, and the underlying singularity remains unverified.
 
 Conditional on deterministic stability, the critical obstruction and growth bound limit a high-probability regularization theorem, including for one fixed smooth launch if probability one is required.
 

@@ -2,20 +2,20 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/queue.pdf) · [Review](review.md) · [Lean](../../formal/Queue.lean)
 
-We prove that with room for eight packets, any rule that is perfect whenever its forecast is right can lose nearly seven eighths of the value when it is wrong. We give such a rule that always keeps at least one eighth. The formula works for every queue size.
+An eight-place switch that must be perfect on a correct forecast can lose nearly seven eighths of the value when the forecast fails. Even a tiny relative error can cost nearly seven fifteenths if packets can move to different slots. Our policy meets both limits when the queue can clear.
 
 ## Reproduce the checks
 
 From the repository root, run `python3 scripts/replay.py queue` and `lean formal/Queue.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py
+python3 check.py && python3 challenge.py
 ```
 
-We compared 1,048,576 pairs of actual and predicted streams with a separate optimizer. We included ties, surprises within a batch, two capacities and two ways of ending service.
+An independent optimizer checked 1,048,576 predicted and actual pairs. Separate searches tested 22,540 decisions about possible future arrivals, 2,500 pairs with movable packet identities and two probes that force a loss even at vanishing relative prediction error.
 
-The switch can discard waiting packets before service but cannot reorder them. The long-stream lower bound at the full queue-size factor requires unbounded values.
+The switch may discard packets before service and must keep the others in order. The sharp relative-error result lets packets change arrival times. We have a separate lower bound when times must match.
 
-We check the charging bounds for both endings, the tradeoff with an additive allowance and the loss forced by the first decision.
+Twelve lemmas check capacity counts, the comparison of marginal values, the additive allowance, a randomized transfer and the losses from a shifted batch and two fixed-position probes. The online strategy and construction of a witnessing future are written proofs.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

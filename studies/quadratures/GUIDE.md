@@ -2,25 +2,29 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#quadratures) · [Full paper](../../docs/papers/quadratures.pdf) · [Source](../../studies/quadratures/paper.md) · [Lean](../../formal/Quadratures.lean)
 
-**10 · Quantum information · Significant · 19/20** · Research draft awaiting independent review
+**34 · Quantum information · Significant · 14/20** · Research draft awaiting independent review
 
 A small part of a wave can sit very far from the rest. It carries much of the variance while adding little entropy. Adjusting all the packets together makes the correlations exact, even before taking the limit.
 
 ## What we found
 
-Knowing how position and momentum vary together can raise the minimum uncertainty in their measurement outcomes. We derive the sharp increase and a rule for several coupled systems. The same limit can be approached even by a single pure quantum state.
+Walborn and Cerf proposed a sharper uncertainty bound for position and momentum. We prove a formula for joint measurements of many modes and determine when the bound is attained. Finding its value can still require a difficult optimization.
 
 [Equation 29 · Walborn and Cerf](https://arxiv.org/abs/2612.43831v1)
 
 [Equation 29 · Walborn and Cerf](https://arxiv.org/abs/2612.43831v1)
+
+**Written proof · Partial check**
+
+The checks test covariance identities and perturbations. The entropy proof supplies the general bound, the exact-covariance construction and the distinction between a minimum and an infimum.
 
 ## Why it matters
 
 The ordinary uncertainty principle can miss information hidden in correlations. The bound also tells us how much information a receiver using a fixed Gaussian measurement can extract from an optimally chosen set of signals.
 
-**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-A sharp uncertainty bound settles a conjecture and gives a way to choose how to encode quantum signals across coupled measurements. Finding the best encoding can still require a difficult optimization.
+Walborn and Cerf proposed the formula and a one-mode route. The new proof covers joint measurements across modes and determines when equality can hold. It leaves a covariance optimization to solve.
 
 Proves a December conjecture on position and momentum, extends it to coupled measurements and gives a Gaussian signaling rule at a fixed input covariance.
 

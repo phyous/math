@@ -12,7 +12,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 tests = {
-    "kerr": "sh publication/run.sh",
+    "kerr": "sh publication/run.sh && uv run --python 3.12 shooting.py",
     "pulses": "python3 verify.py && python3 blocks.py && uv run --python 3.12 benchmark.py && uv run --python 3.12 pulse_history.py && uv run --python 3.12 pulse_virtual.py",
     "rossby": "python3 compare.py && python3 signed.py && python3 arithmetic.py && python3 demo/reproduce.py",
     "crystal": '(cd crystal/direct && python3 aggregate.py) && (cd crystal/study && for f in verify center filling cusp; do uv run --python 3.12 "$f.py" || exit 1; done)',

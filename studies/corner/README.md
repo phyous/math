@@ -2,20 +2,20 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/corner.pdf) · [Review](review.md) · [Lean](../../formal/Corner.lean)
 
-With positive weights, a common family of symmetric samples averages every degree-six rotation formula exactly, and some degree-seven formulas always fail. That answers a 2025 question of Tanino and coauthors. We also complete the limits in higher dimensions.
+For a family of symmetric unit quaternions, positive weights can average every polynomial in the rotation matrix entries through degree six. Some degree-seven polynomials always fail. This settles a 2025 question about the underlying sphere.
 
 ## Reproduce the checks
 
 From the repository root, run `python3 scripts/replay.py corner` and `lean formal/Corner.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py
+python3 check.py && python3 challenge.py
 ```
 
-Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
+Two sign tests verify the four obstructions. A separate power-sum calculation reconstructs all four rules and checks 74 projections exactly. Using the wrong radial power preserves total weight but fails at degree twelve.
 
 Positive weights only. Rules with some negative weights can go further. Every sample point has nonzero coordinates of equal magnitude apart from at most one exception. The rotation result uses polynomials in rotation matrix entries. We do not minimize sample counts.
 
-Checks all four separating polynomials by exact integer subdivision and all four endpoint constructions by positive integer moment identities. Projection, symmetry and the interpretation for rotations use written arguments.
+Rules out all finite nonnegative solutions of the ten moment equations in four coordinates. Checks the four integer certificates and four constructions. The reduction to moments, projection and rotation argument are on paper.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review. The 31 December revision included review by Claude.

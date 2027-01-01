@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shadow) · [Full paper](../../docs/papers/shadow.pdf) · [Source](../../studies/shadow/paper.md) · [Lean](../../formal/Shadow.lean)
 
-**149 · Exoplanets · Minor · 11/20** · Research draft awaiting independent review
+**166 · Exoplanets · Minor · 9/20** · Research draft awaiting independent review
 
 A rotating star gives light from different strips of its surface slightly different colors. As a planet passes, the missing light can tell us what blocked each strip. In our model seven perfect measurements can distinguish three opaque bands from any translucent alternative. We built a pair that shows just how perfect the measurements might have to be.
 
@@ -12,11 +12,15 @@ In our model, seven perfect spectra can distinguish three opaque bands from any 
 
 [De Mooij et al. · Doppler measurements](https://arxiv.org/abs/1709.00680)
 
+**Written proof · Examples only**
+
+A pair of synthetic masks tests instability at high precision. Uniqueness is an exact-data statement with a prescribed stellar brightness profile.
+
 ## Why it matters
 
 For any number of opaque bands, one extra perfect profile distinguishes them from all partially transparent alternatives. Small measurement errors can still hide large changes in the shape.
 
-**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 The profile count now covers any number of opaque bands, using known moment methods. Tiny measurement errors can still hide large differences in opacity, and the model requires a known brightness law and full visibility.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#faircuts) · [Full paper](../../docs/papers/faircuts.pdf) · [Source](../../studies/faircuts/paper.md) · [Lean](../../formal/Faircuts.lean)
 
-**137 · Fair division · Minor · 12/20** · Research draft awaiting independent review
+**176 · Fair division · Minor · 9/20** · Research draft awaiting independent review
 
 One person divides a row of jobs, the other chooses a share. We require a strong form of fairness. If someone would prefer the other share, setting aside any single job from their own must remove that envy. The exact worst-case handover count depends on the ratio of the two job sizes as judged by the divider.
 
@@ -12,11 +12,15 @@ If one person treats each job as either one or three units of work, we proved th
 
 [Pálvölgyi · Theorem 2.2](https://doi.org/10.37236/168)
 
+**Written proof · Examples only**
+
+Small instances check the number of cuts. The all-size guarantee requires the paper’s restrictions on job values and how work may be divided.
+
 ## Why it matters
 
 The first person divides and the other chooses. The number of handovers depends on the relative weights of the jobs, even if the list is very long. Any envy disappears on setting aside any one task from the heavier share.
 
-**Potential impact 12/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 A linear scan achieves the sharp cut budget on ordered two-value goods and chores. The guarantee is for two participants with one two-valued divider.
 

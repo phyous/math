@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#eshelby) · [Full paper](../../docs/papers/eshelby.pdf) · [Source](../../studies/eshelby/paper.md) · [Lean](../../formal/Eshelby.lean)
 
-**72 · Elasticity and geometric analysis · Significant · 14/20** · Research draft awaiting independent review
+**68 · Elasticity and geometric analysis · Significant · 13/20** · Research draft awaiting independent review
 
 After rescaling to equal spread in all directions, the mismatch in any one direction is less than three times the average for a nonellipsoid. This prevents a small set of directions from hiding a different shape.
 
@@ -12,11 +12,15 @@ For every orientation and every measured set of second moments, explicit new loa
 
 [The strong Eshelby conjecture for inclusions that do not rotate · Mortazavi](https://arxiv.org/abs/2612.48237v1)
 
+**Written proof · Partial check**
+
+Interval calculations certify selected load boundaries. The general implication follows by an inequality involving the measured moments. It leaves an intermediate range unresolved.
+
 ## Why it matters
 
 An embedded region that wants to change shape strains the surrounding solid. Knowing when a uniform internal response determines the region’s shape is a long-standing problem in elasticity.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Moment-dependent load ranges sharpen the ellipsoid test in every orientation, with a cutoff at most 0.674 in one aligned example. Intermediate loads and attainability remain open.
 

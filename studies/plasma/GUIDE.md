@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#plasma) · [Full paper](../../docs/papers/plasma.pdf) · [Source](../../studies/plasma/paper.md) · [Lean](../../formal/Plasma.lean)
 
-**173 · Ionospheric sounding · Minor · 9/20** · Research draft awaiting independent review
+**168 · Ionospheric sounding · Minor · 9/20** · Research draft awaiting independent review
 
 A radio beam passing through charged gas bends and slows. In our models, one of the heights where the beam meets a particular refractive radius moves by 766 meters. Even so, every beam through the gas agrees in direction, phase and travel time at one frequency. The first change in delay as we vary the frequency tells the models apart.
 
@@ -11,6 +11,10 @@ A radio beam passing through charged gas bends and slows. In our models, one of 
 We built two model atmospheres that give the same radio measurements at one frequency. The same optical condition occurs 766 meters higher in one of them. We proved how changes with frequency can reveal the difference.
 
 [Gosse and Runborg · signed moments](https://arxiv.org/abs/0809.3714)
+
+**Written proof · Examples only**
+
+Synthetic profiles exhibit a timing ambiguity at one frequency. The extra inference uses the chosen atmospheric law and the assumed viewing geometry.
 
 ## Why it matters
 

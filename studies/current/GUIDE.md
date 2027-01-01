@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#current) · [Full paper](../../docs/papers/current.pdf) · [Source](../../studies/current/paper.md) · [Lean](../../formal/Current.lean)
 
-**28 · Nonequilibrium transport · Significant · 16/20** · Research draft awaiting independent review
+**21 · Nonequilibrium transport · Significant · 14/20** · Research draft awaiting independent review
 
 Among 15 low-energy configurations, 14 support a conducting cycle and one is isolated. The exact slow switching rates predict the current statistics, including the transition back to linear response at extremely small bias.
 
@@ -12,11 +12,15 @@ Particles that cannot pass and only repel one another can produce arbitrarily la
 
 [Gu and Zhang, Upper Bounded Current Fluctuations in One-Dimensional Driven Transport Systems, Eq. (1)](https://arxiv.org/abs/2412.14293v3)
 
+**Written proof · Exact certificate**
+
+A certified seven-site instance violates the proposed ceiling. The unbounded family at fixed mean current also needs the rate estimates in the proof.
+
 ## Why it matters
 
 A proposed upper limit would let an experimenter bound the fluctuations from two averages. Repulsion alone can trap the particles for long periods between bursts of transport.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
 
 A seven-site example rules out a proposed universal limit on current noise even with fixed drive and throughput. It also predicts how long experiments could miss the excess. The example needs a particular form of repulsion.
 

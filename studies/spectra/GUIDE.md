@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spectra) · [Full paper](../../docs/papers/spectra.pdf) · [Source](../../studies/spectra/paper.md) · [Lean](../../formal/Spectra.lean)
 
-**148 · Astronomical spectroscopy · Minor · 11/20** · Research draft awaiting independent review
+**164 · Astronomical spectroscopy · Minor · 9/20** · Research draft awaiting independent review
 
 Calibration errors can imitate a change in the ratio of the proton mass to the electron mass. On the old list just three lines match the guarantee from eleven. The later reference table offers other combinations. A separate quasar study used ten lines, nine from the original set.
 
@@ -12,11 +12,15 @@ Dropping one line from a 2010 list of eleven hydrogen-deuteride lines raises the
 
 [Ubachs et al. · molecular data](https://arxiv.org/abs/1812.03628)
 
+**Finite result · Exact certificate**
+
+Exact optimization and direct fitting test a fixed list of lines. The error bounds use the specified calibration uncertainties and omit other instrumental effects.
+
 ## Why it matters
 
 Choosing the best set of lines can protect a comparison of particle masses at two cosmic epochs. Which lines matter depends on the available list.
 
-**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 Three lines match an eleven-line calibration guarantee in a benchmark, giving a sparse observing design. The advantage of one key line disappears in a larger table and assumes specified measurable centroids.
 

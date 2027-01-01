@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#green) · [Full paper](../../docs/papers/green.pdf) · [Source](../../studies/green/paper.md) · [Lean](../../formal/Green.lean)
 
-**54 · Geometric analysis · Significant · 15/20** · Research draft awaiting independent review
+**18 · Geometric analysis · Significant · 14/20** · Research draft awaiting independent review
 
 A weighted measurement of the region above the threshold gives comparable control. Both errors enter linearly, and smooth examples show why that power cannot improve.
 
@@ -12,11 +12,15 @@ One tail probability for a diffusing particle stopped at a random time bounds ho
 
 [Kim and Park, Rigidity and Volume Pinching for the Sharp Gradient Estimate in Positive Ricci Curvature, Theorem 1.1](https://arxiv.org/abs/2609.03739)
 
+**Written proof · Examples only**
+
+Computed radii and model geometries test scale dependence. The full interval conclusion follows by volume comparison under a lower curvature bound.
+
 ## Why it matters
 
 Volume comparisons usually require geometric information. This result starts from the fraction of particles that end where a point source’s signal lies below a chosen threshold.
 
-**Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 One threshold controls volume errors across an interval of radii and links two kinds of measurements. It advances geometric comparisons, with practical use still dependent on idealized diffusion data.
 

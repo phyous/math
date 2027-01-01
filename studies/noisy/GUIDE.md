@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#noisy) · [Full paper](../../docs/papers/noisy.pdf) · [Source](../../studies/noisy/paper.md) · [Lean](../../formal/Noisy.lean)
 
-**02 · Stochastic fluid dynamics · Significant · 19/20** · Research draft awaiting independent review
+**117 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The same pattern works for each positive viscosity, each initial velocity in the stated class and every positive amplitude. All lifetime moments are finite. With mild control of the low frequencies, the mean lifetime from rest is exponential in the inverse squared noise strength, up to constants in the exponent.
 
@@ -12,13 +12,17 @@ If the reported stable deterministic collapse exists, one generic spatial patter
 
 [OpenAI · Navier–Stokes V, Theorem 1.5 and Lemma 7.6](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+The Fourier test checks forcing identities. The finite-time loss conclusion depends on stability of a proposed deterministic singularity. No such singularity is verified here.
+
 ## Why it matters
 
 Noise can disrupt the precise motion needed for a singularity. The same noise can also keep launching fresh attempts. The result quantifies which effect wins for smooth additive forcing in the whole space.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-A single deterministic stability assumption would answer an additive-noise regularity question for generic single forces and control lifetimes from rest. The transfer reaches stochastic and deterministic flow theory. It supplies no measured timescale.
+The stochastic transfer specifies how a single forcing could reach an unstable regime. The conclusion about loss of regularity needs the deterministic collapse and stability estimates. The forcing tests cannot establish either.
 
 A conditional negative answer for additive regularization links one stable deterministic collapse to almost sure failure from every smooth finite-energy launch in the stated class, even for a single generic noise direction.
 

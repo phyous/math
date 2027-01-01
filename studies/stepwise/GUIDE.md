@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#stepwise) · [Full paper](../../docs/papers/stepwise.pdf) · [Source](../../studies/stepwise/paper.md) · [Lean](../../formal/Stepwise.lean)
 
-**36 · Online scheduling and migration · Significant · 16/20** · Research draft awaiting independent review
+**37 · Online scheduling and migration · Significant · 14/20** · Research draft awaiting independent review
 
 For each accuracy ε, there is a deterministic algorithm with makespan at most (1+ε) times optimum and migration at most f(ε)p on every arrival or departure of work p. The factor does not depend on machine count, speeds or job sizes.
 
@@ -12,11 +12,15 @@ Yes. Even on machines of very different speeds, a scheduler can stay arbitrarily
 
 [Fischer and Jansen, p. 2 and Theorem 10.1 (December 2026)](https://hexagonmath.org/abs/2612.05705)
 
+**Written proof · Examples only**
+
+Small placement and rounding tests exercise the update rule. The argument for any number of related machines also uses the large migration constants in the proof.
+
 ## Why it matters
 
 A bound averaged over a long history can still permit a single small cancellation to trigger a costly reorganization.
 
-**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 After a job changes, the amount of work that must move can be bounded independently of the number of machines, even at different speeds. The constants are large and efficient scheduling remains open.
 

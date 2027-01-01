@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flux) · [Full paper](../../docs/papers/flux.pdf) · [Source](../../studies/flux/paper.md) · [Lean](../../formal/Flux.lean)
 
-**24 · Fluid dynamics · Significant · 16/20** · Research draft awaiting independent review
+**13 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Each singular time separated from the others by a diffusion time costs at least 34 in the record after its first diffusion time. For Type I breakdown in the fourth moment norm the signed and absolute cubic statistics both scale as distance squared. Under a recurring profile hypothesis the limiting curve determines a weighted radial spectrum.
 
@@ -12,11 +12,15 @@ After an initial correction, a signed average of cubed velocity differences belo
 
 [OpenAI · Navier–Stokes V, equations (1.6)–(1.7)](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Rational inequalities check thresholds and Fourier sums check normalization. The sufficient regularity test requires full-space integration, angular averaging and no forcing.
+
 ## Why it matters
 
 Positive and negative velocity jumps can cancel. A common balance for turbulent flow still carries enough information to detect the approach to a singularity even when there is no extra energy loss.
 
-**Potential impact 16/20** · Research 4/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 A signed statistic at one distance bounds the remaining smooth lifetime and counts separated singular events, even without extra energy loss. Recovering a spectrum needs the whole curve. A finite instrument aperture is outside the proof.
 

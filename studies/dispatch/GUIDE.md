@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dispatch) · [Full paper](../../docs/papers/dispatch.pdf) · [Source](../../studies/dispatch/paper.md) · [Lean](../../formal/Dispatch.lean)
 
-**118 · Delivery scheduling · Significant · 13/20** · Research draft awaiting independent review
+**127 · Delivery scheduling · Minor · 9/20** · Research draft awaiting independent review
 
 Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work. Chandran, Gajjala, Mehra and Rahul proved the 61.81% bound for drones in 2024 and asked whether it could be improved.
 
@@ -10,15 +10,17 @@ Line up the parcels from farthest to nearest. Give each one to the drone that co
 
 Sending the farthest parcels first never needs more than 57.74% extra time, even when drones differ in speed and range. Kovács proved this ceiling in 2010 for unlimited range. We proved that it survives range limits, where the old guarantee was 61.81%.
 
-[Open question · Section 7](https://arxiv.org/abs/2407.16323)
+**Written proof · Examples only**
+
+Exhaustive ties test small cases. The proof extends Kovács’s constant to expanding eligibility. Trial-based machine packing has a different guarantee.
 
 ## Why it matters
 
-The dispatcher can assign each trip to the drone that would finish it first. The guarantee known for drones with unlimited range still holds when some drones can only handle nearby deliveries.
+The argument narrows the worst-case guarantee for the farthest-first rule, from 61.81% overhead to 57.74%. It does not tell a warehouse which scheduling method is fastest in practice.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-The proof answers a scheduling question by extending a known 57.74% overhead bound to drones with range limits. The earlier guarantee there was 61.81%. Faster methods exist under other assumptions, and the exact limit is open.
+The extension answers the LPT question and reduces the overhead bound from 61.81% to 57.74%. It transfers a known constant to a wider model. It does not compare running times or show a field benefit.
 
 
 
@@ -44,7 +46,7 @@ We verify the core inequalities comparing greedy and optimal loads, including th
 
 ## What remains open
 
-We answer a published question about the guarantee. The number 57.74% is not ours. The exact worst case for this rule remains open between 54% and 57.74%, with or without range limits. More complex methods can guarantee less extra time in some cases. Each trip serves one parcel and charging takes negligible time.
+This extends Kovács’s LPT bound to expanding eligibility. It leaves the best factor open. We also give counterexamples to the trial-success assertions for two other algorithms, which use different rules.
 
 Independent review of the argument, evidence and priority is pending.
 

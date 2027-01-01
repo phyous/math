@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#precisiongap) · [Full paper](../../docs/papers/precisiongap.pdf) · [Source](../../studies/precisiongap/paper.md) · [Lean](../../formal/Precisiongap.lean)
 
-**41 · Quantum metrology · Significant · 16/20** · Research draft awaiting independent review
+**43 · Quantum metrology · Significant · 14/20** · Research draft awaiting independent review
 
 At the maximally mixed state, with d parameters in dimension d, the collective benchmark equals d, the relaxation grows as d to the power 3/2 and the single-copy cost grows as d squared. An explicit 25-parameter Pauli example gives the three exact costs 25, 125 and 156.25.
 
@@ -10,15 +10,19 @@ At the maximally mixed state, with d parameters in dimension d, the collective b
 
 The best single-copy measurement can cost arbitrarily more variance than a widely studied matrix bound predicts. In one family the discrepancy grows as the square root of the system dimension.
 
-[Question 2 · Eriksson](https://doi.org/10.5281/zenodo.25477592)
+[Matrix bounds · Das and coauthors](https://arxiv.org/abs/2405.09622)
 
-[Eriksson · question 2](https://doi.org/10.5281/zenodo.25477592)
+[Das et al. · matrix bounds and their interpretation](https://arxiv.org/abs/2405.09622)
+
+**Written proof · Partial check**
+
+The code builds the Pauli witness and tests the matrix bounds. The stronger high-dimensional construction relies on the concentration argument. The examples need specially chosen probes.
 
 ## Why it matters
 
 Estimates of the benefit of measuring many quantum systems together often use a computable lower bound for measuring copies individually. The actual benefit can exceed that estimate by an unbounded factor.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 A widely used estimate can understate the cost of measuring copies one at a time by an arbitrarily large factor. That rules out a universal shortcut for planning these experiments. The largest possible gap is still unknown.
 
@@ -26,7 +30,7 @@ A frequently used relaxation can underestimate the cost of real single-copy meas
 
 ## Connection to the release
 
-A recent theorem on correlated Gaussian matrices controls a partial transpose after a random split of the indices. Five-cycle uncertainty relations provide an independent exact family.
+Das and coauthors distinguished the relaxed cost from what can actually be achieved. A later unrefereed question asked whether the gap could grow without bound. We build explicit examples where it does.
 
 ## Proof and calculations
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mixing) · [Full paper](../../docs/papers/mixing.pdf) · [Source](../../studies/mixing/paper.md) · [Lean](../../formal/Mixing.lean)
 
-**18 · Probability · Significant · 17/20** · Research draft awaiting independent review
+**121 · Probability · Minor · 9/20** · Research draft awaiting independent review
 
 We find when three kinds of tests lose the initial signal. Total variation falls first, relative entropy later. Higher powers can stay large much longer because a tiny fraction of particles travel farther into the cusp. The paper gives sharp times and the transition between these tests.
 
@@ -12,13 +12,17 @@ A particle starting high inside a narrowing cusp can take arbitrarily long to mi
 
 [OpenAI, The arithmetic tensor curve VII, Theorem 1.2 and Corollary 10.3](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.pdf)
 
+**Conditional extension · Partial check**
+
+The simulation tests a killed cusp process. The full manifold mixing bounds assume spectral control. The cusp calculation survives independently of the proposed general application.
+
 ## Why it matters
 
 Diffusion can look well mixed to a test based on ordinary probability while unusual paths still carry information about the start.
 
-**Potential impact 17/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Sharp mixing times extend to arbitrarily thin starts and show how rare paths change information loss. The same analysis links several distance measures. Uniform results require an exact spectral bound.
+The explicit cusp law explains why rare paths affect high moments. Applying the sharp rates to the broader family requires a separate spectral input. The numerical comparison covers a simpler process.
 
 An explicit dependence on local volume and on the distance measure gives sharp mixing rates even from arbitrarily thin parts.
 

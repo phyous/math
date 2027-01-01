@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scar) · [Full paper](../../docs/papers/scar.pdf) · [Source](../../studies/scar/paper.md) · [Lean](../../formal/Scar.lean)
 
-**160 · Quantum dynamics · Minor · 9/20** · Research draft awaiting independent review
+**135 · Quantum dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The ScarFinder algorithm of Ren and coauthors looks for a quantum state that returns to its original motion. After a short time step, it replaces the new state with the nearest simple one at the target energy. Its authors report runs that converge and say they have no proof. We prove a rate for an idealized version close to a known answer. Allowing every site to change independently reveals a small twist that takes a long time to remove.
 
@@ -10,11 +10,15 @@ The ScarFinder algorithm of Ren and coauthors looks for a quantum state that ret
 
 In an idealized search on a ring of quantum spins, the slowest tiny error is a twist spread around the ring. With very short steps the search smooths it like heat spreading out. Doubling a long ring takes about four times as many steps to halve the error.
 
+**Written proof · Examples only**
+
+A six-site evolution tests the slow mode. Identifying the limiting decay rate uses a small-step argument for an ideal ring.
+
 ## Why it matters
 
 The published convergence test on this chain repeats a two-site pattern, which cannot show the slow twist. The formula says what to expect in the ideal case when the search lets every spin move independently.
 
-**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 Doubling the ring can quadruple the time to remove a small twist. This gives a stress test missed by two-site simulations, but the proof needs infinitesimal errors and very short steps.
 

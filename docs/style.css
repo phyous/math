@@ -640,11 +640,34 @@ footer a:hover,
   line-height: 1.55;
   margin: 0.79rem 0 1.35rem;
 }
+.scope-line, .scope-summary strong {
+  font-size: .84rem;
+  font-weight: 620;
+  line-height: 1.45;
+  color: #3c5c57;
+}
+.scope-line {
+  margin: auto 0 .45rem;
+}
+.scope-summary {
+  border-left: 2px solid #76a497;
+  padding: 0 0 0 1rem;
+  margin: 1.35rem 0;
+}
+.scope-summary strong {
+  color: var(--green);
+  display: block;
+}
+.reader .scope-summary p {
+  margin: .3rem 0 0;
+  line-height: 1.5;
+  font-size: .98rem;
+  color: #344e52;
+}
 .card-foot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: auto;
   gap: 1rem;
   font-size: 0.91rem;
   font-weight: 620;

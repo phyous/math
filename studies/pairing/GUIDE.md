@@ -2,23 +2,27 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pairing) · [Full paper](../../docs/papers/pairing.pdf) · [Source](../../studies/pairing/paper.md) · [Lean](../../formal/Pairing.lean)
 
-**09 · Econometric identification · Significant · 19/20** · Research draft awaiting independent review
+**25 · Econometric identification · Significant · 14/20** · Research draft awaiting independent review
 
 After choosing origins and a common unit, rich population variation identifies each type’s joint taste distribution. With smoothness and overlap, the optimal worst-case error from N preselected markets scales as N to the power −1/D for central distribution values, where D is the largest number of partner types.
 
 ## What we found
 
-Across markets with the same underlying preferences, changes in type populations alone can reveal both what each match is worth and how private tastes vary. No transfers need to be observed.
+When exact population shares are known across sufficiently varied markets with common preferences, the pattern of matches and singles can identify both match values and differences in private tastes, up to a normalization. No payment data are required.
 
 [Fahli and Galichon, §6.2.2, pp. 29–30](https://arxiv.org/abs/2609.06277v2)
+
+**Written proof · Examples only**
+
+Identification uses exact population shares across linked markets. The market-count calculation controls deterministic coverage of the design. Sampling error and changing preferences would require new analysis.
 
 ## Why it matters
 
 The same matching table can be explained by different combinations of match values and personal tastes. The result specifies which comparisons separate them and how precisely.
 
-**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-Researchers can infer both the value of a match and how preferences vary, then calculate how many markets to compare. This works without observing payments. It needs stable preferences, varied populations and complete counts, including singles.
+The proof gives conditions for learning preferences without transfer data, extending identification results for matching markets. It needs common preferences across markets and complete population shares. It gives no guarantee for noisy surveys.
 
 The result gives a population-only design for separating surplus from nonparametric private tastes and a sharp accuracy limit for finite market comparisons.
 
@@ -30,7 +34,7 @@ Convex duality, integration against monotone functions, an averaging contraction
 
 Markets near one active type reveal a choice rule in hidden quantile coordinates. Integrating responses around rectangles fixes the utility units. A localized change to correlated preferences proves a matching lower bound for preselected markets.
 
-Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
+Tests of small linear programs and synthetic markets check selected comparisons. The finest grid recovers central probabilities within 0.002 in the simulation. These examples do not measure the worst-case rate or sampling error.
 
 [Read the argument](../../studies/pairing/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

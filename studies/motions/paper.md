@@ -15,6 +15,8 @@ A symplectic embedding preserves the standard form $\omega=\sum_{i=1}^n dq_i\wed
 
 Here countable $m$-rectifiability means coverage by countably many Lipschitz images of subsets of $\mathbb R^m$, as in their Definition 4. They prove a different small-set statement in Theorem 14. Bounded, countably $n$-rectifiable sets of zero $\mathcal H^n$ measure can themselves be mapped injectively and symplectically into arbitrarily small balls. In the conjecture one must free space in a particular ball, even if the points that must move accumulate on its boundary.
 
+There is an important four-dimensional precedent. [Sackel, Song, Varolgunes and Zhu, Theorem 1.4](https://arxiv.org/abs/2105.00586), also cited by Guggisberg and Ziltener, show that if removing a closed set in $\mathbb R^4$ permits embedding the remaining ball into a cylinder of strictly smaller capacity, the removed set has lower Minkowski dimension at least two. In particular, smaller lower Minkowski dimension obstructs such squeezing in that setting. Their conclusion concerns embedding a complement **out** into a cylinder. We construct embeddings of almost full balls **into** a complement under a condition on the Cartesian square, in arbitrary even dimension. These two size conditions and two embedding directions should be distinguished.
+
 **Theorem 1 (nonbarrier).** Let $A\subset B_R$ be relatively closed and satisfy
 $$
  \mathcal H^{D-1}(A\times A)=0 .

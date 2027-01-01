@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scatter) · [Full paper](../../docs/papers/scatter.pdf) · [Source](../../studies/scatter/paper.md) · [Lean](../../formal/Scatter.lean)
 
-**128 · Gas dynamics · Significant · 13/20** · Research draft awaiting independent review
+**141 · Gas dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns, so we first remove from the detailed one the parts that belong to stress or stay constant. What remains exposes the limits of a physically allowed probability rule. We found exactly which settings break the continuous limits, and proved that the effect disappears as the directions fill the sphere evenly.
 
@@ -10,11 +10,15 @@ After two particles collide, a simulation on a grid can only send them off in ce
 
 We checked 75 velocity grids used to model collisions. On five, which are only three distinct shapes, one pattern can fade faster or slower than continuous scattering allows. The pattern is a fourth-order signal without its constant and stress parts.
 
+**Conditional extension · Exact certificate**
+
+Exact interval pieces certify three exceptional grid shapes. The extension to large grids uses additional number theory. The rates concern only one projected collision pattern.
+
 ## Why it matters
 
 Simulation designers can tell whether a target pair of rates is possible before tuning collision probabilities. Even two grids with the same number of directions can give very different limits.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 Exact feasible intervals flag three grid shapes violating continuum relaxation limits and show when they recover. The rates apply only to a projected pattern within one collision block.
 

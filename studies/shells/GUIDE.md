@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shells) · [Full paper](../../docs/papers/shells.pdf) · [Source](../../studies/shells/paper.md) · [Lean](../../formal/Shells.lean)
 
-**165 · Geometry and gas simulations · Minor · 9/20** · Research draft awaiting independent review
+**151 · Geometry and gas simulations · Minor · 9/20** · Research draft awaiting independent review
 
 Pick every dot on a sphere that lands exactly on a three-dimensional grid. Treat each dot as equally likely. In a gas simulation that looks like a fair way to choose where two particles go after a collision. A test based on the fourth power of direction shows the flaw. For 506,597 starting spheres we proved it persists even if you multiply the radius by any whole number.
 
@@ -11,6 +11,10 @@ Pick every dot on a sphere that lands exactly on a three-dimensional grid. Treat
 Give each grid point on a sphere equal weight. The resulting directions miss an exact angular average for 506,597 starting radii and every whole-number enlargement of them. A parity rule lets one finite test cover infinitely many spheres.
 
 [Bannai and Miezaki · section 7](https://arxiv.org/abs/1004.1520)
+
+**Finite result · Exact certificate**
+
+Two coefficient methods check the finite count. The upper cutoff matters for interpreting how often the test succeeds.
 
 ## Why it matters
 

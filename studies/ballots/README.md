@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py ballots` and `lean form
 python3 check.py && python3 challenge.py
 ```
 
-Checks 14,129 elections for Pareto compatibility and 168,143 ballot multisets for the two-seat exchange, plus the finite design and two families of transfers.
+The witness function in challenge.py checks the two-seat obstruction, including all 120 block intersections. The same file checks 168,143 ballot multisets. The other script tests the separate Pareto argument on 14,129 elections.
 
 All committees tied for top score must satisfy the guarantee. The exact factor for even sizes from four up remains open, as does the general question of combining Pareto efficiency with the budget test.
 

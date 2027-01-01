@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#visible) · [Full paper](../../docs/papers/visible.pdf) · [Source](../../studies/visible/paper.md) · [Lean](../../formal/Visible.lean)
 
-**126 · Mathematical diffraction · Significant · 13/20** · Research draft awaiting independent review
+**106 · Mathematical diffraction · Minor · 11/20** · Research draft awaiting independent review
 
 On a sheet of graph paper, pick two neighboring dots. Keep only dots that have an unobstructed sightline to both. If you shine a wave through that pattern, you get many tiny peaks. Zoom toward the middle, ignoring the central spot, and the peaks on one straight line carry nearly all the light. In November 2026 Keraitis showed that for a related pattern with one viewpoint the light near the center gathers on many lines, and each keeps a share. With two viewpoints a single line takes over.
 
@@ -10,11 +10,15 @@ On a sheet of graph paper, pick two neighboring dots. Keep only dots that have a
 
 Keep the grid points you can see from two neighboring spots. We prove that almost all the scattered light near the center of the ideal pattern falls on one line, perpendicular to the two viewpoints. The proof needs a small correction to a recent formula.
 
+**Equivalence · Partial check**
+
+A finite intensity calculation detects the missing factor. The concentration law uses an infinite grid. The finer error estimate is equivalent to an unresolved hypothesis.
+
 ## Why it matters
 
 A detector that masks one thin line can miss most of the signal. Leaving out the factor predicts a different distribution even at very large scales.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 11/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Correcting a composite-denominator intensity changes a concrete diffraction prediction and leaves almost all near-origin power on one axis. The limit assumes an infinite grid and ideal resolution.
 

@@ -2,15 +2,19 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rossby) · [Full paper](../../docs/papers/rossby.pdf) · [Source](../../studies/rossby/paper/paper.tex) · [Lean](../../formal/Rossby.lean)
 
-**140 · Oceanography · Minor · 11/20** · Research draft awaiting independent review
+**136 · Oceanography · Minor · 9/20** · Research draft awaiting independent review
 
 In a rotating ocean, two waves can push a third at just the right moments. Each trio that can match needs one particular setting. Bustamante and Hayat gave the formula for that setting in 2013. We count the trios whose setting lies above a high threshold. When the threshold doubles, the count roughly halves. The law counts trios and not different settings, because several trios can need the same one.
+
+**Written proof · Partial check**
+
+A large interval count tests the leading law. The asymptotic estimate concerns exact resonance in a model ocean at extreme settings.
 
 ## Why it matters
 
 One formula gives researchers a way to check huge searches for waves that could exchange energy.
 
-**Potential impact 11/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 The tail law predicts 21.54 million rare wave matches against a count of 21.58 million. It can check simulations of a periodic square ocean, but it counts possibilities across settings and says little about actual energy transfer.
 

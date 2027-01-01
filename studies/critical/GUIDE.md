@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#critical) · [Full paper](../../docs/papers/critical.pdf) · [Source](../../studies/critical/paper.md) · [Lean](../../formal/Critical.lean)
 
-**39 · Information theory · Significant · 16/20** · Research draft awaiting independent review
+**40 · Information theory · Significant · 14/20** · Research draft awaiting independent review
 
 Imagine trying to locate a point inside a ball. Some triples are too spread out for one estimate to work even though each pair can share an estimate. The method asks questions that eliminate many such groups regardless of the answer.
 
@@ -10,15 +10,17 @@ Imagine trying to locate a point inside a ball. Some triples are too spread out 
 
 With the same limit on noise, choosing each question after the previous answer can beat even a fixed list that returns numbers. At the critical noise level the fixed list grows faster than any exponential in the dimension. An adaptive list needs at most an exponential number of yes-or-no answers.
 
-[Source question · Wang](https://doi.org/10.5281/zenodo.25249810)
-
 [Wang · adaptive measurements](https://doi.org/10.5281/zenodo.25249810)
+
+**Written proof · Examples only**
+
+Exact decision trees check finite instances. The strict difference in growth rates needs both the adaptive construction and the fixed-measurement lower bound.
 
 ## Why it matters
 
 This answers a question about the cost of adapting to earlier measurements. For every fixed positive noise ratio up to the critical value, the proposed procedure improves the exponential growth rate.
 
-**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 At the critical noise level, adapting each yes-or-no question changes how fast the required number of tests grows. This settles a comparison between two measurement strategies, but the calculations can be prohibitive.
 

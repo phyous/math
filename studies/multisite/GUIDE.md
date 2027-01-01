@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#multisite) · [Full paper](../../docs/papers/multisite.pdf) · [Source](../../studies/multisite/paper.md) · [Lean](../../formal/Multisite.lean)
 
-**66 · Singularity formation · Significant · 14/20** · Research draft awaiting independent review
+**123 · Singularity formation · Minor · 9/20** · Research draft awaiting independent review
 
 For any finite list of returning profiles, add one condition per extra site and one per additional nondecaying direction outside the changes of time, place and pose. We obtain both the required conditions and families that attain the count. A separate preparation hypothesis lets different amplitudes of one velocity select different events.
 
@@ -12,13 +12,17 @@ If the proposed stable flow patterns exist with the stated properties, a simulta
 
 [OpenAI, Robust blowup in unforced 3D Navier–Stokes V, §§1 and 7](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+The number of constraints depends on the proposed single-site profile and its stability properties. The tested transfer systems alone do not establish a singular flow.
+
 ## Why it matters
 
 Constructing one carefully chosen flow leaves open how exceptional it is. Counting the independent conditions tells researchers which coincidences could persist when the initial velocity changes.
 
-**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Counts exactly how many conditions simultaneous singularities require and lets researchers vary their sites and timing independently. The result applies to a specific tracking class and relies on the proposed profiles.
+The argument counts synchronization constraints under substantial hypotheses on the single-site dynamics. It gives a way to compare candidate profiles. No actual simultaneous singularity follows without those inputs.
 
 The result gives exact dimension and control of simultaneous singular events conditional on single-profile inputs. It leaves existence and other forms of blowup open.
 

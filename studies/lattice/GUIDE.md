@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lattice) · [Full paper](../../docs/papers/lattice.pdf) · [Source](../../studies/lattice/paper.md) · [Lean](../../formal/Lattice.lean)
 
-**156 · Mathematical crystallography · Minor · 11/20** · Research draft awaiting independent review
+**179 · Mathematical crystallography · Minor · 9/20** · Research draft awaiting independent review
 
 Distances between points stay the same in a mirror. We also measure how two energy sums respond when we stretch and shear the grid. Taking the signed area between their gradients gives a number that changes sign in the mirror.
 
@@ -12,11 +12,15 @@ Two crystal grids can differ in shape by about 0.025 in the natural distance, ye
 
 [Herrero et al. · Theorem A](https://arxiv.org/abs/2607.21505)
 
+**Equivalence · Numerical test**
+
+Finite grid and Fourier sums check the example. The rate equivalence for the limiting variance depends on the precise arithmetic family.
+
 ## Why it matters
 
 Combining ideal measurements can recover a wide range of shape information in an average sense. For these particular grids, even choosing the next measurement after seeing the earlier results cannot defeat the error bound.
 
-**Potential impact 11/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 Two different grids agree to within four parts in 10²² at every cell size. This warns against relying on one statistic under worst-case noise. Other measurements can distinguish the grids.
 

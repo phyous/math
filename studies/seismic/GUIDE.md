@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#seismic) · [Full paper](../../docs/papers/seismic.pdf) · [Source](../../studies/seismic/paper.md) · [Lean](../../formal/Seismic.lean)
 
-**78 · Statistical seismology · Significant · 14/20** · Research draft awaiting independent review
+**08 · Statistical seismology · Significant · 14/20** · Research draft awaiting independent review
 
 With only earlier events, the rule flagged about 66 of 80. We found a separate association in Indonesia and a way to correct a bias in how scores are compared when large events restart the count.
 
@@ -10,7 +10,13 @@ With only earlier events, the rule flagged about 66 of 80. We found a separate a
 
 An apparent warning sign flagged nearly 79 of the 80 largest earthquakes across four regions when we included each earthquake in its own score. Shuffling the earthquakes and recalculating the scores gave almost the same result.
 
+[Event windows · Sarkar and Biswas](https://arxiv.org/abs/2601.08356v3)
+
 [Large earthquakes follow highly unequal ones · Sarkar and Biswas](https://arxiv.org/abs/2601.08356v3)
+
+**Reanalysis · Data replay**
+
+The reset program includes the current event in its output row. The replay tests both alignments. We cannot tell which transformations produced the published figures.
 
 ## Why it matters
 
@@ -18,7 +24,7 @@ To test a possible warning sign, we need to know what was observable before each
 
 **Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
 
-Using only earlier events cuts the average earthquake prediction score from 0.822 to 0.529 in four regions. The check can expose timing errors in other tests. We could not establish which processing produced each published figure.
+A row alignment changes the mean score from 0.529 to 0.822 in four regions. Reshuffling and recomputing the scores exposes the timing effect. The audit offers a concrete check for forecast tests and leaves the original figure pipeline unresolved.
 
 Shows how near-perfect coverage of extreme events can arise without time information and derives an exact correction for comparisons within reset cycles.
 

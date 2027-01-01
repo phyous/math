@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rainflow) · [Full paper](../../docs/papers/rainflow.pdf) · [Source](../../studies/rainflow/paper.md) · [Lean](../../formal/Rainflow.lean)
 
-**59 · Fatigue monitoring · Significant · 15/20** · Research draft awaiting independent review
+**128 · Fatigue monitoring · Minor · 9/20** · Research draft awaiting independent review
 
 A small load cycle can finish inside a much bigger one. Even after many more readings, the monitor needs to remember which cycles are still open. We counted exactly how many histories a later reading can tell apart.
 
@@ -12,13 +12,17 @@ To track every change in a wear model within a one-sided 1% tolerance, any deter
 
 [Kalmár-Nagy et al. · discrete Preisach memory](https://arxiv.org/abs/1709.06960)
 
+**Written proof · Examples only**
+
+Small grids check state distinguishability. The lower bound on memory for each increment uses a family of histories and is not known to be tight.
+
 ## Why it matters
 
 A monitor that stays within 1% on the total can overstate one step by 11%. A controller that acts on each new reading needs a different memory budget.
 
-**Potential impact 15/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
-At 4,096 levels, 176 bits suffice for a conservative running total where every individual update needs at least 920. This guides monitor memory allocation under a range-only model and a fixed initial state.
+A change in the quantity being monitored can raise the required memory in a discrete wear model. The separation is useful for design, but the 920-bit bound leaves the exact approximate memory cost open and has no device benchmark.
 
 A lower bound for all deterministic monitors separates the memory needed for individual changes from the cost of keeping the running total accurate. The upper and lower bounds have the same leading growth rate for updates.
 

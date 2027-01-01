@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#massscan) · [Full paper](../../docs/papers/massscan.pdf) · [Source](../../studies/massscan/paper.md) · [Lean](../../formal/Massscan.lean)
 
-**102 · Neutrino tomography · Significant · 14/20** · Research draft awaiting independent review
+**89 · Neutrino tomography · Significant · 13/20** · Research draft awaiting independent review
 
 Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer. With three or more neutrino masses the method needs two conditions. The mass gaps from the incoming state must all differ, and one detector coefficient must not cancel to zero.
 
@@ -10,11 +10,15 @@ Imagine listening for several echoes that overlap. The nearest change in density
 
 In an ideal model with distinct mass gaps, one neutrino spectrum fixes the order and density of a bounded number of layers. Stable recovery needs signals down to arbitrarily low energies. A limited energy range can hide large changes in thin layers.
 
+**Written proof · Examples only**
+
+A synthetic spectrum checks reconstruction in a small layered model. The stability theorem needs all energies and specified mixing. Finite-band measurements can be poorly conditioned.
+
 ## Why it matters
 
 This separates a limit of the measurement from a flaw in the reconstruction. In a three-layer example, halving the width of the region where the profiles differ cuts the signal difference about sixteenfold.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 An all-energy stability theorem tolerates arbitrarily thin layers, but even 17 layers impose a severe finite-band sensitivity limit. Coherent mass input, an ideal flavor probability and a layer cap are required.
 

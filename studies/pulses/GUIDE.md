@@ -2,17 +2,21 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pulses) · [Full paper](../../docs/papers/pulses.pdf) · [Source](../../studies/pulses/paper/paper.tex) · [Lean](../../formal/Pulses.lean)
 
-**136 · Quantum computing · Minor · 12/20** · Research draft awaiting independent review
+**150 · Quantum computing · Minor · 9/20** · Research draft awaiting independent review
 
 The mix of sequences cancels the leading calibration bias in the statistics of a random rotation. In the quarter-turn model, every extra command of memory adds one pulse to the smallest worst-case budget. For the other six rotations, called V, the first step from no memory to one raises the budget from five to six.
 
 [McKay et al. · virtual phases](https://arxiv.org/abs/1612.00858)
 
+**Written proof · Partial check**
+
+Enumeration and symbolic checks cover finite command strings. The claimed saving counts pulses under a specified dependence of the error on command position.
+
 ## Why it matters
 
 The same kind of calibration test can have very different costs depending on which errors persist from one command to the next.
 
-**Potential impact 12/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 Each extra remembered command adds one charged quarter-turn to the minimum worst-case randomized test. Perfect free phase changes alter the count. The cancellation is statistical and lacks hardware validation.
 

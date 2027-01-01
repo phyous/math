@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#switchclock) · [Full paper](../../docs/papers/switchclock.pdf) · [Source](../../studies/switchclock/paper.md) · [Lean](../../formal/Switchclock.lean)
 
-**90 · Stochastic clocks · Significant · 14/20** · Research draft awaiting independent review
+**80 · Stochastic clocks · Significant · 13/20** · Research draft awaiting independent review
 
 Even when both readouts remember all past state information they need, feedback helps. With the upper rate set to five times the number of clocks, the shortfall from twice the array size grows like the cube root of the size under feedback and the square root at fixed rates.
 
@@ -12,11 +12,15 @@ Yes. Counting every flip equally, two clocks reach a precision rate of 2.507 by 
 
 [Source question · clock feedback](https://arxiv.org/abs/2603.04556)
 
+**Written proof · Exact certificate**
+
+The small generator can be verified exactly. The comparison with every fixed choice also needs the optimization argument and assumes free instantaneous switching.
+
 ## Why it matters
 
 A proposed distinction between classical and quantum clocks depended on whether feedback could ever help the classical ones. Different control limits in the two directions suffice for a gain.
 
-**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 An explicit two-bit policy raises precision from at most 2.415 to over 2.507, and convex optimization supplies array policies. The gain assumes every flip observed with instant costless switching.
 

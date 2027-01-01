@@ -2,23 +2,27 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thermostat) · [Full paper](../../docs/papers/thermostat.pdf) · [Source](../../studies/thermostat/paper.md) · [Lean](../../formal/Thermostat.lean)
 
-**71 · Climate attribution · Significant · 14/20** · Research draft awaiting independent review
+**124 · Climate attribution · Minor · 9/20** · Research draft awaiting independent review
 
 Only two pairs of gas switches interact before the threshold is applied. The final number has an interaction involving all fourteen switches. We prove how the required number of observations changes between these two kinds of output.
 
 ## What we found
 
-In a 14-factor climate experiment, 17 annual temperature histories recover every factor’s share of warming above a threshold. Across three scenarios we checked all 49,152 combinations directly. The largest temperature difference was below five quadrillionths of a degree.
+Seventeen annual temperature histories suffice to recover all fourteen attribution shares in a specified climate model. The shortcut depends on how this version of the simulator combines the inputs before applying a threshold.
 
 [Jansma, climate-model factor separation, §6 and equation (29)](https://arxiv.org/abs/2609.11948v1)
+
+**Written proof · Data replay**
+
+A fresh run covered 49,152 controls. The offline replay uses 17 archived histories per scenario and stored control summaries. The lower bound assumes access only through simulator queries.
 
 ## Why it matters
 
 A model can return the annual temperatures or just the accumulated heat above a threshold. Keeping the temperatures makes exact attribution possible with far fewer simulations.
 
-**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
-Keeping annual temperatures cuts a climate attribution test from 16,384 runs to 17 per scenario. We checked all 49,152 runs across three scenarios. The saving depends on knowing which factors interact in this model.
+Keeping annual outputs cuts the cost of this particular threshold calculation. Factorial designs already exploit low interaction order. The saving uses a known response structure and gives no general speedup for climate attribution.
 
 An exact reconstruction cuts a published climate attribution benchmark to 17 trajectories and proves when even an adaptive method requires that many.
 
@@ -30,7 +34,7 @@ A graph records which gas pairs interact. Removing a leaf at a time shows why, a
 
 Measure the baseline, every factor alone and two gas pairs. Reconstruct the annual temperatures first. Only then count the degrees above threshold and average marginal contributions.
 
-Three scenarios, four thresholds and 49,152 control trajectories. A separate calculation uses rounded temperatures and exact rational attribution weights. The offline replay uses the saved outputs.
+The offline check reconstructs the attributions from 17 saved trajectories per scenario. A separate full run tested 49,152 direct simulations across three scenarios. The largest annual difference was below five quadrillionths of a degree.
 
 [Read the argument](../../studies/thermostat/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

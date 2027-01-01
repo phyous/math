@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cusp) · [Full paper](../../docs/papers/cusp.pdf) · [Source](../../studies/cusp/paper.md) · [Lean](../../formal/Cusp.lean)
 
-**101 · Phase transitions on curved surfaces · Significant · 14/20** · Research draft awaiting independent review
+**130 · Phase transitions on curved surfaces · Minor · 9/20** · Research draft awaiting independent review
 
 Picture two funnels joined at the wide end. Put a rule on the surface that forces opposite points to have opposite signs. Just past the threshold for a pattern to form, almost nothing changes in the middle. A strong pattern appears far out in each funnel. Move closer to the threshold and those patches slide even farther away. Berestycki, Berestycki and Schweinsberg already found this distance in a related problem about branching particles. The energy coefficient and the choice of signs are what we add.
 
@@ -10,11 +10,15 @@ Picture two funnels joined at the wide end. Put a rule on the surface that force
 
 On some curved surfaces with long, narrowing ends, a new pattern first becomes strong near the tips. We found how much energy it saves and which tips take opposite signs. We prove this for eight surfaces. Two unproved claims would extend it to a whole family.
 
+**Conditional extension · Partial check**
+
+Selected levels support the end profiles. The general family requires a strict spectral gap. Finite reflection and profile calculations cannot establish that hypothesis.
+
 ## Why it matters
 
 A simulation that cuts off the tips too early can miss the transition altogether. Our formula says how far the model must extend and predicts which tips take opposite signs.
 
-**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 The leading energy prefactor and sign choice connect ordering to the scattering spectrum. The result holds at eight modular levels, while its full family needs an unproved strict spectral gap.
 

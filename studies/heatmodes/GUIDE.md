@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heatmodes) · [Full paper](../../docs/papers/heatmodes.pdf) · [Source](../../studies/heatmodes/paper.md) · [Lean](../../formal/Heatmodes.lean)
 
-**130 · Mesoscopic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
+**97 · Mesoscopic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
 
 With four or more reservoirs, approaching the earlier fixed-size bound requires a rational return fraction whose reduced denominator fits the number of channels at the measured lead. Three reservoirs admit a one-channel splitter at any intermediate return fraction.
 
@@ -12,11 +12,15 @@ A single electronic channel puts a stricter limit on how quietly heat can flow. 
 
 [Source comparison · heat fluctuations](https://arxiv.org/abs/2612.07836)
 
+**Written proof · Exact certificate**
+
+Rational inequalities enclose the single-channel limits in the half-return example. The exclusion uses an ideal elastic, noninteracting transport model.
+
 ## Why it matters
 
 The earlier bound allowed any number of channels, while simulations used one per lead. The distinction matters even with unlimited extra reservoirs. Lower uncertainty means steadier heat flow at the same entropy cost relative to the squared current.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 At half reverse transmission, a single electronic channel cannot approach a proposed noise limit even with extra reservoirs. This changes how simulations can test that limit. The model allows vanishing heat flow.
 

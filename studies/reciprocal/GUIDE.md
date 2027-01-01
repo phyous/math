@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#reciprocal) · [Full paper](../../docs/papers/reciprocal.pdf) · [Source](../../studies/reciprocal/paper.md) · [Lean](../../formal/Reciprocal.lean)
 
-**15 · Magnetohydrodynamics · Significant · 18/20** · Research draft awaiting independent review
+**22 · Magnetohydrodynamics · Significant · 14/20** · Research draft awaiting independent review
 
 A flow with arbitrarily small bounded gradient can sustain fast growth. The best growth rate for a small Lipschitz budget scales as its fourth power. Continuous spatial derivatives rule out fast growth for a fixed retracing flow.
 
@@ -12,13 +12,17 @@ In a periodic box a single flow can amplify a magnetic field exponentially even 
 
 [OpenAI, Vorticity preparation by potential flows, §§1.1 and 1.6](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/paper.pdf)
 
+**Written proof · Exact certificate**
+
+Exact Fourier sums certify growth in a building block. The proof must assemble a single flow for all small resistivities. The velocity is prescribed without magnetic feedback.
+
 ## Why it matters
 
 Magnetic diffusion usually weakens a field. During exact reversal it can prevent cancellation between opposite motions. Whether the effect persists depends on how rapidly the velocity gradient varies in space.
 
-**Potential impact 18/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-A flow can amplify a magnetic field indefinitely even when every particle retraces its path. The sharp regularity limit tells researchers which flows to test. Fast growth needs structure at arbitrarily small scales in this prescribed model.
+Niebel already gave a Lipschitz dynamo with zero entropy. Here every path actually retraces and the ideal evolution resets each period. The construction needs a time-dependent flow with structure on arbitrarily small scales.
 
 A fast dynamo can operate while even the ideal magnetic map resets to the identity every cycle, and the loss of continuous differentiability is essential under exact retracing.
 

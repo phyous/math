@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mobius) · [Full paper](../../docs/papers/mobius.pdf) · [Source](../../studies/mobius/paper.md) · [Lean](../../formal/Mobius.lean)
 
-**96 · Statistical physics · Significant · 14/20** · Research draft awaiting independent review
+**129 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
 
 On a Möbius strip, following the edge brings you back after two trips around the band. A loop along its center can close after one. Pruessner and Moloney measured the odds by simulation in 2003 and had no formula. Our counting rule keeps track of both kinds of loop, even if several separate loops survive the random cuts. We prove it for every mesh size. The percentages for a fine mesh are not proved. They require an unproved limit for the reflected counts.
 
@@ -10,11 +10,15 @@ On a Möbius strip, following the edge brings you back after two trips around th
 
 We found an exact way to count how often paths wind around a random wire mesh joined with a half twist. On a three-by-three grid the possible counts rule out a simple model of independent coin flips. For the proposed limit on a fine mesh, we prove that such a model works.
 
+**Conditional extension · Partial check**
+
+The winding count on a fixed mesh is exact. The continuum probability relies on the proposed reflected spectral limit. Simulation cannot supply that missing implication.
+
 ## Why it matters
 
 A simulation can get the chance of at least one winding right while missing rare multiple windings. This gives a way to test the entire distribution.
 
-**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 An exact winding-count algorithm tests a continuum distribution with predicted square wrapping probability 0.337. Simulations support the prediction, but the reflected spectral limit remains an assumption.
 

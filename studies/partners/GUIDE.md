@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#partners) · [Full paper](../../docs/papers/partners.pdf) · [Source](../../studies/partners/paper.md) · [Lean](../../formal/Partners.lean)
 
-**19 · Quantum dynamics · Significant · 17/20** · Research draft awaiting independent review
+**62 · Quantum dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 The rates are leading coefficients of log₂(1/h) for positions and momenta with independent Gaussian classical limits. At four bodies, with the same classical laws, one can arrange either vanishing entanglement or growth faster than any one prescribed sublogarithmic rate at a countable list of times. A separate collinear preparation gives almost one unit of rate for a chosen pair among any finite number of unequal masses.
 
@@ -12,11 +12,15 @@ For one family of independent starting states, usable entanglement between any t
 
 [OpenAI, Newtonian explosions and superlinear escape in the semiclassical limit, §12.5, pp. 84–86](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Gaussian tests on regular trajectories check the reduced states. The asymptotic entanglement result assumes a particular preparation. Classical initial data alone do not fix the rate.
+
 ## Why it matters
 
 Two particles can give correlated readings even if no quantum entanglement is left between them. Distillation tests what the two parties can recover after completely losing access to the other particles.
 
-**Potential impact 17/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 Gives exact leading rates after other particles are discarded and shows why the same classical data can permit very different outcomes. The constructions assume ideal closed systems and specially prepared states.
 

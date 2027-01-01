@@ -17,7 +17,7 @@ A specific hypothesis is needed for part of the result. The concrete examples an
 
 <a id="cusp"></a>
 
-### 101 · Phase transitions on curved surfaces
+### 130 · Phase transitions on curved surfaces
 
 **The Selberg bound and the eigenvalue ¼ correspondence**
 
@@ -30,7 +30,7 @@ The family-wide law is equivalent to excluding cusp waves at or below the spectr
 
 <a id="spin"></a>
 
-### 178 · Quantum dynamics
+### 180 · Quantum dynamics
 
 **Grothendieck’s p-curvature conjecture**
 
@@ -43,7 +43,7 @@ The statement concerns solutions of differential equations. We use its contrapos
 
 <a id="echo"></a>
 
-### 179 · Wave sensing
+### 181 · Wave sensing
 
 **The eigenvalue ¼ correspondence**
 
@@ -55,7 +55,7 @@ We need the statement relating certain waves to finite representations, includin
 
 <a id="ring"></a>
 
-### 181 · Combinatorics
+### 183 · Combinatorics
 
 **Joint Sato–Tate distribution**
 
@@ -71,7 +71,7 @@ The core result stands on its own. Additional assumptions extend the prediction 
 
 <a id="compass"></a>
 
-### 109 · Geometry and number theory
+### 93 · Geometry and number theory
 
 **Riemann hypotheses for ring class fields**
 
@@ -81,45 +81,9 @@ The density theorem, the discrepancy estimate and the existence of suitable new 
 
 [Evidence and limitations](../compass/GUIDE.md) · [Full derivation](../../studies/compass/paper.md) · [Illustration](https://phyous.github.io/math/#compass)
 
-<a id="heading"></a>
-
-### 110 · Statistical physics
-
-**Selberg’s eigenvalue conjecture**
-
-The proposed bound of one quarter controls the full nonconstant spectrum once the other spectral terms are checked. A separate argument for the limiting profiles uses the proved bound of three sixteenths and a local count.
-
-- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
-
-[Evidence and limitations](../heading/GUIDE.md) · [Full derivation](../../studies/heading/paper.md) · [Illustration](https://phyous.github.io/math/#heading)
-
-<a id="ghost"></a>
-
-### 127 · Astronomical imaging
-
-**Joint Sato–Tate distribution**
-
-For a typical integer scene, the proposed law applied to a product of curves would give the same distribution at one fixed empty position as the prime length varies. The six-source check uses 57 curves. Symmetric scenes can behave differently.
-
-- [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
-
-[Evidence and limitations](../ghost/GUIDE.md) · [Full derivation](../../studies/ghost/paper.md) · [Illustration](https://phyous.github.io/math/#ghost)
-
-<a id="scatter"></a>
-
-### 128 · Gas dynamics
-
-**Riemann hypotheses for automorphic functions**
-
-Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for standard GL(2) and Dirichlet L-functions over the rationals. These give powers of the number of directions for the rates of convergence on large squarefree shells.
-
-- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
-
-[Evidence and limitations](../scatter/GUIDE.md) · [Full derivation](../../studies/scatter/paper.md) · [Illustration](https://phyous.github.io/math/#scatter)
-
 <a id="bose"></a>
 
-### 129 · Statistical physics
+### 95 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -129,21 +93,45 @@ The proposed one-quarter bound, via Jacquet–Langlands transfer, excludes unusu
 
 [Evidence and limitations](../bose/GUIDE.md) · [Full derivation](../../studies/bose/paper.md) · [Illustration](https://phyous.github.io/math/#bose)
 
-<a id="powder"></a>
+<a id="ghost"></a>
 
-### 146 · Materials science
+### 137 · Astronomical imaging
 
-**Riemann hypotheses for two Dirichlet functions**
+**Joint Sato–Tate distribution**
 
-The sharp measurement ranges and the full-pattern uniqueness proof are unconditional. The upper growth bound for false peaks assumes the degree-one zero statement for the primitive character modulo 4, or modulo 3 when the crystal types are reversed. Those hypotheses predate the release.
+For a typical integer scene, the proposed law applied to a product of curves would give the same distribution at one fixed empty position as the prime length varies. The six-source check uses 57 curves. Symmetric scenes can behave differently.
+
+- [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
+
+[Evidence and limitations](../ghost/GUIDE.md) · [Full derivation](../../studies/ghost/paper.md) · [Illustration](https://phyous.github.io/math/#ghost)
+
+<a id="heading"></a>
+
+### 140 · Statistical physics
+
+**Selberg’s eigenvalue conjecture**
+
+The proposed bound of one quarter controls the full nonconstant spectrum once the other spectral terms are checked. A separate argument for the limiting profiles uses the proved bound of three sixteenths and a local count.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../heading/GUIDE.md) · [Full derivation](../../studies/heading/paper.md) · [Illustration](https://phyous.github.io/math/#heading)
+
+<a id="scatter"></a>
+
+### 141 · Gas dynamics
+
+**Riemann hypotheses for automorphic functions**
+
+Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for standard GL(2) and Dirichlet L-functions over the rationals. These give powers of the number of directions for the rates of convergence on large squarefree shells.
 
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
-[Evidence and limitations](../powder/GUIDE.md) · [Full derivation](../../studies/powder/paper.md) · [Illustration](https://phyous.github.io/math/#powder)
+[Evidence and limitations](../scatter/GUIDE.md) · [Full derivation](../../studies/scatter/paper.md) · [Illustration](https://phyous.github.io/math/#scatter)
 
 <a id="flight"></a>
 
-### 171 · Statistical physics
+### 160 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -154,9 +142,21 @@ The broader argument uses a spectral lower bound of one quarter for nonconstant 
 
 [Evidence and limitations](../flight/GUIDE.md) · [Full derivation](../../studies/flight/note.md) · [Illustration](https://phyous.github.io/math/#flight)
 
+<a id="powder"></a>
+
+### 162 · Materials science
+
+**Riemann hypotheses for two Dirichlet functions**
+
+The sharp measurement ranges and the full-pattern uniqueness proof are unconditional. The upper growth bound for false peaks assumes the degree-one zero statement for the primitive character modulo 4, or modulo 3 when the crystal types are reversed. Those hypotheses predate the release.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../powder/GUIDE.md) · [Full derivation](../../studies/powder/paper.md) · [Illustration](https://phyous.github.io/math/#powder)
+
 <a id="waves"></a>
 
-### 172 · Particle physics
+### 165 · Particle physics
 
 **Riemann hypotheses for automorphic functions**
 
@@ -168,7 +168,7 @@ We use a conditional estimate of Shubin for the variation in the number of integ
 
 <a id="sky"></a>
 
-### 174 · Cosmology
+### 171 · Cosmology
 
 **Riemann hypotheses for automorphic functions**
 
@@ -180,7 +180,7 @@ The link runs through earlier work on how evenly integer points spread over a sp
 
 <a id="cell"></a>
 
-### 176 · Materials science
+### 177 · Materials science
 
 **Ramanujan bounds and Riemann hypotheses**
 
@@ -194,7 +194,7 @@ We restrict the large-scale question to prime cell sizes. The bound needs contro
 
 <a id="cavity"></a>
 
-### 180 · Quantum chaos
+### 182 · Quantum chaos
 
 **Bounds for products of waves**
 
@@ -212,7 +212,7 @@ We propose two-way links between measurable quantities and specific statements i
 
 <a id="corridors"></a>
 
-### 92 · Kinetic theory
+### 81 · Kinetic theory
 
 **The ordinary Riemann hypothesis**
 
@@ -224,7 +224,7 @@ The proposed accuracy for long free flights through a four-dimensional cubic gri
 
 <a id="visible"></a>
 
-### 126 · Mathematical diffraction
+### 106 · Mathematical diffraction
 
 **The ordinary Riemann hypothesis**
 
@@ -234,21 +234,9 @@ The detector estimate after subtracting two explicit terms holds precisely under
 
 [Evidence and limitations](../visible/GUIDE.md) · [Full derivation](../../studies/visible/paper.md) · [Illustration](https://phyous.github.io/math/#visible)
 
-<a id="lattice"></a>
-
-### 156 · Mathematical crystallography
-
-**Ramanujan’s bound for Maass forms**
-
-At the prime 2 the proposed bound on level-one Maass forms is equivalent to a limiting variance rate of 8/9 for repeated averaging. The proof that one measurement suffices for mean-square approximation uses established results.
-
-- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
-
-[Evidence and limitations](../lattice/GUIDE.md) · [Full derivation](../../studies/lattice/paper.md) · [Illustration](https://phyous.github.io/math/#lattice)
-
 <a id="ford"></a>
 
-### 161 · Number theory
+### 138 · Number theory
 
 **The ordinary Riemann hypothesis**
 
@@ -260,7 +248,7 @@ For a step of X divided by log X, a bound on the average squared difference in e
 
 <a id="hall"></a>
 
-### 162 · Quantum Hall physics
+### 143 · Quantum Hall physics
 
 **The ordinary Riemann hypothesis**
 
@@ -272,7 +260,7 @@ The sharp error estimate for the limiting density under a specified smooth weigh
 
 <a id="paths"></a>
 
-### 163 · Discrete geometry
+### 145 · Discrete geometry
 
 **Riemann hypotheses for Dirichlet functions**
 
@@ -284,7 +272,7 @@ The proposed equivalence compares a family of rules and all sufficiently large g
 
 <a id="cadence"></a>
 
-### 169 · Exoplanet surveys
+### 157 · Exoplanet surveys
 
 **Riemann hypotheses for even Dirichlet characters**
 
@@ -296,7 +284,7 @@ The number-theory test compares two visits every five days and then generalizes 
 
 <a id="photon"></a>
 
-### 175 · Quantum optics
+### 173 · Quantum optics
 
 **Riemann hypothesis**
 
@@ -305,3 +293,15 @@ The proposed equivalence concerns the speed of convergence of an inversion formu
 - [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
 
 [Evidence and limitations](../photon/GUIDE.md) · [Full derivation](../../studies/photon/note.md) · [Illustration](https://phyous.github.io/math/#photon)
+
+<a id="lattice"></a>
+
+### 179 · Mathematical crystallography
+
+**Ramanujan’s bound for Maass forms**
+
+At the prime 2 the proposed bound on level-one Maass forms is equivalent to a limiting variance rate of 8/9 for repeated averaging. The proof that one measurement suffices for mean-square approximation uses established results.
+
+- [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
+
+[Evidence and limitations](../lattice/GUIDE.md) · [Full derivation](../../studies/lattice/paper.md) · [Illustration](https://phyous.github.io/math/#lattice)

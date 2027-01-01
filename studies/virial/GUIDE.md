@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#virial) · [Full paper](../../docs/papers/virial.pdf) · [Source](../../studies/virial/paper.md) · [Lean](../../formal/Virial.lean)
 
-**46 · Quantum mechanics · Significant · 16/20** · Research draft awaiting independent review
+**75 · Quantum mechanics · Significant · 13/20** · Research draft awaiting independent review
 
 The failure persists for arbitrarily many levels above the first energy test as the degree of the trap increases. For each fixed trap with a strictly positive leading form, a weighted energy estimate proves that every fixed set of averages eventually approaches the physical set.
 
@@ -12,11 +12,15 @@ Yes. For one three-dimensional trap, a test with 28 energy equations and 210 sta
 
 [Source conjecture · kinetic energy](https://arxiv.org/abs/2608.07047)
 
+**Written proof · Exact certificate**
+
+Explicit positive moment matrices expose the failure of a truncation. Extending to every trial energy uses the written construction. This says nothing about the actual continuous spectrum.
+
 ## Why it matters
 
 The quantum bootstrap rules out impossible energies by checking a finite table of averages. A conjectured bound would have kept the kinetic energy under control as soon as certain equations entered that table. These examples show why a calculation can need many more equations.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Even hundreds of constraints in a proposed energy test can admit every possible answer. This rules out using early agreement as a stopping rule in that setting. How long to keep adding tests remains open.
 

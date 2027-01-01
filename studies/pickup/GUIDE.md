@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pickup) · [Full paper](../../docs/papers/pickup.pdf) · [Source](../../studies/pickup/paper.md) · [Lean](../../formal/Pickup.lean)
 
-**168 · Electrical engineering · Minor · 9/20** · Research draft awaiting independent review
+**155 · Electrical engineering · Minor · 9/20** · Research draft awaiting independent review
 
 Pluck a guitar string, then stop it. Without any more energy coming in, a passive coil should never produce a signal that keeps getting stronger. We found that a set of equations designed to model the coil allows exactly that, even when the model includes resistance.
 
@@ -11,6 +11,10 @@ Pluck a guitar string, then stop it. Without any more energy coming in, a passiv
 The printed equations in a 2015 preprint predict a growing signal even with no external source. We found the problem in the way currents are added and checked a repair that respects energy balance. We did not compare the journal version.
 
 [Kotiuga · preprint equation 17](https://arxiv.org/pdf/1508.01246v1)
+
+**Reanalysis · Examples only**
+
+Network tests expose the effect of the sign convention in the printed equations. They do not measure an actual coil assembly.
 
 ## Why it matters
 

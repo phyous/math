@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossing) · [Full paper](../../docs/papers/crossing.pdf) · [Source](../../studies/crossing/paper.md) · [Lean](../../formal/Crossing.lean)
 
-**50 · General relativity · Significant · 15/20** · Research draft awaiting independent review
+**59 · General relativity · Significant · 13/20** · Research draft awaiting independent review
 
 The test recovers the full curvature derivative at each order from the corresponding time derivatives of the readings in a region filled with falling observers. Each missing reading costs one extra axis and each unmarked error costs two.
 
@@ -12,11 +12,15 @@ Two suitably aligned tidal axes per observer can test for smooth passage across 
 
 [OpenAI, Vacuum gravitational collapse I, Proposition 2.1 and Theorem 9.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Finite rank and orientation tests check the measurement design. The criterion requires exact time traces across a family of observers and the stated regularity hypotheses.
+
 ## Why it matters
 
 A recent model of gravitational collapse leaves one path along its horizon where smooth passage is unknown. The test can detect a failure from measurements confined to the determined side of the horizon.
 
-**Potential impact 15/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 Replaces every curvature derivative by two time traces per observer and fixes the best four axes for an unknown direction. Requires a continuum of observers and a regular background. The motivating spacetime remains undecided.
 

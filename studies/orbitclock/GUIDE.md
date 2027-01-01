@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#orbitclock) · [Full paper](../../docs/papers/orbitclock.pdf) · [Source](../../studies/orbitclock/paper.md) · [Lean](../../formal/Orbitclock.lean)
 
-**86 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
+**77 · Celestial mechanics · Significant · 13/20** · Research draft awaiting independent review
 
 As a transmitter approaches, its signal shifts in pitch. As it recedes, the shift reverses. A single station rotating with a planet samples the motion from changing angles. We allow uncertainty in the planet’s mass, its rotation rate and the calibration of the signal.
 
@@ -10,13 +10,15 @@ As a transmitter approaches, its signal shifts in pitch. As it recedes, the shif
 
 We show that 19 readings at almost any times can tell every eccentric orbit apart in this model, even with unknown gravity, station spin, gain and a constant frequency offset. With 18 readings that guarantee fails.
 
-[Earlier work on Doppler data](https://arxiv.org/abs/1803.00650)
+**Written proof · Examples only**
+
+The resonant example tests a possible ambiguity. The result for almost every choice of nineteen times requires an analytic separation and dimension argument. It assumes noiseless data.
 
 ## Why it matters
 
 Uniqueness and precision can pull apart. Halving a short observation window can make the hardest combination of parameters about 512 times harder to measure.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 One rotating receiver uniquely identifies an eccentric orbit despite polynomial drift, unknown scales and resonance. Sampling once per rotation generally preserves a mirror ambiguity, and continuous uniqueness gives no noise guarantee.
 

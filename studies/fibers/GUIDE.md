@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fibers) · [Full paper](../../docs/papers/fibers.pdf) · [Source](../../studies/fibers/paper.md) · [Lean](../../formal/Fibers.lean)
 
-**55 · Flow control · Significant · 15/20** · Research draft awaiting independent review
+**66 · Flow control · Significant · 13/20** · Research draft awaiting independent review
 
 In three dimensions, accumulated strain grows on the scale of the inverse square of permitted excursion. In the plane, distinct responses for aspect ratios about 1.58 and 2.45 require an additional logarithmic factor. A uniform estimate covers nearly matching shapes.
 
@@ -12,11 +12,15 @@ In an ideal flow, yes. Any finite list of distinct elongated shapes can have ind
 
 [OpenAI, Robust blowup in unforced 3D Navier–Stokes II, Theorem 1.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Algebra and numerical integration check prescribed changes of orientation. The control proof allows ideal flows without walls or feedback and potentially large strain.
+
 ## Why it matters
 
 A mixed suspension receives a single flow history. A controller may have very little room to move the fluid while trying to orient different shapes in different directions.
 
-**Potential impact 15/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Gives an exact strain benchmark for controlling different particle shapes with one flow. It identifies a new cost for nearly identical responses, but ignores noise, interactions and limits on peak strain.
 

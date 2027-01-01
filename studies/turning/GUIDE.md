@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#turning) · [Full paper](../../docs/papers/turning.pdf) · [Source](../../studies/turning/paper.md) · [Lean](../../formal/Turning.lean)
 
-**52 · Holographic entanglement · Significant · 15/20** · Research draft awaiting independent review
+**16 · Holographic entanglement · Significant · 14/20** · Research draft awaiting independent review
 
 The reduced response still has a sharp upper bound. In units of the common central charge, divide capacity by squared entropy. Its excess above inverse transmission is bounded by 5.875185818… times the excess of inverse transmission above one. Smooth two-field walls approach the constant with a positive lower spectral gap.
 
@@ -12,11 +12,15 @@ In a classical gravity model, two interacting fields can produce more than 2.8 t
 
 [Qian, Entanglement capacity and entropy across conformal interfaces, §1.4 and Example 2.1](https://github.com/QingyunQian/OpenProblemHunter/blob/e8cdd173f2d021fc93f2fab101a7af0d76a31c5b/problems/PC-090143-conformal-interface-capacity/proof.md)
 
+**Written proof · Exact certificate**
+
+A finite rational inequality certifies the stated excess. The proof of the sharp multivariable ceiling uses the specified response and stability hypotheses.
+
 ## Why it matters
 
 Entropy measures a mean. The capacity of entanglement measures its fluctuations. Whether the mean and energy transmission constrain those fluctuations is a test of how much information these observables contain.
 
-**Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 Replaces a failed one-field extrapolation with a sharp bound for several fields. The continuum examples are stable in the reduced test. A dual quantum theory and nonlinear gravity solution remain open.
 

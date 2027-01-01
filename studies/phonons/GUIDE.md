@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#phonons) · [Full paper](../../docs/papers/phonons.pdf) · [Source](../../studies/phonons/paper.md) · [Lean](../../formal/Phonons.lean)
 
-**89 · Nonlinear lattice dynamics · Significant · 14/20** · Research draft awaiting independent review
+**79 · Nonlinear lattice dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model. The model assumes every allowed interaction really acts. If the springs have only a quartic correction, odd-numbered groups of waves do not interact. The 49-particle ring then keeps its extra laws until at least 14 waves.
 
@@ -10,11 +10,15 @@ A simulation usually keeps just the simplest ways waves can trade energy. That c
 
 In a vibrating chain, ignoring some interactions can make energy totals look fixed when they can change. We found the cutoff for every odd chain if no allowed interaction has zero strength. A 49-particle ring then needs interactions among nine waves.
 
+**Written proof · Partial check**
+
+Small odd chains check interaction counts. The all-size argument assumes each permitted resonance has nonzero strength. The calculation does not predict a thermalization time.
+
 ## Why it matters
 
 A model of the 49-particle chain limited to eight waves leaves three extra conservation laws. We can now tell in advance how far an exact-resonance calculation must go to avoid this source of artificial restrictions.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 A sharp interaction order for every odd ring determines when exact resonances stop removing quadratic invariants. This guides truncations only if allowed couplings actually occur.
 

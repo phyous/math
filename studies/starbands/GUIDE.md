@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starbands) · [Full paper](../../docs/papers/starbands.pdf) · [Source](../../studies/starbands/paper.md) · [Lean](../../formal/Starbands.lean)
 
-**99 · Stellar astronomy · Significant · 14/20** · Research draft awaiting independent review
+**87 · Stellar astronomy · Significant · 13/20** · Research draft awaiting independent review
 
 A distant star looks like a single point. A dark spot makes it dimmer as it comes into view, but several different spots can produce the same change in brightness. When the equator spins faster, each latitude leaves its own timing signal. Two colors can weight the edge of the star differently enough to separate those signals. Harmon and Crews showed in 2000 that using several filters improves spot maps. We count exactly what a single filter misses in an ideal model.
 
@@ -10,11 +10,15 @@ A distant star looks like a single point. A dark spot makes it dimmer as it come
 
 A star’s equator can spin faster than its poles. For the linear law of dimming at a star’s edge, we count the spot patterns that stay hidden in one color even as the surface shifts. In theory, two suitable filters reveal every pattern that varies with longitude.
 
+**Written proof · Partial check**
+
+Exact counts check a finite set of map degrees. The visibility proof assumes known response laws and steady shear. An identifiable mode can still be poorly conditioned.
+
 ## Why it matters
 
 A small change in how brightness fades at the edge of a star can decide whether an entire pattern is visible. The result tells us when a second color adds information and when that information may be too faint to measure.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Two filters recover all longitude-dependent modes hidden by a single linear limb law even with overlapping bands. The model assumes a finite map, known response and steady shear, with poor conditioning in some modes.
 

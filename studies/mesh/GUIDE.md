@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mesh) · [Full paper](../../docs/papers/mesh.pdf) · [Source](../../studies/mesh/paper.md) · [Lean](../../formal/Mesh.lean)
 
-**17 · Computational fluid dynamics · Significant · 17/20** · Research draft awaiting independent review
+**11 · Computational fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 One sufficiently quiet record with controlled growth and errors certifies regularity. At a Type I event the velocity error in the energy norm scales as the inverse square root of the cutoff. We bound what even deliberately chosen quiet times can hide.
 
@@ -12,13 +12,17 @@ If the true flow develops a singularity with the stated growth bound, a sharp sp
 
 [OpenAI, Returning profiles and control across viscosities, equations (1.6) and (1.7)](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
+**Conditional extension · Partial check**
+
+The smoothness certificate has its own error estimates. Predictions for a putative singular event require extra growth control. The code tests finite convolution and time-step identities.
+
 ## Why it matters
 
 A truncated flow stays smooth even if the underlying flow ceases to be smooth. Monitoring the simulation's own shortest retained waves gives a way to tell whether apparent smoothness is consistent with this kind of collapse.
 
-**Potential impact 17/20** · Research 4/4 · Practice 3/4 · Advance 3/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-Gives a regularity certificate and sharp simulation error rates, even after a proposed event. It shows which energy readings a computation must preserve. The singularity signatures require a specific growth law and a controlled solver.
+An upper-frequency test can certify regularity from a controlled approximation. Its use requires error bounds that ordinary simulations may not record. The predicted signatures of an actual singularity have further hypotheses.
 
 The proof supplies a resolution-dependent prediction that uses the simulated field itself and survives a specified finite time-stepping scheme.
 

@@ -1,6 +1,6 @@
 ## Abstract
 
-An increasing path follows the edges of a graph in increasing order without repeating a vertex. The altitude of a graph is the longest length guaranteed under every ordering of its edges. We prove that every subgraph of a hypercube has altitude at least one twentieth of its average degree. For the $d$-dimensional cube this determines the order of its altitude as $\Theta(d)$, improving the lower bound $d/\log_2 d$. The proof uses a random walk that may move only as each edge is presented. We erase loops and estimate the loss by combining the probabilities of a visit before and a visit after a given move. A weighted sum of squared hitting probabilities controls how often these events can occur. The argument extends to products of forests and gives a deterministic polynomial-time algorithm for finding a long increasing path.
+An increasing path follows the edges of a graph in increasing order without repeating a vertex. The altitude of a graph is the longest length guaranteed under every ordering of its edges. We prove that every subgraph of a hypercube has altitude at least one twentieth of its average degree. For the $d$-dimensional cube this determines the order of its altitude as $\Theta(d)$. The new bound exceeds the earlier $d/\log_2 d$ only for $d>2^{20}$. The proof uses a random walk that may move only as each edge is presented. We erase loops and estimate the loss by combining the probabilities of a visit before and a visit after a given move. A weighted sum of squared hitting probabilities controls how often these events can occur. The argument extends to products of forests and gives a deterministic polynomial-time algorithm for finding a long increasing path.
 
 ## How long a chain survives a schedule of contacts?
 
@@ -10,7 +10,7 @@ Formally the edges are given a total order. A path has distinct vertices and its
 $$
                 d/\log_2 d\le f(Q_d)\le d\qquad(d\ge2).
 $$
-[Kulamarva, Theorems 3–5 and 15][2] recently disproved the conjecture $f(Q_d)=d$ by ordering $Q_4$ with no increasing path of length four. Cartesian products give $f(Q_d)\le\lceil3d/4\rceil$. The remaining question in [2] is whether the order of growth is linear. The [abstract of Crick's subsequent work][3] reports exact values for $Q_6$ and $Q_8$ and identifies the linear growth question as still open.
+[Kulamarva, Theorems 3–5 and 15][2] recently disproved the conjecture $f(Q_d)=d$ by ordering $Q_4$ with no increasing path of length four. Cartesian products give $f(Q_d)\le\lceil3d/4\rceil$. The first question in the concluding remarks of [2] asks whether the order of growth is linear. For context only, the [abstract of a subsequent unrefereed preprint by Crick][3] reports exact values for $Q_6$ and $Q_8$. Neither of those computations enters our proof.
 
 **Theorem 1.** Every subgraph $G$ of any hypercube, of average degree $\bar d=2|E|/|V|$, satisfies $f(G)\ge \bar d/20$. In particular
 $$
@@ -41,15 +41,15 @@ Mark a move once for each vertex $x$ **different from both endpoints** which the
 $$
                             M-2K .                                \tag{1}
 $$
-To see this, keep erasing a shortest portion between equal vertices of the current trail until no repetition remains. Each removed portion is a simple cycle. It has length $k\ge4$ because levels give a bipartition and no edge repeats. Each of its $k-2$ internal moves was marked in the original walk by the repeated vertex. These moves belong to no other removed portion. Thus at most $2K$ moves disappear, even if an erased portion had earlier gaps.
+To see this, keep erasing a shortest portion between equal vertices of the current trail until no repetition remains. Each removed portion is a simple cycle. It has length $k\ge4$ because levels give a bipartition and no edge repeats. Each of its $k-2$ internal moves was marked in the original walk by the repeated vertex. To see why gaps cause no difficulty, retain the original time label on each edge. Erasure splices equal vertices, so the remaining ordered edges still form a trail. At each deletion the earliest edge of the cycle started at the repeated vertex and the last ended there. Every internal edge therefore has that vertex strictly on both sides in the original time order. Since each deleted edge loses its label permanently, a later cycle cannot reuse the same mark. Finally $k\le 2(k-2)$, so at most $2K$ moves disappear.
 
 Fix a vertex $x$ and an edge $uv$ not incident to it. Denote by $F_u$ the probability, conditional on being at $u$ immediately before the edge is scanned, that the walk has visited $x$. Denote by $G_v$ the probability of visiting $x$ in the future if at $v$ immediately after this step. Use the analogous notation with $u,v$ exchanged. The contribution of this edge to the expected marks for $x$ is
 $$
                    \frac pn(F_u G_v+F_v G_u).                     \tag{2}
 $$
-This follows by conditioning on the traversed edge and direction. All probabilities here depend on the position of the edge in the order.
+For example, write $X_i$ for the position after scanning edge $i$. Generate an independent coin for every edge, even when the walk is elsewhere. The event $X_{i-1}=u$ has probability $1/n$ and depends only on the start and the earlier coins. On this event the traversal to $v$ needs a fresh coin of probability $p$. Once it succeeds, a future visit depends only on $v$ and the later coins, independently of the prefix that reached $u$. The product is $F_u(p/n)G_v$. Reversing the direction gives the second term. Neither endpoint is $x$, so neither part counts the traversal itself.
 
-The $F$ values can be computed by a forward pass. Initialize $F_x=1$ and every other value to zero. On each edge replace the values at its endpoints by their convex combinations with weights $1-p$ on the old value and $p$ on the other, keeping the value at $x$ fixed at one. Indeed the past conditional on the current position takes the previous transition in reverse, by uniformity and symmetry. The $G$ values are computed by the identical rule in reverse edge order. Both passes use the value just before the update in their own direction. Edges outside the component of $x$ contribute zero.
+The $F$ values can be computed by a forward pass. Initialize $F_x=1$ and every other value to zero. On each edge replace the values at its endpoints by their convex combinations with weights $1-p$ on the old value and $p$ on the other, keeping the value at $x$ fixed at one. For the step matrix $P_i$, Bayes' rule gives $\Pr(X_{i-1}=a\mid X_i=b)=(1/n)P_i(a,b)/(1/n)=P_i(b,a)$. Given $X_{i-1}=a$, the coin does not change the probability of an earlier visit to $x$. Thus at $b\ne x$ the new value averages the old ones against row $b$ of $P_i$. At $x$ the visit is certain. The $G$ values are computed by the identical rule in reverse edge order. Both passes use the value just before the update in their own direction. Edges outside the component of $x$ contribute zero.
 
 ## A bound on how far the visit probabilities spread
 
@@ -146,7 +146,7 @@ To make the procedure deterministic, first select the starting vertex and then t
 
 ## Comparisons and checks
 
-The linear estimate determines the asymptotic order on cubes. Its constant is modest. The older $d/\log_2 d$ lower bound from [1] is stronger below $2^{20}$ dimensions. The proof of that bound controls how many edges can lie inside a small vertex set. Here the key count (3) instead uses the number of lower-level neighbors of a vertex. The bounds do not identify the limiting fraction. The general complete-graph problem has different behavior, with a recent [sublinear upper bound][4].
+The linear estimate determines the asymptotic order on cubes. Its constant is modest. The older $d/\log_2 d$ lower bound from [1] is stronger below $2^{20}$ dimensions. The proof of that bound controls how many edges can lie inside a small vertex set. Here the key count (3) instead uses the number of lower-level neighbors of a vertex. The bounds do not identify the limiting fraction. An [unrefereed abstract][4] claims a sublinear upper bound for complete graphs. We have not verified it and use no such assertion.
 
 The replay checks the visit probabilities by direct enumeration of possible walks and verifies the energy and erasure bounds with exact arithmetic. It includes the four-dimensional order from [2, Theorem 15]. The Lean file checks local algebra for the two weighted updates and the deductions from the resulting inequalities. The conditional probability calculation, assignment of levels and loop erasure proof are on paper.
 

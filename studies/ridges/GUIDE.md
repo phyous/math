@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ridges) · [Full paper](../../docs/papers/ridges.pdf) · [Source](../../studies/ridges/paper.md) · [Lean](../../formal/Ridges.lean)
 
-**93 · Mixture models · Significant · 14/20** · Research draft awaiting independent review
+**82 · Mixture models · Significant · 13/20** · Research draft awaiting independent review
 
 Some long, nearly parallel ridges first form peaks with other families and then meet each other far away. Three lines there can produce four peaks. The count still improves after subtracting all crossings sacrificed to make the new ones.
 
@@ -12,11 +12,15 @@ A mixture of k planar Gaussian densities with equal weights can have at least (2
 
 [Tarkenton · section 7](https://doi.org/10.5281/zenodo.25646920)
 
+**Written proof · Partial check**
+
+Rational bounds verify local signs. The proof then places arbitrarily many copies and controls the other components. The very small gain rules out a proposed optimal coefficient.
+
 ## Why it matters
 
 Counting density peaks can badly overestimate the number of underlying groups. Even the best construction we found in the literature left room for another family of peaks.
 
-**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 Even equal-weight mixtures beat the proposed two-thirds coefficient for the number of peaks. That rules out a candidate optimum, though the gain is tiny and the extra peaks can carry negligible mass.
 

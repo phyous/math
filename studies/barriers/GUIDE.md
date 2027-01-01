@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#barriers) · [Full paper](../../docs/papers/barriers.pdf) · [Source](../../studies/barriers/paper.md) · [Lean](../../formal/Barriers.lean)
 
-**06 · Symplectic geometry · Significant · 19/20** · Research draft awaiting independent review
+**60 · Symplectic geometry · Significant · 13/20** · Research draft awaiting independent review
 
 For any open set of positions, even one extending to infinity, restrict momentum to a unit ball. The area of the narrowest cylinder that can hold the result is comparable to the radius of the largest ball fitting among the positions. This gives a sharp answer to a question about deleting parallel planes.
 
@@ -12,13 +12,17 @@ Yes. With n position coordinates, removing all momenta at a grid of positions le
 
 [Vicente, On Lagrangian barriers and applications of Non-Squeezing, Question 1.2](https://arxiv.org/abs/2507.20222)
 
+**Written proof · Partial check**
+
+Checks of smooth seams and gradients support the construction. The symplectic embedding and the number of parallel planes require the geometric proof.
+
 ## Why it matters
 
 Symplectic maps preserve more than volume and usually forbid a squeeze. Here the removed planes have zero ordinary volume, and all of them are parallel.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
-Answers the parallel-plane question in higher dimensions, with matching bounds on how many deletions suffice. The same construction controls all normalized capacities for position sets with bounded inradius. The constants remain loose.
+The construction answers a question about parallel planes with a quantitative count. Earlier estimates already control several capacities. The new point is a specific squeezing map and the matching order of deletions.
 
 The proof gives one exact embedding controlling all normalized symplectic capacities and the sharp order of the number of planes.
 

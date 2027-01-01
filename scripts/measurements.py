@@ -2015,5 +2015,59 @@ def draw(k, p, q, elem, point, glint, path, oval):
             glint(xh, yh, 5, q)
             label(xh, 280, v, white, 18)
         label(366, 314, "How much earlier the trip crosses (D)", white, 20)
+    elif k == "beams":
+
+        def bxy(f):
+            c = 1 - f
+            return 86 + 564 * f, 255 - 218 * max(2 * c - 1, c * c / (2 - c * c))
+
+        for t in (0, 0.25, 0.5, 0.75, 1):
+            rule(255 - 218 * t, 80, 662)
+            label(67, 261 - 218 * t, f"{t:g}", white, 18, "end")
+            label(bxy(t)[0], 282, f"{t:.0%}", white, 18)
+        split = (3 - 5**0.5) / 2
+        label(87, 20, "Minimum mismatch", white, 19, "start", True)
+        path([bxy(0), bxy(split)], p, 4)
+        path([bxy(split + i * (1 - split) / 120) for i in range(121)], q, 4)
+        xx, yy = bxy(split)
+        path([(xx, yy), (xx, 255)], white, 1.5, 0.85, dash)
+        for f in (0.01, split, 0.5):
+            glint(*bxy(f), 5.5, white)
+        label(120, 51, "0.98 at 1%", p, 20, "start", True)
+        label(333, yy - 28, "Branches meet at 38.2%", white, 19, "start")
+        label(396, yy + 13, "1/7 at 50%", q, 20, "start", True)
+        label(365, 318, "Fraction of sky covered", white, 20)
+    elif k == "locality":
+        import math as fmath
+
+        def xy_loc(d, r):
+            return (105 + 105 * (d - 3), 260 - 54 * fmath.log10(r))
+
+        for r in (1, 10, 100, 1000, 10000):
+            y = xy_loc(3, r)[1]
+            rule(y, 89, 662)
+            label(80, y + 5, f"{r:,}", white, 17, "end")
+        for d in range(3, 9):
+            label(xy_loc(d, 1)[0], 284, str(d), white, 19)
+        for name, x0, clr, fn in (
+            ("Earlier bound", 120, q, lambda d: 3**d),
+            ("Sharp radius", 391, p, lambda d: 2 ** (d - 1) - 1),
+        ):
+            glint(x0, 15, 6, clr)
+            label(x0 + 15, 22, name, clr, 20, "start", True)
+            pts = [xy_loc(d, fn(d)) for d in range(3, 9)]
+            path(pts, clr, 3)
+            for d, (xx, yy) in enumerate(pts, 3):
+                glint(xx, yy, 6, clr)
+                label(
+                    xx + 12,
+                    yy + (20 if clr == q else 19),
+                    f"{fn(d):,}",
+                    clr,
+                    17,
+                    "middle",
+                    True,
+                )
+        label(370, 316, "Maker turns", white, 20)
     else:
         raise ValueError(k)

@@ -2,23 +2,27 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#workload) · [Full paper](../../docs/papers/workload.pdf) · [Source](../../studies/workload/paper.md) · [Lean](../../formal/Workload.lean)
 
-**35 · Open-shop scheduling · Significant · 16/20** · Research draft awaiting independent review
+**33 · Open-shop scheduling · Significant · 14/20** · Research draft awaiting independent review
 
 For each fixed positive ε and sufficiently large m, a maximum machine load of at least (2+ε)m times the longest operation suffices. Examples fail just below 2m−2 times that length. Previous work proved 23m sufficient and announced 6m.
 
 ## What we found
 
-For large shops, the critical workload on the busiest machine is about twice the machine count times the longest operation. Above that scale by any fixed percentage, a schedule can finish in exactly the time needed by that machine.
+In a nonpreemptive open shop, each job visits every machine in any order. If the busiest machine has more than twice the machine count times the longest operation in work, by any fixed percentage, its load alone sets the finish time for all sufficiently large machine counts.
 
 [Cherniavskii et al., pp. 1–4 and Theorem 1 (November 2026)](https://arxiv.org/abs/2611.38982v1)
+
+**Written proof · Partial check**
+
+Grid and matching tests exercise pieces of the scheduling argument. The asymptotic upper bound relies on the probabilistic proof. Sevastyanov supplied the lower bound.
 
 ## Why it matters
 
 A job may visit machines in any order, but it cannot occupy two at once. Even a little idle time on a fully loaded machine breaks the target.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
-The critical load in large shops falls from a proven upper bound near 23 times the machine count to a sharp leading factor of two. The proof gives no explicit cutoff for when a shop is large enough.
+The new sufficient load matches the leading factor of two in Sevastyanov’s lower bound. The previous proved upper factor was 23 and six had been announced. The proof gives no machine count at which to start using the estimate.
 
 The proof identifies the leading constant in Woeginger’s sufficient-load question for general open shops.
 

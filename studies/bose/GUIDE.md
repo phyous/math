@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bose) · [Full paper](../../docs/papers/bose.pdf) · [Source](../../studies/bose/paper.md) · [Lean](../../formal/Bose.lean)
 
-**129 · Statistical physics · Significant · 13/20** · Research draft awaiting independent review
+**95 · Statistical physics · Significant · 13/20** · Research draft awaiting independent review
 
 One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three. Holzmann and Krauth showed in 1999 how the average number of long cycles follows from how full the states are. The gap between our two records comes from that relation. We add the joint law of the two records and their independence in the limit.
 
@@ -10,11 +10,15 @@ One way to group particles is to count how many share the same energy state. Ano
 
 In an ideal gas on growing curved surfaces, we compared the busiest excited state with the longest excited exchange cycle. The gap grows very slowly. They become independent only in the limit. In models of a size one can simulate they stay strongly correlated.
 
+**Conditional extension · Partial check**
+
+Small permutations check dependence in finite systems. The limiting law uses explicit spectral and geometric conditions. Additional arithmetic input extends the range of surfaces.
+
 ## Why it matters
 
 Counting exchange cycles is one way to track groups of particles in a simulation. The theorem shows that the longest excited cycle and the busiest excited state are different records in the end. It gives no practical advice for simulations at sizes a computer can reach.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 The two excited-state records separate by a double logarithm and become independent, despite strong dependence in finite examples. This is an ideal gas on growing hyperbolic surfaces with spectral restrictions.
 

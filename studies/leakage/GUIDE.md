@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#leakage) · [Full paper](../../docs/papers/leakage.pdf) · [Source](../../studies/leakage/paper.md) · [Lean](../../formal/Leakage.lean)
 
-**97 · Energy storage · Significant · 14/20** · Research draft awaiting independent review
+**84 · Energy storage · Significant · 13/20** · Research draft awaiting independent review
 
 Using a leaky store early can leave too little for a peak that the other stores cannot cover. Instead of sending the timing of every peak, a planner can send rounded totals for the energy used when each pair of stores changes priority.
 
@@ -12,11 +12,15 @@ For a fleet with distinct loss rates, the number of forecast bits grows with the
 
 [Zachary · assumptions before Eq. 1](https://arxiv.org/abs/2112.00102)
 
+**Written proof · Examples only**
+
+Small fleets test scheduling and advice messages. The sharp multi-store result assumes separate reserves, known rates and correct messages. It does not include charging.
+
 ## Why it matters
 
 An operator could summarize a whole schedule with a few numbers about when to change priority. Longer schedules need no extra bits for the same guarantee.
 
-**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Forecast messages can remain bounded as dispatch duration grows. Four bits are sharp in the stated two-store reserve example. Discharge-only operation, known loss rates and correct messages limit application.
 

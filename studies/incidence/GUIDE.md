@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#incidence) · [Full paper](../../docs/papers/incidence.pdf) · [Source](../../studies/incidence/paper.md) · [Lean](../../formal/Incidence.lean)
 
-**62 · Markov chains · Significant · 14/20** · Research draft awaiting independent review
+**116 · Markov chains · Minor · 9/20** · Research draft awaiting independent review
 
 Several mismatches can be repaired into the same table. We bound their joint cost by counting only rows still visible in each random ordering. The coefficient 102.4 is the best possible for this estimate.
 
@@ -12,13 +12,17 @@ For a walk used in sampling tables with prescribed row and column totals, we bou
 
 [EcoDataLab, physical spectral chain and general cutoff inequalities](https://github.com/EcoDataLab/contingency-tables/blob/73c900bd702a2299ebc63c8c5db524fcbd61a863/docs/physical-spectral-chain.md)
 
+**Written proof · Partial check**
+
+The submission covers coefficient 154.521484. The sharper 102.4 uses the separate §8 proof. Neither is a running time for the complete sampling algorithm.
+
 ## Why it matters
 
 A sampler can explore partial tables faster by allowing a temporary mismatch. Relaxation bounds control how many steps may be needed before information about the starting table fades.
 
-**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-Cuts the coefficient from 6,400 to 102.4 at fixed parameters and identifies a limit of this comparison. Prior work already implies the same power. The proof covers an ideal walk, leaving the full sampler open.
+Keeping track of available rows cuts a comparison coefficient to 102.4 at the existing eleventh power. The earlier work already implies this exponent. The best coefficient for the chain is unknown.
 
 The estimate improves the numerical certificate for a fixed sampling chain and explains when knowing the two side lengths pays off.
 

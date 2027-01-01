@@ -2,23 +2,27 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rebound) · [Full paper](../../docs/papers/rebound.pdf) · [Source](../../studies/rebound/paper.md) · [Lean](../../formal/Rebound.lean)
 
-**08 · Quantum collision dynamics · Significant · 19/20** · Research draft awaiting independent review
+**17 · Quantum collision dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The result handles any finite series of isolated pair encounters in the plane or in space. Smooth measurements before and after admit an expansion to every even order in reduced Planck’s constant. For a planar potential proportional to the negative inverse power of distance, only powers 2 − 2/k for integers k from two up allow universal prediction from the incoming semiclassical law.
 
 ## What we found
 
-When just two gravitating bodies meet, their relative momentum runs beyond every fixed bound at the collision. Afterward the probability follows the classical continuation in which the pair emerges along its incoming ray. This remains true when the other bodies move.
+In the semiclassical limit we can follow probability through isolated collisions of two moving bodies. In the plane, for some other force laws, two preparations with identical incoming data can leave in different directions.
 
 [OpenAI, Newtonian explosions and superlinear escape in the semiclassical limit, §1.4 and Theorem 4.6](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf)
+
+**Conditional extension · Partial check**
+
+The code checks regularizing maps and classical orbits. The quantum propagation is a written proof. The negative examples concern planar two-body data at zero energy.
 
 ## Why it matters
 
 A recent theorem describes probability when a gravitational system flies apart in finite time. It left open what happens to mass arriving at a collision at finite positions.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
-Gives a rule through isolated collisions of moving bodies, identifies the momentum limit at impact and determines exactly which planar force laws preserve prediction. Multiple simultaneous collisions are outside the proof.
+The transport proof follows probability through isolated encounters of moving bodies. It extends work on fixed centers. The planar counterexamples concern recovery from the incoming measure alone. In space the result treats Newtonian attraction.
 
 A probability law for isolated collisions closes a missing case of gravitational transport and a sharp planar criterion identifies when the same initial information can give two different outcomes.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radial) · [Full paper](../../docs/papers/radial.pdf) · [Source](../../studies/radial/paper.md) · [Lean](../../formal/Radial.lean)
 
-**83 · Power engineering · Significant · 14/20** · Research draft awaiting independent review
+**73 · Power engineering · Significant · 13/20** · Research draft awaiting independent review
 
 Every extra line gives a grid operator more choices of where to open a switch. The goal is to waste as little power as possible while keeping a single path to every customer. A surprising distinction appears even on a network without dead ends. The difference between allowing one demand level and allowing two can matter more than how far apart those two levels are.
 
@@ -12,11 +12,15 @@ If every junction has at least two lines, identical demands let us optimize a ra
 
 [Wallisch et al. · Outlook, section 5](https://arxiv.org/abs/2607.07600)
 
+**Written proof · Examples only**
+
+Enumeration checks small grid instances. The exact argument assumes equal demands and a topological restriction. Variable demands have a separate approximation guarantee.
+
 ## Why it matters
 
 A 2026 study suggested counting how many spare lines operators can switch. We show when that count supports an exact algorithm and when a small error allowance changes what is feasible.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Few spare lines support exact equal-demand optimization without dead ends and a separate approximation for variable demands. The approximation omits capacity limits and neither result tests a live grid.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#altitude) · [Full paper](../../docs/papers/altitude.pdf) · [Source](../../studies/altitude/paper.md) · [Lean](../../formal/Altitude.lean)
 
-**37 · Graph theory · Significant · 16/20** · Research draft awaiting independent review
+**02 · Graph theory · Significant · 16/20** · Research draft awaiting independent review
 
 The guarantee applies even after deleting vertices or edges, with average degree replacing dimension. It also holds for subgraphs of products of trees, and there is a deterministic polynomial-time search.
 
@@ -14,13 +14,17 @@ If the edges of a cube of dimension d are used once each, in any order, we can a
 
 [Kulamarva · linear growth question](https://arxiv.org/abs/2612.43876)
 
+**Written proof · Examples only**
+
+Walk enumeration tests the probability calculation in small cubes. Loop erasure and the two weighted estimates prove linear growth in every dimension.
+
 ## Why it matters
 
 A recent counterexample ruled out the conjectured guarantee of d contacts. The new lower bound shows that a fixed fraction of d always survives.
 
 **Potential impact 16/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
 
-After a counterexample ruled out the strongest proposal, this proof settles how the longest guaranteed path grows in a hypercube. Researchers can now focus on the best fraction of the dimension. The numerical gain begins only in very large cubes.
+This settles the growth rate left open by a recent counterexample. The same argument works in products of forests. The earlier bound is stronger below 1,048,576 dimensions and the best constant remains unknown.
 
 A recent counterexample ruled out a path of full dimension. The proof settles the remaining growth question for hypercubes and extends to every subgraph of a product of forests.
 

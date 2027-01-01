@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radiopair) · [Full paper](../../docs/papers/radiopair.pdf) · [Source](../../studies/radiopair/paper.md) · [Lean](../../formal/Radiopair.lean)
 
-**177 · Radio astronomy · Minor · 9/20** · Research draft awaiting independent review
+**178 · Radio astronomy · Minor · 9/20** · Research draft awaiting independent review
 
 A radio wave can take two paths through a cloud of charged gas. One path takes longer through space but less time through the gas. We found a profile where the delays cancel exactly, even as the source moves through a range of positions.
 
@@ -11,6 +11,10 @@ A radio wave can take two paths through a cloud of charged gas. One path takes l
 A specially shaped plasma lens can keep two merging radio images exactly tied in arrival time at one frequency across a whole interval of source positions. The rays still travel in different directions.
 
 [Guo · chromatic delays](https://arxiv.org/abs/2611.38098)
+
+**Written proof · Numerical test**
+
+A model plasma lens gives a timing degeneracy at one frequency. Its behavior over a finite observing band is a separate prediction.
 
 ## Why it matters
 

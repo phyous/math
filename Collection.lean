@@ -7,6 +7,7 @@ import formal.Averaging
 import formal.Ballotgap
 import formal.Ballots
 import formal.Barriers
+import formal.Beams
 import formal.Belt
 import formal.Bose
 import formal.Bridge
@@ -76,6 +77,7 @@ import formal.Leakage
 import formal.Lensmap
 import formal.Lessons
 import formal.Likelihood
+import formal.Locality
 import formal.Loss
 import formal.Lotterygap
 import formal.Magnet

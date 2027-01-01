@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#snapshot) · [Full paper](../../docs/papers/snapshot.pdf) · [Source](../../studies/snapshot/paper.md) · [Lean](../../formal/Snapshot.lean)
 
-**20 · Relativistic optics · Significant · 16/20** · Research draft awaiting independent review
+**111 · Relativistic optics · Minor · 9/20** · Research draft awaiting independent review
 
 Under the optical assumptions in the December preprint, contrast grows like the square root of a triple logarithm. We recover the ratio of two angular contraction rates and, when they differ, a preferred axis on the sky. We derive matching worst-case angular precision bounds and quantify the savings from looking again in a smaller region.
 
@@ -12,13 +12,17 @@ Yes in the proposed model, even with bounded calibration errors. Compare the inf
 
 [OpenAI, Vacuum gravitational collapse I, §9 and Appendix Ao](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+Integration of model rays tests the inference step. The application requires the proposed collapse geometry, access to limiting path lengths and relative accuracy.
+
 ## Why it matters
 
 The earlier test required a history of emissions because the leading power of the length is the same everywhere. One snapshot still contains the missing signal, even without knowing the remaining time on the emitter’s clock.
 
-**Potential impact 16/20** · Research 4/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-One emission replaces a history of measurements and reveals both an exceptional direction and the orientation of unequal contraction. The optimal error laws assume the proposed collapse model and access to limiting light paths.
+The reconstruction reduces the observation history needed in a proposed geometry. It remains conditional on the geometry and ideal limiting measurements. A finite detector has not been tested.
 
 Under the proposed collapse geometry, a single relative sky measurement replaces an integral through the emitter’s history and determines its angular precision despite bounded errors.
 

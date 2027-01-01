@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#burnin) · [Full paper](../../docs/papers/burnin.pdf) · [Source](../../studies/burnin/paper.md) · [Lean](../../formal/Burnin.lean)
 
-**77 · Markov chain mixing · Significant · 14/20** · Research draft awaiting independent review
+**71 · Markov chain mixing · Significant · 13/20** · Research draft awaiting independent review
 
 The proof tracks how much of the noise from earlier steps survives in each direction. In a separate example we can pick a starting point so the average after ten steps is correct while the variance is still too small.
 
@@ -12,11 +12,15 @@ Yes. Even a sampler started at the most likely point can remain far from equilib
 
 [When Do Unadjusted Langevin Algorithms Mix Abruptly? · Papagiannouli, Romito and Settecasi](https://arxiv.org/abs/2612.45645v1)
 
+**Written proof · Partial check**
+
+Finite products and grid calculations test contraction estimates. The limiting delay is established for a structured family of nonlinear targets.
+
 ## Why it matters
 
 Throwing away the first part of a simulation only works if we wait long enough. Tracking a few averages can miss a small error repeated across many directions.
 
-**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Mode starts still have logarithmic delays in dense random ridges, closing a nonlinear part of the cutoff conjecture. No general stopping test follows.
 

@@ -97,7 +97,7 @@ We also checked a prediction that separates the marginal law from an exact Gauss
 
 $$ \prod_{i<j}(x_i-x_j)^2 \prod_{i=1}^3\sqrt{4-x_i^2},\qquad -2<x_i<2. $$
 
-Using the determinant of the three-by-three moment matrix of the exponentially tilted semicircle law gives even moments 1, 3, 15, **104** at orders 2, 4, 6 and 8. The pooled empirical eighth moment is 103.90. A standard Gaussian would give 105. Finite data do not establish the distribution. No independent random sampling of primes is assumed.
+Using the determinant of the three-by-three moment matrix of the exponentially tilted semicircle law gives even moments 1, 3, 15, **104** at orders 2, 4, 6 and 8. Pooling all six entries at all 78,461 eligible primes, including zeros, gives an empirical eighth moment of 103.897702. Restricting instead to the 78,068 rows used for strict signs gives 104.088164. That restriction drops a whole row if any entry is zero. A standard Gaussian would give 105. Finite data do not establish the distribution. No independent random sampling of primes is assumed.
 
 ## 5. What this buys us
 

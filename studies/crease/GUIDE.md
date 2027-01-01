@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crease) · [Full paper](../../docs/papers/crease.pdf) · [Source](../../studies/crease/paper.md) · [Lean](../../formal/Crease.lean)
 
-**53 · Geometric optics and inverse problems · Significant · 15/20** · Research draft awaiting independent review
+**64 · Geometric optics and inverse problems · Significant · 13/20** · Research draft awaiting independent review
 
 For five derivatives the optimal fixed-design error falls as the sample count to the power −3/4, compared with −4 for sequential placement. Both stop improving at a scale set by the reading error to the power 3/5. Detecting a crease above a small threshold takes only a double logarithm of the required precision.
 
@@ -12,11 +12,15 @@ In the local model, detecting a new crease can take far fewer readings than meas
 
 [OpenAI, Vacuum gravitational collapse VI, §19.9.3 and equation (19.36)](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Exact constructions test how a local feature hides between samples. The sharp rates assume known crossing direction and a prescribed smoothness class.
+
 ## Why it matters
 
 A proposed collapse geometry ties the growth of horizon area to a crease in the sky’s last arrival times. The same sampling problem determines how much material a new shock has captured in a model of cosmic structure.
 
-**Potential impact 15/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Separates the cost of detecting a crease from measuring its strength, with sharp sampling rates for optical cuts and shock mass. It assumes a known viewing direction and unlimited computation. Real sky observations have not been tested.
 

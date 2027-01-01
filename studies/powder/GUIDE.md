@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#powder) · [Full paper](../../docs/papers/powder.pdf) · [Source](../../studies/powder/paper.md) · [Lean](../../formal/Powder.lean)
 
-**146 · Materials science · Minor · 11/20** · Research draft awaiting independent review
+**162 · Materials science · Minor · 9/20** · Research draft awaiting independent review
 
 A detector sees rings when waves scatter from tiny crystals pointing in many directions. Changing the spacing between atoms shifts all the rings. Mixing several spacings can make square and triangular arrangements look identical, right down to the brightness of each ring.
 
@@ -12,11 +12,15 @@ For our ideal model of varying crystal spacings, two samples can have 13 identic
 
 [Baake, Frettlöh and Grimm · Eq. 5](https://arxiv.org/abs/math-ph/0610012)
 
+**Conditional extension · Exact certificate**
+
+Enumerated pairs certify coincidences in the stated model. The exact separation for the selected range survives without the conditional large-scale estimate.
+
 ## Why it matters
 
 A scan ending exactly on a needed peak can identify a pattern in the ideal calculation yet fail with a small position error. The paper quantifies the benefit of extending one such scan by 1.25%.
 
-**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 An exact cutoff tells when mixed-scale square and triangular diffraction become distinguishable. The finite rule covers a specified two-dimensional model over a squared-radius ratio below 2.5.
 

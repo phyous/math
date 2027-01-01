@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#disjoint) · [Full paper](../../docs/papers/disjoint.pdf) · [Source](../../studies/disjoint/paper.md) · [Lean](../../formal/Disjoint.lean)
 
-**12 · Graph pebbling · Significant · 18/20** · Research draft awaiting independent review
+**07 · Graph pebbling · Significant · 16/20** · Research draft awaiting independent review
 
 Start with one per site in total. Add two per extra delivery and subtract one per extra destination. This exact price holds through one third of the degree, or one half for diameter two. The next request can break it.
 
@@ -12,11 +12,15 @@ In disjointness graphs built from sufficiently large sets, the game needs only o
 
 [Appozai, Class 0 Kneser graphs beyond diameter three, §2 and Theorems 1–2](https://github.com/Appozai/Graph-Pebbling/blob/dad3022cc4a426f3d79a87b96f9993ed65faa679/results/kneser-beyond-diam3/main.pdf)
 
+**Written proof · Partial check**
+
+The small-graph searches test paths and lower bounds. The upper bound for all large sets depends on the combinatorial proof in §§3–10. The code does not settle that step.
+
 ## Why it matters
 
 A 1999 question asked whether increasingly long paths through these graphs force extra stock. A single pile may be far away, but pebbles along the way can relay its deliveries.
 
-**Potential impact 18/20** · Research 4/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
+**Potential impact 16/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
 
 Answers the sparse case of a 1999 question for all sufficiently large sets and finds the exact range for simultaneous deliveries. The cutoff for small graphs is still unknown.
 

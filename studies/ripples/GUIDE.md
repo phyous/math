@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ripples) · [Full paper](../../docs/papers/ripples.pdf) · [Source](../../studies/ripples/paper.md) · [Lean](../../formal/Ripples.lean)
 
-**166 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
+**152 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The computer needs a starting point. If we insist on starting at a crest of the first wave and a positive total water height, one combination disappears. Fixing only the first wave lets us see how the others pull it down.
 
@@ -12,11 +12,15 @@ A standing wave that seemed to be missing continues a branch Guan already comput
 
 [Guan · Fig. 26](https://doi.org/10.1017/jfm.2026.11815)
 
+**Written proof · Numerical test**
+
+Numerical continuation checks how an existing branch joins the proposed solution. It gives no experimental estimate of the wave height.
+
 ## Why it matters
 
 Following one component through zero recovers the missing sign in finite models. Existence and stability for the full fluid equations remain open.
 
-**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 A sign obstruction explains a missing numerical branch and suggests a different continuation parameter. The branch is related to a known one and existence beyond finite truncations remains open.
 

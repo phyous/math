@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballotgap) · [Full paper](../../docs/papers/ballotgap.pdf) · [Source](../../studies/ballotgap/paper.md) · [Lean](../../formal/Ballotgap.lean)
 
-**131 · Voting and optimization · Significant · 13/20** · Research draft awaiting independent review
+**98 · Voting and optimization · Significant · 13/20** · Research draft awaiting independent review
 
 A polynomial-time rule has a strict advantage for every fixed percentile above about 61.8034% and below two thirds. The improvement holds uniformly as the number of sites and voters grows.
 
@@ -12,11 +12,15 @@ For travel at the 66th percentile, a lottery using complete ballots can guarante
 
 [Source comparison · voting rules](https://arxiv.org/abs/2612.20914)
 
+**Written proof · Partial check**
+
+The small games check finite ballots. The analytic separation shows that pairwise totals lose information in a range of percentiles, without resolving the optimum.
+
 ## Why it matters
 
 Two elections can agree on every pairwise count but differ in which voters support several comparisons at once. A site selection rule can use that extra information to improve its guarantee.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 Over a range of percentiles, full ballots beat all rules based on head-to-head counts. This answers a published question even though the proved saving at the 66th percentile is only about 0.0062 off a factor of four. The best possible saving remains open.
 

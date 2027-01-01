@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#warehouse) · [Full paper](../../docs/papers/warehouse.pdf) · [Source](../../studies/warehouse/paper.md) · [Lean](../../formal/Warehouse.lean)
 
-**112 · Warehouse logistics · Significant · 14/20** · Research draft awaiting independent review
+**96 · Warehouse logistics · Significant · 13/20** · Research draft awaiting independent review
 
 A shelf can be on several possible routes. Treating its stock as a fresh supply on every pass can leave an order short. We give each shelf a single place in the calculation and prove that the total number of extra fragments needed is at most the number of product types.
 
@@ -10,11 +10,15 @@ A shelf can be on several possible routes. Treating its stock as a fresh supply 
 
 A picker can fill the whole order and get as close as desired to the shortest walk on a narrow network with a fixed number of product types. With two products, demanding more precision can make the work grow much faster than with one.
 
+**Written proof · Examples only**
+
+Small route searches test the stock constraints. The approximation argument fixes both network width and the number of product types. It omits cart capacity.
+
 ## Why it matters
 
 A warehouse may split one product across many shelves. The guarantee lets a planner trade extra walking for a simpler search while still filling every order.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Keeps stock quotas exact while approximating the shortest route with binary quantities. The running time requires fixed network width and product count and ignores cart capacity.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#likelihood) · [Full paper](../../docs/papers/likelihood.pdf) · [Source](../../studies/likelihood/paper.md) · [Lean](../../formal/Likelihood.lean)
 
-**43 · Statistical inference · Significant · 16/20** · Research draft awaiting independent review
+**45 · Statistical inference · Significant · 14/20** · Research draft awaiting independent review
 
 With k available components, the penalty starts at Wasserstein order 4k minus 2 for mean or joint recovery, and 2k minus 1 for covariance recovery. At and above that order p, worst-case expected distance is proportional to (log log n divided by n) raised to 1/(2p). Below the variance threshold the minimax rate holds for all fixed finite orders.
 
@@ -12,11 +12,15 @@ Maximum likelihood stays optimal for average transport distance. When the larges
 
 [Zhang · uniform likelihood risk](https://arxiv.org/abs/2612.49006)
 
+**Written proof · Partial check**
+
+The differential identities handle selected near-collisions. The sharp statistical threshold needs control of an entire mixture class and a global likelihood maximizer.
+
 ## Why it matters
 
 A fit with a fixed number of components can use one to explain extreme observations and miss a real, rare group. Which losses detect the damage depends on how heavily they penalize moving a little mass a long way.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 A sharp threshold identifies when maximum likelihood loses its best possible accuracy for mixtures. Researchers can tell which kinds of error trigger that change. The loss grows slowly and the result assumes a fixed dimension.
 

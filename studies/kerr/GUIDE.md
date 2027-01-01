@@ -2,17 +2,21 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kerr) · [Full paper](../../docs/papers/kerr.pdf) · [Source](../../studies/kerr/paper/verification.tex) · [Lean](../../studies/kerr/formal)
 
-**125 · Gravitational waves · Significant · 13/20** · Research draft awaiting independent review
+**132 · Gravitational waves · Minor · 9/20** · Research draft awaiting independent review
 
-A small object circling a spinning black hole loses angular momentum as it sends out gravitational waves. Castillo and coauthors calculated the first ten numbers in one part of that prediction and expected a formula behind them. The formula contains twelve unknown numbers. Their series, with the zero for a circular orbit, gives eleven conditions. We derived all twelve from the motion itself. The result matches their ten numbers and predicts what comes next.
+A small object circling a spinning black hole loses angular momentum to gravitational waves. Castillo and coauthors calculated ten terms of a correction for stretched orbits. Those terms and the value for a circle leave one number undetermined. Our candidate formula predicts it under a particular rule for separating powers of spin.
+
+**Proposed formula · Partial check**
+
+The outside radial test assumes the disputed spin selection. Direct shooting checks the physical boundary at first order. The full identification of the spin-nine term remains open.
 
 ## Why it matters
 
 A formula can tell us how this small correction changes as an orbit stretches, without having to calculate every term from scratch.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
-A proposed spin correction predicts previously missing coefficients. A follow-up calculation matched all 23 terms, including two beyond our test. The formula for the full series is still a conjecture, and this weak-field effect is tiny.
+The formula extends a published series and predicts further coefficients. Shared assumptions limit the independence of the agreement, and the weak-field effect is small. The separate high-spin rule is conditional.
 
 
 
@@ -24,7 +28,7 @@ The release inspired the search. Both arguments use general relativity, series e
 
 The main paper derives the formula by averaging over the orbit. It also proposes a rule for very high powers of the spin. That rule is a separate and conditional claim, and the formula does not depend on it. Earlier derivations, interpolation bounds, and blind-test instructions accompany the paper.
 
-A separate calculation at fixed black-hole spin agreed with ten further coefficients through the fortieth power of eccentricity, subject to the stated reconstruction bounds.
+A calculation at fixed spin recovered ten more coefficients through the fortieth power of eccentricity under reconstruction bounds. A new integration from the horizon tests a first derivative at eight points, including four where dropping the boundary response gives the wrong sign.
 
 [Read the argument](../../studies/kerr/publication/README.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
@@ -39,7 +43,7 @@ The two original files check series coefficients, uniqueness within the assumed 
 
 ## What remains open
 
-This concerns a particular term for eccentric equatorial orbits. Both methods use the same physics. The separate rule for high spin powers rests on assumptions and was checked at finitely many powers. It is a classical calculation with no claim of a new observation or a complete model of a merger.
+This is a proposed formula for one term in a weak-field expansion. The boundary calculation alone cannot select spin nine or establish the infinite series. The separate high-spin rule is conditional. No detector sensitivity or new observation follows.
 
 Independent review of the argument, evidence and priority is pending.
 
@@ -50,7 +54,9 @@ Independent review of the argument, evidence and priority is pending.
 
 ## An outside calculation
 
-On December 30, Brian Jordan reported [a radial calculation and a second reconstruction](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md) that match the B9 formula through e⁴⁴. The [published comparison table](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/code/independent-ode-check-e44-and-slow-21-branch/b9.csv) agrees in all 23 positions, including e⁴² and e⁴⁴ beyond our fixed-spin test. Jordan had seen the prediction and adapted some of our routines for one calculation. The blind test remains open.
+On December 30, Brian Jordan reported [a radial calculation and a second reconstruction](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md) that match the B9 formula through e⁴⁴. The [published comparison table](https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/code/independent-ode-check-e44-and-slow-21-branch/b9.csv) agrees in all 23 positions, including e⁴² and e⁴⁴ beyond our fixed-spin test. Jordan had seen the prediction. The radial calculation assumes the continued ingoing boundary condition and the selection of explicit spin powers. The fixed-spin calculation adapts some of our wave and orbit routines. Both test the subsequent algebra. Independent verification of the full physical reduction remains open.
+
+Our [physical boundary test](boundary.md) shoots outward from the horizon at ordinary subextremal spins. It checks a first derivative of a radial modulus at eight points. It does not extract the spin-nine coefficient. Run `uv run --python 3.12 shooting.py` here to reproduce the test.
 
 Run `python3 scripts/kerr_followup.py` from the root. This expands equations (2)–(3), checks our frozen forecast and compares the two later terms. It does not rerun Jordan’s physical model or establish the formula to all orders.
 

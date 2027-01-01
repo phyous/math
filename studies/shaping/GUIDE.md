@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shaping) · [Full paper](../../docs/papers/shaping.pdf) · [Source](../../studies/shaping/paper.md) · [Lean](../../formal/Shaping.lean)
 
-**152 · Vibration control · Minor · 11/20** · Research draft awaiting independent review
+**170 · Vibration control · Minor · 9/20** · Research draft awaiting independent review
 
 If a platform shakes after a move, a second well-timed push can cancel the vibration from the first. We asked how quickly a controller could cancel several different vibrations at once, including small errors in their predicted frequencies.
 
@@ -12,11 +12,15 @@ We can tell when a known timing limit for a vibration-free command can be reache
 
 [Zhang and Cui · timing inequality](https://github.com/DelicateNorman/robust-shuttle-times/blob/462d33b732ea69d41ba795900ae8a078327c5aa9/proof.tex#L126-L184)
 
+**Written proof · Exact certificate**
+
+Four designs meet a known duration bound. The new part characterizes equality and treats continuation when the prescribed frequencies change.
+
 ## Why it matters
 
 Nine pushes cancel four harmonics and their first-order sensitivity, saving 23.2% of the delay of four filters in series. When the frequencies shift and the four decay rates differ, a checked example with uneven delays saves 23.6%.
 
-**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 Four certified examples show when a known vibration-control limit is attainable. One saves 23.6% of the delay of four filters in series. Detuning must stay near a strictly positive design, and the model is linear.
 

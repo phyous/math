@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballots) · [Full paper](../../docs/papers/ballots.pdf) · [Source](../../studies/ballots/paper.md) · [Lean](../../formal/Ballots.lean)
 
-**33 · Social choice theory · Significant · 16/20** · Research draft awaiting independent review
+**06 · Social choice theory · Significant · 16/20** · Research draft awaiting independent review
 
 We prove a conjecture of Peters and Skowron and find the exact best guarantee for two seats and every odd size. With two seats the full ballots always allow an efficient committee meeting the original budget test.
 
@@ -10,13 +10,19 @@ We prove a conjecture of Peters and Skowron and find the exact best guarantee fo
 
 No rule that scores committees only by how many winners each voter approves can always meet the equal-budget test. With 21 seats, even the best such rule can leave a losing candidate’s supporters with nearly 11 seats’ worth of unspent funds.
 
+[Committee scores · Peters and Skowron](https://arxiv.org/abs/1911.11747v3)
+
 [Proportionality and the Limits of Welfarism · Peters and Skowron](https://arxiv.org/abs/1911.11747v3)
+
+**Written proof · Exact certificate**
+
+The finite design in challenge.py supplies the two-seat obstruction. The argument relating equal score vectors to all possible voting rules and the general odd-seat bound are on paper.
 
 ## Why it matters
 
 Two voters with one representative each may be sharing one seat or paying for two different seats. Counting representatives loses that distinction.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
 
 The proof rules out a whole class of voting rules for the equal-budget test. It tells designers how much even the best rule loses for pairs and odd committee sizes. Larger even sizes remain open.
 
@@ -30,7 +36,7 @@ A minimum cut identifies voters who have spent their whole budget. That cut yiel
 
 Start with the score’s favorite list of counts in a finite family. Build ballots that realize it in a committee that cannot be funded, while all fundable alternatives stay in the same family.
 
-Checks 14,129 elections for Pareto compatibility and 168,143 ballot multisets for the two-seat exchange, plus the finite design and two families of transfers.
+The witness function in challenge.py checks the two-seat obstruction, including all 120 block intersections. The same file checks 168,143 ballot multisets. The other script tests the separate Pareto argument on 14,129 elections.
 
 [Read the argument](../../studies/ballots/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

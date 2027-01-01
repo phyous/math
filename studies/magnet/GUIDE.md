@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#magnet) · [Full paper](../../docs/papers/magnet.pdf) · [Source](../../studies/magnet/paper.md) · [Lean](../../formal/Magnet.lean)
 
-**167 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
+**154 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
 
 The two rings contain the same kinds of bonds in different orders. Every bulk measurement derived from the partition function agrees. With the field off, even averaging pairs at every distance leaves a tie. In a field, a single three-step comparison breaks it for all unequal bond strengths.
 
@@ -11,6 +11,10 @@ The two rings contain the same kinds of bonds in different orders. Every bulk me
 A known pair of twelve-bond rings has identical bulk thermodynamics. We found a way to tell them apart at any positive finite temperature. Apply a nonzero uniform field and compare spins three places apart. This works for every repetition of the pair.
 
 [Earlier pair and minimal length · Lawton et al.](https://arxiv.org/abs/1312.1261)
+
+**Written proof · Partial check**
+
+Enumeration and spectra test the twelve-bond pair. An analytic comparison extends separation beyond the sampled temperatures.
 
 ## Why it matters
 

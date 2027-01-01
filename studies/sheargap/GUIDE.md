@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sheargap) · [Full paper](../../docs/papers/sheargap.pdf) · [Source](../../studies/sheargap/paper.md) · [Lean](../../formal/Sheargap.lean)
 
-**116 · Time-delay cosmography · Significant · 13/20** · Research draft awaiting independent review
+**125 · Time-delay cosmography · Minor · 9/20** · Research draft awaiting independent review
 
 The benchmark requires at least 37.6387 angular mass units when coverage starts at 15 stellar radii and 16.8895 units when it starts at 29. In a different experiment with the reference lens fixed, the surviving ambiguity can shrink as the tenth or eleventh power of a narrow gap in coverage.
 
@@ -12,11 +12,15 @@ In a benchmark with two Hubble constants 8.47% apart, the dividing line for exac
 
 [Galaxy-Halo Mass Witnesses with Finite Time Delays and Identical Stellar Spectra · H. C. Jung, §6](https://doi.org/10.5281/zenodo.25727334)
 
+**Written proof · Exact certificate**
+
+Intervals enclose the benchmark boundary, including the continuous radii. It is a statement about one idealized lens with shear known out to infinity.
+
 ## Why it matters
 
 Gravity changes the arrival times of images of a distant source. Weak lensing farther out can test how much hidden mass is available to mimic a change in the inferred cosmic expansion rate.
 
-**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 An exact exclusion radius of 14.83136 replaces a feasible radius of 29 and tells us how far inward a shear survey would have to reach. The threshold applies to one spherical lens with perfect continuous data.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#canopy) · [Full paper](../../docs/papers/canopy.pdf) · [Source](../../studies/canopy/paper.md) · [Lean](../../formal/Canopy.lean)
 
-**30 · Online network design · Significant · 16/20** · Research draft awaiting independent review
+**26 · Online network design · Significant · 14/20** · Research draft awaiting independent review
 
 The guarantee holds after each terminal insertion in any fixed finite metric. The algorithm tracks the value of alternate connections serving at most four terminals each.
 
@@ -12,11 +12,15 @@ Yes, if all possible junctions are known in advance. A deterministic algorithm s
 
 [Maharjan, Bhattarai, Sharma and Kulkarni, Theorem 4.1](https://arxiv.org/abs/2612.42804v2)
 
+**Written proof · Examples only**
+
+Small insertions test tree changes. The all-prefix proof needs every possible junction in advance and an extremely large update budget. No deletion guarantee follows.
+
 ## Why it matters
 
 Connecting only the locations requested so far can cost almost twice the optimum. Using a junction early can help, but replacing an entire network on each arrival would defeat the point of a limit on changes.
 
-**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 Breaks the factor-two barrier with bounded changes on every insertion, showing known spare junctions help. The 1.9998 ratio needs a prohibitive update constant and excludes deletions.
 

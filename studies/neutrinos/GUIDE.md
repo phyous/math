@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#neutrinos) · [Full paper](../../docs/papers/neutrinos.pdf) · [Source](../../studies/neutrinos/paper.md) · [Lean](../../formal/Neutrinos.lean)
 
-**158 · Neutrino astrophysics · Minor · 10/20** · Research draft awaiting independent review
+**161 · Neutrino astrophysics · Minor · 9/20** · Research draft awaiting independent review
 
 We compare the part of two directional distributions that can be made identical while matching the stored measurements. The oldest symmetric case was already solved in quantum information. For equal total counts and equal flux lengths just 0.1 radians apart, the formula beats the triangle bound only above a flux factor of 0.9535.
 
@@ -12,11 +12,15 @@ In our example, neutrinos and antineutrinos have the same total count and averag
 
 [Matsumoto · section 8.3](https://arxiv.org/abs/1311.4722v4)
 
+**Written proof · Examples only**
+
+Two methods agree for finite flux pairs. The ambiguity and recovery results are about exact angular moments in the specified transport model.
+
 ## Why it matters
 
 Even perfect agreement in the total and the average direction can hide large differences in the spread across the sky. The example shows which extra measurements reveal them.
 
-**Potential impact 10/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 2/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 An unequal-input formula extends a symmetric angular crossing bound, and independent pressures can force a mismatch above 87% in a test case. This diagnoses angular structure without predicting flavor dynamics.
 

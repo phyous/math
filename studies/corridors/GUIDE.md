@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corridors) · [Full paper](../../docs/papers/corridors.pdf) · [Source](../../studies/corridors/paper.md) · [Lean](../../formal/Corridors.lean)
 
-**92 · Kinetic theory · Significant · 14/20** · Research draft awaiting independent review
+**81 · Kinetic theory · Significant · 13/20** · Research draft awaiting independent review
 
 Some particles can travel a very long way by slipping through open lanes in a grid of obstacles. As the obstacles shrink, new lanes open in groups. We found that the resulting jumps can be too large for a proposed smooth prediction, even when that prediction gets the leading term right. The two- and three-dimensional grids a physicist would care about stay undecided. There we settle a one-parameter family of stretched grids, with unidentified exceptions, and not the square or cubic cell. None of this proves the Riemann hypothesis.
 
@@ -10,13 +10,17 @@ Some particles can travel a very long way by slipping through open lanes in a gr
 
 Dettmann suggested in 2011 that the accuracy of a long-flight formula is tied to the Riemann hypothesis. On a four-dimensional grid they are equivalent. From dimension seven up that accuracy is impossible. In eight, averaging over obstacle sizes restores the link.
 
+**Equivalence · Partial check**
+
+Counts test shell formulas. The equivalence in four dimensions and the failure from seven upward use distinct proofs. Neither determines the zeros of the zeta function.
+
 ## Why it matters
 
 As obstacles shrink, whole sets of new paths open at once. We can tell when these jumps overwhelm the signal a simulation is looking for and how averaging can recover it.
 
-**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
-A proposed zeta criterion holds for the four-dimensional cubic gas and fails from dimension seven up. The result separates geometry from arithmetic while leaving the ordinary square and cubic cases open.
+Earlier billiards work already connected escape and zeta zeros. The new distinction between dimensions answers part of Dettmann’s question. The ordinary square and cubic cases remain open.
 
 
 

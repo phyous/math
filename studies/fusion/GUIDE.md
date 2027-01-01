@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fusion) · [Full paper](../../docs/papers/fusion.pdf) · [Source](../../studies/fusion/paper.md) · [Lean](../../formal/Fusion.lean)
 
-**34 · Quantum optics · Significant · 16/20** · Research draft awaiting independent review
+**31 · Quantum optics · Significant · 14/20** · Research draft awaiting independent review
 
 For every fixed output dimension d above two, success with local filtering tends to a constant between 1/(d−1) and (d−2)/(d−1). The three-level ceiling of one half holds at every input dimension. For d at least four, a positive success probability is possible without filters even as the number of input modes grows.
 
@@ -12,11 +12,15 @@ For a three-level output, success can approach one half but can never exceed it.
 
 [Üstün and Gullans, Conclusion, page 6](https://arxiv.org/abs/2612.43102v1)
 
+**Written proof · Partial check**
+
+Finite optical circuits test the construction. The ceiling over all allowed circuits needs the proof and the restrictions on extra photons and switching.
+
 ## Why it matters
 
 Two-level outputs can succeed almost every time as the input dimension grows. A three-level device faces a different limit, even with a freely chosen output subspace.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 The sharp 50% ceiling for three-level outputs rules out the near-certain success possible with two levels. This limits optical circuit design with the minimum number of extra photons and no adaptive switching.
 

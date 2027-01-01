@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#square) · [Full paper](../../docs/papers/square.pdf) · [Source](../../studies/square/paper.md) · [Lean](../../formal/Square.lean)
 
-**124 · Scheduling · Significant · 13/20** · Research draft awaiting independent review
+**88 · Scheduling · Significant · 13/20** · Research draft awaiting independent review
 
 With m machines and m jobs, a rule that never leaves both ends of an available operation idle has ratio at most 2 − 1/(m − 1/160). With unrestricted jobs the sharp ratio is 2 − 1/m.
 
@@ -12,11 +12,15 @@ With as many jobs as machines, the worst completion-time ratio improves over the
 
 [Tong, Xu and Dong · square instances](https://arxiv.org/abs/2612.32663)
 
+**Written proof · Examples only**
+
+Enumerated schedules test cut estimates. The written proof controls all square instances, with no claim of the best possible coefficient.
+
 ## Why it matters
 
 The known upper bound guaranteed only an inverse-cube improvement. The new bound matches the order in the examples, even when operation lengths vary.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 For square open shops the guaranteed saving over the general bound improves from inverse cube to inverse square, matching the order of the examples. The leading constant and the best small schedules remain open.
 

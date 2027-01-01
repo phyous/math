@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#folded) · [Full paper](../../docs/papers/folded.pdf) · [Source](../../studies/folded/paper.md) · [Lean](../../formal/Folded.lean)
 
-**84 · Signal reconstruction · Significant · 14/20** · Research draft awaiting independent review
+**47 · Signal reconstruction · Significant · 14/20** · Research draft awaiting independent review
 
 The new rule pairs frequency measurements so that one inherited phase error cancels in each pair. Even after discarding an eighth of the readings, the inherited error on newly estimated phases is at most five sevenths of the earlier maximum before adding measurement noise.
 
@@ -12,11 +12,15 @@ A sensor that adds opposite sides of each shifted view can still recover a typic
 
 [Weicht and Wein · two rank conjectures](https://arxiv.org/abs/2606.11701)
 
+**Written proof · Partial check**
+
+Rank tests and reconstructions exercise selected lengths. The analytic rank proof and probabilistic stability result impose different conditions on signal length and phase.
+
 ## Why it matters
 
 A direct test for the method had already stalled at a half-length of 32. The proof replaces that growing calculation with one determinant of order 20. A separate reconstruction rule cancels phase errors that could otherwise accumulate at each doubling.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 Two symbolic rank results and a phase decoder with bounded local error transfer extend recovery to folded measurements. The stability result needs random phases and restricted lengths.
 

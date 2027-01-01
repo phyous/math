@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#orbitphase) · [Full paper](../../docs/papers/orbitphase.pdf) · [Source](../../studies/orbitphase/paper.md) · [Lean](../../formal/Orbitphase.lean)
 
-**27 · Dynamical sampling · Significant · 16/20** · Research draft awaiting independent review
+**20 · Dynamical sampling · Significant · 14/20** · Research draft awaiting independent review
 
 A sharp test decides which phase settings and sensitivities work in the infinite model. In a simulation with 128 modes and 512 readings, the golden angle reduced worst-case noise amplification by about 10 percent against the best of 100 shuffled grids. A tuned fixed step on the grid did slightly better still.
 
@@ -12,11 +12,15 @@ Two explicit ways of spacing phases make a repeatedly normalized sensor stable a
 
 [Tian, Normalized Orbit Frames and Essential Spectrum, II, Proposition 3.1 and Theorem 4.3](https://arxiv.org/abs/2610.19545)
 
+**Written proof · Partial check**
+
+Finite phase designs test conditioning. The universal classification assumes a bound on spectral crowding. The simulations do not establish superiority over every tuned grid.
+
 ## Why it matters
 
 A moving measurement can replace an array of sensors. The same decay rates and the same range of angles can allow stable reconstruction in one arrangement and make it impossible in another.
 
-**Potential impact 16/20** · Research 3/4 · Practice 3/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 Classifies stable sensing for a broad class of spectra and gives two designs with optimal asymptotic density. One reduces noise amplification in a simulation, though a tuned grid slightly beats it at two sizes. There is no hardware test.
 

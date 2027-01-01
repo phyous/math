@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#albedo) · [Full paper](../../docs/papers/albedo.pdf) · [Source](../../studies/albedo/paper.md) · [Lean](../../formal/Albedo.lean)
 
-**104 · Planetary science · Significant · 14/20** · Research draft awaiting independent review
+**90 · Planetary science · Significant · 13/20** · Research draft awaiting independent review
 
 An equatorial patch faces us more directly than one near a pole. We can swap heat between latitudes and adjust how much light the patches reflect. All the colors and brightnesses still match from our viewing angle, while the planets absorb different amounts of energy. The 2013 example had a gap of 5 points. The limit lies between 12.991 and 12.998 points. With only reflected light and total heat it would be 13.37, so a complete heat spectrum helps by only about 0.4 points.
 
@@ -10,11 +10,15 @@ An equatorial patch faces us more directly than one near a pole. We can swap hea
 
 A planet’s reflected light can misstate how much sunlight it absorbs, as Cowan, Fuentes and Haggard showed in 2013. We find the largest possible error in an ideal model, even with the full heat spectrum at every phase. It is just under 13 percentage points.
 
+**Written proof · Partial check**
+
+Finite rearrangements check the extremal maps. The sharp ambiguity also needs the analysis of all latitudes and the ideal reradiation model.
+
 ## Why it matters
 
 The data can leave the locations of hot patches uncertain. These pairs let researchers test how much a planet’s estimated energy budget depends on assumptions about its poles and equator.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 An almost 13-point planetary albedo ambiguity survives all thermal spectra, improving the older reflected-light example to a sharp limit. The model assumes edge-on synchronous rotation and local heat balance.
 

@@ -43,7 +43,15 @@ A different question about symmetric rules was studied at the same time. [Hoegfe
 
 By sign symmetry odd powers in any coordinate integrate to zero. For degree $2k+1$ it suffices to integrate homogeneous polynomials of degree $2k$ exactly, since every lower even degree can be raised by multiplying by a power of $\sum u_i^2=1$. Symmetrizing gives precisely the symmetric homogeneous polynomials of degree $k$ in the variables $y_i=u_i^2$.
 
-**Projection lemma.** If the family attains degree $2k+1$ in dimension $N$, it attains that degree in every $n<N$. Keep the first $n$ coordinates $v$ of each point, delete zero projections and map $v$ to $v/\|v\|$. Multiply its original weight by $\|v\|^{2k}$ and normalize all new weights by their sum. Testing a homogeneous polynomial of degree $2k$ before normalization gives the high-dimensional average of that polynomial of $v$. Under uniform surface measure the projected direction is uniform and independent of radius by rotational symmetry. The same test with $\|v\|^{2k}$ shows the normalizing factor is its positive spherical expectation. Projection preserves the allowed shapes, including ordinary corners when the exceptional coordinate is lost. Permutation and sign symmetry in the retained coordinates is preserved.
+**Projection lemma.** Let $k\ge1$. If the family attains degree $2k+1$ in dimension $N$, it attains that degree in every $1\le n<N$. (For degree one take an antipodal pair on an axis.) Keep the first $n$ coordinates $v$ of each point, delete zero projections and map $v$ to $v/\|v\|$. Multiply its original weight by $\|v\|^{2k}$ and normalize all new weights by their sum. Testing a homogeneous polynomial of degree $2k$ before normalization gives the high-dimensional average of that polynomial of $v$. Under uniform surface measure the projected direction is uniform and independent of radius by rotational symmetry. The same test with $\|v\|^{2k}$ shows the normalizing factor is its positive spherical expectation. Projection preserves the allowed shapes, including ordinary corners when the exceptional coordinate is lost. Permutation and sign symmetry in the retained coordinates is preserved.
+
+In detail, let $G$ be a standard Gaussian in $\mathbb R^N$, write $\pi$ for coordinate projection and put $U=G/\|G\|$. The direction of $\pi G$ is independent of both lengths $\|\pi G\|$ and $\|(I-\pi^\ast\pi)G\|$, hence of $\|\pi U\|$. Since $\|G\|$ is independent of $U$, comparison of $2k$-th moments gives the exact multiplier
+$$
+ Z=\mathbb E\|\pi U\|^{2k}
+  =\frac{\mathbb E\|\pi G\|^{2k}}{\mathbb E\|G\|^{2k}}
+  =\prod_{j=0}^{k-1}\frac{n+2j}{N+2j}.
+$$
+The original rule integrates this radial polynomial exactly. For each homogeneous $F$ of degree $2k$, a discarded point contributes $F(0)=0$, while a surviving point contributes its original weight times $F(v)$. The weighted sum before division by $Z$ is therefore $Z$ times the sphere average in dimension $n$. Identical projected points can be merged by adding their weights. This proves normalization, positivity and exactness, including all lower degrees by the symmetry argument above.
 
 Thus an upper bound in a given dimension propagates upwards and a construction propagates downwards. In particular the upper bounds also preclude rules with unequal weights *within* an orbit or only a subset of its points, since symmetrization would give an orbit rule.
 
@@ -109,6 +117,22 @@ $$
  &(120,-1464,4968,-2619,598,-66,3,0).
 \end{aligned}
 $$
+Here the continuous sign test can also be done entirely by hand. Write $P_s=\sum c_\lambda T_{\lambda,s}$, so $P_0=0$. Expanding the following squares recovers the three rows above.
+$$
+\begin{aligned}
+ P_1={}&x(x+1)\big((x^2-4x+1)^2+2x^2\big),\\
+24P_2={}&8(6-32x+11x^2-x^3)^2+7(4x-13x^2+2x^3)^2\\
+ &+3(-13x^2+2x^3)^2+126x^4,\\
+ 2P_3={}&6(-4+25x-11x^2+x^3)^2+(12-72x+13x^2)^2\\
+ &+(-9x+x^2)^2+81x^2 .
+\end{aligned}
+$$
+Delete the zero coefficient of $m_{(7)}$. In the remaining order the required moment numerators are
+$$
+ (124740,34020,18900,11340,7560,2700,1620,420,540,108).
+$$
+Their scalar product with the remaining coefficients is $-12$. Any finite positive rule of degree 14 would give nonnegative multipliers $D_{4,7} w_j/(s_j+x_j)^7$ whose weighted sum of the $P_{s_j}(x_j)$ equals $-12$. This is impossible. The Lean theorem `obstruction` proves the incompatibility of these ten equations over any linearly ordered commutative ring. The geometric reduction and the Gaussian moment formula are written arguments.
+
 Even allowing infinitely many choices of $x$ with a positive probability distribution cannot change the sign of their average. This excludes degree 14 and hence 15 on $S^3$, answering Problem 6.1 in the negative.
 
 For $n=3$ the elementary obstruction is
@@ -146,6 +170,12 @@ $$
  w_j=(s_j+x_j)^k u_j/D_{n,k}.
 $$
 By the moment equations these masses sum to one, testing $(\sum y_i)^k$. Each square system has full rank and its solution is strictly positive. The smallest masses in list order by dimension are approximately $0.002133,0.008041,0.00004141,0.02263$. The largest system has ten rows. For an alternative to solving, the Lean file stores integers $a_j,b_j,p_j$ with $x_j=a_j/b_j$ and $u_j=p_j b_j^k/d$ for one common denominator $d$ per rule. Its four equality tests verify positivity and $Au=B$ after clearing these denominators. The replay solves for the masses directly using individual monomials and also checks all lower moments.
+
+The second replay reconstructs the masses using products of power sums $\prod_{a\in\lambda}\sum_i y_i^a$. Expanding by which factors use the same index gives a triangular change of basis ordered by number of distinct coordinates, with nonzero diagonal. It then checks all 74 projections of the last three rules down to ambient dimension three. In a uniform choice of $n$ positions, keeping $r$ ones and $e\in\{0,1\}$ exceptional coordinates has probability
+$$
+ \binom{s}{r}\binom{N-s-1}{n-r-e}\big/\binom Nn.
+$$
+Multiply this by $((r+ex)/(s+x))^k$ and divide by $Z$. With $e=0$ and $r>0$ the result has shape $(r-1,1)$. As a negative control, using exponent five in place of six for the projection from four to three, even after renormalization, loses degree twelve.
 
 If specifically *unequal* weights are wanted, the listed rules are nonuniform. For projected rules one can perturb the exceptional coordinate of the last full-support orbit slightly while solving the same invertible system. Strict positivity persists by continuity. Choosing the perturbation to give a new projected shape and mixing the old and new projected rules with a sufficiently small positive mixing weight ensures nonuniformity.
 

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/quadratures.pdf) · [Review](review.md) · [Lean](../../formal/Quadratures.lean)
 
-Knowing how position and momentum vary together can raise the minimum uncertainty in their measurement outcomes. We derive the sharp increase and a rule for several coupled systems. The same limit can be approached even by a single pure quantum state.
+Walborn and Cerf proposed a sharper uncertainty bound for position and momentum. We prove a formula for joint measurements of many modes and determine when the bound is attained. Finding its value can still require a difficult optimization.
 
 ## Reproduce the checks
 

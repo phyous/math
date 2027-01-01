@@ -2,9 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sky) · [Full paper](../../docs/papers/sky.pdf) · [Source](../../studies/sky/paper/paper.tex) · [Lean](../../formal/Sky.lean)
 
-**174 · Cosmology · Minor · 9/20** · Research draft awaiting independent review
+**171 · Cosmology · Minor · 9/20** · Research draft awaiting independent review
 
 Imagine two simulated skies. In one, space repeats like a cube in a video game. In the other, every direction is alike on average. From the shape of one big hot-and-cold pattern, the best possible guess scores 56.73% if you know which way the cube faces. Hide that clue and it scores 50.03%. A coin flip scores 50%.
+
+**Conditional extension · Model simulation**
+
+The accuracy figures come from an ideal simulated pattern with direction hidden. An extension to many directions relies on additional distribution estimates.
 
 ## Why it matters
 

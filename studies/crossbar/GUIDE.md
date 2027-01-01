@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossbar) · [Full paper](../../docs/papers/crossbar.pdf) · [Source](../../studies/crossbar/paper.md) · [Lean](../../formal/Crossbar.lean)
 
-**122 · Computational geometry · Significant · 13/20** · Research draft awaiting independent review
+**86 · Computational geometry · Significant · 13/20** · Research draft awaiting independent review
 
 With m existing segments, at most 2m points can remain if joining any two would create three mutually crossing segments. Known examples leave almost m points.
 
@@ -12,11 +12,15 @@ If no three chosen segments may cross one another pairwise, a greedy rule that a
 
 [Source question · blocked points](https://arxiv.org/abs/2610.23130)
 
+**Written proof · Examples only**
+
+Exact geometry checks local configurations. The count of blocked endpoints gives the universal half guarantee and leaves the proposed two-thirds bound open.
+
 ## Why it matters
 
 The earlier count of blocked points grew quadratically with the number of matches. The new linear bound guarantees a fixed share of points even when the arrival order is chosen against the rule.
 
-**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
 A linear bound on blocked points gives ordinary greedy matching a first constant guarantee here. It pairs at least half the points. The conjecture asks for two thirds, and a different algorithm already guarantees four fifths.
 

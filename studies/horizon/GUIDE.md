@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#horizon) · [Full paper](../../docs/papers/horizon.pdf) · [Source](../../studies/horizon/paper.md) · [Lean](../../formal/Horizon.lean)
 
-**16 · Mathematical relativity · Significant · 17/20** · Research draft awaiting independent review
+**109 · Mathematical relativity · Minor · 9/20** · Research draft awaiting independent review
 
 We also construct a continuation that admits no further continuous extension. Two fixed events there allow trips of arbitrarily long duration, but no single computer can run forever and report back. This separates two versions of a question posed by Etesi.
 
@@ -12,13 +12,17 @@ In the proposed collapse, a falling observer can receive signals from infinitely
 
 [OpenAI, Vacuum gravitational collapse I, §3 and Appendices Gb–Gf, Am–An](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf)
 
+**Conditional result · Partial check**
+
+The time bound is a geometric comparison. Applying it to a vacuum collapse assumes the proposed spacetime. The maximal extension also changes the equations beyond the horizon.
+
 ## Why it matters
 
 One proposal for going beyond Turing machines gives a remote computer infinite time to work while the observer waits only a finite time. Seeing an endless sequence of signals is weaker. An accelerating computer would still need a way to deliver a reliable answer.
 
-**Potential impact 17/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 0/4 · Advance 2/4 · Reach 1/4
 
-Conditionally refutes two conjectures about gravitational computers and separates an infinite choice of trip lengths from a single infinite computation. The maximal example allows a change of the field equations beyond the horizon.
+The argument distinguishes arbitrarily long available journeys from one infinitely long computation. Its application to two conjectures requires the proposed collapse geometry and a specified class of extensions.
 
 
 

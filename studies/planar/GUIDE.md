@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#planar) · [Full paper](../../docs/papers/planar.pdf) · [Source](../../studies/planar/paper.md) · [Lean](../../formal/Planar.lean)
 
-**65 · Electromagnetic resonance · Significant · 14/20** · Research draft awaiting independent review
+**63 · Electromagnetic resonance · Significant · 13/20** · Research draft awaiting independent review
 
 Every shape attaining that leading cost must approach the semicircle’s slope law in an averaged sense. The analysis controls low modes using the full thickness map, with errors quadratic in slab width even at corners or closing edges.
 
@@ -12,11 +12,15 @@ On a thin disk with fixed wall area, a semicircular rim minimizes the leading in
 
 [Wang, Dimension reduction of the first solenoidal Maxwell eigenvalue, Theorem 1 and Corollary 2](https://doi.org/10.5281/zenodo.25743096)
 
+**Written proof · Numerical test**
+
+Independent eigenvalue calculations test the rim correction. The optimality claim is a leading-order limit for thin convex cavities with perfect conduction.
+
 ## Why it matters
 
 Space and wall area can both be limited in a resonator. Two shapes that look like the same disk when flattened can still have different leading frequency costs.
 
-**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 Finds the best leading correction across all convex cavities, gives a rim design and saves 21.5% of the leading excess over a cylinder. The result applies near zero volume for ideal conductors. The global optimum is still open.
 

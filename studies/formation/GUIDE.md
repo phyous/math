@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#formation) · [Full paper](../../docs/papers/formation.pdf) · [Source](../../studies/formation/paper.md) · [Lean](../../formal/Formation.lean)
 
-**45 · Swarm robotics · Significant · 16/20** · Research draft awaiting independent review
+**74 · Swarm robotics · Significant · 13/20** · Research draft awaiting independent review
 
 Two robots running the same program at the same spot might never separate. A perfectly symmetric group might also keep turning copies of itself in lockstep. Bouzid and Lamani showed in 2011 that the second obstacle settles the matter when robots start and finish at separate points. We allow robots to share a spot, targets with several robots per spot, and any starting arrangement. We found that checking both obstacles is then enough to determine how many different programs the group needs.
 
@@ -12,11 +12,15 @@ We give an exact test for any target with at least two sites. For 16 robots, put
 
 [Open question 3](https://arxiv.org/pdf/2304.02212v4#page=27)
 
+**Written proof · Partial check**
+
+Partition and allocation tests support the exact rule. The proof needs complete snapshots, common handedness and rigid moves under a fair activation schedule.
+
 ## Why it matters
 
 The test tells a designer which patterns are impossible with a given set of programs, even if every robot can see the whole group. We also give a way to achieve the minimum.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 The test settles how many distinct programs a swarm needs to form a given pattern, even when robots share a position. It assumes exact movement, perfect observation and agreement on left and right.
 

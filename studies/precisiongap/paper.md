@@ -1,6 +1,6 @@
 ## Abstract
 
-The Nagaoka–Hayashi matrix bound on single-copy quantum estimation can be arbitrarily optimistic. We give smooth full-rank models in dimension $d$ with $d$ parameters for which the Holevo bound equals $d$, the Nagaoka–Hayashi bound has order $d^{3/2}$ and the best single-copy cost has order $d^2$. Thus the gap between the latter two quantities grows at least as $\sqrt d$, resolving a question of Eriksson. The construction uses concentration of correlated Gaussian matrices to control a partial transpose. An independent family built from Pauli observables gives exact ratios $(\sqrt5/2)^m$ with $5^m$ parameters. In the other direction we bound the Nagaoka–Hayashi to Holevo ratio for every full-rank model by $(d+2)(1+\lambda)/(1+2\lambda)$, where $\lambda$ is the smallest state eigenvalue.
+The Nagaoka–Hayashi matrix bound on single-copy quantum estimation can be arbitrarily optimistic. We give smooth full-rank models in dimension $d$ with $d$ parameters for which the Holevo bound equals $d$, the Nagaoka–Hayashi bound has order $d^{3/2}$ and the best single-copy cost has order $d^2$. Thus the gap between the latter two quantities grows at least as $\sqrt d$. Earlier examples established a bounded separation. A recent unrefereed question of Eriksson asks specifically about growth with dimension. The construction uses concentration of correlated Gaussian matrices to control a partial transpose. An independent family built from Pauli observables gives exact ratios $(\sqrt5/2)^m$ with $5^m$ parameters. In the other direction we bound the Nagaoka–Hayashi to Holevo ratio for every full-rank model by $(d+2)(1+\lambda)/(1+2\lambda)$, where $\lambda$ is the smallest state eigenvalue.
 
 ## How much precision does a bound promise?
 
@@ -12,7 +12,7 @@ $$
 
 All are variance costs, so smaller is better. When assessing the benefit of collective measurements, the distinction between the last two costs can matter.
 
-[Das et al., Quantum 9, 1867, pp. 3–5 and 12–13](https://arxiv.org/abs/2405.09622) distinguish these ratios. They bound $C_{\rm NH}/C_{\rm H}$ by the number of parameters and conjecture a universal upper bound of $d+1$ in dimension $d$. [Yamagata and Ikeura](https://arxiv.org/abs/2611.19814) certify examples where the single-copy cost exceeds the relaxation by more than 14%. [Eriksson, Theorem 4 and §8, question 2](https://doi.org/10.5281/zenodo.25477592) obtains a limiting factor $4-2\sqrt2\approx1.172$ in a two-block family and asks whether one can exceed this value or even rule out every dimension-independent upper bound.
+[Das et al., Quantum 9, 1867, pp. 3–5 and 12–13](https://arxiv.org/abs/2405.09622) distinguish these ratios. They bound $C_{\rm NH}/C_{\rm H}$ by the number of parameters and conjecture a universal upper bound of $d+1$ in dimension $d$. [Yamagata and Ikeura](https://arxiv.org/abs/2611.19814) certify examples where the single-copy cost exceeds the relaxation by more than 14%. The AI-assisted preprint by [Eriksson, Theorem 4 and §8, question 2](https://doi.org/10.5281/zenodo.25477592) obtains a limiting factor $4-2\sqrt2\approx1.172$ in a two-block family and asks whether one can exceed this value or even rule out every dimension-independent upper bound.
 
 **Theorem 1.** For every sufficiently large $d$ there is a smooth local model with $d$ independent parameters at the maximally mixed state in dimension $d$, with identity weight, for which
 
@@ -43,7 +43,7 @@ $$
 \tag{3}
 $$
 
-This recovers $d+1$ at the maximally mixed state and is below $d+2$ at every full-rank state. For general models it improves the dimension term $2d-1$ implied by [Eriksson, Theorem 2](https://doi.org/10.5281/zenodo.25477592) for $d\ge3$. That result applies also to the true single-copy cost against the smaller symmetric logarithmic derivative bound. Our estimate applies to the relaxation against Holevo. It leaves the conjectured $d+1$ for arbitrary states unresolved.
+This recovers $d+1$ at the maximally mixed state and is below $d+2$ at every full-rank state. For context, [Das et al., Theorems 3 and 5](https://arxiv.org/abs/2405.09622) already give $d+2$ bounds for orthonormal-basis tomography, for the relaxation and also for the true relative cost in that model. Our bound for the relaxation extends to general full-rank local models and uses the minimum eigenvalue. The unbounded gap above compares the true cost to the relaxation. It does not contradict their upper bounds relative to Holevo. For general models our upper estimate improves the dimension term $2d-1$ implied by [Eriksson, Theorem 2](https://doi.org/10.5281/zenodo.25477592) for $d\ge3$. That result applies also to the true single-copy cost against the smaller symmetric logarithmic derivative bound. Our estimate applies to the relaxation against Holevo. It leaves the conjectured $d+1$ for arbitrary states unresolved.
 
 ## The three optimization problems
 

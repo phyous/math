@@ -5,7 +5,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from impact import assess
+from impact import CLAIMS, TESTS, assess
 
 root = Path(__file__).resolve().parents[1]
 repo = "https://github.com/phyous/math"
@@ -66,6 +66,48 @@ active_series = {key: label for key, (label, _) in series.items()
 
 # Each entry gives a plain-language starting point and a specific source for comparison.
 highlights = {
+    "corner": (
+        "Averaging over rotations",
+        "For this family of positive samples, six is the last degree at which every polynomial in rotation matrix entries can be integrated exactly.",
+        "Open question · Problem 6.1",
+        "https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf#page=24",
+    ),
+    "altitude": (
+        "Hypercube paths",
+        "In every edge order on a hypercube, the longest increasing path grows at least linearly in the dimension. The constant improves the older bound only beyond a million dimensions.",
+        "Growth question · Kulamarva",
+        "https://arxiv.org/abs/2612.43876",
+    ),
+    "seismic": (
+        "Earthquake forecasts",
+        "Including the target earthquake in its own score can imitate a useful forecast. An eight-region audit tests both ways of aligning events.",
+        "Event windows · Sarkar and Biswas",
+        "https://arxiv.org/abs/2601.08356v3",
+    ),
+    "thaw": (
+        "Planetary climate",
+        "A stable climate cycle can give a positive estimate in a test for chaos after 12.5 million simulated years.",
+        "Figure 2 · Langbert, Apai and Malhotra",
+        "https://arxiv.org/abs/2607.12972v1",
+    ),
+    "ballots": (
+        "Committee elections",
+        "A finite pair of elections reveals why scoring only how many winners each voter approves can never guarantee a particular equal-budget rule.",
+        "Committee scores · Peters and Skowron",
+        "https://arxiv.org/abs/1911.11747v3",
+    ),
+    "timetable": (
+        "Repeating timetables",
+        "When a fixed number of events touch every rule, the best timetable can be found in polynomial time even if the period is a huge number.",
+        "Original question · Lindner and Reisch",
+        "https://doi.org/10.1007/s10951-021-00719-1",
+    ),
+    "radii": (
+        "Neutron stars",
+        "A two-solar-mass star raises the minimum radius of a lighter star in a simple fluid model only when both are on the same stable branch.",
+        "Compactness · Rezzolla and Ecker",
+        "https://doi.org/10.21468/SciPostPhys.20.1.014",
+    ),
     "dissipation": (
         "Thermodynamics",
         "A rule for combining two kinds of sensor readings to estimate how irreversible a process is, even when the sensor misses some changes.",
@@ -78,89 +120,23 @@ highlights = {
         "Equation 29 · Walborn and Cerf",
         "https://arxiv.org/abs/2612.43831v1",
     ),
-    "radii": (
-        "Neutron stars",
-        "A two-solar-mass star raises the minimum radius of a lighter star in a simple fluid model only when both are on the same stable branch.",
-        "Compactness · Rezzolla and Ecker",
-        "https://doi.org/10.21468/SciPostPhys.20.1.014",
-    ),
-    "thaw": (
-        "Planetary climate",
-        "A stable climate cycle can give a positive estimate in a test for chaos after 12.5 million simulated years.",
-        "Figure 2 · Langbert, Apai and Malhotra",
-        "https://arxiv.org/abs/2607.12972v1",
-    ),
     "tradewelfare": (
         "Market design",
-        "With two equally likely seller costs, banning lotteries can cost as much as a quarter of the possible gains from trade in this model.",
+        "In a Bayesian trade model, a guarantee of three quarters of efficient gains is the best uniform limit for deterministic trade when two seller costs are equally likely.",
         "Bayesian case · Conitzer",
         "https://arxiv.org/abs/2610.08795v1",
-    ),
-    "altitude": (
-        "Hypercube paths",
-        "In every ordering of the edges of a cube there is a path of length at least one twentieth of the dimension, with no repeated vertices.",
-        "Growth question · Kulamarva",
-        "https://arxiv.org/abs/2612.43876",
-    ),
-    "critical": (
-        "Adaptive measurements",
-        "At the critical noise level, yes-or-no questions chosen one at a time can beat any fixed list of numerical readings in the growth rate of the measurement budget.",
-        "Source question · Wang",
-        "https://doi.org/10.5281/zenodo.25249810",
     ),
     "precisiongap": (
         "Quantum precision",
         "A matrix bound can underestimate the variance cost of measuring copies individually by an arbitrarily large factor.",
-        "Question 2 · Eriksson",
-        "https://doi.org/10.5281/zenodo.25477592",
-    ),
-    "corner": (
-        "Averaging over rotations",
-        "A common family of samples with positive weights can get every degree-six formula right and must miss some of degree seven.",
-        "Open question · Problem 6.1",
-        "https://alco.centre-mersenne.org/item/10.5802/alco.441.pdf#page=24",
-    ),
-    "timetable": (
-        "Repeating timetables",
-        "When a fixed number of events touch every rule, the best timetable can be found in polynomial time even if the period is a huge number.",
-        "Original question · Lindner and Reisch",
-        "https://doi.org/10.1007/s10951-021-00719-1",
-    ),
-    "queue": (
-        "Network switches",
-        "The exact worst-case price of a rule that must be perfect whenever its forecast is right.",
-        "Open question · Section 5",
-        "https://arxiv.org/abs/2604.26349",
-    ),
-    "dispatch": (
-        "Drone deliveries",
-        "Sending the farthest parcels first takes at most 57.74% more time than the best plan, even with different speeds and ranges.",
-        "Open question · Section 7",
-        "https://arxiv.org/abs/2407.16323",
+        "Matrix bounds · Das and coauthors",
+        "https://arxiv.org/abs/2405.09622",
     ),
     "formation": (
         "Robot swarms",
         "To line up 16 robots in three groups of 2, 12 and 2, eight programs suffice in the symmetric case. Move just one end farther away and it takes nine.",
         "Open question 3",
         "https://arxiv.org/pdf/2304.02212v4#page=27",
-    ),
-    "fixture": (
-        "League schedules",
-        "A league cannot keep repeats of home and away games to a minimum and also balance the order of opponents.",
-        "Earlier schedules",
-        "https://doi.org/10.1299/jamdsm.2022jamdsm0040",
-    ),
-    "orbitclock": (
-        "Orbits from one station",
-        "Nineteen readings of a changing pitch, at almost any times, can tell every eccentric orbit in the model apart.",
-        "Earlier work on Doppler data",
-        "https://arxiv.org/abs/1803.00650",
-    ),
-    "kerr": (
-        "Black holes",
-        "A formula for a piece of the angular momentum carried away by gravitational waves. An outside calculation agrees at all 23 places tested, including two beyond our checks.",
-        "Jordan’s comparison",
-        "https://github.com/dexes-org/skydex/blob/9b9cd706ecd8d8ae8658e5cd13e5c663642a093a/findings/followups/kerr-flux-b9/independent-ode-check-e44-and-slow-21-branch.md",
     ),
 }
 
@@ -225,8 +201,13 @@ def check():
     assert scores[:significant] == sorted(scores[:significant], reverse=True)
     assert scores[significant:] == sorted(scores[significant:], reverse=True)
     assert len({d["impactReason"] for d in records}) == len(records)
+    assert len({d["scopeNote"] for d in records}) == len(records)
     for d, score in zip(records, scores, strict=True):
         assert type(score) is int
+        assert d["claimKind"] in CLAIMS and d["testKind"] in TESTS, d["id"]
+        assert 42 <= len(d["scopeNote"].strip()) <= 350, d["id"]
+        if d["claimKind"] in {"conditional", "proposal"}:
+            assert d["impactProfile"]["advance"] <= 2 and d["impact"] == "minor", d["id"]
         assert assess(d["impactProfile"]) == (score, d["impact"]), d["id"]
         assert 40 <= len(d["impactReason"].strip()) <= 390, d["id"]
     assert set(highlights) <= {d["id"] for d in records if d["impact"] == "significant"}

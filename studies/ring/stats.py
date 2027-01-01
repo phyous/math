@@ -38,6 +38,11 @@ def report():
  moments=theory(10)
  print('theory',moments)
  assert moments[:9]==[1,0,1,0,3,0,15,0,104]
+ # A strict sign needs six nonzero values. A moment uses all rows.
+ for selected,count,expected in [(data,78461,103.89770226760751),([z for z in data if all(z[1:])],78068,104.08816395732255)]:
+  pooled=mean(sum(v**8 for v in z[1:])/(6*z[0]**4) for z in selected)
+  assert len(selected)==count and abs(pooled-expected)<1e-11
+  print("rows and eighth moment",count,pooled)
  X=[[v/math.sqrt(z[0])for v in z[1:]]for z in data]
  with open('moments.csv','w')as f:
   w=csv.writer(f);w.writerow(['order','predicted','pooled',*titles])

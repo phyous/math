@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#subsidy) · [Full paper](../../docs/papers/subsidy.pdf) · [Source](../../studies/subsidy/paper.md) · [Lean](../../formal/Subsidy.lean)
 
-**68 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
+**24 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 If the allowed expected deficit is optimal welfare times n to a fixed power α below one, the leading factor is 1−α times the self-financing loss. We also give the order for arbitrary subsidy levels.
 
@@ -12,11 +12,15 @@ Even if bidders can pay one another, a self-financing rule can lose a factor of 
 
 [Zhang, Theorems 1 and 2 on signed payments](https://arxiv.org/abs/2612.30975v1)
 
+**Written proof · Partial check**
+
+Finite auctions check the local payment and projection rules. Uniform welfare bounds use the mechanism argument and the cited results on obviously strategyproof auctions.
+
 ## Why it matters
 
 Paying people who go without service can reveal information that rising prices alone would destroy. The source of those payments changes what this method can achieve.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 A tight subsidy curve shows that internal transfers alone still leave a logarithmic welfare loss divided by log log n. The bound uses worst-case downward-closed markets and two recent preprints.
 

@@ -2,11 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#waves) · [Full paper](../../docs/papers/waves.pdf) · [Source](../../studies/waves/paper/paper.tex) · [Lean](../../formal/Waves.lean)
 
-**172 · Particle physics · Minor · 9/20** · Research draft awaiting independent review
+**165 · Particle physics · Minor · 9/20** · Research draft awaiting independent review
 
 A particle in a simulated box can travel in only certain directions at a given momentum. That can make different patterns of motion look alike. We found 102 directions and a way to weight them that separates 25 patterns exactly. We also found the first usable sets for 19 other levels of detail.
 
 [de la Harpe, Pache and Venkov · Proposition 5](https://arxiv.org/abs/math/0505510)
+
+**Conditional extension · Exact certificate**
+
+Positive weights on a particular shell give exact low-order separation. Higher patterns can leak through. The general extension uses extra arithmetic assumptions.
 
 ## Why it matters
 

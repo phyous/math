@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#talbot) · [Full paper](../../docs/papers/talbot.pdf) · [Source](../../studies/talbot/paper.md) · [Lean](../../formal/Talbot.lean)
 
-**147 · Wave optics · Minor · 11/20** · Research draft awaiting independent review
+**163 · Wave optics · Minor · 9/20** · Research draft awaiting independent review
 
 A grating splits light into waves that travel at different angles. Sometimes they line up again and the original pattern reappears without a lens. For nine waves, we found a grating spacing that brings them back together about eight times sooner than the conventional family of solutions. The shortcut vanishes at fifteen waves under the same phase tolerance.
 
@@ -12,11 +12,15 @@ With a 3.6° phase tolerance, a pattern of nine waves can return in 244 waveleng
 
 [Thomae, Sandfuchs and Brunner · earlier imaging work](https://doi.org/10.1364/JOSAA.32.002365)
 
+**Finite result · Exact certificate**
+
+A bounded integer search checks recurrence in the specified phase tolerance. It does not include material dispersion or imperfections in preparing the waves.
+
 ## Why it matters
 
 Earlier work found irregular near-perfect images. This calculation tells us when they can actually shorten the distance at a chosen precision.
 
-**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 Irregular returns were known. At one tolerance the shortest such design reduces the distance from 2,028 to 244 wavelengths for nine orders. The comparison reverses from 15 orders on and depends on ideal light.
 

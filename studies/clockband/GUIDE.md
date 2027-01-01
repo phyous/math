@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockband) · [Full paper](../../docs/papers/clockband.pdf) · [Source](../../studies/clockband/paper.md) · [Lean](../../formal/Clockband.lean)
 
-**14 · Semiclassical dynamics · Significant · 18/20** · Research draft awaiting independent review
+**19 · Semiclassical dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 An exact formula relates the narrowest energy spread to the distribution of starting points along individual trajectories. Even a small change in that distribution can multiply the cost by any factor while leaving all pair separation statistics unchanged.
 
@@ -12,11 +12,15 @@ Two ensembles can have identical explosion times, classical energy and pair sepa
 
 [OpenAI, Newtonian explosions and superlinear escape in the semiclassical limit, §§1, 7 and 9](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Finite spectral examples check the optimization. The classification assumes a classical ensemble with finite-time escape at a common energy. It does not construct such a trajectory.
+
 ## Why it matters
 
 Extreme gravitational motion raises a quantum preparation question. Knowing when the system flies apart does not say how narrowly its energy can be concentrated.
 
-**Potential impact 18/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 Classifies every possible limiting energy spectrum and constructs pure states that realize each one. It resolves the fixed-law preparation problem and shows why timing alone cannot set an energy budget. Finite-scale errors are open.
 

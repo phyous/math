@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#updates) · [Full paper](../../docs/papers/updates.pdf) · [Source](../../studies/updates/paper.md) · [Lean](../../formal/Updates.lean)
 
-**170 · Wireless scheduling · Minor · 9/20** · Research draft awaiting independent review
+**159 · Wireless scheduling · Minor · 9/20** · Research draft awaiting independent review
 
 One comparison saved 54% in the average age of the reading by alternating waits. It needs a link that flips between working and failing 90% of the time. On the four persistent links we also tried, the savings ranged from almost zero to 3.25%.
 
@@ -11,6 +11,10 @@ One comparison saved 54% in the average age of the reading by alternating waits.
 A sensor can use a known scheduling rule even when its connection fails in bursts. For a range of transmission prices, a constant wait beats or ties every pattern of positive whole-number waits.
 
 [Status updates without acknowledgements · Theorem 1](https://doi.org/10.5281/zenodo.25136092)
+
+**Written proof · Numerical test**
+
+A second computation checks the switching prices and mean cost. The optimality argument uses the channel memory and objective specified in the paper.
 
 ## Why it matters
 

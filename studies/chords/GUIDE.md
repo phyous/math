@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#chords) · [Full paper](../../docs/papers/chords.pdf) · [Source](../../studies/chords/paper.md) · [Lean](../../formal/Chords.lean)
 
-**07 · Neutrino tomography · Significant · 19/20** · Research draft awaiting independent review
+**61 · Neutrino tomography · Significant · 13/20** · Research draft awaiting independent review
 
 The optimal exponent for radial profiles of bounded variation is 2/9. The result also covers three-dimensional fields with all boundary chords, using a band of energies for square-integrable fields and finitely many channels for a smooth class. The surface loss is explicit.
 
@@ -12,13 +12,17 @@ In an ideal coherent model, electron-neutrino survival alone determines any boun
 
 [Ilmavirta, Coherent Quantum Tomography, Problem 2.1 and §3.1](https://arxiv.org/abs/1507.00558)
 
+**Written proof · Examples only**
+
+Exact evolution through synthetic layers tests the exponents. The proof requires a coherent radial model, known mixing and access to all incidence angles.
+
 ## Why it matters
 
 A detector sees probabilities and loses quantum phases. It was unclear when one flavor would suffice without assuming a known outer layer or fitting a few preset shells.
 
-**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
 
-Shows precisely when one flavor can recover an unknown layered density and how severely surface noise limits resolution. This resolves a restricted quantum tomography problem. Real detectors mix flavors and blur the incoming angles.
+A one-flavor result answers a restricted form of an inverse problem for radial potentials. It does not handle general matter distributions. The severe conditioning and ideal data assumptions leave experimental use open.
 
 This resolves a flavor-only case of coherent quantum tomography and quantifies the worst possible loss of spatial resolution at an unknown surface.
 

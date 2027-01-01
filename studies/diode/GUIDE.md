@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#diode) · [Full paper](../../docs/papers/diode.pdf) · [Source](../../studies/diode/paper.md) · [Lean](../../formal/Diode.lean)
 
-**151 · Heat transfer · Minor · 11/20** · Research draft awaiting independent review
+**169 · Heat transfer · Minor · 9/20** · Research draft awaiting independent review
 
 Turn a layered rod around between a hot wall and a cold one. Each layer now operates at a different temperature. We designed four ideal materials that all conduct poorly in one orientation, giving more than 21 times as much heat flow in the other.
 
@@ -12,11 +12,15 @@ For materials with U-shaped conductivity curves the best ratio of heat flow in o
 
 [EDGE · optimum for a fixed library](https://github.com/LUOLINGc325/EDGE-Public/blob/966754083afb10833d85582cd4d2590ecd8db476/papers/thermal-library-global-design/paper.md)
 
+**Written proof · Partial check**
+
+Enclosures compare layer orders in a specified example. The growth law requires the imposed conductivity profile and ideal thermal contacts.
+
 ## Why it matters
 
 The design tells researchers where each material’s conductivity should reach its minimum. It also shows why repeating the same layers cannot indefinitely increase the effect.
 
-**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
 
 The square growth law shows how adding materials can strengthen one-way heat flow in a model. It also requires steadily increasing conductivity contrast, so the gain cannot persist with a fixed materials library.
 

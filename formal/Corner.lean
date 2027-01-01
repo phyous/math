@@ -252,4 +252,163 @@ theorem attain52 :
 
 #print axioms attain52
 
+-- The four-coordinate obstruction as a theorem over an arbitrary
+-- linearly ordered commutative ring. Here x is a squared magnitude ratio,
+-- w is the orbit mass times D(4,7)/(s+x)^7. The ten required moments below
+-- are the restrictions T and target integers B of the paper.
+open Lean.Grind Lean.Grind.OrderedRing
+
+variable {R : Type} [CommRing R]
+
+def t16 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => x + x^6
+  | 2 => 2 + 2*x + 2*x^6
+  | _ => 6 + 3*x + 3*x^6
+
+def t25 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => x^2 + x^5
+  | 2 => 2 + 2*x^2 + 2*x^5
+  | _ => 6 + 3*x^2 + 3*x^5
+
+def t34 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => x^3 + x^4
+  | 2 => 2 + 2*x^3 + 2*x^4
+  | _ => 6 + 3*x^3 + 3*x^4
+
+def t115 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 2*x + x^5
+  | _ => 3 + 6*x + 3*x^5
+
+def t124 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 2*x + 2*x^2 + 2*x^4
+  | _ => 6 + 6*x + 6*x^2 + 6*x^4
+
+def t133 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => x + 2*x^3
+  | _ => 3 + 3*x + 6*x^3
+
+def t223 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 2*x^2 + x^3
+  | _ => 3 + 6*x^2 + 3*x^3
+
+def t1114 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 0
+  | _ => 3*x + x^4
+
+def t1123 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 0
+  | _ => 6*x + 3*x^2 + 3*x^3
+
+def t1222 (s : Fin 4) (x : R) : R :=
+  match s.val with
+  | 0 => 0
+  | 1 => 0
+  | 2 => 0
+  | _ => x + 3*x^2
+
+def separator (s : Fin 4) (x : R) : R :=
+    t16 s x - 7*t25 s x + 12*t34 s x
+    - 15*t115 s x + 59*t124 s x - 218*t133 s x
+    + 143*t223 s x + 208*t1114 s x - 592*t1123 s x
+    + 1851*t1222 s x
+
+structure Atom (R : Type) [LE R] [OfNat R 0] where
+  s : Fin 4
+  x : R
+  w : R
+  hx : 0 ≤ x
+  hw : 0 ≤ w
+
+variable [LE R] [LT R] [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R]
+
+theorem separated (s : Fin 4) (x : R) (hx : 0 ≤ x) :
+    0 ≤ separator s x := by
+  have cases : s = 0 ∨ s = 1 ∨ s = 2 ∨ s = 3 := by omega
+  rcases cases with h | h | h | h <;> subst s
+  · simp [separator, t16, t25, t34, t115, t124, t133, t223, t1114, t1123, t1222]
+    grind
+  · have t : 0 ≤ (x^2-4*x+1)^2 := sq_nonneg
+    have v : 0 ≤ x^2 := sq_nonneg
+    have u := mul_nonneg (mul_nonneg hx (show 0 ≤ x+1 by grind))
+        (show 0 ≤ (x^2-4*x+1)^2 + 2*x^2 by grind)
+    simp only [separator, t16, t25, t34, t115, t124, t133, t223, t1114, t1123, t1222, Fin.val_one]
+    grind
+  · have a : 0 ≤ (6-32*x+11*x^2-x^3)^2 := sq_nonneg
+    have b : 0 ≤ (4*x-13*x^2+2*x^3)^2 := sq_nonneg
+    have c : 0 ≤ (-13*x^2+2*x^3)^2 := sq_nonneg
+    have d : 0 ≤ (x^2)^2 := sq_nonneg
+    simp [separator, t16, t25, t34, t115, t124, t133, t223, t1114, t1123, t1222]
+    grind
+  · have a : 0 ≤ (-4+25*x-11*x^2+x^3)^2 := sq_nonneg
+    have b : 0 ≤ (12-72*x+13*x^2)^2 := sq_nonneg
+    have c : 0 ≤ (-9*x+x^2)^2 := sq_nonneg
+    have d : 0 ≤ x^2 := sq_nonneg
+    simp [separator, t16, t25, t34, t115, t124, t133, t223, t1114, t1123, t1222]
+    grind
+
+def integrate (g : Fin 4 → R → R) : List (Atom R) → R
+  | [] => 0
+  | a :: tail => a.w * g a.s a.x + integrate g tail
+
+theorem obstruction (q : List (Atom R))
+    (h16 : integrate t16 q = 124740)
+    (h25 : integrate t25 q = 34020)
+    (h34 : integrate t34 q = 18900)
+    (h115 : integrate t115 q = 11340)
+    (h124 : integrate t124 q = 7560)
+    (h133 : integrate t133 q = 2700)
+    (h223 : integrate t223 q = 1620)
+    (h1114 : integrate t1114 q = 420)
+    (h1123 : integrate t1123 q = 540)
+    (h1222 : integrate t1222 q = 108)
+    : False := by
+  have pos (z : List (Atom R)) : 0 ≤ integrate separator z := by
+    induction z with
+    | nil => simp [integrate]
+    | cons a xs ih =>
+      have h := mul_nonneg a.hw (separated a.s a.x a.hx)
+      rw [integrate]
+      grind
+  have lin (z : List (Atom R)) : integrate separator z =
+    integrate t16 z - 7*integrate t25 z + 12*integrate t34 z
+    - 15*integrate t115 z + 59*integrate t124 z - 218*integrate t133 z
+    + 143*integrate t223 z + 208*integrate t1114 z - 592*integrate t1123 z
+    + 1851*integrate t1222 z := by
+    induction z with
+    | nil => simp [integrate]; grind
+    | cons a xs ih =>
+      simp only [integrate]
+      rw [ih, separator]
+      grind
+  have h := pos q
+  rw [lin] at h
+  grind
+
+#print axioms separated
+#print axioms obstruction
+
 end StudyCorner

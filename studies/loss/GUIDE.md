@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#loss) · [Full paper](../../docs/papers/loss.pdf) · [Source](../../studies/loss/paper.md) · [Lean](../../formal/Loss.lean)
 
-**13 · Market design · Significant · 18/20** · Research draft awaiting independent review
+**15 · Market design · Significant · 14/20** · Research draft awaiting independent review
 
 The sharp ratio for m goods is log m minus log log log m minus Euler’s constant up to a vanishing error. When item values are independent draws from one law and bundling beats separate prices by a diverging factor, the extra return from any menu vanishes in units of separate revenue.
 
@@ -12,11 +12,15 @@ For a single buyer, the worst revenue ratio grows like the natural logarithm of 
 
 [Giannakopoulos and Hahn, Proposition 4.3 and Section 6](https://arxiv.org/abs/2609.35711v3)
 
+**Written proof · Partial check**
+
+Equal-revenue examples test the lower bound. The universal upper bound over independent item laws uses a separate argument. The more general bundling comparison has extra hypotheses.
+
 ## Why it matters
 
 A price list is easier to use than a menu of lotteries. The seller needs to know how far simple prices can fall short and when a single bundle can recover nearly everything.
 
-**Potential impact 18/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 Finds the worst loss to vanishing additive error, corrects an earlier estimate and characterizes when a single bundle recovers almost all the revenue. The estimates converge extremely slowly and require independent item values.
 

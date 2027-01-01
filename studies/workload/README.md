@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/workload.pdf) · [Review](review.md) · [Lean](../../formal/Workload.lean)
 
-For large shops, the critical workload on the busiest machine is about twice the machine count times the longest operation. Above that scale by any fixed percentage, a schedule can finish in exactly the time needed by that machine.
+In a nonpreemptive open shop, each job visits every machine in any order. If the busiest machine has more than twice the machine count times the longest operation in work, by any fixed percentage, its load alone sets the finish time for all sufficiently large machine counts.
 
 ## Reproduce the checks
 

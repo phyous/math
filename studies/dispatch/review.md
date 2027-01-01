@@ -20,3 +20,7 @@ Two AI-assisted reviews checked the paper again. One rederived every constant an
 **What changed** · The abstract and the public summary now credit Kovács for the constant and claim only that it survives expanding eligibility. We cite the [journal version](https://doi.org/10.1145/3749847), whose abstract still states the golden-ratio factor for this rule. We also cite [Epstein and Levin](https://doi.org/10.1016/j.ijpe.2011.04.024) and [Leung and Ng](https://doi.org/10.1016/j.ejor.2017.01.013). Their algorithms have better guarantees than LPT. Leung and Ng assume that machines able to do more jobs are at least as fast, which our model does not. No mathematical statement changed.
 
 **Still open** · The exact ratio of the rule lies between 1.54 and 1.5774 in both models. We read only the abstracts of the journal version, of Epstein and Levin, and of Kovács.
+
+## Prior work recheck, 1 January 2027
+
+Sorting by range places the drone problem within Li and Liu's inclusive eligibility model. Their trial algorithm and Leung and Ng's earlier priority rule differ from the LPT schedule. The paper now gives a hand-checkable failure of each trial implication at the optimum. Neither failure affects the charge argument for LPT. The extension of Kovács's constant is a narrower contribution than a new approximation factor for the whole machine problem.

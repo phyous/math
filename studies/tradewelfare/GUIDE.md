@@ -2,25 +2,29 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tradewelfare) · [Full paper](../../docs/papers/tradewelfare.pdf) · [Source](../../studies/tradewelfare/paper.md) · [Lean](../../formal/Tradewelfare.lean)
 
-**79 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
+**42 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 The sharp fraction is explicit for every finite list of buyer type probabilities. A polynomial-time algorithm achieves it. Optimizing exactly is tractable for distinct scalar values and NP-hard when the list of product variants grows, even with only two positive values per buyer.
 
 ## What we found
 
-With two equally likely production costs, a deterministic sale can always capture three quarters of the possible gains from trade. Even a single product can come arbitrarily close to losing the other quarter, while a lottery recovers nearly everything.
+With two equally likely seller costs shared across all variants, a deterministic Bayesian mechanism can guarantee three quarters of efficient gains. Larger finite markets approach that worst case. Smaller markets can have a better guarantee.
 
 [Bayesian case · Conitzer](https://arxiv.org/abs/2610.08795v1)
 
 [Conitzer, Open problem, §1](https://arxiv.org/abs/2610.08795v1)
 
+**Written proof · Partial check**
+
+The proof gives the guarantee at each fixed buyer prior. Three quarters is a sharp limiting guarantee in the equal-cost-probability case. The hardness result concerns Bayesian reporting.
+
 ## Why it matters
 
 A random choice between two acceptable products can keep a more selective buyer from claiming a discount. That extra revenue can determine whether a separate large sale can take place.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-An explicit rule attains the best deterministic trade guarantee for every finite buyer prior, including three quarters for two equiprobable costs. Costs must be common across variants and types independent.
+A matching worst-case construction quantifies the price of deterministic trade under a common seller cost. The guarantee applies to finite listed priors. It leaves the different dominant-strategy question open.
 
 The result gives the exact price of deterministic trade for any finite prior in this model and settles the Bayesian variants of an open mechanism design problem.
 

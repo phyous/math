@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tomo) · [Full paper](../../docs/papers/tomo.pdf) · [Source](../../studies/tomo/paper.md) · [Lean](../../formal/Tomo.lean)
 
-**73 · Quantum tomography · Significant · 14/20** · Research draft awaiting independent review
+**36 · Quantum tomography · Significant · 14/20** · Research draft awaiting independent review
 
 The two bounds narrow the known interval at every fixed intermediate rank exponent. At fixed accuracy, polynomial rank needs only a polynomial factor more copies than pure states. All measurement settings in the new algorithm can be chosen before collecting data.
 
@@ -12,11 +12,15 @@ At rank equal to the square root of the dimension, a new reconstruction method l
 
 [Physics Commons, low-rank Pauli tomography problem](https://github.com/OpenRSI-Foundation/physics-commons/issues/2885)
 
+**Written proof · Partial check**
+
+Small harmonic bases and compressed measurements check the construction. The copy savings are asymptotic and do not imply efficient classical reconstruction.
+
 ## Why it matters
 
 Every measurement consumes a copy. Even a small change in the exponent becomes a large difference as the number of qubits grows.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
 New upper and lower bounds narrow the tomography cost at every intermediate rank exponent and give a nonadaptive protocol. Exact exponents and feasible reconstruction times remain open.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#supports) · [Full paper](../../docs/papers/supports.pdf) · [Source](../../studies/supports/paper.md) · [Lean](../../formal/Supports.lean)
 
-**150 · Mechanical design · Minor · 11/20** · Research draft awaiting independent review
+**167 · Mechanical design · Minor · 9/20** · Research draft awaiting independent review
 
 To hold a load off center, the supports on that side have to push harder. Once those hit their limits, moving the load another inch can make balance impossible. We can now work out the safe region for every pair of missing supports at once.
 
@@ -10,11 +10,15 @@ To hold a load off center, the supports on that side have to push harder. Once t
 
 Eight evenly spaced supports can hold a load 35.35% of the way from center to rim even if any two fail. That’s optimal if each can carry half the load. With five degrees of placement error, the guarantee drops to about 28%.
 
+**Written proof · Examples only**
+
+Force combinations check specified regular layouts. The sharp upper bound needs an averaging argument and assumes forces can be reassigned after failure.
+
 ## Why it matters
 
 The calculation gives a tolerance for misplacing the supports in this ideal load-sharing model. It assumes their forces can be adjusted after a failure.
 
-**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
 
 For eight supports the optimum survives two failures with a load 35.35% of the way to the rim. This gives a design tolerance by a short averaging argument, assuming forces can be redistributed after a failure.
 

@@ -148,6 +148,14 @@ async function run(engine) {
           axis[0].toUpperCase() + axis.slice(1) + ' ' + d.impactProfile[axis] + '/4')),
       );
     }
+    assert.deepEqual(
+      await page.locator('.reader .scope-summary p').allTextContents(),
+      studies.map((d) => d.scopeNote),
+    );
+    assert.deepEqual(
+      await page.locator('.reader .scope-summary strong').allTextContents(),
+      await page.locator('.card .scope-line').allTextContents(),
+    );
     const firstScore = page.locator('.card .rating').first();
     await firstScore.hover();
     assert.equal(await see('.score-tip:visible .score-reason'), studies[0].impactReason);
@@ -206,11 +214,11 @@ async function run(engine) {
     const featured = Number(await see('#highlight-tab small'));
     assert.ok(featured > 0 && featured < studies.length);
     await page.click('#highlight-tab');
-    assert.equal(await page.locator('.card:visible').first().getAttribute('data-key'), 'dissipation');
+    assert.equal(await page.locator('.card:visible').first().getAttribute('data-key'), 'corner');
     assert.equal(await count(), featured);
     assert.equal(new URL(page.url()).hash, '#highlights');
-    await page.click('.card[data-key=queue] .primary');
-    await page.waitForSelector('#queue.current');
+    await page.click('.card[data-key=altitude] .primary');
+    await page.waitForSelector('#altitude.current');
     await page.goBack();
     await page.waitForSelector('#studies');
     assert.equal(await count(), featured);

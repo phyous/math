@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lessons) · [Full paper](../../docs/papers/lessons.pdf) · [Source](../../studies/lessons/paper.md) · [Lean](../../formal/Lessons.lean)
 
-**56 · Bayesian social learning · Significant · 15/20** · Research draft awaiting independent review
+**29 · Bayesian social learning · Significant · 14/20** · Research draft awaiting independent review
 
 Each person can watch just O(log n) earlier decisions, with a guarantee across all ways of resolving ties. When the strongest private signals in both directions have positive probability, a fixed number of observations suffices under the stated tie rule.
 
@@ -12,11 +12,15 @@ Even with limited private evidence, a fixed pattern of who watches whom can make
 
 [Sugano, Proposition 1 and Appendix C (December 2026)](https://arxiv.org/abs/2612.21919v1)
 
+**Written proof · Partial check**
+
+The majority and signal checks cover finite building blocks. The error rate for every equilibrium comes from iterating the proof under the bounded signal assumptions.
+
 ## Why it matters
 
 People who see a convincing consensus may stop using their own information. To keep learning, a group needs fresh evidence even from people who are already usually right.
 
-**Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 A deterministic observation network reaches polynomial individual accuracy in every equilibrium with logarithmic observation counts. The unknown exponent and large constants limit design use.
 

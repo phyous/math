@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#widths) · [Full paper](../../docs/papers/widths.pdf) · [Source](../../studies/widths/paper.md) · [Lean](../../formal/Widths.lean)
 
-**05 · Celestial mechanics · Significant · 19/20** · Research draft awaiting independent review
+**04 · Celestial mechanics · Significant · 16/20** · Research draft awaiting independent review
 
 On bounded launch regions of bounded energy, the symplectic width of data reaching radius R by time T is at most a constant times T/R for sufficiently large R and R/T. The obstruction also holds when energy and angular momentum are fixed at regular values. Any open set of finite lifetimes would need a dense set of multiple collision ends even after isolated binary impacts are continued.
 
@@ -12,13 +12,17 @@ No open range of initial conditions guarantees finite-time escape under Newtonia
 
 [OpenAI, Sharp phase-volume thresholds for Newtonian explosion and superhyperbolic escape, Theorem 1.1 and p. 2](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf)
 
+**Written proof · Partial check**
+
+Finite identities check local geometry. The new all-body exclusion of open sets needs the capacity estimate and the passage to escaping trajectories. No measure-zero result follows.
+
 ## Why it matters
 
 A recent preprint reports positive phase volume of escapes for six or more bodies. Even if that holds, arbitrarily small changes in the launch could still prevent escape.
 
-**Potential impact 19/20** · Research 4/4 · Practice 1/4 · Advance 4/4 · Reach 3/4
+**Potential impact 16/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
 
-Rules out robust finite-time escape for every body count and quantifies how the allowed launch region shrinks. The method survives isolated binary impacts. It leaves open mixtures of escape and multiple collisions.
+The argument rules out open sets of finite-time escapes for arbitrary body counts and bounds the width of launch regions. Low body counts were already known. Positive measure remains possible.
 
 The obstruction rules out stable finite-time escape for every number of Newtonian bodies and isolates the multiple collisions that a stronger global-existence obstruction would require.
 

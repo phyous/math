@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#delay) · [Full paper](../../docs/papers/delay.pdf) · [Source](../../studies/delay/paper.md) · [Lean](../../formal/Delay.lean)
 
-**75 · Strong gravitational lensing and stellar dynamics · Significant · 14/20** · Research draft awaiting independent review
+**70 · Strong gravitational lensing and stellar dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 The sharp error law separates uncertainty in the stellar population, the absence of weakly bound stars and errors in the measured line profiles. For a quadratic energy law, four velocity readings at each of eight positions attain the predicted order at positive resolution.
 
@@ -12,11 +12,15 @@ For a lens with five images, one unknown parameter in the distribution of stella
 
 [Does Spatially Resolved Stellar Spectroscopy Break the Mass-Sheet Degeneracy? · Cao and Xiao](https://doi.org/10.5281/zenodo.25721006)
 
+**Written proof · Examples only**
+
+A constructed lens illustrates the ambiguity. The stability claim uses exact image matching and specified stellar distributions. The paper gives no new observational estimate.
+
 ## Why it matters
 
 A time delay gives a distance only after accounting for how gravity changes the travel time. The motions of stars in a foreground galaxy are used to supply that information.
 
-**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
 
 A sharp error law shows how stellar spectra at eight positions can fix the expansion rate or hide a lens ambiguity. It needs exact image correspondences, ideal spectra and a restricted tracer law for recovery.
 

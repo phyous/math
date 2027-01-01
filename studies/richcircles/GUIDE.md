@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#richcircles) · [Full paper](../../docs/papers/richcircles.pdf) · [Source](../../studies/richcircles/paper.md) · [Lean](../../formal/Richcircles.lean)
 
-**48 · Discrete geometry · Significant · 15/20** · Research draft awaiting independent review
+**110 · Discrete geometry · Minor · 9/20** · Research draft awaiting independent review
 
 We also bound how many incidences can lie on circles through at least k points. For m circles and n points with m = n^(3/2), a different choice of partition size quadruples the saving compared with inserting the same constant in the earlier formula.
 
@@ -12,13 +12,17 @@ Among n points the count of pairs exactly one unit apart grows at most as a cons
 
 [Solymosi, Rich unit circles and planar unit distances, Theorem 1.2 and Corollaries 1.3 and 12.3](https://arxiv.org/abs/2612.46499v1)
 
+**Written proof · Partial check**
+
+Exact polynomial tests support the incidence proof. The very small exponent change relies on asymptotic estimates at extremely large scales.
+
 ## Why it matters
 
 A 2026 breakthrough showed that the classical exponent 4/3 could be reduced. Turning that discovery into stronger numerical powers tests where the proof still loses most of its strength.
 
-**Potential impact 15/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 3/4
+**Potential impact 9/20** · Research 2/4 · Practice 0/4 · Advance 2/4 · Reach 1/4
 
-Improves the explicit saving on a central planar geometry problem by a factor of a million over the December 30 claim. The gain concerns an asymptotic exponent. It offers no useful improvement at ordinary sample sizes.
+This sharpens a recent claimed exponent saving on unit distances. The saving is still only one part in ten to the thirtieth, far from the proposed target. The work has no demonstrated finite-size gain.
 
 The proof advances an explicit asymptotic exponent on a central open problem and makes no practical small-instance prediction.
 
