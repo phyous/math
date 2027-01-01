@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#photon) · [Full paper](../../docs/papers/photon.pdf) · [Source](../../studies/photon/paper/paper.tex) · [Lean](../../formal/Photon.lean)
 
-**185 · Quantum optics · Minor · 9/20** · Research draft awaiting independent review
+**186 · Quantum optics · Minor · 9/20** · Research draft awaiting independent review
 
 Two lights can give off the same average number of photons. One makes a detector click half the time. The other, in short bright bursts, makes it click only 9% of the time. In our thermal model, a second reading at four times the frequency gives the best possible two-reading prediction.
 

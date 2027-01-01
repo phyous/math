@@ -153,6 +153,7 @@ import formal.Sparsity
 import formal.Spectra
 import formal.Spin
 import formal.Spinflux
+import formal.Splice
 import formal.Square
 import formal.Starbands
 import formal.Starts

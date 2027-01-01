@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#randombases) · [Full paper](../../docs/papers/randombases.pdf) · [Source](../../studies/randombases/paper.md) · [Lean](../../formal/Randombases.lean)
 
-**81 · Quantum information · Significant · 13/20** · Research draft awaiting independent review
+**82 · Quantum information · Significant · 13/20** · Research draft awaiting independent review
 
 For m independent random bases with m log(d)/d approaching c, the largest compatible visibility times m approaches the root z ≥ 1 of z − 1 − log(z) = c. A spectral test and an explicit joint simulation attain the same limit.
 

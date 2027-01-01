@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "How accurately can all finite-energy points of a ring predict the bulk excitation spectrum, with momentum, total-spin labels and persistent gap edges?",
+  "sharedContext": "A separate reader answered the neutral full-spectrum question for finite range before reading this proof. The averaged blank projection and weighted moment argument originate in that answer. Two readers with prior knowledge of ring-gap and local-cost work audited the joint and tilted extensions.",
+  "survivingClaim": "Theorems 1–3 give two-way joint support rates on bounded energy windows and a sharper finite-range rate for extrema and persistent internal gaps, even for smooth momentum penalties and fixed spin.",
+  "hardStep": "Long-time localization with a control shared by all reconnection terms allows angular and energy averaging together. In finite range, weighted first and second moments on an averaged interval projection recover the extra power at edges.",
+  "objection": "Controlling each seam at fixed times would not suffice. A per-site tail is too strong for the common control. A product-coordinate shift may also mix the vacancy layers used at spectral edges.",
+  "recheck": "The scale step uses a coarse incident bound and absorbs the old prefactor on fine cells. The inverse action on each exterior site gives exponential decay across layers beyond the shift distance. The proof sums these bounds before projecting back onto a spin sector.",
+  "summaryCheck": "A reader restated Theorems 1–3 separately and another checked all three against their hypotheses. The finite-range support rate concerns bounded-energy matching both ways, the second-order conclusion concerns fixed gaps, and neither matches multiplicities.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles energy momentum spectrum spin systems, thermodynamic limit spectral convergence spin chain and Lieb-Robinson light cone optimal.",
+      "source": "https://doi.org/10.1103/PhysRevLett.127.160401",
+      "comparison": "Tran et al. Theorem 1 and Supplement S1 have a short-power regime up to arbitrarily small losses in the pair exponent. Here the operator-norm argument uses the coarse tail (11) suitable for a control bit."
+    },
+    "terminology": {
+      "query": "ArXiv, DataCite and recent AI listings for excitation spectrum, finite size, ring gaps, GNS, spin chains and energy-momentum support. Some DataCite searches timed out.",
+      "source": "https://arxiv.org/abs/1412.2970",
+      "comparison": "Propositions 5.3–5.4 give a support semigroup and exclusion from a bulk spectrum. The two-way finite-size rates, including angular and spin labels, are additional."
+    },
+    "baseline": {
+      "query": "Read Theorem 2.2, Corollary 7.1 and the insertion around equation (66). Compared 2612.48330 Theorem 2.1 on edge spectra.",
+      "source": "https://arxiv.org/abs/2612.37712",
+      "comparison": "The first periodic gap converges under the baseline bulk premises. The low-energy comparisons for open chains are stronger for their own boundary problem. The present estimates apply to periodic energies throughout bounded windows."
+    },
+    "source": {
+      "query": "Checked the doubled auxiliary system, Supplement IV.1, V.1 (88)–(89) and reverse preparation, VI.1 (156), and compared the companion power-law argument.",
+      "source": "https://arxiv.org/abs/2611.06528",
+      "comparison": "The original results provide volume compatibility in the interior and a defect estimate. Here an averaged vacancy projection uses that estimate twice to obtain second-order stable edges, also after smooth tilting."
+    }
+  },
+  "finding": "In a translation-invariant finite-range spin chain with a unique ground state and a uniform gap on all large rings, the ring and infinite-chain spectra match both ways at bounded energy. Energy and momentum errors are at most of order one over the length. Persistent gap edges converge one power faster.",
+  "limits": "The bounds compare spectral points. They allow nearby momenta, do not match multiplicities and give no numerical error constant for a chosen ring size. The interaction must be translation invariant.",
+  "formalScope": "StudySplice.far and StudySplice.endpoint convert finite scalar moment bounds into existence of mass near an edge. The operator estimates, dynamics and passage to infinite volume remain written proofs.",
+  "sha256": {
+    "paper.md": "b99a065f13c23714152b18e6fab8e3e677c2c14d607f3cabb4fa71be21d21316",
+    "review.md": "84dadab316a2a539db4a1314e6b5d757261224a610cbc4ca54e72b2ee0260b81"
+  }
+}

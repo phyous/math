@@ -2368,5 +2368,31 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for x, v in pts:
             glint(x, v, 6, q)
         label(380, 319, "Number of sites", white, 18)
+    elif k == "splice":
+        from math import pi, sin
+
+        def xx(n):
+            return 116 + 84 * (log2(n) - 3)
+
+        def yy(v):
+            return 68 - 44 * (log10(v) + 1)
+
+        for t, name in enumerate(["0.1", "0.01", "0.001", "0.0001", "0.00001"]):
+            rule(68 + 44 * t, 109, 651)
+            label(97, 74 + 44 * t, name, white, 17, "end")
+        for k0 in range(3, 10):
+            label(xx(2**k0), 292, 2**k0, white, 18)
+        for col, txt, off, a0 in [(p, "Band center", 2, 150), (q, "First gap", 1, 435)]:
+            pts = []
+            for k0 in range(3, 10):
+                n = 2**k0 + off
+                z = sin(pi / n) / 4 if off == 2 else sin(pi / (2 * n)) ** 2 / 2
+                pts.append((xx(n), yy(z)))
+            path(pts, col, 3.8)
+            for x0, y0 in pts:
+                glint(x0, y0, 5.5, col)
+            path([(a0 - 48, 30), (a0 - 13, 30)], col, 4)
+            label(a0, 37, txt, col, 22, "start", True)
+        label(365, 320, "Ring length", white, 18)
     else:
         raise ValueError(k)

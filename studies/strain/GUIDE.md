@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#strain) · [Full paper](../../docs/papers/strain.pdf) · [Source](../../studies/strain/paper.md) · [Lean](../../formal/Strain.lean)
 
-**20 · Non-Newtonian fluid mechanics · Significant · 14/20** · Research draft awaiting independent review
+**21 · Non-Newtonian fluid mechanics · Significant · 14/20** · Research draft awaiting independent review
 
 On a bounded forcing cylinder the largest rearrangement-invariant Banach space whose small norm protects the gradient is the Lorentz space L^{5,1}. The counterexamples persist with control of the Newtonian gradient. One explicit train also gives powers 1/8 and 1/15 of an iterated logarithm for the two singular strains.
 

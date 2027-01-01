@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#grading) · [Full paper](../../docs/papers/grading.pdf) · [Source](../../studies/grading/paper.md) · [Lean](../../formal/Grading.lean)
 
-**09 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
+**10 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
 
 The estimate holds for every dimension and degree under the uniform distribution with positive sign at zero. A basic triangular test saves 10⁻⁷ and averaging 21 shifted tests saves 10⁻⁶.
 

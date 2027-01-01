@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#transition) · [Full paper](../../docs/papers/transition.pdf) · [Source](../../studies/transition/paper.md) · [Lean](../../formal/Transition.lean)
 
-**14 · Random matrices and finite geometry · Significant · 14/20** · Research draft awaiting independent review
+**15 · Random matrices and finite geometry · Significant · 14/20** · Research draft awaiting independent review
 
 For n rows, T = n + O(1) columns and positive degree bound Δ, the sharp worst-case total variation order is min(1,(T/Δ)q^(−n+2Δ)). At bounded degree and bounded labels the intersection model has sharp worst-case order nq^(−n/2).
 

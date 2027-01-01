@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#warehouse) · [Full paper](../../docs/papers/warehouse.pdf) · [Source](../../studies/warehouse/paper.md) · [Lean](../../formal/Warehouse.lean)
 
-**108 · Warehouse logistics · Significant · 13/20** · Research draft awaiting independent review
+**109 · Warehouse logistics · Significant · 13/20** · Research draft awaiting independent review
 
 A shelf can be on several possible routes. Treating its stock as a fresh supply on every pass can leave an order short. We give each shelf a single place in the calculation and prove that the total number of extra fragments needed is at most the number of product types.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shaping) · [Full paper](../../docs/papers/shaping.pdf) · [Source](../../studies/shaping/paper.md) · [Lean](../../formal/Shaping.lean)
 
-**182 · Vibration control · Minor · 9/20** · Research draft awaiting independent review
+**183 · Vibration control · Minor · 9/20** · Research draft awaiting independent review
 
 If a platform shakes after a move, a second well-timed push can cancel the vibration from the first. We asked how quickly a controller could cancel several different vibrations at once, including small errors in their predicted frequencies.
 

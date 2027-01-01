@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/splice/README.md)
+
+`splice` · Direct checks cover sharp energy shifts, spin labels with a signed momentum penalty, 350,208 shifts of occupation patterns and 96 pairs of rings with specified cuts.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Quantum many-body physics](studies/powerlaw/README.md)
 
 `powerlaw` · Exact checks cover noncommuting reconnections, frequency projection, a correlated length register, 64 matrix units and 85,293 colorings of small rings.

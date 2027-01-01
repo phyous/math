@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#powder) · [Full paper](../../docs/papers/powder.pdf) · [Source](../../studies/powder/paper.md) · [Lean](../../formal/Powder.lean)
 
-**174 · Materials science · Minor · 9/20** · Research draft awaiting independent review
+**175 · Materials science · Minor · 9/20** · Research draft awaiting independent review
 
 A detector sees rings when waves scatter from tiny crystals pointing in many directions. Changing the spacing between atoms shifts all the rings. Mixing several spacings can make square and triangular arrangements look identical, right down to the brightness of each ring.
 
