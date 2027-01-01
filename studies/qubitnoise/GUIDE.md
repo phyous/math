@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#qubitnoise) · [Full paper](../../docs/papers/qubitnoise.pdf) · [Source](../../studies/qubitnoise/paper.md) · [Lean](../../formal/Qubitnoise.lean)
 
-**145 · Quantum information · Minor · 9/20** · Research draft awaiting independent review
+**146 · Quantum information · Minor · 9/20** · Research draft awaiting independent review
 
 A second proposed score, for failure to commute, rises from 1.224 to 1.288 even with only a 2 percent chance of flipping phase and a smaller eigenvalue of 0.001. We characterize every qubit channel that permits an unbounded increase in either score.
 

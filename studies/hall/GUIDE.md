@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#hall) · [Full paper](../../docs/papers/hall.pdf) · [Source](../../studies/hall/paper.md) · [Lean](../../formal/Hall.lean)
 
-**162 · Quantum Hall physics · Minor · 9/20** · Research draft awaiting independent review
+**163 · Quantum Hall physics · Minor · 9/20** · Research draft awaiting independent review
 
 A magnetic field changes which states an electron can occupy in a crystal model. We plot each allowed field setting against a number describing the Hall response in the first energy gap. Even a map with hundreds of thousands of points has surprisingly large holes. Adding a sparse diagonal of points changes the size of the largest one. The scale of the holes and their shape come from Blomer, Risager and Shparlinski in 2024. What is new here is a counting law that holds uniformly around any center at the critical scale, and the two exact constants it gives. Fujii and Kitaoka studied the covering question for a single prime cell size in 1997, and Erdős problem 445 is a close relative.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#defect) · [Full paper](../../docs/papers/defect.pdf) · [Source](../../studies/defect/paper.md) · [Lean](../../formal/Defect.lean)
 
-**29 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
+**30 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Two nearly equal frequencies can leave a slow shear after the initial waves fade. Repeating the construction backwards keeps the initial norm bounded even when the later velocity at time one is arbitrarily large. The result also gives a counterexample to the quantitative estimate in Du and Zhou's preprint.
 

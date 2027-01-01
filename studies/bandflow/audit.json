@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "Does varying momentum and coupling preserve a usable operator domain, and what can exact finite-ring data say about derivatives of the excitation spectrum?",
+  "sharedContext": "The independent reader knew the earlier momentum and preparation inputs. Their first approach used a direct-integral comparison of graph domains. A second reader checked the application and a separate derivation of the layer-pair symmetry.",
+  "survivingClaim": "A common choice of unbounded generator domains gives joint analytic families for each fixed power on the momentum cover. Finite-ring Green functions approximate all fixed derivatives off the spectrum. Theorems 1 and 2 assume a simple uniform gap on all long rings of the finite-range reference. The spin-one application locates exact switches of the charge-one momentum for small uniform chirality.",
+  "hardStep": "Control a translated unbounded generator times a reference inverse power. A second position modulation gives continuous multipliers and equality of domains in the rotated basis at every momentum.",
+  "objection": "An analytic bounded inverse alone need not have constant range. A perturbation extensive in ring length may also defeat a direct use of a fixed contour.",
+  "recheck": "Number cutoffs give each graph estimate. Interpolation controls the position correction in graph norm and inversion of (18) gives (19). The transported relative form comparison bounds the ring contour, and the Laplace comparison extends from real interactions by analytic continuation.",
+  "summaryCheck": "An independent reader identified the common powers on the momentum cover, finite-range uniform-gap reference, exponential interaction changes, and exact-data derivative recovery only off the spectrum. Further readers checked the underlying hypotheses and charge-one scope.",
+  "search": {
+    "journals": {
+      "query": "Cached Crossref on Haldane gap spin rings and DataCite records, followed to Schütz, Kollar and Kopietz (10)–(13) and their modified spin-wave treatment.",
+      "source": "https://doi.org/10.1103/PhysRevB.69.035313",
+      "comparison": "Twisted momenta have long been used in mesoscopic spin models. Our extraction gives exponential estimates for exact off-spectrum charged matrix elements."
+    },
+    "terminology": {
+      "query": "Searched isolated excitation spectrum, analytic dispersion, quantum lattice mass shell, relative ground states, twisted spin rings and Dzyaloshinskii–Moriya shifts. Read Karimi and Affleck (1.5)–(1.8), Tschirhart et al. (1)–(3), Bärwinkel et al. (1), (45), (52). Reviewed recent preprint listings.",
+      "source": "https://arxiv.org/abs/cond-mat/0303386",
+      "comparison": "The earlier relative shift rule predicts the charge-one parity effect at zero chirality. The gauge shift itself is prior. Here one controls the complete sequence of small-coupling crossings on long rings."
+    },
+    "baseline": {
+      "query": "Compared Yarotsky Theorem 4 with Datta and Kennedy Theorem 2 and Teufel Corollary 2.6.",
+      "source": "https://arxiv.org/abs/math-ph/0411042",
+      "comparison": "The first two works give analytic bands near decoupled spins. The present theorem concerns whole unbounded operators around a possibly strongly interacting reference."
+    },
+    "source": {
+      "query": "Checked Teufel Proposition 3.1 and Lemma 4.1 at exponent one and the premises of the earlier local transport and periodic comparison manuscripts.",
+      "source": "https://arxiv.org/abs/2612.37712",
+      "comparison": "The product coordinates and coercivity supply the reference. The position interpolation, common domains at each power and off-shell response require additional arguments."
+    }
+  },
+  "finding": "In a translation-invariant finite-range spin chain with a simple uniform gap on all large rings, one can vary momentum and small exponentially decaying translation-invariant interactions analytically on a common domain for the excitation Hamiltonians. Away from the spectrum, ring Green functions recover the line response and all fixed derivatives with exponentially small error in length.",
+  "limits": "The common domains use a choice of basis on the momentum cover. No accuracy is claimed for pointwise densities inside a continuum or for noisy input. No numerical coupling radius or ring threshold is given.",
+  "formalScope": "StudyBandflow.capped and reverse_capped verify the number-power inequalities in (11). The declarations translated, interior and seam check the integer exponents of the axial rotation. The operator domains, analytic comparison and asymptotic claims remain written proofs.",
+  "sha256": {
+    "paper.md": "6a4067b04741ede3a5157fcbe7c6c802cf58dcfc8bb52e8750d806c110489f06",
+    "review.md": "e86f07982e9d6df0400acf7fa5c3ab57ade5150147a2bf1eed958e71fbbc8ed7"
+  }
+}

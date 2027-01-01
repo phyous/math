@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#splice) · [Full paper](../../docs/papers/splice.pdf) · [Source](../../studies/splice/paper.md) · [Lean](../../formal/Splice.lean)
 
-**04 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
+**05 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
 
 One can preserve total spin for rotation-invariant interactions. The faster edge rate persists after adding a smooth momentum penalty. For pair forces decaying faster than inverse square by a fixed power, momentum retains its rate and energy can converge more slowly in the bound.
 

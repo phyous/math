@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sparsity) · [Full paper](../../docs/papers/sparsity.pdf) · [Source](../../studies/sparsity/paper.md) · [Lean](../../formal/Sparsity.lean)
 
-**17 · Commutative algebra and graph theory · Significant · 14/20** · Research draft awaiting independent review
+**18 · Commutative algebra and graph theory · Significant · 14/20** · Research draft awaiting independent review
 
 The forbidden graphs are the four-leaf star, K₂,₃ and the cube. Removing a spanning cycle from K₆,₆ in dimension five gives three components of maximum dimension. In the larger examples every top component obeys even the missing equations.
 

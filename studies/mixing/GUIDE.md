@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mixing) · [Full paper](../../docs/papers/mixing.pdf) · [Source](../../studies/mixing/paper.md) · [Lean](../../formal/Mixing.lean)
 
-**140 · Probability · Minor · 9/20** · Research draft awaiting independent review
+**141 · Probability · Minor · 9/20** · Research draft awaiting independent review
 
 We find when three kinds of tests lose the initial signal. Total variation falls first, relative entropy later. Higher powers can stay large much longer because a tiny fraction of particles travel farther into the cusp. The paper gives sharp times and the transition between these tests.
 

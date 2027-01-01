@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#gapped) · [Full paper](../../docs/papers/gapped.pdf) · [Source](../../studies/gapped/paper.md) · [Lean](../../formal/Gapped.lean)
 
-**01 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
+**02 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
 
 An exact evolution with exponentially decaying interactions transports the ground state. In the infinite magnet the boundary influence on every state in a fixed energy window below the original gap decays exponentially for sufficiently weak perturbations.
 

@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/bandflow/README.md)
+
+`bandflow` · The replay recovers mixed derivatives of a two-particle Green function and checks the chiral level pairing on spin-one rings of lengths six through ten.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Quantum many-body physics](studies/gapped/README.md)
 
 `gapped` · Two finite interacting examples match independent rational series through degree six. A separate program checks 290,564 choices of creation supports and 504,616 bounds on changes in interval length.

@@ -1,0 +1,254 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "reverse twist",
+        "edits": [
+          [
+            "check.py",
+            "t = phi/n",
+            "t = -phi/n"
+          ]
+        ],
+        "guard": "flux derivative tolerance",
+        "target": "component"
+      },
+      {
+        "name": "drop charge in flux slope",
+        "edits": [
+          [
+            "check.py",
+            "return -n*fluxder/2",
+            "return -n*fluxder"
+          ]
+        ],
+        "guard": "flux derivative tolerance",
+        "target": "component"
+      },
+      {
+        "name": "alter second phase",
+        "edits": [
+          [
+            "check.py",
+            "q-t, p-q-t",
+            "q-t, p-q+t"
+          ]
+        ],
+        "guard": "flux derivative tolerance",
+        "target": "component"
+      },
+      {
+        "name": "raise value error",
+        "edits": [
+          [
+            "check.py",
+            "2.64302409033e-18",
+            "2.74302409033e-18"
+          ]
+        ],
+        "guard": "ring value discrepancy",
+        "target": "component"
+      },
+      {
+        "name": "lower value error",
+        "edits": [
+          [
+            "check.py",
+            "2.64302409033e-18",
+            "2.54302409033e-18"
+          ]
+        ],
+        "guard": "ring value discrepancy",
+        "target": "component"
+      },
+      {
+        "name": "inflate third mixed error",
+        "edits": [
+          [
+            "check.py",
+            "6.19780883379e-15",
+            "7.19780883379e-15"
+          ]
+        ],
+        "guard": "ring derivative discrepancy",
+        "target": "component"
+      },
+      {
+        "name": "decrease third mixed error",
+        "edits": [
+          [
+            "check.py",
+            "6.19780883379e-15",
+            "5.19780883379e-15"
+          ]
+        ],
+        "guard": "ring derivative discrepancy",
+        "target": "component"
+      },
+      {
+        "name": "swap contact interaction sign",
+        "edits": [
+          [
+            "check.py",
+            "sign = 1",
+            "sign = -1"
+          ]
+        ],
+        "guard": "line Green function",
+        "target": "component"
+      },
+      {
+        "name": "drop one momentum weight",
+        "edits": [
+          [
+            "check.py",
+            "w = mp.fprod",
+            "w = h*mp.fprod"
+          ]
+        ],
+        "guard": "partition of unity",
+        "target": "component"
+      },
+      {
+        "name": "wrong finite interaction derivative",
+        "edits": [
+          [
+            "check.py",
+            "-2*g0*gz",
+            "-g0*gz"
+          ]
+        ],
+        "guard": "sampled derivative tolerance",
+        "target": "component"
+      },
+      {
+        "name": "misnormalize finite resolvent",
+        "edits": [
+          [
+            "check.py",
+            "g = mp.fsum(vals)/n",
+            "g = mp.fsum(vals)/(n-1)"
+          ]
+        ],
+        "guard": "physical pair resolvent",
+        "target": "component"
+      },
+      {
+        "name": "reverse spectral convention",
+        "edits": [
+          [
+            "check.py",
+            "mp.fdot(out,src,",
+            "mp.fdot(src,out,"
+          ]
+        ],
+        "guard": "physical pair resolvent",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise crossover",
+        "edits": [
+          [
+            "challenge.py",
+            "0.4142135624",
+            "0.4242135624"
+          ]
+        ],
+        "guard": "reported crossing",
+        "target": "component"
+      },
+      {
+        "name": "lower crossover",
+        "edits": [
+          [
+            "challenge.py",
+            "0.4142135624",
+            "0.4042135624"
+          ]
+        ],
+        "guard": "reported crossing",
+        "target": "component"
+      },
+      {
+        "name": "raise slope",
+        "edits": [
+          [
+            "challenge.py",
+            "4.8202757639",
+            "5.8202757639"
+          ]
+        ],
+        "guard": "reported jump",
+        "target": "component"
+      },
+      {
+        "name": "lower slope",
+        "edits": [
+          [
+            "challenge.py",
+            "4.8202757639",
+            "3.8202757639"
+          ]
+        ],
+        "guard": "reported jump",
+        "target": "component"
+      },
+      {
+        "name": "reverse charge convention",
+        "edits": [
+          [
+            "challenge.py",
+            "CHI = 1",
+            "CHI = -1"
+          ]
+        ],
+        "guard": "chiral bond intertwiner",
+        "target": "component"
+      },
+      {
+        "name": "single turn at the seam",
+        "edits": [
+          [
+            "challenge.py",
+            "ANGLE = 2",
+            "ANGLE = 1"
+          ]
+        ],
+        "guard": "chiral bond intertwiner",
+        "target": "component"
+      },
+      {
+        "name": "reverse momentum convention",
+        "edits": [
+          [
+            "challenge.py",
+            "phase = np.exp(-2j",
+            "phase = np.exp(2j"
+          ]
+        ],
+        "guard": "right shift phase",
+        "target": "component"
+      },
+      {
+        "name": "omit diagonal exchange",
+        "edits": [
+          [
+            "challenge.py",
+            "(m*neighbors).sum(1)",
+            "0*(m*neighbors).sum(1)"
+          ]
+        ],
+        "guard": "reported jump",
+        "target": "component"
+      }
+    ]
+  }
+]

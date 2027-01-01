@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spectra) · [Full paper](../../docs/papers/spectra.pdf) · [Source](../../studies/spectra/paper.md) · [Lean](../../formal/Spectra.lean)
 
-**183 · Astronomical spectroscopy · Minor · 9/20** · Research draft awaiting independent review
+**184 · Astronomical spectroscopy · Minor · 9/20** · Research draft awaiting independent review
 
 Calibration errors can imitate a change in the ratio of the proton mass to the electron mass. On the old list just three lines match the guarantee from eleven. The later reference table offers other combinations. A separate quasar study used ten lines, nine from the original set.
 

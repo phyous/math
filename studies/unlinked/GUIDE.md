@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#unlinked) · [Full paper](../../docs/papers/unlinked.pdf) · [Source](../../studies/unlinked/paper.md) · [Lean](../../formal/Unlinked.lean)
 
-**44 · Statistical identifiability · Significant · 14/20** · Research draft awaiting independent review
+**45 · Statistical identifiability · Significant · 14/20** · Research draft awaiting independent review
 
 With d independent non-Gaussian predictors and all moments, at most d! different lists of absolute weights can occur. Smooth strongly log-concave laws attain this number even after the weights are sorted. With only finite variance the largest possible dimension is d minus two for d at least two.
 

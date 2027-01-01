@@ -6,6 +6,7 @@ import formal.Antipodes
 import formal.Averaging
 import formal.Ballotgap
 import formal.Ballots
+import formal.Bandflow
 import formal.Barriers
 import formal.Beams
 import formal.Belt

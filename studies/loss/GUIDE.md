@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#loss) · [Full paper](../../docs/papers/loss.pdf) · [Source](../../studies/loss/paper.md) · [Lean](../../formal/Loss.lean)
 
-**31 · Market design · Significant · 14/20** · Research draft awaiting independent review
+**32 · Market design · Significant · 14/20** · Research draft awaiting independent review
 
 The sharp ratio for m goods is log m minus log log log m minus Euler’s constant up to a vanishing error. When item values are independent draws from one law and bundling beats separate prices by a diverging factor, the extra return from any menu vanishes in units of separate revenue.
 
