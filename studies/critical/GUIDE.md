@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#critical) · [Full paper](../../docs/papers/critical.pdf) · [Source](../../studies/critical/paper.md) · [Lean](../../formal/Critical.lean)
 
-**29 · Information theory · Significant · 4/5** · Research draft awaiting independent review
+**14 · Information theory · Significant · 16/20** · Research draft awaiting independent review
 
 Imagine trying to locate a point inside a ball. Some triples are too spread out for one estimate to work even though each pair can share an estimate. The method asks questions that eliminate many such groups regardless of the answer.
 
@@ -18,7 +18,9 @@ With the same limit on noise, choosing each question after the previous answer c
 
 This answers a question about the cost of adapting to earlier measurements. For every fixed positive noise ratio up to the critical value, the proposed procedure improves the exponential growth rate.
 
-**Impact 4/5.** At a precise noise threshold, adapting the next query changes how the measurement count grows. The result relies on the query model allowing a wide choice of tests.
+**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+
+At the critical noise level, adapting each yes-or-no question changes how fast the required number of tests grows. This settles a comparison between two measurement strategies, but the calculations can be prohibitive.
 
 At the noise threshold, adaptation changes the growth of the required number of readings from faster than any exponential to exponential. This holds even for binary answers.
 

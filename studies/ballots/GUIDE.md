@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballots) · [Full paper](../../docs/papers/ballots.pdf) · [Source](../../studies/ballots/paper.md) · [Lean](../../formal/Ballots.lean)
 
-**08 · Social choice theory · Significant · 5/5** · Research draft awaiting independent review
+**08 · Social choice theory · Significant · 16/20** · Research draft awaiting independent review
 
 We prove a conjecture of Peters and Skowron and find the exact best guarantee for two seats and every odd size. With two seats the full ballots always allow an efficient committee meeting the original budget test.
 
@@ -16,7 +16,9 @@ No rule that scores committees only by how many winners each voter approves can 
 
 Two voters with one representative each may be sharing one seat or paying for two different seats. Counting representatives loses that distinction.
 
-**Impact 5/5.** The impossibility covers every scoring rule based solely on voter satisfaction counts. Quantifying how badly even the best can fail changes the design choices for proportional voting.
+**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+
+The proof rules out a whole class of voting rules for the equal-budget test. It tells designers how much even the best rule loses for pairs and odd committee sizes. Larger even sizes remain open.
 
 Resolves the unconditional welfarism conjecture and determines the optimal loss at every odd size and at two seats.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#plasma) · [Full paper](../../docs/papers/plasma.pdf) · [Source](../../studies/plasma/paper.md) · [Lean](../../formal/Plasma.lean)
 
-**118 · Ionospheric sounding · Minor · 2/5** · Research draft awaiting independent review
+**134 · Ionospheric sounding · Minor · 9/20** · Research draft awaiting independent review
 
 A radio beam passing through charged gas bends and slows. In our models, one of the heights where the beam meets a particular refractive radius moves by 766 meters. Even so, every beam through the gas agrees in direction, phase and travel time at one frequency. The first change in delay as we vary the frequency tells the models apart.
 
@@ -16,7 +16,9 @@ We built two model atmospheres that give the same radio measurements at one freq
 
 A survey could measure how delay changes with frequency to distinguish layers that a more precise single-frequency timing measurement would still confuse.
 
-**Impact 2/5.** The example locates a measurement ambiguity in radio observations. It adapts prior moment methods and a related lens construction.
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+
+A model atmosphere can hide a 766-meter displacement even with exact timing. The remedy adapts an existing technique to frequency measurements under spherical symmetry with no magnetic field.
 
 Gosse and Runborg give the signed-moment machinery, and EDGE-Public applies a similar threshold argument to lenses. The contribution here is the plasma measurement model and an explicit ambiguous pair.
 

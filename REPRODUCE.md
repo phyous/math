@@ -24,6 +24,25 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Econometric identification](studies/pairing/README.md)
+
+`pairing` · Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
+
+```sh
+uv run --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 python check.py --lp &&
+uv run --python 3.12 challenge.py
+```
+
+### [Quantum information](studies/quadratures/README.md)
+
+`quadratures` · Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py &&
+python3 packets.py
+```
+
 ### [Nonequilibrium transport](studies/current/README.md)
 
 `current` · A full interval solve at affinity 2 and energy scale 20 gives a noise ratio between 75,113 and 75,114 times the conjectured ceiling. With affinity 0.001 and scale 24 the ratio is already above two.
@@ -31,16 +50,6 @@ The papers and guide files document which assumptions are required. The [release
 ```sh
 uv run check.py &&
 uv run --python 3.12 challenge.py
-```
-
-### [Quantum estimation](studies/pauligain/README.md)
-
-`pauligain` · Two calculations check a sign that reverses between random states and channels, including all 12 unordered odd quadruples through degree 12 in a commuting example. A numerical experiment compares certificates for 64 simulated gates.
-
-```sh
-python3 check.py &&
-python3 challenge.py &&
-uv run --python 3.12 --with numpy==2.6.0 python check.py --gates
 ```
 
 ### [Branched optimal transport](studies/irrigation/README.md)
@@ -52,24 +61,13 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Econometric identification](studies/pairing/README.md)
+### [Online network design](studies/canopy/README.md)
 
-`pairing` · Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
-
-```sh
-uv run --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 python check.py --lp &&
-uv run --python 3.12 challenge.py
-```
-
-### [Radiative transport](studies/bridge/README.md)
-
-`bridge` · Compares three samplers with an independent calculation of return probabilities through 5,000 flights. A separate angular solver checks the exit directions and absorption constants.
+`canopy` · Checks 4,110 tree cuts and 872 arrival prefixes, including a separate stress test with shorter budgets.
 
 ```sh
-c++ -O3 -std=c++17 paths.cpp -o paths &&
 python3 check.py &&
-python3 challenge.py &&
-uv run --python 3.12 transport.py
+python3 challenge.py
 ```
 
 ### [Statistical identifiability](studies/unlinked/README.md)
@@ -99,14 +97,32 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Quantum information](studies/quadratures/README.md)
+### [Quantum optics](studies/fusion/README.md)
 
-`quadratures` · Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
+`fusion` · Checks 62,720 optical records exactly, plus 64 four-port choices and 3,267 Fourier port assignments. An optional test checks 6,602 more records and 5,440 random-matrix label tuples.
 
 ```sh
-uv run --python 3.12 check.py &&
-uv run --python 3.12 challenge.py &&
-python3 packets.py
+python3 check.py &&
+uv run --python 3.12 --with numpy==2.6.0 python check.py --numeric &&
+uv run --python 3.12 challenge.py
+```
+
+### [Open-shop scheduling](studies/workload/README.md)
+
+`workload` · Exact checks cover 561 grid averages, 39,270 grids with gaps and a small matching experiment. A separate finite search replays 15 schedules with 12,960 operations and 150 exchanges.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Online scheduling and migration](studies/stepwise/README.md)
+
+`stepwise` · Checks 576 updates to the small-job calculation, enumerates 2,016 small placement problems and rounds 48 fractional joins by exact arithmetic. These are component tests.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Graph theory](studies/altitude/README.md)
@@ -118,31 +134,90 @@ python3 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
-### [Mechanism design](studies/subsidy/README.md)
+### [Relativistic stellar structure](studies/radii/README.md)
 
-`subsidy` · Checks 75,332 threshold cases and 144 projections, and solves the three-bidder ascending auction exactly at 99 probabilities.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Online network design](studies/canopy/README.md)
-
-`canopy` · Checks 4,110 tree cuts and 872 arrival prefixes, including a separate stress test with shorter budgets.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Flame propagation and homogenization](studies/curvature/README.md)
-
-`curvature` · At amplitude 10⁻⁶, a direct Fourier interval calculation bounds the speed loss at diffusivity 10⁻²⁰ between 1.54794142 and 1.54794146 times 10⁻⁵².
+`radii` · Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
 
 ```sh
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
+```
+
+### [Information theory](studies/critical/README.md)
+
+`critical` · Constructs complete noisy decision trees for 109 finite input sets with rational arithmetic. Separately checks tilted distributions and 432 small convex regions of possible weighted averages.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 supports.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Nonequilibrium physics](studies/dissipation/README.md)
+
+`dissipation` · Two calculations agreed on 500 networks. One computed the chances of hitting each sensor. The other summed over paths by eliminating the hidden states one at a time.
+
+```sh
+python3 check.py
+```
+
+### [Quantum metrology](studies/precisiongap/README.md)
+
+`precisiongap` · Constructs Pauli operators and primal and dual matrices, checks graph powers through 125 parameters, tests conditional Gaussian covariances directly and verifies 140 nonuniform-state contractions.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
+### [Numerical integration](studies/corner/README.md)
+
+`corner` · Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
+
+```sh
+python3 check.py
+```
+
+### [Statistical inference](studies/likelihood/README.md)
+
+`likelihood` · Checks exact differential annihilation with repeated and nearly colliding positions, 16 independently integrated Gaussian overlaps, finite directional likelihood maximization and controls at fixed variance.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Communications](studies/queue/README.md)
+
+`queue` · We compared 1,048,576 pairs of actual and predicted streams with a separate optimizer. We included ties, surprises within a batch, two capacities and two ways of ending service.
+
+```sh
+python3 check.py
+```
+
+### [Swarm robotics](studies/formation/README.md)
+
+`formation` · We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.
+
+```sh
+python3 check.py
+```
+
+### [Quantum mechanics](studies/virial/README.md)
+
+`virial` · Exact arithmetic checks the projected positive matrices, the low moments within one millionth of the kinetic endpoint, all rows in operator order and the full moment matrices in a second example.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Robotics](studies/pose/README.md)
+
+`pose` · All 126 ways of keeping five of nine pairs recover three test poses exactly. The replay also recovers a pose for all 36 ways of placing two wrong readings. With eight pairs it builds an ambiguity.
+
+```sh
+python3 check.py
 ```
 
 ### [Bayesian social learning](studies/lessons/README.md)
@@ -154,25 +229,6 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Signal separation](studies/icarotation/README.md)
-
-`icarotation` · Compares 308 complex products, 54 Hessian entries and 31 leading Hermite coefficients. Sixteen radial integrations reproduce two published benchmarks and test six additional cases. Twenty small perturbations test using an estimated kurtosis.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Quantum optics](studies/fusion/README.md)
-
-`fusion` · Checks 62,720 optical records exactly, plus 64 four-port choices and 3,267 Fourier port assignments. An optional test checks 6,602 more records and 5,440 random-matrix label tuples.
-
-```sh
-python3 check.py &&
-uv run --python 3.12 --with numpy==2.6.0 python check.py --numeric &&
-uv run --python 3.12 challenge.py
-```
-
 ### [Statistical learning](studies/oracle/README.md)
 
 `oracle` · Checks Gaussian moments, 36 scalar failures and 396 matrix identities. Independent quadrature finds five small-sample reversals among 336 comparisons, all at a tuning coefficient of 0.98.
@@ -182,13 +238,72 @@ uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
-### [Open-shop scheduling](studies/workload/README.md)
+### [Online algorithms and stochastic packing](studies/forecast/README.md)
 
-`workload` · Exact checks cover 561 grid averages, 39,270 grids with gaps and a small matching experiment. A separate finite search replays 15 schedules with 12,960 operations and 150 exchanges.
+`forecast` · Checks 109,866 sample and arrival lists, 46,638 cases with gradually released slots, 242 exact bin fillings and eight exact sampling comparisons.
 
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Fatigue monitoring](studies/rainflow/README.md)
+
+`rainflow` · The continuation test compares 304,045 pairs of histories over small grids. It also checks 58,504 pairs from the lower bound. Other tests check ordered segment storage, cycle counting and the optimized curve.
+
+```sh
+python3 check.py &&
+python3 rain_xu.py &&
+python3 rain_increments.py &&
+python3 packing.py &&
+python3 challenge.py
+```
+
+### [Distributed computation](studies/averaging/README.md)
+
+`averaging` · Of 1,679,616 eight-call schedules on four people, 888 give the exact average even after any one call is skipped. We tested the splitting rule on every one and checked larger protocols against one and two losses.
+
+```sh
+python3 check.py
+```
+
+### [Quantum estimation](studies/pauligain/README.md)
+
+`pauligain` · Two calculations check a sign that reverses between random states and channels, including all 12 unordered odd quadruples through degree 12 in a commuting example. A numerical experiment compares certificates for 64 simulated gates.
+
+```sh
+python3 check.py &&
+python3 challenge.py &&
+uv run --python 3.12 --with numpy==2.6.0 python check.py --gates
+```
+
+### [Mechanism design](studies/subsidy/README.md)
+
+`subsidy` · Checks 75,332 threshold cases and 144 projections, and solves the three-bidder ascending auction exactly at 99 probabilities.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Radiative transport](studies/bridge/README.md)
+
+`bridge` · Compares three samplers with an independent calculation of return probabilities through 5,000 flights. A separate angular solver checks the exit directions and absorption constants.
+
+```sh
+c++ -O3 -std=c++17 paths.cpp -o paths &&
+python3 check.py &&
+python3 challenge.py &&
+uv run --python 3.12 transport.py
+```
+
+### [Flame propagation and homogenization](studies/curvature/README.md)
+
+`curvature` · At amplitude 10⁻⁶, a direct Fourier interval calculation bounds the speed loss at diffusivity 10⁻²⁰ between 1.54794142 and 1.54794146 times 10⁻⁵².
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Climate attribution](studies/thermostat/README.md)
@@ -209,15 +324,6 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Online algorithms and stochastic packing](studies/forecast/README.md)
-
-`forecast` · Checks 109,866 sample and arrival lists, 46,638 cases with gradually released slots, 242 exact bin fillings and eight exact sampling comparisons.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
 ### [Quantum tomography](studies/tomo/README.md)
 
 `tomo` · Checks 56 simulated prefix trees and 408 compressed blocks, builds exact harmonic bases through ten sites, verifies 363 weighted Pauli identities and brackets the exponent constants with rational bounds.
@@ -225,15 +331,6 @@ python3 challenge.py
 ```sh
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
-```
-
-### [Online scheduling and migration](studies/stepwise/README.md)
-
-`stepwise` · Checks 576 updates to the small-job calculation, enumerates 2,016 small placement problems and rounds 48 fractional joins by exact arithmetic. These are component tests.
-
-```sh
-python3 check.py &&
-python3 challenge.py
 ```
 
 ### [Quantum information](studies/randombases/README.md)
@@ -264,15 +361,6 @@ uv run --python 3.12 challenge.py &&
 uv run --python 3.12 volume.py
 ```
 
-### [Relativistic stellar structure](studies/radii/README.md)
-
-`radii` · Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
-
-```sh
-uv run --python 3.12 check.py &&
-uv run --python 3.12 challenge.py
-```
-
 ### [Markov chain mixing](studies/burnin/README.md)
 
 `burnin` · Checks 15,625 exact products of contractions, 680 scalar moment comparisons on two grids and five random designs.
@@ -280,24 +368,6 @@ uv run --python 3.12 challenge.py
 ```sh
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
-```
-
-### [Information theory](studies/critical/README.md)
-
-`critical` · Constructs complete noisy decision trees for 109 finite input sets with rational arithmetic. Separately checks tilted distributions and 432 small convex regions of possible weighted averages.
-
-```sh
-python3 check.py &&
-uv run --python 3.12 supports.py &&
-uv run --python 3.12 challenge.py
-```
-
-### [Nonequilibrium physics](studies/dissipation/README.md)
-
-`dissipation` · Two calculations agreed on 500 networks. One computed the chances of hitting each sensor. The other summed over paths by eliminating the hidden states one at a time.
-
-```sh
-python3 check.py
 ```
 
 ### [Statistical seismology](studies/seismic/README.md)
@@ -331,15 +401,6 @@ uv run --python 3.12 challenge.py &&
 uv run --python 3.12 check.py --bdf
 ```
 
-### [Quantum metrology](studies/precisiongap/README.md)
-
-`precisiongap` · Constructs Pauli operators and primal and dual matrices, checks graph powers through 125 parameters, tests conditional Gaussian covariances directly and verifies 140 nonuniform-state contractions.
-
-```sh
-uv run --python 3.12 check.py &&
-python3 challenge.py
-```
-
 ### [Dependence modeling](studies/shrink/README.md)
 
 `shrink` · Checks all 124,800 small assignments in the bin experiment, the exact frame of 364 directions and an independent obstruction with 450 copies of each direction.
@@ -349,31 +410,14 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Statistical inference](studies/likelihood/README.md)
+### [Public transport](studies/timetable/README.md)
 
-`likelihood` · Checks exact differential annihilation with repeated and nearly colliding positions, 16 independently integrated Gaussian overlaps, finite directional likelihood maximization and controls at fixed variance.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Communications](studies/queue/README.md)
-
-`queue` · We compared 1,048,576 pairs of actual and predicted streams with a separate optimizer. We included ties, surprises within a batch, two capacities and two ways of ending service.
-
-```sh
-python3 check.py
-```
-
-### [Quantum information](studies/qubitnoise/README.md)
-
-`qubitnoise` · A direct 108-digit matrix calculation checks both effects, complete and partial dephasing, amplitude damping and a measurement followed by state preparation.
+`timetable` · Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks. All steps can reach their length bounds at the same time. A separate program checks that example through depth 14.
 
 ```sh
 python3 check.py &&
-uv run --python 3.12 balls.py &&
-python3 challenge.py
+uv run --python 3.12 crosscheck.py &&
+python3 links.py
 ```
 
 ### [Power engineering](studies/radial/README.md)
@@ -396,15 +440,6 @@ python3 uniform.py
 ```sh
 python3 check.py &&
 uv run --python 3.12 challenge.py
-```
-
-### [Quantum mechanics](studies/virial/README.md)
-
-`virial` · Exact arithmetic checks the projected positive matrices, the low moments within one millionth of the kinetic endpoint, all rows in operator order and the full moment matrices in a second example.
-
-```sh
-python3 check.py &&
-python3 challenge.py
 ```
 
 ### [Automata and query complexity](studies/starts/README.md)
@@ -433,6 +468,14 @@ python3 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
+### [Mechanism design](studies/siting/README.md)
+
+`siting` · The replay tries 1,560,000 ordered changes of address on a line and a ring. It also finds a joint move that eliminates one trip entirely while giving the other participant only a modest saving.
+
+```sh
+python3 check.py
+```
+
 ### [Nonlinear lattice dynamics](studies/phonons/README.md)
 
 `phonons` · The calculation recovers four published counts for interactions of up to five waves. It checks the constructive bound through 101 particles. In six cases an exhaustive search at one order lower shows exactly which restrictions would still be left.
@@ -441,16 +484,13 @@ uv run --python 3.12 challenge.py
 python3 check.py
 ```
 
-### [Fatigue monitoring](studies/rainflow/README.md)
+### [Stochastic clocks](studies/switchclock/README.md)
 
-`rainflow` · The continuation test compares 304,045 pairs of histories over small grids. It also checks 58,504 pairs from the lower bound. Other tests check ordered segment storage, cycle counting and the optimized curve.
+`switchclock` · A four-state generator check uses exact fractions. A separate dynamic program and stationary calculation test arrays with up to 32,768 bits.
 
 ```sh
 python3 check.py &&
-python3 rain_xu.py &&
-python3 rain_increments.py &&
-python3 packing.py &&
-python3 challenge.py
+uv run --python 3.12 challenge.py
 ```
 
 ### [Signal processing](studies/polyspectra/README.md)
@@ -487,12 +527,26 @@ python3 assembly.py
 python3 check.py
 ```
 
-### [Traffic flow and statistical physics](studies/traffic/README.md)
+### [Information theory](studies/antipodes/README.md)
 
-`traffic` · We compared two descriptions of a traffic update on 16,369 short circular roads. We also simulated 20 roads of 32,768 sites each. At update 512 they gave a scaled gap of 0.268 with a sampling error of 0.013. The exact limit is 0.256.
+`antipodes` · Tests 4,574 pairs of opposite inputs and 40,393 sign histories for 3,276 further inputs, including tied scores, zero and deliberately unbalanced projections. A reverse calculation checks how little noise would let the adversary reach each of 1,097,331 unhelpful outputs.
 
 ```sh
-uv run --python 3.12 check.py
+python3 check.py &&
+python3 leaves.py &&
+python3 challenge.py
+```
+
+### [Statistical physics](studies/mobius/README.md)
+
+`mobius` · Direct counts checked all 54,792 small configurations. Exact calculations on 36 rectangles tracked the zeros. In the tested squares of side three to eight the complex pair moved from 108 to over five million units from zero. We also checked 400,000 simulations and low-lying reflection signs through eleven rows.
+
+```sh
+python3 check.py --sample &&
+uv run --python 3.12 law.py &&
+uv run --python 3.12 zeros.py &&
+uv run --python 3.12 reflection.py &&
+uv run --python 3.12 sturm.py
 ```
 
 ### [Energy storage](studies/leakage/README.md)
@@ -516,13 +570,28 @@ cd paper &&
 tectonic paper.tex
 ```
 
-### [Scheduling](studies/square/README.md)
+### [Stellar astronomy](studies/starbands/README.md)
 
-`square` · Checks 5,752 schedules and 17,250 cuts, including 900 cuts with a positive excess in the second moment estimate. All calculations use exact rational arithmetic.
+`starbands` · We counted the missing patterns exactly for maps through degree 22. At 36 sampled latitudes, a hidden pattern gave a signal smaller than 0.000000000000003 in model units. In the second filter it reached 0.032.
 
 ```sh
-python3 check.py &&
-python3 challenge.py
+python3 check.py
+```
+
+### [Cosmology](studies/horizons/README.md)
+
+`horizons` · CAMB calculations at three table resolutions match all three target reductions to within one part in a million. In that example the predicted angle of the sound pattern is 6.95% too small compared with the reference. The example fails that extra test.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Phase transitions on curved surfaces](studies/cusp/README.md)
+
+`cusp` · We checked the reflected waves by two methods at five levels and six numerical runs of the transition profile. For the simplest surface, the predicted energy gain divided by its exponential scale approaches 0.131921. The calculation checks the ingredients of this limit. At level 6, which has four ends, two sign patterns compete. In direct numerical solutions the predicted pattern gained 6.703 times as much energy as its rival. The predicted limit is 6.705.
+
+```sh
+uv run --python 3.12 --with mpmath==1.3.0 check.py
 ```
 
 ### [Neutrino tomography](studies/massscan/README.md)
@@ -533,9 +602,17 @@ python3 challenge.py
 python3 check.py
 ```
 
-### [Robotics](studies/pose/README.md)
+### [Interpretable machine learning](studies/stump/README.md)
 
-`pose` · All 126 ways of keeping five of nine pairs recover three test poses exactly. The replay also recovers a pose for all 36 ways of placing two wrong readings. With eight pairs it builds an ambiguity.
+`stump` · Exact polynomial bounds on 1,053 intervals place the fourth-power factor between 13.4802 and 13.4803. A separate five-feature example exceeds 13.47999 after allowing the centers to move.
+
+```sh
+python3 check.py
+```
+
+### [Planetary science](studies/albedo/README.md)
+
+`albedo` · All 40,320 permutations of eight latitude ranks reproduce the small-grid optimum. Exact bounds enclose the continuous optimum. A second pair that reflects between 10% and 90% locally still differs by more than nine percentage points.
 
 ```sh
 python3 check.py
@@ -549,12 +626,89 @@ python3 check.py
 python3 check.py
 ```
 
+### [Gravitational lensing](studies/lensmap/README.md)
+
+`lensmap` · We checked the earlier switching construction and extended it to very low surface density with controlled bending. A mirror argument from Tsuzurugi's paper shows that two paths at right angles are not enough, even for a true bowl. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
+
+```sh
+python3 check.py
+```
+
+### [Quantum thermodynamics](studies/catalyst/README.md)
+
+`catalyst` · We tried all 40,320 ways to permute eight joint states at each of three temperature settings. We also checked an example with three-level bodies and one where the helper comes back changed. In the example shown, the best efficiency with nineteen helper states allows less than one hundredth of the work that the engine gives without a helper.
+
+```sh
+python3 check.py
+```
+
+### [Astronomical imaging](studies/crescent/README.md)
+
+`crescent` · We checked the optimum with rational arithmetic, then integrated finite examples another way. For patterns of degree 32, with features roughly six degrees across, and no background light, a crescent about 9.5 degrees wide gave 25.7 times the information of the half-lit view. With background at 1% of the half-lit signal it gave 3.4 times. A wider crescent of about 23 degrees gave 5.8.
+
+```sh
+python3 check.py
+```
+
 ### [Geometry and number theory](studies/compass/README.md)
 
 `compass` · Five angular tests on 126,931 occupied rings across 512 forms gave 634,655 nonzero sums. Changing to a lower frequency produced 1,822 exact zeros where the field symmetry permits them.
 
 ```sh
 python3 check.py
+```
+
+### [Statistical physics](studies/heading/README.md)
+
+`heading` · We checked 2,000 reconstructions and simulated 40,000 randomly turning paths per test size. With a progressively more precise heading, 18.96% passed the mathematical test. The limit is 19.04%. Treating the number of turns and the last turn’s timing as independent gave 30.85%.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 windows.py
+```
+
+### [Statistical physics](studies/alias/README.md)
+
+`alias` · An independent calculation combines two Poisson jump counts. It gives a probability distance of about 2.27 × 10⁻⁸ at the first interval. The second produces a measurable sine average of about 0.001418.
+
+```sh
+python3 check.py
+```
+
+### [Warehouse logistics](studies/warehouse/README.md)
+
+`warehouse` · Two methods agreed on all 19 possible sets of visited locations. We checked 662 ways to add fragments, 126 exact reconstructions of mixtures and 64 cases sharing a shelf. Adding edges just once broke the return guarantee in 42 tests. A separate test checked the route labels on 531,441 ways to use the edges of a small network.
+
+```sh
+python3 check.py &&
+python3 decompose.py &&
+python3 joins.py
+```
+
+### [Quantum thermodynamics](studies/quietpower/README.md)
+
+`quietpower` · Rational bisection encloses the noise floor and rational series bound the available power. Separate computations check 14,966 finite filters, reverse currents, two narrow energy windows and direct integration of a working filter.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Stochastic thermodynamics](studies/pump/README.md)
+
+`pump` · Exact ranks for 65,712 binary programs agree with the formula. Separate simulations of the changing probabilities test a triangle, a four-state pump and the effect of three locked barriers.
+
+```sh
+python3 check.py
+```
+
+### [Signal separation](studies/icarotation/README.md)
+
+`icarotation` · Compares 308 complex products, 54 Hessian entries and 31 leading Hermite coefficients. Sixteen radial integrations reproduce two published benchmarks and test six additional cases. Twenty small perturbations test using an estimated kurtosis.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Time-delay cosmography](studies/sheargap/README.md)
@@ -566,35 +720,19 @@ uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
-### [Numerical integration](studies/corner/README.md)
+### [Quantum information](studies/qubitnoise/README.md)
 
-`corner` · Two different tests certify the signs on continuous intervals. Four exact weight calculations reach the stated limits. A tempting alternative to the last test fails at a point between two values that both look safe.
-
-```sh
-python3 check.py
-```
-
-### [Public transport](studies/timetable/README.md)
-
-`timetable` · Two solvers agreed with exhaustive enumeration on 480 examples. A second check allowed half-ticks and fractional costs on 95 more networks. The large-period test used 102 events with a repeat period over a quadrillion ticks. All steps can reach their length bounds at the same time. A separate program checks that example through depth 14.
+`qubitnoise` · A direct 108-digit matrix calculation checks both effects, complete and partial dephasing, amplitude damping and a measurement followed by state preparation.
 
 ```sh
 python3 check.py &&
-uv run --python 3.12 crosscheck.py &&
-python3 links.py
+uv run --python 3.12 balls.py &&
+python3 challenge.py
 ```
 
 ### [Delivery scheduling](studies/dispatch/README.md)
 
 `dispatch` · We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
-
-```sh
-python3 check.py
-```
-
-### [Swarm robotics](studies/formation/README.md)
-
-`formation` · We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.
 
 ```sh
 python3 check.py
@@ -608,43 +746,12 @@ python3 check.py
 python3 check.py
 ```
 
-### [Mechanism design](studies/siting/README.md)
+### [Traffic flow and statistical physics](studies/traffic/README.md)
 
-`siting` · The replay tries 1,560,000 ordered changes of address on a line and a ring. It also finds a joint move that eliminates one trip entirely while giving the other participant only a modest saving.
-
-```sh
-python3 check.py
-```
-
-### [Stochastic clocks](studies/switchclock/README.md)
-
-`switchclock` · A four-state generator check uses exact fractions. A separate dynamic program and stationary calculation test arrays with up to 32,768 bits.
+`traffic` · We compared two descriptions of a traffic update on 16,369 short circular roads. We also simulated 20 roads of 32,768 sites each. At update 512 they gave a scaled gap of 0.268 with a sampling error of 0.013. The exact limit is 0.256.
 
 ```sh
-python3 check.py &&
-uv run --python 3.12 challenge.py
-```
-
-### [Information theory](studies/antipodes/README.md)
-
-`antipodes` · Tests 4,574 pairs of opposite inputs and 40,393 sign histories for 3,276 further inputs, including tied scores, zero and deliberately unbalanced projections. A reverse calculation checks how little noise would let the adversary reach each of 1,097,331 unhelpful outputs.
-
-```sh
-python3 check.py &&
-python3 leaves.py &&
-python3 challenge.py
-```
-
-### [Statistical physics](studies/mobius/README.md)
-
-`mobius` · Direct counts checked all 54,792 small configurations. Exact calculations on 36 rectangles tracked the zeros. In the tested squares of side three to eight the complex pair moved from 108 to over five million units from zero. We also checked 400,000 simulations and low-lying reflection signs through eleven rows.
-
-```sh
-python3 check.py --sample &&
-uv run --python 3.12 law.py &&
-uv run --python 3.12 zeros.py &&
-uv run --python 3.12 reflection.py &&
-uv run --python 3.12 sturm.py
+uv run --python 3.12 check.py
 ```
 
 ### [Quantum transport](studies/clockwalk/README.md)
@@ -673,36 +780,13 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Stellar astronomy](studies/starbands/README.md)
+### [Scheduling](studies/square/README.md)
 
-`starbands` · We counted the missing patterns exactly for maps through degree 22. At 36 sampled latitudes, a hidden pattern gave a signal smaller than 0.000000000000003 in model units. In the second filter it reached 0.032.
-
-```sh
-python3 check.py
-```
-
-### [Cosmology](studies/horizons/README.md)
-
-`horizons` · CAMB calculations at three table resolutions match all three target reductions to within one part in a million. In that example the predicted angle of the sound pattern is 6.95% too small compared with the reference. The example fails that extra test.
+`square` · Checks 5,752 schedules and 17,250 cuts, including 900 cuts with a positive excess in the second moment estimate. All calculations use exact rational arithmetic.
 
 ```sh
-uv run --python 3.12 check.py
-```
-
-### [Phase transitions on curved surfaces](studies/cusp/README.md)
-
-`cusp` · We checked the reflected waves by two methods at five levels and six numerical runs of the transition profile. For the simplest surface, the predicted energy gain divided by its exponential scale approaches 0.131921. The calculation checks the ingredients of this limit. At level 6, which has four ends, two sign patterns compete. In direct numerical solutions the predicted pattern gained 6.703 times as much energy as its rival. The predicted limit is 6.705.
-
-```sh
-uv run --python 3.12 --with mpmath==1.3.0 check.py
-```
-
-### [Nonlinear dynamics](studies/twist/README.md)
-
-`twist` · We restored the connection in the original clock equations for four transitions on rings of 64 to 512 clocks. On a 512-clock ring with one turn, the advance was 0.7499877 coupling times. The answer changes on either side of that threshold.
-
-```sh
-uv run --python 3.12 check.py
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Gravitational waves](studies/kerr/README.md)
@@ -713,79 +797,9 @@ uv run --python 3.12 check.py
 sh publication/run.sh
 ```
 
-### [Interpretable machine learning](studies/stump/README.md)
-
-`stump` · Exact polynomial bounds on 1,053 intervals place the fourth-power factor between 13.4802 and 13.4803. A separate five-feature example exceeds 13.47999 after allowing the centers to move.
-
-```sh
-python3 check.py
-```
-
-### [Distributed computation](studies/averaging/README.md)
-
-`averaging` · Of 1,679,616 eight-call schedules on four people, 888 give the exact average even after any one call is skipped. We tested the splitting rule on every one and checked larger protocols against one and two losses.
-
-```sh
-python3 check.py
-```
-
 ### [Mathematical diffraction](studies/visible/README.md)
 
 `visible` · We counted 161 allowed cells in a 15-by-15 test. The two predicted intensity numerators are about 0.382 and 2.618. A direct calculation at 1,189 frequencies agrees with the correction. Lean verifies the polynomial disagreement exactly.
-
-```sh
-python3 check.py
-```
-
-### [Random walks](studies/traps/README.md)
-
-`traps` · All 35,960 placements on an 8-by-4 grid were checked. There are eight winners. On a 5-by-5 grid with the same four sensors the preferred layout changes with jump length, as confirmed by all 12,650 choices.
-
-```sh
-python3 check.py
-```
-
-### [Condensed matter](studies/crystal/README.md)
-
-`crystal` · Saved raw aggregates, identities and transport checks. Full sampling is separate.
-
-```sh
-(cd crystal/direct &&
-python3 aggregate.py) &&
-(cd crystal/study &&
-for f in verify center filling cusp; do uv run --python 3.12 "$f.py" || exit 1; done)
-```
-
-### [Quantum dynamics](studies/scar/README.md)
-
-`scar` · For a six-site chain we applied the full 729-dimensional evolution. The hardest infinitesimal error fell by half after 8,874 iterations at step size 1/80. The leading formula predicted 8,872.28.
-
-```sh
-uv run --python 3.12 check.py
-```
-
-### [Planetary science](studies/albedo/README.md)
-
-`albedo` · All 40,320 permutations of eight latitude ranks reproduce the small-grid optimum. Exact bounds enclose the continuous optimum. A second pair that reflects between 10% and 90% locally still differs by more than nine percentage points.
-
-```sh
-python3 check.py
-```
-
-### [Oceanography](studies/rossby/README.md)
-
-`rossby` · Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.
-
-```sh
-python3 compare.py &&
-python3 signed.py &&
-python3 arithmetic.py &&
-python3 demo/reproduce.py
-```
-
-### [Gravitational lensing](studies/lensmap/README.md)
-
-`lensmap` · We checked the earlier switching construction and extended it to very low surface density with controlled bending. A mirror argument from Tsuzurugi's paper shows that two paths at right angles are not enough, even for a true bowl. We also found a false match using just seven samples, a warning that the positive result assumes continuous data.
 
 ```sh
 python3 check.py
@@ -799,39 +813,6 @@ python3 check.py
 uv run --python 3.12 --with numpy==2.3.5 python check.py
 ```
 
-### [Number theory](studies/ford/README.md)
-
-`ford` · We compared two calculations. The first adds up the segments inside the circles. The second adds up repeating patterns. At a spacing of 12 the predicted correlation was 0.1182. The shorter scan gave 0.0801 and the longer one gave 0.1173. The one-sixth limit takes a growing spacing too.
-
-```sh
-uv run --python 3.12 --with numpy==2.6.0 python check.py
-```
-
-### [Quantum thermodynamics](studies/catalyst/README.md)
-
-`catalyst` · We tried all 40,320 ways to permute eight joint states at each of three temperature settings. We also checked an example with three-level bodies and one where the helper comes back changed. In the example shown, the best efficiency with nineteen helper states allows less than one hundredth of the work that the engine gives without a helper.
-
-```sh
-python3 check.py
-```
-
-### [Astronomical imaging](studies/crescent/README.md)
-
-`crescent` · We checked the optimum with rational arithmetic, then integrated finite examples another way. For patterns of degree 32, with features roughly six degrees across, and no background light, a crescent about 9.5 degrees wide gave 25.7 times the information of the half-lit view. With background at 1% of the half-lit signal it gave 3.4 times. A wider crescent of about 23 degrees gave 5.8.
-
-```sh
-python3 check.py
-```
-
-### [Statistical physics](studies/heading/README.md)
-
-`heading` · We checked 2,000 reconstructions and simulated 40,000 randomly turning paths per test size. With a progressively more precise heading, 18.96% passed the mathematical test. The limit is 19.04%. Treating the number of turns and the last turn’s timing as independent gave 30.85%.
-
-```sh
-uv run --python 3.12 check.py &&
-python3 windows.py
-```
-
 ### [Gas dynamics](studies/scatter/README.md)
 
 `scatter` · Exact arithmetic certifies 2,022 pieces of the upper boundaries for 75 eligible squared radii through 100. Three indices go below the lower continuum limit. Two go above its upper limit. They represent three distinct shapes after rescaling.
@@ -840,30 +821,12 @@ python3 windows.py
 uv run --python 3.12 check.py
 ```
 
-### [Statistical physics](studies/alias/README.md)
-
-`alias` · An independent calculation combines two Poisson jump counts. It gives a probability distance of about 2.27 × 10⁻⁸ at the first interval. The second produces a measurable sine average of about 0.001418.
-
-```sh
-python3 check.py
-```
-
 ### [Statistical physics](studies/bose/README.md)
 
 `bose` · We checked every permutation through seven particles and 64 pairs of thresholds. For seven particles one joint probability is 91.77%, while multiplying its two probabilities gives 89.79%. In a model with about 34,000 energy states the two records still had a correlation of 0.57. Independence only emerges in the limit.
 
 ```sh
 uv run --python 3.12 --with mpmath==1.3.0 python check.py
-```
-
-### [Warehouse logistics](studies/warehouse/README.md)
-
-`warehouse` · Two methods agreed on all 19 possible sets of visited locations. We checked 662 ways to add fragments, 126 exact reconstructions of mixtures and 64 cases sharing a shelf. Adding edges just once broke the return guarantee in 42 tests. A separate test checked the route labels on 531,441 ways to use the edges of a small network.
-
-```sh
-python3 check.py &&
-python3 decompose.py &&
-python3 joins.py
 ```
 
 ### [Mesoscopic thermodynamics](studies/heatmodes/README.md)
@@ -875,18 +838,9 @@ python3 check.py &&
 uv run --python 3.12 challenge.py
 ```
 
-### [Quantum thermodynamics](studies/quietpower/README.md)
+### [Voting and optimization](studies/ballotgap/README.md)
 
-`quietpower` · Rational bisection encloses the noise floor and rational series bound the available power. Separate computations check 14,966 finite filters, reverse currents, two narrow energy windows and direct integration of a working filter.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Voting theory](studies/percentile/README.md)
-
-`percentile` · Exact checks covered 209 score vectors, 555 examples reaching a factor of five, and 22,189 small ballot profiles. The program uses all candidate subsets for matching and shortest paths for distances.
+`ballotgap` · An exact solver checked 4,427 games and 264,541 choices of rival and nearby voters. The triangle estimate passed 118,098 weighted graphs. The pairwise lower examples were reconstructed at 9, 27 and 81 sites.
 
 ```sh
 python3 check.py &&
@@ -902,25 +856,28 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Seismology](studies/shearlayers/README.md)
+
+`shearlayers` · Exact arithmetic recovered four stacks from seven measurements. We tried two irregular sets of six, including a tight cluster. At the six selected channels both stacks agreed to within 4 parts in 100 trillion. At another frequency their lines were orthogonal.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 placement.py &&
+python3 shear_noise.py &&
+uv run --python 3.12 shear_stack.py
+```
+
+### [Ultrafast optics](studies/induced/README.md)
+
+`induced` · A polynomial response that is nonzero almost everywhere gives identical signals for two different pulses in 39 test slices. In the wave model, inputs that differ up to 0.6 and reach 1 give signals that differ up to 1.6. Balfagon’s code tests the same edges and finds the same constant.
+
+```sh
+python3 check.py
+```
+
 ### [3D printing](studies/scaffolds/README.md)
 
 `scaffolds` · A separate search matched all 220 test cases. At four contacts the greedy rule used 60.25 units and the best arrangement used 59. At eight contacts an optimized tree used 47 units, compared with 192 for straight posts.
-
-```sh
-python3 check.py
-```
-
-### [Quantum dynamics](studies/watch/README.md)
-
-`watch` · The code checked 10,328 restrictions on the possible waves. A timing control breaks the guarantee by making different waves look identical. For the waiting time we wrote down a wave that the ten-step loop almost never sees and bounded how fast repeated checks can catch it.
-
-```sh
-python3 check.py
-```
-
-### [Space geodesy](studies/flyby/README.md)
-
-`flyby` · At degree ten one flight path detects 94 of 121 combinations. A second coplanar arc raises the number to 118. A known nonzero spin raises it to 121 for one arc. Exact arithmetic verifies these counts, and a slow-spin case shows how small the remaining signal can be.
 
 ```sh
 python3 check.py
@@ -938,13 +895,56 @@ uv run --python 3.12 pulse_history.py &&
 uv run --python 3.12 pulse_virtual.py
 ```
 
-### [Fluid dynamics](studies/ripples/README.md)
+### [Fair division](studies/faircuts/README.md)
 
-`ripples` · The limiting height is −0.350784 times the first wave. In the published geometry, doubling the cutoff in the nonlinear solver takes the off-grid residual from 2.32 × 10⁻⁹ to 9.25 × 10⁻¹⁵.
+`faircuts` · We tested 18,414 ordered cases and separately minimized the cut count over all divisions in 7,154 cases. Both tests include ratios between whole numbers. The paper also covers division of goods with the corresponding fairness condition.
 
 ```sh
 python3 check.py &&
-PYTHONDONTWRITEBYTECODE=1 uv run --python 3.12 branches.py
+python3 faircuts_extension.py
+```
+
+### [Nonlinear dynamics](studies/twist/README.md)
+
+`twist` · We restored the connection in the original clock equations for four transitions on rings of 64 to 512 clocks. On a 512-clock ring with one turn, the advance was 0.7499877 coupling times. The answer changes on either side of that threshold.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Random walks](studies/traps/README.md)
+
+`traps` · All 35,960 placements on an 8-by-4 grid were checked. There are eight winners. On a 5-by-5 grid with the same four sensors the preferred layout changes with jump length, as confirmed by all 12,650 choices.
+
+```sh
+python3 check.py
+```
+
+### [Oceanography](studies/rossby/README.md)
+
+`rossby` · Saved counts, arithmetic and signed checks, plus small direct counts. See the full protocol for the large sweep.
+
+```sh
+python3 compare.py &&
+python3 signed.py &&
+python3 arithmetic.py &&
+python3 demo/reproduce.py
+```
+
+### [Quantum dynamics](studies/watch/README.md)
+
+`watch` · The code checked 10,328 restrictions on the possible waves. A timing control breaks the guarantee by making different waves look identical. For the waiting time we wrote down a wave that the ten-step loop almost never sees and bounded how fast repeated checks can catch it.
+
+```sh
+python3 check.py
+```
+
+### [Space geodesy](studies/flyby/README.md)
+
+`flyby` · At degree ten one flight path detects 94 of 121 combinations. A second coplanar arc raises the number to 118. A known nonzero spin raises it to 121 for one arc. Exact arithmetic verifies these counts, and a slow-spin case shows how small the remaining signal can be.
+
+```sh
+python3 check.py
 ```
 
 ### [Astronomical optics](studies/coronagraph/README.md)
@@ -967,22 +967,6 @@ uv run --python 3.12 crosscheck.py &&
 python3 laminate_tolerance.py
 ```
 
-### [Exoplanet surveys](studies/cadence/README.md)
-
-`cadence` · Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.
-
-```sh
-python3 survey.py &&
-uv run --python 3.12 compare.py &&
-uv run --python 3.12 second.py &&
-uv run --python 3.12 blocks.py &&
-uv run --python 3.12 catalogue.py &&
-uv run --python 3.12 popcheck.py &&
-uv run --python 3.12 ranges.py &&
-uv run --python 3.12 ranges.py --check &&
-python3 threshold.py
-```
-
 ### [Computer networks](studies/polarfly/README.md)
 
 `polarfly` · Checks 344,904 small cases and 1,950 exact comparisons for the fixed number of surviving cables. Two simulations with 20,000 trials each illustrate how conservative the bounds are.
@@ -991,47 +975,6 @@ python3 threshold.py
 python3 check.py &&
 python3 polar_quota.py &&
 python3 polar_paths.py
-```
-
-### [Wireless scheduling](studies/updates/README.md)
-
-`updates` · An independent calculation recovered the same average and both price endpoints in 2,130 cases. The four examples with positive correlation are computed directly one slot at a time.
-
-```sh
-python3 check.py &&
-uv run --python 3.12 recheck.py &&
-python3 changes.py &&
-python3 updates_priority.py &&
-uv run --python 3.12 updates_blocks.py
-```
-
-### [Statistical physics](studies/flight/README.md)
-
-`flight` · Simulated motion on the covering plane, different tail regimes and a coarse-observation control.
-
-```sh
-uv run --python 3.12 test.py &&
-uv run --python 3.12 regimes.py &&
-uv run --python 3.12 adversary.py
-```
-
-### [Neutrino astrophysics](studies/neutrinos/README.md)
-
-`neutrinos` · The formula and a separate disk-intersection method agree on 420 flux pairs. The higher-moment example allows at most 12.237973% common mass. An explicit arrangement of beams reaches the bound.
-
-```sh
-python3 check.py
-```
-
-### [Seismology](studies/shearlayers/README.md)
-
-`shearlayers` · Exact arithmetic recovered four stacks from seven measurements. We tried two irregular sets of six, including a tight cluster. At the six selected channels both stacks agreed to within 4 parts in 100 trillion. At another frequency their lines were orthogonal.
-
-```sh
-python3 check.py &&
-uv run --python 3.12 placement.py &&
-python3 shear_noise.py &&
-uv run --python 3.12 shear_stack.py
 ```
 
 ### [Materials science](studies/powder/README.md)
@@ -1061,18 +1004,6 @@ uv run --python 3.12 crosscheck.py &&
 python3 hd_lines.py
 ```
 
-### [Particle physics](studies/waves/README.md)
-
-`waves` · Moment and infeasibility witnesses, a second verifier and numerical checks.
-
-```sh
-uv run --python 3.12 proof.py &&
-uv run --python 3.12 independent.py &&
-uv run --python 3.12 numeric.py &&
-python3 shells.py &&
-uv run --python 3.12 scan.py
-```
-
 ### [Exoplanets](studies/shadow/README.md)
 
 `shadow` · Across a patch of the star the masks differ in opacity by 48% of the full scale on average. Their missing light differs by less than 54 parts per trillion of the first mask’s signal. Exact bounds cover the whole interval. We checked 2,417 positions by a second integration method.
@@ -1086,22 +1017,6 @@ uv run --python 3.12 shadow_error.py
 ### [Mechanical design](studies/supports/README.md)
 
 `supports` · A separate calculation builds the possible force combinations for each failure set. It checks exact distances on a hexagon, two different limiting directions for sixteen supports and an error test on 128 uneven layouts.
-
-```sh
-python3 check.py
-```
-
-### [Ionospheric sounding](studies/plasma/README.md)
-
-`plasma` · The two synthetic atmospheres have identical timing at the reference frequency. For one shallow ray, a one-percent shift gives a first-order difference of about 45 trillionths of a second. We checked the reconstruction with 59 exact examples and integrated the two ray paths directly.
-
-```sh
-python3 check.py
-```
-
-### [Stochastic thermodynamics](studies/pump/README.md)
-
-`pump` · Exact ranks for 65,712 binary programs agree with the formula. Separate simulations of the changing probabilities test a triangle, a four-state pump and the effect of three locked barriers.
 
 ```sh
 python3 check.py
@@ -1132,19 +1047,6 @@ uv run --python 3.12 shaping_offgrid.py
 python3 check.py
 ```
 
-### [Quantum optics](studies/photon/README.md)
-
-`photon` · Harmonic bounds, limiting cases, inversion, calibration and finite examples.
-
-```sh
-uv run --python 3.12 pair.py &&
-uv run --python 3.12 bounded.py &&
-uv run --python 3.12 essential.py &&
-uv run --python 3.12 inverse.py &&
-python3 calibration.py &&
-python3 quickcheck.py
-```
-
 ### [Radio astronomy](studies/helicity/README.md)
 
 `helicity` · Reversing the loop gave the same polarized signal at nine directions and five frequencies to better than one part in 100 billion in normalized units. A small added field that opened the curve gave a clear difference. A separate example preserves even the field at both faces.
@@ -1153,9 +1055,9 @@ python3 quickcheck.py
 python3 check.py
 ```
 
-### [Radio astronomy](studies/radiopair/README.md)
+### [Cosmic microwave background](studies/dustscreen/README.md)
 
-`radiopair` · At a central frequency of 1 GHz the predicted changes for one full cycle are 2.235 MHz down and 2.247 MHz up. Direct wave integration and the two-ray approximation agree to within 0.000019 in normalized field.
+`dustscreen` · The replay checks nine combinations of channel sets and error limits. It bounds the whole allowed range of dust temperatures and spectra. With a 5 nanokelvin allowance the guaranteed gain from adding 270 GHz is under 0.0005 nanokelvin.
 
 ```sh
 python3 check.py
@@ -1170,13 +1072,48 @@ uv run --python 3.12 check.py &&
 uv run --python 3.12 lattice_noise.py
 ```
 
-### [Voting and optimization](studies/ballotgap/README.md)
+### [Voting theory](studies/percentile/README.md)
 
-`ballotgap` · An exact solver checked 4,427 games and 264,541 choices of rival and nearby voters. The triangle estimate passed 118,098 weighted graphs. The pairwise lower examples were reconstructed at 9, 27 and 81 sites.
+`percentile` · Exact checks covered 209 score vectors, 555 examples reaching a factor of five, and 22,189 small ballot profiles. The program uses all candidate subsets for matching and shortest paths for distances.
 
 ```sh
 python3 check.py &&
 uv run --python 3.12 challenge.py
+```
+
+### [Neutrino astrophysics](studies/neutrinos/README.md)
+
+`neutrinos` · The formula and a separate disk-intersection method agree on 420 flux pairs. The higher-moment example allows at most 12.237973% common mass. An explicit arrangement of beams reaches the bound.
+
+```sh
+python3 check.py
+```
+
+### [Condensed matter](studies/crystal/README.md)
+
+`crystal` · Saved raw aggregates, identities and transport checks. Full sampling is separate.
+
+```sh
+(cd crystal/direct &&
+python3 aggregate.py) &&
+(cd crystal/study &&
+for f in verify center filling cusp; do uv run --python 3.12 "$f.py" || exit 1; done)
+```
+
+### [Quantum dynamics](studies/scar/README.md)
+
+`scar` · For a six-site chain we applied the full 729-dimensional evolution. The hardest infinitesimal error fell by half after 8,874 iterations at step size 1/80. The leading formula predicted 8,872.28.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Number theory](studies/ford/README.md)
+
+`ford` · We compared two calculations. The first adds up the segments inside the circles. The second adds up repeating patterns. At a spacing of 12 the predicted correlation was 0.1182. The shorter scan gave 0.0801 and the longer one gave 0.1173. The one-sixth limit takes a growing spacing too.
+
+```sh
+uv run --python 3.12 --with numpy==2.6.0 python check.py
 ```
 
 ### [Quantum Hall physics](studies/hall/README.md)
@@ -1185,14 +1122,6 @@ uv run --python 3.12 challenge.py
 
 ```sh
 uv run --python 3.12 check.py
-```
-
-### [Ultrafast optics](studies/induced/README.md)
-
-`induced` · A polynomial response that is nonzero almost everywhere gives identical signals for two different pulses in 39 test slices. In the wave model, inputs that differ up to 0.6 and reach 1 give signals that differ up to 1.6. Balfagon’s code tests the same edges and finds the same constant.
-
-```sh
-python3 check.py
 ```
 
 ### [Discrete geometry](studies/paths/README.md)
@@ -1222,6 +1151,15 @@ uv run --python 3.12 check.py &&
 uv run --python 3.12 products.py
 ```
 
+### [Fluid dynamics](studies/ripples/README.md)
+
+`ripples` · The limiting height is −0.350784 times the first wave. In the published geometry, doubling the cutoff in the nonlinear solver takes the off-grid residual from 2.32 × 10⁻⁹ to 9.25 × 10⁻¹⁵.
+
+```sh
+python3 check.py &&
+PYTHONDONTWRITEBYTECODE=1 uv run --python 3.12 branches.py
+```
+
 ### [Statistical physics](studies/magnet/README.md)
 
 `magnet` · The code checked 8,184 bond words and 8,192 spin configurations for the last pair. At one setting the three-step correlations were about −0.0283 and +0.0258. A separate exact calculation repeated the pattern four times.
@@ -1230,19 +1168,67 @@ uv run --python 3.12 products.py
 python3 check.py
 ```
 
-### [Quantum dynamics](studies/spin/README.md)
-
-`spin` · Polynomial recurrence, stored prime results and spin dynamics.
-
-```sh
-uv run --python 3.12 polynomial.py &&
-python3 check.py &&
-uv run --python 3.12 motion.py
-```
-
 ### [Electrical engineering](studies/pickup/README.md)
 
 `pickup` · We tested 1,540 weighted networks and three sizes of close-packed coil. Reversing just one sign still failed on the seven-turn example, regardless of winding order. In the energy-consistent alternative, positive resistance makes every nonconstant mode decay.
+
+```sh
+python3 check.py
+```
+
+### [Exoplanet surveys](studies/cadence/README.md)
+
+`cadence` · Analytic schedule checks, archived catalogue comparison, uncertainty ranges and sensitivity threshold.
+
+```sh
+python3 survey.py &&
+uv run --python 3.12 compare.py &&
+uv run --python 3.12 second.py &&
+uv run --python 3.12 blocks.py &&
+uv run --python 3.12 catalogue.py &&
+uv run --python 3.12 popcheck.py &&
+uv run --python 3.12 ranges.py &&
+uv run --python 3.12 ranges.py --check &&
+python3 threshold.py
+```
+
+### [Wireless scheduling](studies/updates/README.md)
+
+`updates` · An independent calculation recovered the same average and both price endpoints in 2,130 cases. The four examples with positive correlation are computed directly one slot at a time.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 recheck.py &&
+python3 changes.py &&
+python3 updates_priority.py &&
+uv run --python 3.12 updates_blocks.py
+```
+
+### [Statistical physics](studies/flight/README.md)
+
+`flight` · Simulated motion on the covering plane, different tail regimes and a coarse-observation control.
+
+```sh
+uv run --python 3.12 test.py &&
+uv run --python 3.12 regimes.py &&
+uv run --python 3.12 adversary.py
+```
+
+### [Particle physics](studies/waves/README.md)
+
+`waves` · Moment and infeasibility witnesses, a second verifier and numerical checks.
+
+```sh
+uv run --python 3.12 proof.py &&
+uv run --python 3.12 independent.py &&
+uv run --python 3.12 numeric.py &&
+python3 shells.py &&
+uv run --python 3.12 scan.py
+```
+
+### [Ionospheric sounding](studies/plasma/README.md)
+
+`plasma` · The two synthetic atmospheres have identical timing at the reference frequency. For one shallow ray, a one-percent shift gives a first-order difference of about 45 trillionths of a second. We checked the reconstruction with 59 exact examples and integrated the two ray paths directly.
 
 ```sh
 python3 check.py
@@ -1259,6 +1245,47 @@ uv run --python 3.12 direct.py &&
 uv run --python 3.12 attack.py
 ```
 
+### [Quantum optics](studies/photon/README.md)
+
+`photon` · Harmonic bounds, limiting cases, inversion, calibration and finite examples.
+
+```sh
+uv run --python 3.12 pair.py &&
+uv run --python 3.12 bounded.py &&
+uv run --python 3.12 essential.py &&
+uv run --python 3.12 inverse.py &&
+python3 calibration.py &&
+python3 quickcheck.py
+```
+
+### [Materials science](studies/cell/README.md)
+
+`cell` · Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.
+
+```sh
+python3 certificate.py &&
+python3 test_exact.py &&
+node verifywidget.cjs
+```
+
+### [Radio astronomy](studies/radiopair/README.md)
+
+`radiopair` · At a central frequency of 1 GHz the predicted changes for one full cycle are 2.235 MHz down and 2.247 MHz up. Direct wave integration and the two-ray approximation agree to within 0.000019 in normalized field.
+
+```sh
+python3 check.py
+```
+
+### [Quantum dynamics](studies/spin/README.md)
+
+`spin` · Polynomial recurrence, stored prime results and spin dynamics.
+
+```sh
+uv run --python 3.12 polynomial.py &&
+python3 check.py &&
+uv run --python 3.12 motion.py
+```
+
 ### [Wave sensing](studies/echo/README.md)
 
 `echo` · Geometry and classification checks, the rank certificate and numerical sensing experiments.
@@ -1272,23 +1299,6 @@ uv run --python 3.12 certify.py &&
 uv run --python 3.12 experiment.py &&
 uv run --python 3.12 counter.py &&
 uv run --python 3.12 steer.py
-```
-
-### [Cosmic microwave background](studies/dustscreen/README.md)
-
-`dustscreen` · The replay checks nine combinations of channel sets and error limits. It bounds the whole allowed range of dust temperatures and spectra. With a 5 nanokelvin allowance the guaranteed gain from adding 270 GHz is under 0.0005 nanokelvin.
-
-```sh
-python3 check.py
-```
-
-### [Fair division](studies/faircuts/README.md)
-
-`faircuts` · We tested 18,414 ordered cases and separately minimized the cut count over all divisions in 7,154 cases. Both tests include ratios between whole numbers. The paper also covers division of goods with the corresponding fairness condition.
-
-```sh
-python3 check.py &&
-python3 faircuts_extension.py
 ```
 
 ### [Quantum chaos](studies/cavity/README.md)
@@ -1310,14 +1320,4 @@ uv run --python 3.12 detector.py --holdout
 python3 frob.py &&
 uv run --python 3.12 check.py &&
 python3 stats.py
-```
-
-### [Materials science](studies/cell/README.md)
-
-`cell` · Tests the stored enclosure results, exact examples and interactive calculator. Regenerating the large grids is separate.
-
-```sh
-python3 certificate.py &&
-python3 test_exact.py &&
-node verifywidget.cjs
 ```

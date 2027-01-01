@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fixture) · [Full paper](../../docs/papers/fixture.pdf) · [Source](../../studies/fixture/paper.md) · [Lean](../../formal/Fixture.lean)
 
-**64 · Sports scheduling · Significant · 3/5** · Research draft awaiting independent review
+**80 · Sports scheduling · Significant · 13/20** · Research draft awaiting independent review
 
 A league wants to avoid long runs of home or away games. It also wants to spread out who faces a team right after a tough opponent. The score for the second goal counts how often a team plays one opponent immediately after another, including the wrap between seasons. We found a way to improve that score while keeping venue repeats at their minimum.
 
@@ -16,7 +16,9 @@ We built a 20-team season with the fewest possible venue repeats and none in rou
 
 Organizers get a season they can use as a starting point. In large leagues, keeping venue repeats near their minimum forces the opponent-sequence score at least about 42% above perfect balance.
 
-**Impact 3/5.** The schedule improves a concrete season benchmark under several competing fairness requirements. The comparison fixes the number and placement of venue repeats.
+**Potential impact 13/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 1/4
+
+Break minimization forces asymptotic carry-over excess and the new 20-team schedule cuts the score from 1,172 to 896. The comparator is restricted and match outcomes are untested.
 
 
 

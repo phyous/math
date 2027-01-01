@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#oracle) · [Full paper](../../docs/papers/oracle.pdf) · [Source](../../studies/oracle/paper.md) · [Lean](../../formal/Oracle.lean)
 
-**17 · Statistical learning · Significant · 4/5** · Research draft awaiting independent review
+**24 · Statistical learning · Significant · 15/20** · Research draft awaiting independent review
 
 A single scalar equation uses the population spectrum to update the penalty. If the number of features stays a fixed fraction below sample size, even keeping the penalty on average loss fixed eventually works, uniformly over all models.
 
@@ -16,7 +16,9 @@ Once the number of observations exceeds the number of features by a universal co
 
 The previous eventual guarantee could require arbitrarily many observations for poorly conditioned features or very weak signals.
 
-**Impact 4/5.** It removes dependence on signal strength and conditioning from the eventual benefit of another observation. The theorem gives no practical sample cutoff.
+**Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
+
+The proof shows when one more observation helps across a wide range of regression problems, regardless of signal strength or conditioning. The universal threshold is an existence result, so it cannot yet set a sample budget.
 
 The universal threshold removes all signal, noise and conditioning restrictions in the eventual comparison and applies up to a constant distance from interpolation.
 

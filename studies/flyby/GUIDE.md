@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flyby) · [Full paper](../../docs/papers/flyby.pdf) · [Source](../../studies/flyby/paper.md) · [Lean](../../formal/Flyby.lean)
 
-**101 · Space geodesy · Minor · 2/5** · Research draft awaiting independent review
+**103 · Space geodesy · Minor · 11/20** · Research draft awaiting independent review
 
 Two asteroids can have the same mass and spin inertia and still pull differently on a spacecraft. We found cases where their pull is identical at every point of a flyby, even with perfect instruments. If the asteroid turns at a known constant rate, the spacecraft samples more of the gravity pattern and the exact ambiguity disappears in a finite model.
 
@@ -14,7 +14,9 @@ For a stationary body, an ideal flyby can miss 27 of 121 gravity components at d
 
 We can separate blind spots caused by the path from signals too small to measure. In one slow-spin example a gravity difference is suppressed by more than a hundred billion times.
 
-**Impact 2/5.** The count identifies exactly what a stationary flyby can miss. Rotation can restore uniqueness, so the number does not carry over directly to real asteroids.
+**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+
+Knowing the spin of an asteroid removes 27 blind directions in one model of a flyby. A signal can still be suppressed by more than a hundred billion times, so ideal uniqueness gives no instrument guarantee.
 
 The 27 missing directions describe a stationary limiting case. Real asteroids spin. Exact uniqueness for steady rotation is compatible with unmeasurably small signals.
 

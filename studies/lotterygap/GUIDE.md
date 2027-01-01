@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lotterygap) · [Full paper](../../docs/papers/lotterygap.pdf) · [Source](../../studies/lotterygap/paper.md) · [Lean](../../formal/Lotterygap.lean)
 
-**07 · Auction design · Significant · 5/5** · Research draft awaiting independent review
+**07 · Auction design · Significant · 16/20** · Research draft awaiting independent review
 
 The upper bound survives mixtures of deterministic menus chosen separately against each rival. Even this wider class falls short by more than 0.00006976. At the published randomized benchmark, some allocation must be fractional on more than nine profiles per million in probability.
 
@@ -16,7 +16,9 @@ Yes. With two buyers and two goods, deterministic truthful revenue is below 0.87
 
 Earlier results ruled out some symmetric or price-restricted sellers. An asymmetric deterministic auction could still have matched the best randomized seller.
 
-**Impact 5/5.** The proof settles whether random offers can earn more than every deterministic truthful sale in a standard continuous two-buyer benchmark. Earlier numerical comparisons could not rule out a better deterministic sale.
+**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+
+A lottery can earn more than every deterministic truthful sale in a standard two-buyer, two-good model. Earlier comparisons could have missed a better asymmetric sale. The proved gap is tiny and the best possible revenues remain open.
 
 This proves an unconditional strict advantage for lotteries in the continuous two-bidder two-good uniform benchmark, where prior work left asymmetric deterministic strategies open.
 

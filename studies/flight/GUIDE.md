@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flight) · [Full paper](../../docs/papers/flight.pdf) · [Source](../../studies/flight/paper/paper.tex) · [Lean](../../formal/Flight.lean)
 
-**109 · Statistical physics · Minor · 2/5** · Research draft awaiting independent review
+**132 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
 
 Imagine a particle moving on a curved surface and occasionally picking a new direction. If very long straight runs are common enough, the cloud spreads almost as fast as geometry allows. We worked out how much time the turns add, including the point where the pattern changes.
 
@@ -12,7 +12,9 @@ Imagine a particle moving on a curved surface and occasionally picking a new dir
 
 The delay tells researchers when a snapshot of a simulation can still reveal the starting point.
 
-**Impact 2/5.** The calculation combines a known drift formula with a random turn count to sharpen a prediction for this motion model.
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
+
+Combining a known drift law with random turns gives five profiles for when a cloud of particles spreads. They offer a benchmark on specially chosen curved surfaces with uniform turns.
 
 Golubev and Kamber already supply the mean drift for a fixed step. This paper combines it with the random number of turns to give five position profiles on the physical clock, including the two borderline exponents.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bose) · [Full paper](../../docs/papers/bose.pdf) · [Source](../../studies/bose/paper.md) · [Lean](../../formal/Bose.lean)
 
-**93 · Statistical physics · Significant · 3/5** · Research draft awaiting independent review
+**90 · Statistical physics · Significant · 13/20** · Research draft awaiting independent review
 
 One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three. Holzmann and Krauth showed in 1999 how the average number of long cycles follows from how full the states are. The gap between our two records comes from that relation. We add the joint law of the two records and their independence in the limit.
 
@@ -14,7 +14,9 @@ In an ideal gas on growing curved surfaces, we compared the busiest excited stat
 
 Counting exchange cycles is one way to track groups of particles in a simulation. The theorem shows that the longest excited cycle and the busiest excited state are different records in the end. It gives no practical advice for simulations at sizes a computer can reach.
 
-**Impact 3/5.** The proof explains why simulated gas samples can show strong correlations even when the limiting quantities are independent. The setting excludes particle interactions.
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+
+The two excited-state records separate by a double logarithm and become independent, despite strong dependence in finite examples. This is an ideal gas on growing hyperbolic surfaces with spectral restrictions.
 
 
 

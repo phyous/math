@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#leakage) · [Full paper](../../docs/papers/leakage.pdf) · [Source](../../studies/leakage/paper.md) · [Lean](../../formal/Leakage.lean)
 
-**52 · Energy storage · Significant · 4/5** · Research draft awaiting independent review
+**58 · Energy storage · Significant · 14/20** · Research draft awaiting independent review
 
 Using a leaky store early can leave too little for a peak that the other stores cannot cover. Instead of sending the timing of every peak, a planner can send rounded totals for the energy used when each pair of stores changes priority.
 
@@ -16,7 +16,9 @@ For a fleet with distinct loss rates, the number of forecast bits grows with the
 
 An operator could summarize a whole schedule with a few numbers about when to change priority. Longer schedules need no extra bits for the same guarantee.
 
-**Impact 4/5.** It quantifies how much forecast information battery fleets need when stores have different loss rates. The result assumes accurate messages and discharge only.
+**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+
+Forecast messages can remain bounded as dispatch duration grows. Four bits are sharp in the stated two-store reserve example. Discharge-only operation, known loss rates and correct messages limit application.
 
 With a reserve in each store and distinct leakage rates, the worst-case forecast length is determined up to a bounded number of bits. As the reserve shrinks, the leading term is the number of stores minus one times the base-two logarithm of the inverse reserve fraction.
 

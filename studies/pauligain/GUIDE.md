@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pauligain) · [Full paper](../../docs/papers/pauligain.pdf) · [Source](../../studies/pauligain/paper.md) · [Lean](../../formal/Pauligain.lean)
 
-**02 · Quantum estimation · Significant · 5/5** · Research draft awaiting independent review
+**28 · Quantum estimation · Significant · 14/20** · Research draft awaiting independent review
 
 At fixed confidence the optimal count scales as D divided by ε² log(2 + D ε²), for target dimension D and additive error ε. For random gates D is the square of the gate dimension. Requiring physical channels also improves the worst sensitivity to errors in all Pauli expectations by a factor of order √log D.
 
@@ -16,7 +16,9 @@ For a typical random target, fixed-accuracy fidelity estimation needs about the 
 
 Each test consumes a fresh copy of the unknown state or one use of a channel. Previous bounds for random states left a logarithmic gap in how many tests are necessary.
 
-**Impact 5/5.** This closes a gap in the number of binary tests needed for random quantum states and gates. It also identifies the precision at which the savings disappear.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+The proof closes a gap in the number of binary quantum tests needed and identifies when the savings disappear. It covers random states and gates, with no limit on the cost of later computation.
 
 A single rate closes the logarithmic gap for typical pure states, tracks its disappearance at high precision and extends to random gates under the physical channel constraint.
 

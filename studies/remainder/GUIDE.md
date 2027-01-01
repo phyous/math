@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#remainder) · [Full paper](../../docs/papers/remainder.pdf) · [Source](../../studies/remainder/paper.md) · [Lean](../../formal/Remainder.lean)
 
-**71 · Special functions · Significant · 3/5** · Research draft awaiting independent review
+**84 · Special functions · Significant · 13/20** · Research draft awaiting independent review
 
 The approximation is a weighted average of simpler terms. Each term passes the test on its own. The mixture fails for every fixed number of correction terms once the underlying derivative order is large enough.
 
@@ -16,7 +16,9 @@ A conjecture predicts alternating signs for derivatives of a function that measu
 
 If the signs held at every order, this error measure could be written as a positive mixture of simple exponential decays. No such representation exists in these examples.
 
-**Impact 3/5.** The calculation refutes a recent sign conjecture and shows persistent failures at higher orders. The established bounds for low derivatives survive.
+**Potential impact 13/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 1/4
+
+A certified wrong derivative sign disproves the proposed extension, with failure at every fixed truncation for high enough order. Established low-order inequalities are unaffected.
 
 Disproves a December conjecture at explicit finite indices and shows the failure persists at every fixed truncation for sufficiently high polygamma orders.
 

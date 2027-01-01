@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thermostat) · [Full paper](../../docs/papers/thermostat.pdf) · [Source](../../studies/thermostat/paper.md) · [Lean](../../formal/Thermostat.lean)
 
-**19 · Climate attribution · Significant · 4/5** · Research draft awaiting independent review
+**32 · Climate attribution · Significant · 14/20** · Research draft awaiting independent review
 
 Only two pairs of gas switches interact before the threshold is applied. The final number has an interaction involving all fourteen switches. We prove how the required number of observations changes between these two kinds of output.
 
@@ -16,7 +16,9 @@ In a 14-factor climate experiment, 17 annual temperature histories recover every
 
 A model can return the annual temperatures or just the accumulated heat above a threshold. Keeping the temperatures makes exact attribution possible with far fewer simulations.
 
-**Impact 4/5.** A climate attribution calculation drops from 16,384 model runs to 17. The saving depends on the precise interactions and dynamics of the published benchmark.
+**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+
+Keeping annual temperatures cuts a climate attribution test from 16,384 runs to 17 per scenario. We checked all 49,152 runs across three scenarios. The saving depends on knowing which factors interact in this model.
 
 An exact reconstruction cuts a published climate attribution benchmark to 17 trajectories and proves when even an adaptive method requires that many.
 

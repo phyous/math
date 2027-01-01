@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#workload) · [Full paper](../../docs/papers/workload.pdf) · [Source](../../studies/workload/paper.md) · [Lean](../../formal/Workload.lean)
 
-**18 · Open-shop scheduling · Significant · 4/5** · Research draft awaiting independent review
+**10 · Open-shop scheduling · Significant · 16/20** · Research draft awaiting independent review
 
 For each fixed positive ε and sufficiently large m, a maximum machine load of at least (2+ε)m times the longest operation suffices. Examples fail just below 2m−2 times that length. Previous work proved 23m sufficient and announced 6m.
 
@@ -16,7 +16,9 @@ For large shops, the critical workload on the busiest machine is about twice the
 
 A job may visit machines in any order, but it cannot occupy two at once. Even a little idle time on a fully loaded machine breaks the target.
 
-**Impact 4/5.** A matching leading constant resolves how much load rules out inefficiency in large open shops. The exact threshold for smaller shops remains unknown.
+**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+
+The critical load in large shops falls from a proven upper bound near 23 times the machine count to a sharp leading factor of two. The proof gives no explicit cutoff for when a shop is large enough.
 
 The proof identifies the leading constant in Woeginger’s sufficient-load question for general open shops.
 

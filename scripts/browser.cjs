@@ -112,15 +112,23 @@ async function run(engine) {
     );
     assert.deepEqual(
       await page.locator('.card .score').allTextContents(),
-      studies.map((d) => d.impactRating + '/5'),
+      studies.map((d) => d.impactRating + '/20'),
     );
     assert.deepEqual(
-      await page.locator('.reader .score-tip span').allTextContents(),
+      await page.locator('.reader .score-reason').allTextContents(),
       studies.map((d) => d.impactReason),
     );
+    const axes = ['research', 'practice', 'advance', 'reach'];
+    for (const section of ['.card', '.reader']) {
+      assert.deepEqual(
+        await page.locator(section + ' .score-axis').allTextContents(),
+        studies.flatMap((d) => axes.map((axis) =>
+          axis[0].toUpperCase() + axis.slice(1) + ' ' + d.impactProfile[axis] + '/4')),
+      );
+    }
     const firstScore = page.locator('.card .rating').first();
     await firstScore.hover();
-    assert.equal(await see('.score-tip:visible span'), studies[0].impactReason);
+    assert.equal(await see('.score-tip:visible .score-reason'), studies[0].impactReason);
     await page.locator('.score-tip:visible').hover();
     assert.equal(await firstScore.getAttribute('aria-expanded'), 'true');
     await page.keyboard.press('Escape');
@@ -146,7 +154,7 @@ async function run(engine) {
       await page.waitForSelector('#'+first.id+':visible');
       assert.equal((await see('.reader.current .impact')).toLowerCase(),level);
       await page.click('.reader.current .rating');
-      assert.equal(await see('.score-tip:visible span'), first.impactReason);
+      assert.equal(await see('.score-tip:visible .score-reason'), first.impactReason);
       await page.click('.reader.current .rating');
       assert.equal(await page.locator('.score-tip:visible').count(), 0);
       await page.click('.reader.current .return');
@@ -158,6 +166,14 @@ async function run(engine) {
       await page.waitForSelector('[data-impact="'+level+'"][aria-pressed="true"]');
       assert.equal(await count(),subset.length);
       await page.click('[data-impact=""]');
+    }
+    for (const axis of axes) {
+      await page.selectOption('#order', axis);
+      const sorted = [...studies].sort((a, b) => b.impactProfile[axis] - a.impactProfile[axis]);
+      assert.deepEqual(
+        await page.locator('.card').evaluateAll((els) => els.map((el) => el.dataset.key)),
+        sorted.map((d) => d.id),
+      );
     }
     await page.selectOption('#order', 'recent');
     assert.equal(await firstKey(), [...studies].sort((a,b)=>(b.sequence||0)-(a.sequence||0))[0].id);
@@ -273,7 +289,7 @@ async function run(engine) {
     const tip = phone.locator('.score-tip:visible');
     const box = await tip.boundingBox();
     assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= 320 && box.y + box.height <= 600);
-    assert.equal(await tip.locator('span').textContent(), studies.find((d) => d.impact === 'minor').impactReason);
+    assert.equal(await tip.locator('.score-reason').textContent(), studies.find((d) => d.impact === 'minor').impactReason);
     assert.equal(new URL(phone.url()).hash, '#minor');
     await badge.tap();
     assert.equal(await tip.count(), 0);

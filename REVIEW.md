@@ -22,21 +22,26 @@ The useful test is what would change. Would a result reverse the answer to an op
 
 ## How we rate impact
 
-**[Significant](https://phyous.github.io/math/#significant)** marks a result we judge to have a substantive consequence beyond an illustration. Examples include an answer to an explicit open question, a sharp limit with a matching construction, or a change in what a physical measurement could establish.
+We ask what someone else could do with the strongest surviving result. We score potential impact **if it holds**. The ratings are editorial judgments. An exact calculation can have limited reach. A conditional theorem can open a new direction while still depending on an unproved assumption. Check the study’s limitations, the closest competing result and the scope of its tests separately.
 
-**[Minor](https://phyous.github.io/math/#minor)** includes narrower examples, applications of known results, corrections and observations whose effect depends strongly on a particular benchmark. A minor finding can be exact. A significant finding can be conditional.
+| Points | Research unlocked | Practical use | Advance over earlier work | Reach |
+| --- | --- | --- | --- | --- |
+| 0 | No identified follow-up | No concrete use identified | Restates an existing result | One example |
+| 1 | Illustrates an approach | Possible use only | Checks a known prediction | One narrow class |
+| 2 | Clears a specific technical step | Changes a model, design or test | Useful refinement or transfer | A subfield |
+| 3 | Settles a substantive question or enables concrete new work | Actionable method or decision with a quantified benefit in the stated setting | Material improvement, new method or changed conclusion | A broad field |
+| 4 | Removes a major barrier for several lines of research | Benefit demonstrated in real use | Resolves a central problem or breaks a major barrier | Distinct fields with demonstrated applications |
 
-We rate the likely consequences if the claim holds. Each study guide and each score on the site explains the judgment. A higher score says nothing about the probability that a draft is correct.
+**Potential impact out of 20** = 2 × max(Research, Practice) + 2 × Advance + Reach.
 
-| Score | Tag | What the result contributes |
-| --- | --- | --- |
-| 5/5 | Significant | An answer with unusually broad reach or a major consequence for an active question |
-| 4/5 | Significant | A substantial advance within a field, such as a new limit or a change in a decision |
-| 3/5 | Significant | A consequential answer within a restricted setting |
-| 2/5 | Minor | A useful correction, test or application with limited reach |
-| 1/5 | Minor | A narrow illustration or a highly specific calculation |
+- **[Significant](https://phyous.github.io/math/#significant)** requires at least 13 points, at least 3 in Research or Practice and at least 2 in Advance. A material advance on a substantive question within a narrow class meets that threshold (3, 0, 3, 1). A practical improvement of the same scope can also meet it (0, 3, 3, 1).
+- **[Minor](https://phyous.github.io/math/#minor)** covers retained findings below those requirements. The label can reflect limited scope, an incremental gain or a lack of a concrete next step.
+- Research and practice are two routes to impact. Taking the larger value lets a foundational theorem or a practical tool earn full marks on its own merits. It also avoids rewarding a speculative application twice. A result tested in a model can earn up to 3 for Practice. A simulation alone cannot establish a deployment benefit.
+- We compare against the strongest relevant prior result we could identify, including parallel work. A small numerical improvement can answer a qualitative question. A large percentage gain against an unusually weak baseline can leave a small advance. Reach counts where the actual conclusion applies, regardless of how many disciplines use the underlying mathematics.
 
-We count one research question once, even when the paper has several theorems, counterexamples or parameter regimes. Reproducing an existing result alone does not add to the count. The default order reflects our estimate of likely impact, including how definite the surviving result is, what the nearest earlier work gives, whether the question is active now and who could use the answer. It is a judgment about these drafts, with no claim of measured citations or community consensus.
+One question counts once even if it yields several theorems, counterexamples or parameter regimes. Reproduction alone earns no new finding. We rank by tag and total, with editorial ordering among ties. A point of difference is a judgment call. The four components and the written reason in each study guide are more informative than the total alone. None measure citations, certainty of priority, probability of correctness or external peer review.
+
+[Scoring code](scripts/impact.py) applies the rules to [the catalogue](catalog.json). To check a rating, compare its stated result with the cited question or benchmark, identify the next experiment, proof or decision it enables, and check which assumptions would block that use. Rerating an existing study changes the catalogue totals without adding a discovery.
 
 ## Examples of editorial decisions
 

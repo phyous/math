@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#supports) · [Full paper](../../docs/papers/supports.pdf) · [Source](../../studies/supports/paper.md) · [Lean](../../formal/Supports.lean)
 
-**117 · Mechanical design · Minor · 2/5** · Research draft awaiting independent review
+**111 · Mechanical design · Minor · 11/20** · Research draft awaiting independent review
 
 To hold a load off center, the supports on that side have to push harder. Once those hit their limits, moving the load another inch can make balance impossible. We can now work out the safe region for every pair of missing supports at once.
 
@@ -14,7 +14,9 @@ Eight evenly spaced supports can hold a load 35.35% of the way from center to ri
 
 The calculation gives a tolerance for misplacing the supports in this ideal load-sharing model. It assumes their forces can be adjusted after a failure.
 
-**Impact 2/5.** Equal spacing is uniquely optimal under the load cap. The guarantee is tied to this failure model and to movable supports.
+**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+
+For eight supports the optimum survives two failures with a load 35.35% of the way to the rim. This gives a design tolerance by a short averaging argument, assuming forces can be redistributed after a failure.
 
 Equal spacing is uniquely optimal for movable vertical supports with a half-load cap and a positive guaranteed radius. The formula is a short consequence of averaging for this ideal static model.
 

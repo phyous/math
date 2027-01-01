@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#folded) · [Full paper](../../docs/papers/folded.pdf) · [Source](../../studies/folded/paper.md) · [Lean](../../formal/Folded.lean)
 
-**40 · Signal reconstruction · Significant · 4/5** · Research draft awaiting independent review
+**45 · Signal reconstruction · Significant · 14/20** · Research draft awaiting independent review
 
 The new rule pairs frequency measurements so that one inherited phase error cancels in each pair. Even after discarding an eighth of the readings, the inherited error on newly estimated phases is at most five sevenths of the earlier maximum before adding measurement noise.
 
@@ -16,7 +16,9 @@ A sensor that adds opposite sides of each shifted view can still recover a typic
 
 A direct test for the method had already stalled at a half-length of 32. The proof replaces that growing calculation with one determinant of order 20. A separate reconstruction rule cancels phase errors that could otherwise accumulate at each doubling.
 
-**Impact 4/5.** Resolving two rank questions yields a way to reconstruct signals from folded views. The stability guarantee requires extra conditions on signal size and structure.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+Two symbolic rank results and a phase decoder with bounded local error transfer extend recovery to folded measurements. The stability result needs random phases and restricted lengths.
 
 The proof resolves two rank conjectures at once and gives a reconstruction method with an explicit noise guarantee under additional hypotheses.
 

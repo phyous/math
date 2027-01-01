@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polyspectra) · [Full paper](../../docs/papers/polyspectra.pdf) · [Source](../../studies/polyspectra/paper.md) · [Lean](../../formal/Polyspectra.lean)
 
-**47 · Signal processing · Significant · 4/5** · Research draft awaiting independent review
+**52 · Signal processing · Significant · 14/20** · Research draft awaiting independent review
 
 Some instruments combine several frequencies of a signal in a single reading. If you pick combinations at random, a few frequencies can keep getting missed. We found that, for long signals in this model, the last missing frequency is usually the last thing standing in the way of recovery. Shuyang Xu proved a result of this kind earlier in 2026 for a model where each slot has its own list of values. Most of our method is already there. We treat one shared list, real signals and lost samples.
 
@@ -14,7 +14,9 @@ For long signals sampled uniformly at random, recovery usually becomes possible 
 
 The result tells us how many random measurements to budget and how much extra coverage is needed if some are lost. For real signals, opposite frequencies count as a pair.
 
-**Impact 4/5.** Signal recovery becomes possible at a sharp sampling threshold tied to the last missing frequency. The sampling model assumes uniformly chosen entries.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+The last missing frequency sets the asymptotic recovery threshold for shared lists and disproves a smaller sample conjecture. Much of the method comes from Xu. Noise and spectral zeros remain outside scope.
 
 
 

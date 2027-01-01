@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radiopair) · [Full paper](../../docs/papers/radiopair.pdf) · [Source](../../studies/radiopair/paper.md) · [Lean](../../formal/Radiopair.lean)
 
-**125 · Radio astronomy · Minor · 2/5** · Research draft awaiting independent review
+**138 · Radio astronomy · Minor · 9/20** · Research draft awaiting independent review
 
 A radio wave can take two paths through a cloud of charged gas. One path takes longer through space but less time through the gas. We found a profile where the delays cancel exactly, even as the source moves through a range of positions.
 
@@ -16,7 +16,9 @@ A specially shaped plasma lens can keep two merging radio images exactly tied in
 
 Two paths can tie at an isolated position in ordinary lenses. A persistent tie has a different signature. In this example, shifting the frequency in either direction changes the relative phase the same way.
 
-**Impact 2/5.** A constructed lens keeps two arrival times tied across an interval of source positions. The special lens shape limits the observational claim.
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
+
+A criterion and smooth example show two refracted rays can share delays across a whole source interval. The effect needs a special one-dimensional screen at one frequency.
 
 The example keeps the two arrival times equal at a fixed frequency across a whole interval of source positions. Ordinary lenses can produce equality at an isolated position.
 

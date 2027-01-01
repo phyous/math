@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#quadratures) · [Full paper](../../docs/papers/quadratures.pdf) · [Source](../../studies/quadratures/paper.md) · [Lean](../../formal/Quadratures.lean)
 
-**09 · Quantum information · Significant · 5/5** · Research draft awaiting independent review
+**02 · Quantum information · Significant · 19/20** · Research draft awaiting independent review
 
 A small part of a wave can sit very far from the rest. It carries much of the variance while adding little entropy. Adjusting all the packets together makes the correlations exact, even before taking the limit.
 
@@ -18,7 +18,9 @@ Knowing how position and momentum vary together can raise the minimum uncertaint
 
 The ordinary uncertainty principle can miss information hidden in correlations. The bound also tells us how much information a receiver using a fixed Gaussian measurement can extract from an optimally chosen set of signals.
 
-**Impact 5/5.** The sharp uncertainty law settles a conjecture, extends it to coupled measurements and gives a consequence for how quantum signals can be encoded.
+**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+
+A sharp uncertainty bound settles a conjecture and gives a way to choose how to encode quantum signals across coupled measurements. Finding the best encoding can still require a difficult optimization.
 
 Proves a December conjecture on position and momentum, extends it to coupled measurements and gives a Gaussian signaling rule at a fixed input covariance.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heatmodes) · [Full paper](../../docs/papers/heatmodes.pdf) · [Source](../../studies/heatmodes/paper.md) · [Lean](../../formal/Heatmodes.lean)
 
-**95 · Mesoscopic thermodynamics · Minor · 2/5** · Research draft awaiting independent review
+**91 · Mesoscopic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
 
 With four or more reservoirs, approaching the earlier fixed-size bound requires a rational return fraction whose reduced denominator fits the number of channels at the measured lead. Three reservoirs admit a one-channel splitter at any intermediate return fraction.
 
@@ -16,7 +16,9 @@ A single electronic channel puts a stricter limit on how quietly heat can flow. 
 
 The earlier bound allowed any number of channels, while simulations used one per lead. The distinction matters even with unlimited extra reservoirs. Lower uncertainty means steadier heat flow at the same entropy cost relative to the squared current.
 
-**Impact 2/5.** The exact comparison separates one channel from two. The gain is small in the example and depends on ideal elastic transport.
+**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+
+At half reverse transmission, a single electronic channel cannot approach a proposed noise limit even with extra reservoirs. This changes how simulations can test that limit. The model allows vanishing heat flow.
 
 The exact equality test uses ideal elastic transport and a fixed reservoir count. In the limiting comparison at half return the gap between one and two channels is about 0.012.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockwalk) · [Full paper](../../docs/papers/clockwalk.pdf) · [Source](../../studies/clockwalk/paper.md) · [Lean](../../formal/Clockwalk.lean)
 
-**69 · Quantum transport · Significant · 3/5** · Research draft awaiting independent review
+**82 · Quantum transport · Significant · 13/20** · Research draft awaiting independent review
 
 Imagine a particle hopping along a line. You can choose a random time to look, hoping that every position is equally likely wherever it started. But the clock adds its own random error. An earlier manuscript by Quantum4242 (27 November 2026) shows how to cancel errors that shrink as the line grows. We find how much error a carefully chosen schedule can cancel exactly on a very long line. Past that limit the odds need not look uneven. On a line of n sites, a long enough spread of times misplaces less than one part in n of the probability.
 
@@ -14,7 +14,9 @@ On many long chains, choosing when to look can give a quantum particle exactly e
 
 It separates an error you can cancel exactly by changing the observation schedule from one that no schedule can cancel. An earlier guarantee covered only errors that shrink as the chain grows. This limit does not shrink.
 
-**Impact 3/5.** A sharp timing limit rules out exactly uniform outcomes on many chains. Approximate uniformity can survive beyond it.
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+
+A constant jitter tolerance near 0.485 replaces a vanishing guarantee for exact uniformity. Attainability covers selected long paths, and near-uniformity can survive above the threshold.
 
 
 

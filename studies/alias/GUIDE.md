@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#alias) · [Full paper](../../docs/papers/alias.pdf) · [Source](../../studies/alias/paper.md) · [Lean](../../formal/Alias.lean)
 
-**92 · Statistical physics · Significant · 3/5** · Research draft awaiting independent review
+**72 · Statistical physics · Significant · 14/20** · Research draft awaiting independent review
 
 Watching a spinning wheel under a flashing light can make it seem still. A particle that jumps randomly around a ring can fool a sensor in much the same way. Singer and Spilerman advised in 1976 to add a reading at a time that is not a multiple of the interval. We prove how the number of readings needed to spot a strong drift grows, with one interval and with two, as more jumps happen between readings. This covers every ring where a single interval can work at all. We also work out which sets of jumps can hide a drift completely. In the eight-stop example the second interval is 5.63% longer than the first.
 
@@ -14,7 +14,9 @@ Readings at a fixed interval can hide a drift around a ring. Adding a second int
 
 When a sensor has a minimum delay, varying the time between readings can reveal a current with far fewer readings. That advice goes back at least to 1976. The new part is a proven count of what it saves, even against schedules that adapt as they go.
 
-**Impact 3/5.** It quantifies the benefit of a second sampling interval in detecting hidden drift. Exact timing and a known rate ceiling are important to the guarantee.
+**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+
+The second lag was known, but a sharp sampling analysis cuts a proven requirement above 60 trillion to a sufficient 360 million in one example. This assumes a homogeneous ring, precise timing and a rate ceiling.
 
 
 

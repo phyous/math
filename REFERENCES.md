@@ -6,46 +6,9 @@ The 142 manuscripts link to **530 arXiv records** and **179 DOIs**. This index l
 
 We read the links from the [individual PDFs](docs/papers), grouped versions of each arXiv identifier and kept the first link for each identifier in each study. Titles come from [arXiv](https://info.arxiv.org/help/api/index.html), [Crossref](https://www.crossref.org/) and [DataCite](https://datacite.org/). A preprint and its journal DOI can count separately. Books, repositories and other sources without these links remain in the articles. Checking identifiers and titles leaves the scientific claims and their priority open to review.
 
-<a id="refs-current"></a>
-
-## 01 · Nonequilibrium transport
-
-[How noisy can a current through one narrow lane get?](https://phyous.github.io/math/#current) · [PDF](docs/papers/current.pdf) · [Guide](studies/current/GUIDE.md)
-
-- [2412.14293](https://arxiv.org/abs/2412.14293v3) · Upper Bounded Current Fluctuations in One-Dimensional Driven Transport Systems
-- [2412.14385](https://arxiv.org/abs/2412.14385v2) · Current Fluctuations in One-Dimensional Diffusion-Reaction Systems via Tensor Networks
-- [cond-mat/0009477](https://arxiv.org/abs/cond-mat/0009477) · Single-electron soliton avalanches in tunnel junction arrays
-- [cond-mat/0505345](https://arxiv.org/abs/cond-mat/0505345) · Strongly enhanced shot noise in chains of quantum dots
-- [1909.07052](https://arxiv.org/abs/1909.07052v2) · Fluctuating-time and full counting statistics for quantum transport in a system with internal telegraphic noise
-
-<a id="refs-pauligain"></a>
-
-## 02 · Quantum estimation
-
-[How many yes-or-no tests measure quantum fidelity?](https://phyous.github.io/math/#pauligain) · [PDF](docs/papers/pauligain.pdf) · [Guide](studies/pauligain/GUIDE.md)
-
-- [2611.27724](https://arxiv.org/abs/2611.27724v1) · Beyond the Stabilizer Norm: Physicality and Resource Allocation in Pauli-Limited Quantum Certification
-- [10.1103/qd1c-1fk9](https://doi.org/10.1103/qd1c-1fk9) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
-- [2409.04189](https://arxiv.org/abs/2409.04189v1) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
-- [10.1103/PhysRevLett.106.230501](https://doi.org/10.1103/PhysRevLett.106.230501) · Direct Fidelity Estimation from Few Pauli Measurements
-- [2609.35547](https://arxiv.org/abs/2609.35547v2) · Sublinear Copies Suffice for Fidelity Estimation with Pauli Measurements
-- [2101.00921](https://arxiv.org/abs/2101.00921v2) · Weingarten Calculus
-- [1210.2681](https://arxiv.org/abs/1210.2681) · Spectral measures of powers of random matrices
-
-<a id="refs-irrigation"></a>
-
-## 03 · Branched optimal transport
-
-[Can the cheapest network force arbitrarily long journeys?](https://phyous.github.io/math/#irrigation) · [PDF](docs/papers/irrigation.pdf) · [Guide](studies/irrigation/GUIDE.md)
-
-- [2611.03403](https://arxiv.org/abs/2611.03403v1) · Open problems from the Length Optimization event at MDS 2026
-- [1709.01415](https://arxiv.org/abs/1709.01415) · A fractal shape optimization problem in branched transport
-- [1709.01414](https://arxiv.org/abs/1709.01414) · On the Lagrangian branched transport model and the equivalence with its Eulerian formulation
-- [2003.11793](https://arxiv.org/abs/2003.11793v1) · Stability of optimal traffic plans in the irrigation problem
-
 <a id="refs-pairing"></a>
 
-## 04 · Econometric identification
+## 01 · Econometric identification
 
 [Can population changes reveal why people pair up?](https://phyous.github.io/math/#pairing) · [PDF](docs/papers/pairing.pdf) · [Guide](studies/pairing/GUIDE.md)
 
@@ -57,24 +20,56 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.3982/ECTA15867](https://doi.org/10.3982/ECTA15867) · Identification With Additively Separable Heterogeneity
 - [1902.11017](https://arxiv.org/abs/1902.11017v4) · Integrability and Identification in Multinomial Choice Models
 
-<a id="refs-bridge"></a>
+<a id="refs-quadratures"></a>
 
-## 05 · Radiative transport
+## 02 · Quantum information
 
-[How deep does scattered light travel before it returns?](https://phyous.github.io/math/#bridge) · [PDF](docs/papers/bridge.pdf) · [Guide](studies/bridge/GUIDE.md)
+[How much uncertainty is left when we know the correlations?](https://phyous.github.io/math/#quadratures) · [PDF](docs/papers/quadratures.pdf) · [Guide](studies/quadratures/GUIDE.md)
 
-- [2603.10147](https://arxiv.org/abs/2603.10147v1) · Bridge Scaling in Conditioned Henyey-Greenstein Random Walks
-- [2606.15025](https://arxiv.org/abs/2606.15025v1) · Finite-Slab Reflectance and Transmittance for Henyey-Greenstein Scattering via a First-Passage Transfer Operator
-- [2607.00290](https://arxiv.org/abs/2607.00290v3) · Finite slab first passage statistics of Henyey Greenstein scattering
-- [2608.28940](https://arxiv.org/abs/2608.28940v1) · First-return statistics and the point-spread function of a Henyey-Greenstein random walk - a far-field stable law
-- [2601.00173](https://arxiv.org/abs/2601.00173v7) · First-Return Statistics in Henyey-Greenstein Scattering: Colored Motzkin Polynomials and the Cauchy Kernel
-- [1204.6148](https://arxiv.org/abs/1204.6148) · An invariance principle for random walk bridges conditioned to stay positive
-- [1607.07757](https://arxiv.org/abs/1607.07757) · Limit theorems for Markov walks conditioned to stay positive under a spectral gap assumption
-- [1707.06129](https://arxiv.org/abs/1707.06129) · Conditioned local limit theorems for random walks defined on finite Markov chains
-- [10.1088/1402-4896/adf80f](https://doi.org/10.1088/1402-4896/adf80f) · The discrete eigenvalues of the radiative transfer equation with Henyey-Greenstein scattering
-- [1905.07825](https://arxiv.org/abs/1905.07825v1) · Radiative transfer in half spaces of arbitrary dimension
-- [10.1214/aop/1176995155](https://doi.org/10.1214/aop/1176995155) · A Relation between Brownian Bridge and Brownian Excursion
-- [10.1090/S0002-9947-1956-0079851-X](https://doi.org/10.1090/S0002-9947-1956-0079851-X) · A combinatorial lemma and its application to probability theory
+- [2612.43831](https://arxiv.org/abs/2612.43831v1) · Entropic uncertainty relations incorporating position-momentum correlations
+- [2407.18053](https://arxiv.org/abs/2407.18053v1) · $(P,Q)$ complex hypercontractivity
+- [1110.3234](https://arxiv.org/abs/1110.3234) · Gaussian Quantum Information
+- [2101.00423](https://arxiv.org/abs/2101.00423v3) · On the classical capacity of quantum Gaussian measurement
+- [2204.10626](https://arxiv.org/abs/2204.10626) · Log-Sobolev inequality and proof of Hypothesis of the Gaussian Maximizers for the capacity of quantum noisy homodyning
+- [2206.02133](https://arxiv.org/abs/2206.02133) · Proof of the Gaussian maximizers conjecture for the communication capacity of noisy heterodyne measurements
+- [10.1007/s11005-023-01634-6](https://doi.org/10.1007/s11005-023-01634-6) · Quantum Gaussian maximizers and log-Sobolev inequalities
+- [10.1134/S199508022460314X](https://doi.org/10.1134/S199508022460314X) · Information Capacity of State Ensembles and Observables
+
+<a id="refs-current"></a>
+
+## 03 · Nonequilibrium transport
+
+[How noisy can a current through one narrow lane get?](https://phyous.github.io/math/#current) · [PDF](docs/papers/current.pdf) · [Guide](studies/current/GUIDE.md)
+
+- [2412.14293](https://arxiv.org/abs/2412.14293v3) · Upper Bounded Current Fluctuations in One-Dimensional Driven Transport Systems
+- [2412.14385](https://arxiv.org/abs/2412.14385v2) · Current Fluctuations in One-Dimensional Diffusion-Reaction Systems via Tensor Networks
+- [cond-mat/0009477](https://arxiv.org/abs/cond-mat/0009477) · Single-electron soliton avalanches in tunnel junction arrays
+- [cond-mat/0505345](https://arxiv.org/abs/cond-mat/0505345) · Strongly enhanced shot noise in chains of quantum dots
+- [1909.07052](https://arxiv.org/abs/1909.07052v2) · Fluctuating-time and full counting statistics for quantum transport in a system with internal telegraphic noise
+
+<a id="refs-irrigation"></a>
+
+## 04 · Branched optimal transport
+
+[Can the cheapest network force arbitrarily long journeys?](https://phyous.github.io/math/#irrigation) · [PDF](docs/papers/irrigation.pdf) · [Guide](studies/irrigation/GUIDE.md)
+
+- [2611.03403](https://arxiv.org/abs/2611.03403v1) · Open problems from the Length Optimization event at MDS 2026
+- [1709.01415](https://arxiv.org/abs/1709.01415) · A fractal shape optimization problem in branched transport
+- [1709.01414](https://arxiv.org/abs/1709.01414) · On the Lagrangian branched transport model and the equivalence with its Eulerian formulation
+- [2003.11793](https://arxiv.org/abs/2003.11793v1) · Stability of optimal traffic plans in the irrigation problem
+
+<a id="refs-canopy"></a>
+
+## 05 · Online network design
+
+[Can a growing network stay below twice the cheapest cost?](https://phyous.github.io/math/#canopy) · [PDF](docs/papers/canopy.pdf) · [Guide](studies/canopy/GUIDE.md)
+
+- [1307.3757](https://arxiv.org/abs/1307.3757v2) · The Power of Deferral: Maintaining a Constant-Competitive Steiner Tree Online
+- [2612.42804](https://arxiv.org/abs/2612.42804v2) · $(2+)$-Competitive Fully-Dynamic Steiner Tree with Constant Worst-case Recourse
+- [2612.47091](https://arxiv.org/abs/2612.47091) · Sublinear Worst-Case Time and Subquadratic Space for Fully-Dynamic Steiner Tree on Graphs with Constant Recourse
+- [10.1109/CANDAR60563.2023.00030](https://doi.org/10.1109/CANDAR60563.2023.00030) · An Incremental Algorithm for (2-ε)-Approximate Steiner Tree Requiring O(n) Update Time
+- [10.1137/130917703](https://doi.org/10.1137/130917703) · The Power of Recourse for Online MST and TSP
+- [10.1137/S0097539795281086](https://doi.org/10.1137/S0097539795281086) · Thek-Steiner Ratio in Graphs
 
 <a id="refs-unlinked"></a>
 
@@ -114,87 +109,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2604.24307](https://arxiv.org/abs/2604.24307) · Explanation Systems for Approval-Based Multiwinner Voting
 - [2512.16895](https://arxiv.org/abs/2512.16895) · On the Edge of Core (Non-)Emptiness: An Automated Reasoning Approach to Approval-Based Multi-Winner Voting
 
-<a id="refs-quadratures"></a>
-
-## 09 · Quantum information
-
-[How much uncertainty is left when we know the correlations?](https://phyous.github.io/math/#quadratures) · [PDF](docs/papers/quadratures.pdf) · [Guide](studies/quadratures/GUIDE.md)
-
-- [2612.43831](https://arxiv.org/abs/2612.43831v1) · Entropic uncertainty relations incorporating position-momentum correlations
-- [2407.18053](https://arxiv.org/abs/2407.18053v1) · $(P,Q)$ complex hypercontractivity
-- [1110.3234](https://arxiv.org/abs/1110.3234) · Gaussian Quantum Information
-- [2101.00423](https://arxiv.org/abs/2101.00423v3) · On the classical capacity of quantum Gaussian measurement
-- [2204.10626](https://arxiv.org/abs/2204.10626) · Log-Sobolev inequality and proof of Hypothesis of the Gaussian Maximizers for the capacity of quantum noisy homodyning
-- [2206.02133](https://arxiv.org/abs/2206.02133) · Proof of the Gaussian maximizers conjecture for the communication capacity of noisy heterodyne measurements
-- [10.1007/s11005-023-01634-6](https://doi.org/10.1007/s11005-023-01634-6) · Quantum Gaussian maximizers and log-Sobolev inequalities
-- [10.1134/S199508022460314X](https://doi.org/10.1134/S199508022460314X) · Information Capacity of State Ensembles and Observables
-
-<a id="refs-altitude"></a>
-
-## 10 · Graph theory
-
-[How long a chain of contacts must a hypercube contain?](https://phyous.github.io/math/#altitude) · [PDF](docs/papers/altitude.pdf) · [Guide](studies/altitude/GUIDE.md)
-
-- [1502.03146](https://arxiv.org/abs/1502.03146) · Increasing paths in edge-ordered graphs: the hypercube and random graphs
-- [2612.43876](https://arxiv.org/abs/2612.43876) · Altitude of Hypercubes: A Counterexample to the Conjecture and an Improved Upper Bound
-- [10.5281/zenodo.25808701](https://doi.org/10.5281/zenodo.25808701) · Exact Altitudes of the Six- and Eight-Dimensional Hypercubes, Infinite Zero-Slack Extensions, and Complete Structural Barriers in Pure-Init Lean 4
-
-<a id="refs-subsidy"></a>
-
-## 11 · Mechanism design
-
-[How much outside money makes a simple auction more efficient?](https://phyous.github.io/math/#subsidy) · [PDF](docs/papers/subsidy.pdf) · [Guide](studies/subsidy/GUIDE.md)
-
-- [10.1257/aer.20160425](https://doi.org/10.1257/aer.20160425) · Obviously Strategy-Proof Mechanisms
-- [2612.15114](https://arxiv.org/abs/2612.15114v1) · Tight Approximation Bounds for Clock Auctions
-- [2612.30975](https://arxiv.org/abs/2612.30975v1) · Obviously Strategyproof Binary Allocation: the Power of Two Directions
-
-<a id="refs-canopy"></a>
-
-## 12 · Online network design
-
-[Can a growing network stay below twice the cheapest cost?](https://phyous.github.io/math/#canopy) · [PDF](docs/papers/canopy.pdf) · [Guide](studies/canopy/GUIDE.md)
-
-- [1307.3757](https://arxiv.org/abs/1307.3757v2) · The Power of Deferral: Maintaining a Constant-Competitive Steiner Tree Online
-- [2612.42804](https://arxiv.org/abs/2612.42804v2) · $(2+)$-Competitive Fully-Dynamic Steiner Tree with Constant Worst-case Recourse
-- [2612.47091](https://arxiv.org/abs/2612.47091) · Sublinear Worst-Case Time and Subquadratic Space for Fully-Dynamic Steiner Tree on Graphs with Constant Recourse
-- [10.1109/CANDAR60563.2023.00030](https://doi.org/10.1109/CANDAR60563.2023.00030) · An Incremental Algorithm for (2-ε)-Approximate Steiner Tree Requiring O(n) Update Time
-- [10.1137/130917703](https://doi.org/10.1137/130917703) · The Power of Recourse for Online MST and TSP
-- [10.1137/S0097539795281086](https://doi.org/10.1137/S0097539795281086) · Thek-Steiner Ratio in Graphs
-
-<a id="refs-curvature"></a>
-
-## 13 · Flame propagation and homogenization
-
-[When does smoothing a flame always slow it down?](https://phyous.github.io/math/#curvature) · [PDF](docs/papers/curvature.pdf) · [Guide](studies/curvature/GUIDE.md)
-
-- [1703.07050](https://arxiv.org/abs/1703.07050v2) · Curvature effect in shear flow: slowdown of turbulent flame speeds with Markstein number
-- [2607.25185](https://arxiv.org/abs/2607.25185v1) · Turbulent Flame Speed Can Increase under Curvature Smoothing
-- [2303.16304](https://arxiv.org/abs/2303.16304v2) · Bifurcation of homogenization and nonhomogenization of the curvature G-equation with shear flows
-- [2306.13527](https://arxiv.org/abs/2306.13527v1) · Global properties of generic real-analytic nearly-integrable Hamiltonian systems
-- [2312.15649](https://arxiv.org/abs/2312.15649v4) · On the regularity of stochastic effective Hamiltonian
-
-<a id="refs-lessons"></a>
-
-## 14 · Bayesian social learning
-
-[How quickly can people learn from earlier decisions?](https://phyous.github.io/math/#lessons) · [PDF](docs/papers/lessons.pdf) · [Guide](studies/lessons/GUIDE.md)
-
-- [2612.21919](https://arxiv.org/abs/2612.21919v1) · Social Learning on Deterministic Networks
-- [2612.33492](https://arxiv.org/abs/2612.33492v1) · Comment on "Bayesian Learning in Social Networks": Social Learning with Bounded Beliefs
-
-<a id="refs-icarotation"></a>
-
-## 15 · Signal separation
-
-[How much harder is it to recover the mixing angle with one more signal?](https://phyous.github.io/math/#icarotation) · [PDF](docs/papers/icarotation.pdf) · [Guide](studies/icarotation/GUIDE.md)
-
-- [2611.11852](https://arxiv.org/pdf/2611.11852v1#page=16) · Identifiable but Hard to Estimate: Rotation in Equally Spaced Overcomplete ICA
-- [10.1090/S0002-9947-1941-0003498-3](https://doi.org/10.1090/S0002-9947-1941-0003498-3) · The accuracy of the Gaussian approximation to the sum of independent variates
-
 <a id="refs-fusion"></a>
 
-## 16 · Quantum optics
+## 09 · Quantum optics
 
 [Can more photon modes make three-level entanglement reliable?](https://phyous.github.io/math/#fusion) · [PDF](docs/papers/fusion.pdf) · [Guide](studies/fusion/GUIDE.md)
 
@@ -207,23 +124,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2507.04322](https://arxiv.org/abs/2507.04322v3) · High-rate qutrit entanglement swapping with photon-number-basis
 - [2610.03408](https://arxiv.org/abs/2610.03408v1) · Subdimensional linear-optical quantum computation: from qudit resource states to qubit quantum computation
 
-<a id="refs-oracle"></a>
-
-## 17 · Statistical learning
-
-[When does one more observation help ridge regression?](https://phyous.github.io/math/#oracle) · [PDF](docs/papers/oracle.pdf) · [Guide](studies/oracle/GUIDE.md)
-
-- [2003.01897](https://arxiv.org/abs/2003.01897) · Optimal Regularization Can Mitigate Double Descent
-- [2612.24121](https://arxiv.org/abs/2612.24121) · Eventual Samplewise Monotonicity of Optimal Ridge Regression
-- [2305.18496](https://arxiv.org/abs/2305.18496) · Generalized equivalences between subsampling and ridge regularization
-- [2404.01233](https://arxiv.org/abs/2404.01233) · Optimal Ridge Regularization for Out-of-Distribution Prediction
-- [2311.14646](https://arxiv.org/abs/2311.14646) · More is Better in Modern Machine Learning: when Infinite Overparameterization is Optimal and Overfitting is Obligatory
-- [10.5281/zenodo.25243797](https://doi.org/10.5281/zenodo.25243797) · When does one more observation help a well-tuned ridge regression? Two matrix inequalities fail, and the risk still falls
-- [1310.2526](https://arxiv.org/abs/1310.2526) · Brascamp-Lieb type inequalities on weighted Riemannian manifolds with boundary
-
 <a id="refs-workload"></a>
 
-## 18 · Open-shop scheduling
+## 10 · Open-shop scheduling
 
 [When can every job finish as soon as the busiest machine could?](https://phyous.github.io/math/#workload) · [PDF](docs/papers/workload.pdf) · [Guide](studies/workload/GUIDE.md)
 
@@ -233,53 +136,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.33048/semi.2019.16.023](https://doi.org/10.33048/semi.2019.16.023) · Some positive news on the proportionate open shop problem
 - [1907.09946](https://arxiv.org/abs/1907.09946) · Pseudorandom hypergraph matchings
 
-<a id="refs-thermostat"></a>
-
-## 19 · Climate attribution
-
-[Can 17 climate simulations recover the results of 16,384?](https://phyous.github.io/math/#thermostat) · [PDF](docs/papers/thermostat.pdf) · [Guide](studies/thermostat/GUIDE.md)
-
-- [2609.11948](https://arxiv.org/abs/2609.11948v1) · Climate-model factor separation with Shapley values and efficient sampling
-- [2612.00325](https://arxiv.org/abs/2612.00325v1) · The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP
-- [10.1007/b105081_7](https://doi.org/10.1007/b105081_7) · Designs for Estimating Main Effects and Some Two-Factor Interactions
-
-<a id="refs-eshelby"></a>
-
-## 20 · Elasticity and geometric analysis
-
-[When does uniform strain force an inclusion to be an ellipsoid?](https://phyous.github.io/math/#eshelby) · [PDF](docs/papers/eshelby.pdf) · [Guide](studies/eshelby/GUIDE.md)
-
-- [2612.48237](https://arxiv.org/abs/2612.48237v1) · An inequality for equilibrium measures and the strong Eshelby conjecture for inclusions that do not rotate
-- [10.5281/zenodo.25554554](https://doi.org/10.5281/zenodo.25554554) · A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values
-- [2610.13400](https://arxiv.org/abs/2610.13400v2) · Quantitative Eshelby stability: local and finite-shape theory through AI-assisted mechanics
-
-<a id="refs-forecast"></a>
-
-## 21 · Online algorithms and stochastic packing
-
-[How much of a shipment must you see before packing?](https://phyous.github.io/math/#forecast) · [PDF](docs/papers/forecast.pdf) · [Guide](studies/forecast/GUIDE.md)
-
-- [2612.34286](https://arxiv.org/abs/2612.34286v1) · Optimal Online Bin Packing under Prophet, Random-Order, and Learning-from-Samples Models
-- [2112.03200](https://arxiv.org/abs/2112.03200v1) · Online Bin Packing with Known T
-- [10.1137/0222074](https://doi.org/10.1137/0222074) · On-Line Bin Packing of Items of Random Sizes, II
-- [10.1007/BF02579171](https://doi.org/10.1007/BF02579171) · The average-case analysis of some on-line algorithms for bin packing
-- [1503.08796](https://arxiv.org/abs/1503.08796) · A Logarithmic Additive Integrality Gap for Bin Packing
-- [10.1090/S0002-9947-1988-0936807-0](https://doi.org/10.1090/S0002-9947-1988-0936807-0) · Exact bounds for the stochastic upward matching problem
-
-<a id="refs-tomo"></a>
-
-## 22 · Quantum tomography
-
-[How many copies reveal a low-rank quantum state?](https://phyous.github.io/math/#tomo) · [PDF](docs/papers/tomo.pdf) · [Guide](studies/tomo/GUIDE.md)
-
-- [2609.10514](https://arxiv.org/abs/2609.10514v2) · Optimal Low-Rank Quantum State Tomography with Bounded-Sample Joint Measurements
-- [2601.04444](https://arxiv.org/abs/2601.04444v2) · Nearly Time-Optimal Pure State Tomography with Pauli Measurements
-- [quant-ph/0212057](https://arxiv.org/abs/quant-ph/0212057) · Maximal p-norms of entanglement breaking channels
-- [2108.06312](https://arxiv.org/abs/2108.06312) · Matrix Concentration Inequalities and Free Probability · also in [34](#refs-precisiongap)
-
 <a id="refs-stepwise"></a>
 
-## 23 · Online scheduling and migration
+## 11 · Online scheduling and migration
 
 [Can a tiny update avoid a huge reshuffle of work?](https://phyous.github.io/math/#stepwise) · [PDF](docs/papers/stepwise.pdf) · [Guide](studies/stepwise/GUIDE.md)
 
@@ -288,53 +147,19 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1287/moor.2015.0765](https://doi.org/10.1287/moor.2015.0765) · Robust Polynomial-Time Approximation Schemes for Parallel Machine Scheduling with Job Arrivals and Departures
 - [2508.08979](https://arxiv.org/abs/2508.08979) · Robust Scheduling on Uniform Machines -- New Results Using a Relaxed Approximation Guarantee
 
-<a id="refs-randombases"></a>
+<a id="refs-altitude"></a>
 
-## 24 · Quantum information
+## 12 · Graph theory
 
-[How many random measurements reveal quantum steering?](https://phyous.github.io/math/#randombases) · [PDF](docs/papers/randombases.pdf) · [Guide](studies/randombases/GUIDE.md)
+[How long a chain of contacts must a hypercube contain?](https://phyous.github.io/math/#altitude) · [PDF](docs/papers/altitude.pdf) · [Guide](studies/altitude/GUIDE.md)
 
-- [quant-ph/0612147](https://arxiv.org/abs/quant-ph/0612147) · Steering, Entanglement, Nonlocality, and the EPR Paradox
-- [10.5281/zenodo.25162834](https://doi.org/10.5281/zenodo.25162834) · The exact steering threshold of isotropic states in sufficiently large dimension
-- [10.5281/zenodo.25527029](https://doi.org/10.5281/zenodo.25527029) · The exact steering threshold of isotropic states in sufficiently large dimension
-- [2507.20600](https://arxiv.org/abs/2507.20600v1) · Random measurements are almost maximally incompatible
-- [1704.02994](https://arxiv.org/abs/1704.02994v3) · Most incompatible measurements for robust steering tests
-- [2507.20950](https://arxiv.org/abs/2507.20950v2) · Witness High-Dimensional Quantum Steering via Majorization Lattice
-
-<a id="refs-delay"></a>
-
-## 25 · Strong gravitational lensing and stellar dynamics
-
-[Can perfect stellar spectra fix the expansion rate from a gravitational lens?](https://phyous.github.io/math/#delay) · [PDF](docs/papers/delay.pdf) · [Guide](studies/delay/GUIDE.md)
-
-- [2604.14145](https://arxiv.org/abs/2604.14145v4) · TDCOSMO XXV: Measuring H0 to 6.5% precision with quasar strong lensing and maximally flexible mass-sheet dynamics
-- [2602.03934](https://arxiv.org/abs/2602.03934v2) · Dynamical Systematics for Time Delay Lenses and the Impact on the Hubble Constant
-- [10.5281/zenodo.25783076](https://doi.org/10.5281/zenodo.25783076) · Even Perfect Lens Images and Velocity Dispersions Cannot Fix the Hubble Constant Without the Stellar Orbits
-- [10.5281/zenodo.25665360](https://doi.org/10.5281/zenodo.25665360) · Which time delays identify the Hubble constant?
-- [10.5281/zenodo.25721006](https://doi.org/10.5281/zenodo.25721006) · Does Spatially Resolved Stellar Spectroscopy Break the Mass-Sheet Degeneracy? · also in [59](#refs-sheargap)
-- [1611.05452](https://arxiv.org/abs/1611.05452v2) · Observable properties of strong gravitational lenses
-- [2402.17591](https://arxiv.org/abs/2402.17591v1) · Extrapolating the projected potential of gravitational lens models: property-preserving degeneracies
-- [2610.15999](https://arxiv.org/abs/2610.15999v2) · How much can shape degeneracies affect the Hubble constant measurement?
-- [1304.7681](https://arxiv.org/abs/1304.7681v1) · Reconstructing the projected gravitational potential of galaxy clusters from galaxy kinematics
-- [10.5281/zenodo.25708433](https://doi.org/10.5281/zenodo.25708433) · Free-Exterior Analytic Deprojection for Spherical Mass-Sheet and Force Identifiability · also in [59](#refs-sheargap)
-- [10.5281/zenodo.25727334](https://doi.org/10.5281/zenodo.25727334) · Galaxy-Halo Mass Witnesses with Finite Time Delays and Identical Stellar Spectra · also in [59](#refs-sheargap)
-
-<a id="refs-tolman"></a>
-
-## 26 · Interfacial thermodynamics
-
-[Can a flat liquid surface tell us how tension changes on a droplet?](https://phyous.github.io/math/#tolman) · [PDF](docs/papers/tolman.pdf) · [Guide](studies/tolman/GUIDE.md)
-
-- [10.1063/5.0336709](https://doi.org/10.1063/5.0336709) · Fluctuation–dissipation framework for size-dependent surface tension
-- [2605.13244](https://arxiv.org/abs/2605.13244v2) · Fluctuation-Dissipation Framework for Size-Dependent Surface Tension
-- [10.1063/1.2167642](https://doi.org/10.1063/1.2167642) · Thermodynamic expressions for the Tolman length
-- [1911.06179](https://arxiv.org/abs/1911.06179) · Tolman lengths and rigidity constants from free-energy functionals -- General expressions and comparison of theories
-- [10.60893/figshare.jcp.32301540.v1](https://doi.org/10.60893/figshare.jcp.32301540.v1) · Supplementary Material
-- [2505.23647](https://arxiv.org/abs/2505.23647) · Higher-order Tuning of Interface Physics in Multiphase Lattice Boltzmann
+- [1502.03146](https://arxiv.org/abs/1502.03146) · Increasing paths in edge-ordered graphs: the hypercube and random graphs
+- [2612.43876](https://arxiv.org/abs/2612.43876) · Altitude of Hypercubes: A Counterexample to the Conjecture and an Improved Upper Bound
+- [10.5281/zenodo.25808701](https://doi.org/10.5281/zenodo.25808701) · Exact Altitudes of the Six- and Eight-Dimensional Hypercubes, Infinite Zero-Slack Extensions, and Complete Structural Barriers in Pure-Init Lean 4
 
 <a id="refs-radii"></a>
 
-## 27 · Relativistic stellar structure
+## 13 · Relativistic stellar structure
 
 [Can weighing a heavy star tell us how small a lighter star can be?](https://phyous.github.io/math/#radii) · [PDF](docs/papers/radii.pdf) · [Guide](studies/radii/GUIDE.md)
 
@@ -347,9 +172,306 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1086/147938](https://doi.org/10.1086/147938) · The Dynamical Instability of Gaseous Masses Approaching the Schwarzschild Limit in General Relativity.
 - [2610.32138](https://arxiv.org/abs/2610.32138) · Linear Stability and a Turning Point Principle for Barotropic Liquid Stars with a Free Boundary in General Relativity
 
+<a id="refs-critical"></a>
+
+## 14 · Information theory
+
+[Can a noisy yes or no beat a fixed list of numerical readings?](https://phyous.github.io/math/#critical) · [PDF](docs/papers/critical.pdf) · [Guide](studies/critical/GUIDE.md)
+
+- [10.5281/zenodo.25249810](https://doi.org/10.5281/zenodo.25249810) · When Can Adaptive Measurements Reduce Worst-Case Error? · also in [56](#refs-antipodes)
+- [1011.2123](https://arxiv.org/abs/1011.2123) · On the Yao-Yao partition theorem
+- [1112.5737](https://arxiv.org/abs/1112.5737) · An extension of a theorem by Yao & Yao
+- [10.1214/aos/1069362382](https://doi.org/10.1214/aos/1069362382) · Zonoid trimming for multivariate distributions
+- [2510.23213](https://arxiv.org/abs/2510.23213) · Noisy nonlinear information and entropy numbers · also in [56](#refs-antipodes)
+
+<a id="refs-dissipation"></a>
+
+## 15 · Nonequilibrium physics
+
+[How much irreversibility can we detect when a sensor misses steps?](https://phyous.github.io/math/#dissipation) · [PDF](docs/papers/dissipation.pdf) · [Guide](studies/dissipation/GUIDE.md)
+
+- [2612.12007](https://arxiv.org/abs/2612.12007v1) · Thermodynamic inference with instruments subject to dead times
+- [2312.08246](https://arxiv.org/abs/2312.08246) · An estimator of entropy production for partially accessible Markov networks based on the observation of blurred transitions
+- [2309.07665](https://arxiv.org/abs/2309.07665) · Fluctuating Entropy Production on the Coarse-Grained Level: Inference and Localization of Irreversibility
+- [2106.11511](https://arxiv.org/abs/2106.11511) · Information Thermodynamics of the Transition-Path Ensemble
+
+<a id="refs-precisiongap"></a>
+
+## 16 · Quantum metrology
+
+[How much can a quantum precision bound overpromise?](https://phyous.github.io/math/#precisiongap) · [PDF](docs/papers/precisiongap.pdf) · [Guide](studies/precisiongap/GUIDE.md)
+
+- [2405.09622](https://arxiv.org/abs/2405.09622) · Holevo Cram'er-Rao bound: How close can we get without entangling measurements?
+- [2611.19814](https://arxiv.org/abs/2611.19814) · Efficient numerical measurement design and certified risk bounds for multiparameter quantum estimation
+- [10.5281/zenodo.25477592](https://doi.org/10.5281/zenodo.25477592) · Sharp Collective Enhancement, Universal Single-Copy Bounds, and Exact All-Regime Nagaoka-Hayashi Separation in Quantum Metrology
+- [2008.02612](https://arxiv.org/abs/2008.02612) · Efficient computation of the Nagaoka--Hayashi bound for multi-parameter estimation with separable measurements
+- [2612.19789](https://arxiv.org/abs/2612.19789) · Block Extensions of the Quantum Fisher Metric in Multiparameter Estimation
+- [2108.06312](https://arxiv.org/abs/2108.06312) · Matrix Concentration Inequalities and Free Probability · also in [34](#refs-tomo)
+- [2308.00753](https://arxiv.org/abs/2308.00753) · Bounding the joint numerical range of Pauli strings by graph parameters
+- [2608.20113](https://arxiv.org/abs/2608.20113) · Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography
+
+<a id="refs-corner"></a>
+
+## 17 · Numerical integration
+
+[How accurately can a simple set of directions stand in for every possible rotation?](https://phyous.github.io/math/#corner) · [PDF](docs/papers/corner.pdf) · [Guide](studies/corner/GUIDE.md)
+
+- [10.5802/alco.441](https://doi.org/10.5802/alco.441) · More on the corner-vector construction for spherical designs
+- [1108.3385](https://arxiv.org/abs/1108.3385) · On positive cubature rules on the simplex and isometric embeddings
+- [10.1090/S0025-5718-00-01198-4](https://doi.org/10.1090/S0025-5718-00-01198-4) · Constructing fully symmetric cubature formulae for the sphere
+- [2406.04023](https://arxiv.org/abs/2406.04023) · Orbits of the hyperoctahedral group as Euclidean designs
+- [10.5281/zenodo.25694383](https://doi.org/10.5281/zenodo.25694383) · Minimum orbit counts for fully symmetric cubature on the sphere: the connecting proofs
+
+<a id="refs-likelihood"></a>
+
+## 18 · Statistical inference
+
+[When does a likelihood fit miss a rare Gaussian component?](https://phyous.github.io/math/#likelihood) · [PDF](docs/papers/likelihood.pdf) · [Guide](studies/likelihood/GUIDE.md)
+
+- [2612.49006](https://arxiv.org/abs/2612.49006) · Minimax Wasserstein Rates for Gaussian Mixtures with Component-Specific Covariances · also in [48](#refs-ordercost)
+- [0908.3428](https://arxiv.org/abs/0908.3428) · Hypothesis test for normal mixture models: The EM approach
+- [2612.46005](https://arxiv.org/abs/2612.46005) · Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures · also in [48](#refs-ordercost)
+- [1902.02920](https://arxiv.org/abs/1902.02920) · Testing the Order of Multivariate Normal Mixture Models
+- [2006.00704](https://arxiv.org/abs/2006.00704) · Uniform Convergence Rates for Maximum Likelihood Estimation under Two-Component Gaussian Mixture Models
+- [2610.30109](https://arxiv.org/abs/2610.30109) · Minimax Optimality of the NPMLE for Gaussian Mixtures in Hellinger Distance
+- [2509.05610](https://arxiv.org/abs/2509.05610) · On a surprising behavior of the likelihood ratio test in non-parametric mixture models
+- [2308.05208](https://arxiv.org/abs/2308.05208) · Ordering Candidates via Vantage Points
+
+<a id="refs-queue"></a>
+
+## 19 · Communications
+
+[If a switch has to be perfect whenever the forecast is right, what can a bad forecast cost?](https://phyous.github.io/math/#queue) · [PDF](docs/papers/queue.pdf) · [Guide](studies/queue/GUIDE.md)
+
+- [2604.26349](https://arxiv.org/abs/2604.26349v1) · Asymptotically Robust Learning-Augmented Algorithms for Preemptive FIFO Buffer Management
+- [10.1007/s00453-008-9236-5](https://doi.org/10.1007/s00453-008-9236-5) · Lower and Upper Bounds on FIFO Buffer Management in QoS Switches
+
+<a id="refs-formation"></a>
+
+## 20 · Swarm robotics
+
+[How many different programs does a swarm need to arrange itself into a chosen shape?](https://phyous.github.io/math/#formation) · [PDF](docs/papers/formation.pdf) · [Guide](studies/formation/GUIDE.md)
+
+- [2304.02212](https://arxiv.org/abs/2304.02212v4) · Minimum algorithm sizes for self-stabilizing gathering and related problems of autonomous mobile robots
+- [10.1016/j.tcs.2025.115397](https://doi.org/10.1016/j.tcs.2025.115397) · Minimum algorithm sizes for the gathering and related problems of autonomous mobile robots
+- [10.1007/978-3-031-63021-7_36](https://doi.org/10.1007/978-3-031-63021-7_36) · The Minimum Algorithm Size of k-Grouping by Silent Oblivious Robots
+- [1105.5817](https://arxiv.org/abs/1105.5817) · Robot Networks with Homonyms: The Case of Patterns Formation
+- [10.1007/978-3-642-24550-3_9](https://doi.org/10.1007/978-3-642-24550-3_9) · Robot Networks with Homonyms: The Case of Patterns Formation
+
+<a id="refs-virial"></a>
+
+## 21 · Quantum mechanics
+
+[Can an energy test for a trapped particle accept every possible answer?](https://phyous.github.io/math/#virial) · [PDF](docs/papers/virial.pdf) · [Guide](studies/virial/GUIDE.md)
+
+- [2608.07047](https://arxiv.org/pdf/2608.07047v3#page=2) · Stationarity is not enough: tightness of the quantum mechanical bootstrap and the copositive cone
+- [2610.03362](https://arxiv.org/pdf/2610.03362v4#page=13) · Strict non-tightness of the level-3 quantum bootstrap for a natural three-dimensional Hamiltonian, at an excited level
+- [2610.07775](https://arxiv.org/pdf/2610.07775v1#page=24) · Convergence Without Finite Exactness in the Eigenstate Quantum Bootstrap
+- [10.1007/BF02572604](https://doi.org/10.1007/BF02572604) · Uniform denominators in Hilbert's seventeenth problem
+
+<a id="refs-pose"></a>
+
+## 22 · Robotics
+
+[How many distances tell a robot where it is and which way it faces?](https://phyous.github.io/math/#pose) · [PDF](docs/papers/pose.pdf) · [Guide](studies/pose/GUIDE.md)
+
+- [10.1109/TRO.2008.2006251](https://doi.org/10.1109/TRO.2008.2006251) · Robot-to-Robot Relative Pose Estimation From Range Measurements
+- [2209.06779](https://arxiv.org/abs/2209.06779) · Efficient Planar Pose Estimation via UWB Measurements
+- [1704.04677](https://arxiv.org/abs/1704.04677) · Kinematically Redundant Octahedral Motion Platform for Virtual Reality Simulations
+- [10.1109/TRO.2015.2409433](https://doi.org/10.1109/TRO.2015.2409433) · Singularity-Free Kinematically Redundant Planar Parallel Mechanisms With Unlimited Rotational Capability
+
+<a id="refs-lessons"></a>
+
+## 23 · Bayesian social learning
+
+[How quickly can people learn from earlier decisions?](https://phyous.github.io/math/#lessons) · [PDF](docs/papers/lessons.pdf) · [Guide](studies/lessons/GUIDE.md)
+
+- [2612.21919](https://arxiv.org/abs/2612.21919v1) · Social Learning on Deterministic Networks
+- [2612.33492](https://arxiv.org/abs/2612.33492v1) · Comment on "Bayesian Learning in Social Networks": Social Learning with Bounded Beliefs
+
+<a id="refs-oracle"></a>
+
+## 24 · Statistical learning
+
+[When does one more observation help ridge regression?](https://phyous.github.io/math/#oracle) · [PDF](docs/papers/oracle.pdf) · [Guide](studies/oracle/GUIDE.md)
+
+- [2003.01897](https://arxiv.org/abs/2003.01897) · Optimal Regularization Can Mitigate Double Descent
+- [2612.24121](https://arxiv.org/abs/2612.24121) · Eventual Samplewise Monotonicity of Optimal Ridge Regression
+- [2305.18496](https://arxiv.org/abs/2305.18496) · Generalized equivalences between subsampling and ridge regularization
+- [2404.01233](https://arxiv.org/abs/2404.01233) · Optimal Ridge Regularization for Out-of-Distribution Prediction
+- [2311.14646](https://arxiv.org/abs/2311.14646) · More is Better in Modern Machine Learning: when Infinite Overparameterization is Optimal and Overfitting is Obligatory
+- [10.5281/zenodo.25243797](https://doi.org/10.5281/zenodo.25243797) · When does one more observation help a well-tuned ridge regression? Two matrix inequalities fail, and the risk still falls
+- [1310.2526](https://arxiv.org/abs/1310.2526) · Brascamp-Lieb type inequalities on weighted Riemannian manifolds with boundary
+
+<a id="refs-forecast"></a>
+
+## 25 · Online algorithms and stochastic packing
+
+[How much of a shipment must you see before packing?](https://phyous.github.io/math/#forecast) · [PDF](docs/papers/forecast.pdf) · [Guide](studies/forecast/GUIDE.md)
+
+- [2612.34286](https://arxiv.org/abs/2612.34286v1) · Optimal Online Bin Packing under Prophet, Random-Order, and Learning-from-Samples Models
+- [2112.03200](https://arxiv.org/abs/2112.03200v1) · Online Bin Packing with Known T
+- [10.1137/0222074](https://doi.org/10.1137/0222074) · On-Line Bin Packing of Items of Random Sizes, II
+- [10.1007/BF02579171](https://doi.org/10.1007/BF02579171) · The average-case analysis of some on-line algorithms for bin packing
+- [1503.08796](https://arxiv.org/abs/1503.08796) · A Logarithmic Additive Integrality Gap for Bin Packing
+- [10.1090/S0002-9947-1988-0936807-0](https://doi.org/10.1090/S0002-9947-1988-0936807-0) · Exact bounds for the stochastic upward matching problem
+
+<a id="refs-rainflow"></a>
+
+## 26 · Fatigue monitoring
+
+[How much stress history does a fatigue monitor need to remember?](https://phyous.github.io/math/#rainflow) · [PDF](docs/papers/rainflow.pdf) · [Guide](studies/rainflow/GUIDE.md)
+
+- [10.5194/wes-7-1605-2022](https://doi.org/10.5194/wes-7-1605-2022) · Lidar-assisted model predictive control of wind turbine fatigue via online rainflow counting considering stress history
+- [1703.07968](https://arxiv.org/abs/1703.07968) · A Convex Cycle-based Degradation Model for Battery Energy Storage Planning and Operation
+- [2001.08486](https://arxiv.org/abs/2001.08486) · State transition graph of the Preisach model and the role of return point memory
+- [1709.06960](https://arxiv.org/abs/1709.06960) · The Devil is in the Details: Spectrum and Eigenvalue Distribution of the Discrete Preisach Memory Model
+- [1707.04567](https://arxiv.org/pdf/1707.04567v2) · Factoring the Cycle Aging Cost of Batteries Participating in Electricity Markets
+
+<a id="refs-averaging"></a>
+
+## 27 · Distributed computation
+
+[Can one missed conversation cost more than a lost round?](https://phyous.github.io/math/#averaging) · [PDF](docs/papers/averaging.pdf) · [Guide](studies/averaging/GUIDE.md)
+
+- [1206.0992](https://arxiv.org/abs/1206.0992) · Finite-time Convergent Gossiping
+- [10.1002/net.20259](https://doi.org/10.1002/net.20259) · New bounds on the minimum number of calls in failure‐tolerant gossiping
+- [10.1109/ACCESS.2018.2886130](https://doi.org/10.1109/ACCESS.2018.2886130) · Robust Gossiping for Distributed Average Consensus in IoT Environments
+- [1608.08358](https://arxiv.org/abs/1608.08358) · Finite time distributed averaging over ring networks
+
+<a id="refs-pauligain"></a>
+
+## 28 · Quantum estimation
+
+[How many yes-or-no tests measure quantum fidelity?](https://phyous.github.io/math/#pauligain) · [PDF](docs/papers/pauligain.pdf) · [Guide](studies/pauligain/GUIDE.md)
+
+- [2611.27724](https://arxiv.org/abs/2611.27724v1) · Beyond the Stabilizer Norm: Physicality and Resource Allocation in Pauli-Limited Quantum Certification
+- [10.1103/qd1c-1fk9](https://doi.org/10.1103/qd1c-1fk9) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
+- [2409.04189](https://arxiv.org/abs/2409.04189v1) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
+- [10.1103/PhysRevLett.106.230501](https://doi.org/10.1103/PhysRevLett.106.230501) · Direct Fidelity Estimation from Few Pauli Measurements
+- [2609.35547](https://arxiv.org/abs/2609.35547v2) · Sublinear Copies Suffice for Fidelity Estimation with Pauli Measurements
+- [2101.00921](https://arxiv.org/abs/2101.00921v2) · Weingarten Calculus
+- [1210.2681](https://arxiv.org/abs/1210.2681) · Spectral measures of powers of random matrices
+
+<a id="refs-subsidy"></a>
+
+## 29 · Mechanism design
+
+[How much outside money makes a simple auction more efficient?](https://phyous.github.io/math/#subsidy) · [PDF](docs/papers/subsidy.pdf) · [Guide](studies/subsidy/GUIDE.md)
+
+- [10.1257/aer.20160425](https://doi.org/10.1257/aer.20160425) · Obviously Strategy-Proof Mechanisms
+- [2612.15114](https://arxiv.org/abs/2612.15114v1) · Tight Approximation Bounds for Clock Auctions
+- [2612.30975](https://arxiv.org/abs/2612.30975v1) · Obviously Strategyproof Binary Allocation: the Power of Two Directions
+
+<a id="refs-bridge"></a>
+
+## 30 · Radiative transport
+
+[How deep does scattered light travel before it returns?](https://phyous.github.io/math/#bridge) · [PDF](docs/papers/bridge.pdf) · [Guide](studies/bridge/GUIDE.md)
+
+- [2603.10147](https://arxiv.org/abs/2603.10147v1) · Bridge Scaling in Conditioned Henyey-Greenstein Random Walks
+- [2606.15025](https://arxiv.org/abs/2606.15025v1) · Finite-Slab Reflectance and Transmittance for Henyey-Greenstein Scattering via a First-Passage Transfer Operator
+- [2607.00290](https://arxiv.org/abs/2607.00290v3) · Finite slab first passage statistics of Henyey Greenstein scattering
+- [2608.28940](https://arxiv.org/abs/2608.28940v1) · First-return statistics and the point-spread function of a Henyey-Greenstein random walk - a far-field stable law
+- [2601.00173](https://arxiv.org/abs/2601.00173v7) · First-Return Statistics in Henyey-Greenstein Scattering: Colored Motzkin Polynomials and the Cauchy Kernel
+- [1204.6148](https://arxiv.org/abs/1204.6148) · An invariance principle for random walk bridges conditioned to stay positive
+- [1607.07757](https://arxiv.org/abs/1607.07757) · Limit theorems for Markov walks conditioned to stay positive under a spectral gap assumption
+- [1707.06129](https://arxiv.org/abs/1707.06129) · Conditioned local limit theorems for random walks defined on finite Markov chains
+- [10.1088/1402-4896/adf80f](https://doi.org/10.1088/1402-4896/adf80f) · The discrete eigenvalues of the radiative transfer equation with Henyey-Greenstein scattering
+- [1905.07825](https://arxiv.org/abs/1905.07825v1) · Radiative transfer in half spaces of arbitrary dimension
+- [10.1214/aop/1176995155](https://doi.org/10.1214/aop/1176995155) · A Relation between Brownian Bridge and Brownian Excursion
+- [10.1090/S0002-9947-1956-0079851-X](https://doi.org/10.1090/S0002-9947-1956-0079851-X) · A combinatorial lemma and its application to probability theory
+
+<a id="refs-curvature"></a>
+
+## 31 · Flame propagation and homogenization
+
+[When does smoothing a flame always slow it down?](https://phyous.github.io/math/#curvature) · [PDF](docs/papers/curvature.pdf) · [Guide](studies/curvature/GUIDE.md)
+
+- [1703.07050](https://arxiv.org/abs/1703.07050v2) · Curvature effect in shear flow: slowdown of turbulent flame speeds with Markstein number
+- [2607.25185](https://arxiv.org/abs/2607.25185v1) · Turbulent Flame Speed Can Increase under Curvature Smoothing
+- [2303.16304](https://arxiv.org/abs/2303.16304v2) · Bifurcation of homogenization and nonhomogenization of the curvature G-equation with shear flows
+- [2306.13527](https://arxiv.org/abs/2306.13527v1) · Global properties of generic real-analytic nearly-integrable Hamiltonian systems
+- [2312.15649](https://arxiv.org/abs/2312.15649v4) · On the regularity of stochastic effective Hamiltonian
+
+<a id="refs-thermostat"></a>
+
+## 32 · Climate attribution
+
+[Can 17 climate simulations recover the results of 16,384?](https://phyous.github.io/math/#thermostat) · [PDF](docs/papers/thermostat.pdf) · [Guide](studies/thermostat/GUIDE.md)
+
+- [2609.11948](https://arxiv.org/abs/2609.11948v1) · Climate-model factor separation with Shapley values and efficient sampling
+- [2612.00325](https://arxiv.org/abs/2612.00325v1) · The Price of Exact Shapley Values: Lower Bounds by Interaction Order, Deterministic Rules, and ArraySHAP
+- [10.1007/b105081_7](https://doi.org/10.1007/b105081_7) · Designs for Estimating Main Effects and Some Two-Factor Interactions
+
+<a id="refs-eshelby"></a>
+
+## 33 · Elasticity and geometric analysis
+
+[When does uniform strain force an inclusion to be an ellipsoid?](https://phyous.github.io/math/#eshelby) · [PDF](docs/papers/eshelby.pdf) · [Guide](studies/eshelby/GUIDE.md)
+
+- [2612.48237](https://arxiv.org/abs/2612.48237v1) · An inequality for equilibrium measures and the strong Eshelby conjecture for inclusions that do not rotate
+- [10.5281/zenodo.25554554](https://doi.org/10.5281/zenodo.25554554) · A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values
+- [2610.13400](https://arxiv.org/abs/2610.13400v2) · Quantitative Eshelby stability: local and finite-shape theory through AI-assisted mechanics
+
+<a id="refs-tomo"></a>
+
+## 34 · Quantum tomography
+
+[How many copies reveal a low-rank quantum state?](https://phyous.github.io/math/#tomo) · [PDF](docs/papers/tomo.pdf) · [Guide](studies/tomo/GUIDE.md)
+
+- [2609.10514](https://arxiv.org/abs/2609.10514v2) · Optimal Low-Rank Quantum State Tomography with Bounded-Sample Joint Measurements
+- [2601.04444](https://arxiv.org/abs/2601.04444v2) · Nearly Time-Optimal Pure State Tomography with Pauli Measurements
+- [quant-ph/0212057](https://arxiv.org/abs/quant-ph/0212057) · Maximal p-norms of entanglement breaking channels
+- [2108.06312](https://arxiv.org/abs/2108.06312) · Matrix Concentration Inequalities and Free Probability · also in [16](#refs-precisiongap)
+
+<a id="refs-randombases"></a>
+
+## 35 · Quantum information
+
+[How many random measurements reveal quantum steering?](https://phyous.github.io/math/#randombases) · [PDF](docs/papers/randombases.pdf) · [Guide](studies/randombases/GUIDE.md)
+
+- [quant-ph/0612147](https://arxiv.org/abs/quant-ph/0612147) · Steering, Entanglement, Nonlocality, and the EPR Paradox
+- [10.5281/zenodo.25162834](https://doi.org/10.5281/zenodo.25162834) · The exact steering threshold of isotropic states in sufficiently large dimension
+- [10.5281/zenodo.25527029](https://doi.org/10.5281/zenodo.25527029) · The exact steering threshold of isotropic states in sufficiently large dimension
+- [2507.20600](https://arxiv.org/abs/2507.20600v1) · Random measurements are almost maximally incompatible
+- [1704.02994](https://arxiv.org/abs/1704.02994v3) · Most incompatible measurements for robust steering tests
+- [2507.20950](https://arxiv.org/abs/2507.20950v2) · Witness High-Dimensional Quantum Steering via Majorization Lattice
+
+<a id="refs-delay"></a>
+
+## 36 · Strong gravitational lensing and stellar dynamics
+
+[Can perfect stellar spectra fix the expansion rate from a gravitational lens?](https://phyous.github.io/math/#delay) · [PDF](docs/papers/delay.pdf) · [Guide](studies/delay/GUIDE.md)
+
+- [2604.14145](https://arxiv.org/abs/2604.14145v4) · TDCOSMO XXV: Measuring H0 to 6.5% precision with quasar strong lensing and maximally flexible mass-sheet dynamics
+- [2602.03934](https://arxiv.org/abs/2602.03934v2) · Dynamical Systematics for Time Delay Lenses and the Impact on the Hubble Constant
+- [10.5281/zenodo.25783076](https://doi.org/10.5281/zenodo.25783076) · Even Perfect Lens Images and Velocity Dispersions Cannot Fix the Hubble Constant Without the Stellar Orbits
+- [10.5281/zenodo.25665360](https://doi.org/10.5281/zenodo.25665360) · Which time delays identify the Hubble constant?
+- [10.5281/zenodo.25721006](https://doi.org/10.5281/zenodo.25721006) · Does Spatially Resolved Stellar Spectroscopy Break the Mass-Sheet Degeneracy? · also in [77](#refs-sheargap)
+- [1611.05452](https://arxiv.org/abs/1611.05452v2) · Observable properties of strong gravitational lenses
+- [2402.17591](https://arxiv.org/abs/2402.17591v1) · Extrapolating the projected potential of gravitational lens models: property-preserving degeneracies
+- [2610.15999](https://arxiv.org/abs/2610.15999v2) · How much can shape degeneracies affect the Hubble constant measurement?
+- [1304.7681](https://arxiv.org/abs/1304.7681v1) · Reconstructing the projected gravitational potential of galaxy clusters from galaxy kinematics
+- [10.5281/zenodo.25708433](https://doi.org/10.5281/zenodo.25708433) · Free-Exterior Analytic Deprojection for Spherical Mass-Sheet and Force Identifiability · also in [77](#refs-sheargap)
+- [10.5281/zenodo.25727334](https://doi.org/10.5281/zenodo.25727334) · Galaxy-Halo Mass Witnesses with Finite Time Delays and Identical Stellar Spectra · also in [77](#refs-sheargap)
+
+<a id="refs-tolman"></a>
+
+## 37 · Interfacial thermodynamics
+
+[Can a flat liquid surface tell us how tension changes on a droplet?](https://phyous.github.io/math/#tolman) · [PDF](docs/papers/tolman.pdf) · [Guide](studies/tolman/GUIDE.md)
+
+- [10.1063/5.0336709](https://doi.org/10.1063/5.0336709) · Fluctuation–dissipation framework for size-dependent surface tension
+- [2605.13244](https://arxiv.org/abs/2605.13244v2) · Fluctuation-Dissipation Framework for Size-Dependent Surface Tension
+- [10.1063/1.2167642](https://doi.org/10.1063/1.2167642) · Thermodynamic expressions for the Tolman length
+- [1911.06179](https://arxiv.org/abs/1911.06179) · Tolman lengths and rigidity constants from free-energy functionals -- General expressions and comparison of theories
+- [10.60893/figshare.jcp.32301540.v1](https://doi.org/10.60893/figshare.jcp.32301540.v1) · Supplementary Material
+- [2505.23647](https://arxiv.org/abs/2505.23647) · Higher-order Tuning of Interface Physics in Multiphase Lattice Boltzmann
+
 <a id="refs-burnin"></a>
 
-## 28 · Markov chain mixing
+## 38 · Markov chain mixing
 
 [Can a sampler look settled long before it is ready?](https://phyous.github.io/math/#burnin) · [PDF](docs/papers/burnin.pdf) · [Guide](studies/burnin/GUIDE.md)
 
@@ -360,32 +482,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1701.06665](https://arxiv.org/abs/1701.06665) · Cutoffs for product chains
 - [0705.2460](https://arxiv.org/abs/0705.2460) · Noncolliding Brownian Motion and Determinantal Processes
 
-<a id="refs-critical"></a>
-
-## 29 · Information theory
-
-[Can a noisy yes or no beat a fixed list of numerical readings?](https://phyous.github.io/math/#critical) · [PDF](docs/papers/critical.pdf) · [Guide](studies/critical/GUIDE.md)
-
-- [10.5281/zenodo.25249810](https://doi.org/10.5281/zenodo.25249810) · When Can Adaptive Measurements Reduce Worst-Case Error? · also in [67](#refs-antipodes)
-- [1011.2123](https://arxiv.org/abs/1011.2123) · On the Yao-Yao partition theorem
-- [1112.5737](https://arxiv.org/abs/1112.5737) · An extension of a theorem by Yao & Yao
-- [10.1214/aos/1069362382](https://doi.org/10.1214/aos/1069362382) · Zonoid trimming for multivariate distributions
-- [2510.23213](https://arxiv.org/abs/2510.23213) · Noisy nonlinear information and entropy numbers · also in [67](#refs-antipodes)
-
-<a id="refs-dissipation"></a>
-
-## 30 · Nonequilibrium physics
-
-[How much irreversibility can we detect when a sensor misses steps?](https://phyous.github.io/math/#dissipation) · [PDF](docs/papers/dissipation.pdf) · [Guide](studies/dissipation/GUIDE.md)
-
-- [2612.12007](https://arxiv.org/abs/2612.12007v1) · Thermodynamic inference with instruments subject to dead times
-- [2312.08246](https://arxiv.org/abs/2312.08246) · An estimator of entropy production for partially accessible Markov networks based on the observation of blurred transitions
-- [2309.07665](https://arxiv.org/abs/2309.07665) · Fluctuating Entropy Production on the Coarse-Grained Level: Inference and Localization of Irreversibility
-- [2106.11511](https://arxiv.org/abs/2106.11511) · Information Thermodynamics of the Transition-Path Ensemble
-
 <a id="refs-seismic"></a>
 
-## 31 · Statistical seismology
+## 39 · Statistical seismology
 
 [What if an earthquake is included in its own warning sign?](https://phyous.github.io/math/#seismic) · [PDF](docs/papers/seismic.pdf) · [Guide](studies/seismic/GUIDE.md)
 
@@ -394,7 +493,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-tradewelfare"></a>
 
-## 32 · Mechanism design
+## 40 · Mechanism design
 
 [How much can a ban on lotteries cost a market?](https://phyous.github.io/math/#tradewelfare) · [PDF](docs/papers/tradewelfare.pdf) · [Guide](studies/tradewelfare/GUIDE.md)
 
@@ -409,7 +508,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-thaw"></a>
 
-## 33 · Planetary climate dynamics
+## 41 · Planetary climate dynamics
 
 [Can a climate cycle look chaotic for millions of years?](https://phyous.github.io/math/#thaw) · [PDF](docs/papers/thaw.pdf) · [Guide](studies/thaw/GUIDE.md)
 
@@ -419,24 +518,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2607.22475](https://arxiv.org/abs/2607.22475) · On the alleged chaos in periodically forced traveling-wave reductions of fractional WBBM models: a quantitative re-examination
 - [10.3847/2041-8213/ae8a43](https://doi.org/10.3847/2041-8213/ae8a43) · When Stabilizing Feedbacks Wreak Havoc in Habitable Planets: Chaos at the Freezing Point in a Four-feedback Climate Model
 
-<a id="refs-precisiongap"></a>
-
-## 34 · Quantum metrology
-
-[How much can a quantum precision bound overpromise?](https://phyous.github.io/math/#precisiongap) · [PDF](docs/papers/precisiongap.pdf) · [Guide](studies/precisiongap/GUIDE.md)
-
-- [2405.09622](https://arxiv.org/abs/2405.09622) · Holevo Cram'er-Rao bound: How close can we get without entangling measurements?
-- [2611.19814](https://arxiv.org/abs/2611.19814) · Efficient numerical measurement design and certified risk bounds for multiparameter quantum estimation
-- [10.5281/zenodo.25477592](https://doi.org/10.5281/zenodo.25477592) · Sharp Collective Enhancement, Universal Single-Copy Bounds, and Exact All-Regime Nagaoka-Hayashi Separation in Quantum Metrology
-- [2008.02612](https://arxiv.org/abs/2008.02612) · Efficient computation of the Nagaoka--Hayashi bound for multi-parameter estimation with separable measurements
-- [2612.19789](https://arxiv.org/abs/2612.19789) · Block Extensions of the Quantum Fisher Metric in Multiparameter Estimation
-- [2108.06312](https://arxiv.org/abs/2108.06312) · Matrix Concentration Inequalities and Free Probability · also in [22](#refs-tomo)
-- [2308.00753](https://arxiv.org/abs/2308.00753) · Bounding the joint numerical range of Pauli strings by graph parameters
-- [2608.20113](https://arxiv.org/abs/2608.20113) · Counterexamples to the fractional coloring conjecture for triply efficient shadow tomography
-
 <a id="refs-shrink"></a>
 
-## 35 · Dependence modeling
+## 42 · Dependence modeling
 
 [How much of a correlation table can we keep when we switch to ranks?](https://phyous.github.io/math/#shrink) · [PDF](docs/papers/shrink.pdf) · [Guide](studies/shrink/GUIDE.md)
 
@@ -445,44 +529,20 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2612.07169](https://arxiv.org/abs/2612.07169v1) · Quantitative bounds for graph Grothendieck constants
 - [10.1214/aoms/1177700153](https://doi.org/10.1214/aoms/1177700153) · The Existence of Probability Measures with Given Marginals
 
-<a id="refs-likelihood"></a>
+<a id="refs-timetable"></a>
 
-## 36 · Statistical inference
+## 43 · Public transport
 
-[When does a likelihood fit miss a rare Gaussian component?](https://phyous.github.io/math/#likelihood) · [PDF](docs/papers/likelihood.pdf) · [Guide](studies/likelihood/GUIDE.md)
+[Can you optimize a timetable without trying every tick?](https://phyous.github.io/math/#timetable) · [PDF](docs/papers/timetable.pdf) · [Guide](studies/timetable/GUIDE.md)
 
-- [2612.49006](https://arxiv.org/abs/2612.49006) · Minimax Wasserstein Rates for Gaussian Mixtures with Component-Specific Covariances · also in [44](#refs-ordercost)
-- [0908.3428](https://arxiv.org/abs/0908.3428) · Hypothesis test for normal mixture models: The EM approach
-- [2612.46005](https://arxiv.org/abs/2612.46005) · Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures · also in [44](#refs-ordercost)
-- [1902.02920](https://arxiv.org/abs/1902.02920) · Testing the Order of Multivariate Normal Mixture Models
-- [2006.00704](https://arxiv.org/abs/2006.00704) · Uniform Convergence Rates for Maximum Likelihood Estimation under Two-Component Gaussian Mixture Models
-- [2610.30109](https://arxiv.org/abs/2610.30109) · Minimax Optimality of the NPMLE for Gaussian Mixtures in Hellinger Distance
-- [2509.05610](https://arxiv.org/abs/2509.05610) · On a surprising behavior of the likelihood ratio test in non-parametric mixture models
-- [2308.05208](https://arxiv.org/abs/2308.05208) · Ordering Candidates via Vantage Points
-
-<a id="refs-queue"></a>
-
-## 37 · Communications
-
-[If a switch has to be perfect whenever the forecast is right, what can a bad forecast cost?](https://phyous.github.io/math/#queue) · [PDF](docs/papers/queue.pdf) · [Guide](studies/queue/GUIDE.md)
-
-- [2604.26349](https://arxiv.org/abs/2604.26349v1) · Asymptotically Robust Learning-Augmented Algorithms for Preemptive FIFO Buffer Management
-- [10.1007/s00453-008-9236-5](https://doi.org/10.1007/s00453-008-9236-5) · Lower and Upper Bounds on FIFO Buffer Management in QoS Switches
-
-<a id="refs-qubitnoise"></a>
-
-## 38 · Quantum information
-
-[Can random noise make two quantum states look easier to tell apart?](https://phyous.github.io/math/#qubitnoise) · [PDF](docs/papers/qubitnoise.pdf) · [Guide](studies/qubitnoise/GUIDE.md)
-
-- [2606.31205](https://arxiv.org/pdf/2606.31205v1) · Cumulant-based quantum relative R'enyi functional
-- [10.1088/1742-6596/3168/1/012014](https://doi.org/10.1088/1742-6596/3168/1/012014) · A Preliminary Study on Some Properties of the Cumulant-Based Quantum Relative Rényi Functional
-- [1306.0495](https://arxiv.org/pdf/1306.0495v2) · A universal set of qubit quantum channels
-- [1112.3141](https://arxiv.org/pdf/1112.3141v2) · Necessary and sufficient conditions for local creation of quantum correlation
+- [10.1007/s10951-021-00719-1](https://doi.org/10.1007/s10951-021-00719-1) · An analysis of the parameterized complexity of periodic timetabling
+- [10.1007/s00454-024-00686-2](https://doi.org/10.1007/s00454-024-00686-2) · The Tropical and Zonotopal Geometry of Periodic Timetables
+- [2507.17566](https://arxiv.org/abs/2507.17566) · A Compact Cycle Formulation for the Multiperiodic Event Scheduling Problem
+- [10.1006/jcss.2001.1774](https://doi.org/10.1006/jcss.2001.1774) · Which Problems Have Strongly Exponential Complexity?
 
 <a id="refs-radial"></a>
 
-## 39 · Power engineering
+## 44 · Power engineering
 
 [Can a tiny difference in demand change how hard a grid is to optimize?](https://phyous.github.io/math/#radial) · [PDF](docs/papers/radial.pdf) · [Guide](studies/radial/GUIDE.md)
 
@@ -499,7 +559,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-folded"></a>
 
-## 40 · Signal reconstruction
+## 45 · Signal reconstruction
 
 [Can a sensor add mirror pixels and still recover a signal?](https://phyous.github.io/math/#folded) · [PDF](docs/papers/folded.pdf) · [Guide](studies/folded/GUIDE.md)
 
@@ -508,20 +568,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2605.25533](https://arxiv.org/pdf/2605.25533#page=11) · Projected multi-reference alignment
 - [10.5281/zenodo.24347474](https://doi.org/10.5281/zenodo.24347474) · Xoryn II - Exact Image Recovery and Sharp Measurement Bounds for Projected Multi-Reference Alignment on Finite Grids
 
-<a id="refs-virial"></a>
-
-## 41 · Quantum mechanics
-
-[Can an energy test for a trapped particle accept every possible answer?](https://phyous.github.io/math/#virial) · [PDF](docs/papers/virial.pdf) · [Guide](studies/virial/GUIDE.md)
-
-- [2608.07047](https://arxiv.org/pdf/2608.07047v3#page=2) · Stationarity is not enough: tightness of the quantum mechanical bootstrap and the copositive cone
-- [2610.03362](https://arxiv.org/pdf/2610.03362v4#page=13) · Strict non-tightness of the level-3 quantum bootstrap for a natural three-dimensional Hamiltonian, at an excited level
-- [2610.07775](https://arxiv.org/pdf/2610.07775v1#page=24) · Convergence Without Finite Exactness in the Eigenstate Quantum Bootstrap
-- [10.1007/BF02572604](https://doi.org/10.1007/BF02572604) · Uniform denominators in Hilbert's seventeenth problem
-
 <a id="refs-starts"></a>
 
-## 42 · Automata and query complexity
+## 46 · Automata and query complexity
 
 [Can one safety question cost as much as learning every count?](https://phyous.github.io/math/#starts) · [PDF](docs/papers/starts.pdf) · [Guide](studies/starts/GUIDE.md)
 
@@ -530,7 +579,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-orbitclock"></a>
 
-## 43 · Celestial mechanics
+## 47 · Celestial mechanics
 
 [Can one listening station figure out a whole orbit from the changing pitch of a signal?](https://phyous.github.io/math/#orbitclock) · [PDF](docs/papers/orbitclock.pdf) · [Guide](studies/orbitclock/GUIDE.md)
 
@@ -545,18 +594,26 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-ordercost"></a>
 
-## 44 · Statistical inference
+## 48 · Statistical inference
 
 [What does it cost to learn how many Gaussian components there are?](https://phyous.github.io/math/#ordercost) · [PDF](docs/papers/ordercost.pdf) · [Guide](studies/ordercost/GUIDE.md)
 
-- [2612.46005](https://arxiv.org/abs/2612.46005v1) · Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures · also in [36](#refs-likelihood)
-- [2612.49006](https://arxiv.org/abs/2612.49006v1) · Minimax Wasserstein Rates for Gaussian Mixtures with Component-Specific Covariances · also in [36](#refs-likelihood)
+- [2612.46005](https://arxiv.org/abs/2612.46005v1) · Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures · also in [18](#refs-likelihood)
+- [2612.49006](https://arxiv.org/abs/2612.49006v1) · Minimax Wasserstein Rates for Gaussian Mixtures with Component-Specific Covariances · also in [18](#refs-likelihood)
 - [1807.07237](https://arxiv.org/abs/1807.07237) · Optimal estimation of Gaussian mixtures via denoised method of moments
 - [2612.04129](https://arxiv.org/abs/2612.04129) · Minimax estimation of the order of separated Gaussian location mixtures
 
+<a id="refs-siting"></a>
+
+## 49 · Mechanism design
+
+[How much can a customer save by falsely reporting where they live?](https://phyous.github.io/math/#siting) · [PDF](docs/papers/siting.pdf) · [Guide](studies/siting/GUIDE.md)
+
+- [2507.04485](https://arxiv.org/abs/2507.04485) · Constant-Approximate and Constant-Strategyproof Two-Facility Location
+
 <a id="refs-phonons"></a>
 
-## 45 · Nonlinear lattice dynamics
+## 50 · Nonlinear lattice dynamics
 
 [How many interacting waves must a model include to tell which energy totals stay fixed?](https://phyous.github.io/math/#phonons) · [PDF](docs/papers/phonons.pdf) · [Guide](studies/phonons/GUIDE.md)
 
@@ -564,21 +621,20 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1810.06902](https://arxiv.org/abs/1810.06902v1) · Exact discrete resonances in the Fermi-Pasta-Ulam-Tsingou system
 - [2608.03180](https://arxiv.org/abs/2608.03180) · Exact Resonances Are Not Sufficient for Phonon Energy Diffusion
 
-<a id="refs-rainflow"></a>
+<a id="refs-switchclock"></a>
 
-## 46 · Fatigue monitoring
+## 51 · Stochastic clocks
 
-[How much stress history does a fatigue monitor need to remember?](https://phyous.github.io/math/#rainflow) · [PDF](docs/papers/rainflow.pdf) · [Guide](studies/rainflow/GUIDE.md)
+[Can two classical clocks keep better time by reacting to each other?](https://phyous.github.io/math/#switchclock) · [PDF](docs/papers/switchclock.pdf) · [Guide](studies/switchclock/GUIDE.md)
 
-- [10.5194/wes-7-1605-2022](https://doi.org/10.5194/wes-7-1605-2022) · Lidar-assisted model predictive control of wind turbine fatigue via online rainflow counting considering stress history
-- [1703.07968](https://arxiv.org/abs/1703.07968) · A Convex Cycle-based Degradation Model for Battery Energy Storage Planning and Operation
-- [2001.08486](https://arxiv.org/abs/2001.08486) · State transition graph of the Preisach model and the role of return point memory
-- [1709.06960](https://arxiv.org/abs/1709.06960) · The Devil is in the Details: Spectrum and Eigenvalue Distribution of the Discrete Preisach Memory Model
-- [1707.04567](https://arxiv.org/pdf/1707.04567v2) · Factoring the Cycle Aging Cost of Batteries Participating in Electricity Markets
+- [2603.04556](https://arxiv.org/abs/2603.04556) · Feedback-Induced Advantage in Quantum Clockworks
+- [10.3929/ethz-c-000785372](https://doi.org/10.3929/ethz-c-000785372) · Incoherent Feedback Protocols in Timekeeping Devices
+- [2406.19450](https://arxiv.org/abs/2406.19450) · Optimal time estimation and the clock uncertainty relation for stochastic processes
+- [2407.09839](https://arxiv.org/abs/2407.09839) · Ultimate Kinetic Uncertainty Relation and Optimal Performance of Stochastic Clocks
 
 <a id="refs-polyspectra"></a>
 
-## 47 · Signal processing
+## 52 · Signal processing
 
 [When do random products of frequencies reveal a whole signal?](https://phyous.github.io/math/#polyspectra) · [PDF](docs/papers/polyspectra.pdf) · [Guide](studies/polyspectra/GUIDE.md)
 
@@ -594,11 +650,11 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-corridors"></a>
 
-## 48 · Kinetic theory
+## 53 · Kinetic theory
 
 [How accurately can we predict long flights through a grid of tiny obstacles?](https://phyous.github.io/math/#corridors) · [PDF](docs/papers/corridors.pdf) · [Guide](studies/corridors/GUIDE.md)
 
-- [1103.1225](https://arxiv.org/abs/1103.1225v2) · New horizons in multidimensional diffusion: The Lorentz gas and the Riemann Hypothesis · also in [106](#refs-cadence)
+- [1103.1225](https://arxiv.org/abs/1103.1225v2) · New horizons in multidimensional diffusion: The Lorentz gas and the Riemann Hypothesis · also in [130](#refs-cadence)
 - [1210.2231](https://arxiv.org/abs/1210.2231v3) · Tail asymptotics of free path lengths for the periodic Lorentz process. On Dettmann's geometric conjectures
 - [1705.05594](https://arxiv.org/abs/1705.05594) · Riesz means of the Dedekind function II
 - [1909.07112](https://arxiv.org/abs/1909.07112v2) · Generation of off-critical zeros for hypercubic Epstein zeta-functions
@@ -606,7 +662,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-ridges"></a>
 
-## 49 · Mixture models
+## 54 · Mixture models
 
 [How many peaks can a mixture of bell curves hide?](https://phyous.github.io/math/#ridges) · [PDF](docs/papers/ridges.pdf) · [Guide](studies/ridges/GUIDE.md)
 
@@ -618,7 +674,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-tides"></a>
 
-## 50 · Planetary science
+## 55 · Planetary science
 
 [How weak can a planet’s tide be if we know how its mass is spread out?](https://phyous.github.io/math/#tides) · [PDF](docs/papers/tides.pdf) · [Guide](studies/tides/GUIDE.md)
 
@@ -626,20 +682,36 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1007/s40863-019-00162-3](https://doi.org/10.1007/s40863-019-00162-3) · The theory of figures of Clairaut with focus on the gravitational modulus: inequalities and an improvement in the Darwin–Radau equation
 - [2307.03583](https://arxiv.org/abs/2307.03583) · Relationship between the moment of inertia and the $k_2$ Love number of fluid extra-solar planets
 
-<a id="refs-traffic"></a>
+<a id="refs-antipodes"></a>
 
-## 51 · Traffic flow and statistical physics
+## 56 · Information theory
 
-[At the point where traffic first slows down, how long does it take to settle?](https://phyous.github.io/math/#traffic) · [PDF](docs/papers/traffic.pdf) · [Guide](studies/traffic/GUIDE.md)
+[How much does it cost to take measurements in parallel?](https://phyous.github.io/math/#antipodes) · [PDF](docs/papers/antipodes.pdf) · [Guide](studies/antipodes/GUIDE.md)
 
-- [nlin/0105045](https://arxiv.org/abs/nlin/0105045) · Exact limiting solutions for certain deterministic traffic rules
-- [nlin/0610078](https://arxiv.org/abs/nlin/0610078) · Critical behavior of number-conserving cellular automata with nonlinear fundamental diagrams
-- [10.1088/1742-5468/2004/07/P07005](https://doi.org/10.1088/1742-5468/2004/07/P07005) · Critical behaviour of number-conserving cellular automata with nonlinear fundamental diagrams
-- [nlin/0101037](https://arxiv.org/abs/nlin/0101037) · Convergence to equilibrium in a class of interacting particle systems evolving in discrete time
+- [2412.06468](https://arxiv.org/abs/2412.06468) · How many continuous measurements are needed to learn a vector?
+- [2610.33781](https://arxiv.org/abs/2610.33781) · A Borsuk-Ulam theorem for adaptive continuous measurements
+- [10.5281/zenodo.25249810](https://doi.org/10.5281/zenodo.25249810) · When Can Adaptive Measurements Reduce Worst-Case Error? · also in [14](#refs-critical)
+- [2510.23213](https://arxiv.org/abs/2510.23213) · Noisy nonlinear information and entropy numbers · also in [14](#refs-critical)
+- [2112.08212](https://arxiv.org/abs/2112.08212) · Nicely structured positive bases with maximal cosine measure
+- [2612.22873](https://arxiv.org/abs/2612.22873) · Recovering Smooth Signals from Noisy Adaptive Measurements
+
+<a id="refs-mobius"></a>
+
+## 57 · Statistical physics
+
+[Does a half twist change the odds of a path around a band?](https://phyous.github.io/math/#mobius) · [PDF](docs/papers/mobius.pdf) · [Guide](studies/mobius/GUIDE.md)
+
+- [cond-mat/0310361](https://arxiv.org/abs/cond-mat/0310361) · Winding clusters in percolation on the Torus and the Moebius strip
+- [math-ph/0604043](https://arxiv.org/abs/math-ph/0604043) · The O(n) model on the annulus
+- [math-ph/0208019](https://arxiv.org/abs/math-ph/0208019) · Crossing Formulae for Critical Percolation in an Annulus
+- [1701.08167](https://arxiv.org/abs/1701.08167) · Conformal partition functions of critical percolation from $D_3$ Thermodynamic Bethe Ansatz equations
+- [cond-mat/0404524](https://arxiv.org/abs/cond-mat/0404524) · Transfer Matrices for the Partition Function of the Potts Model on Cyclic and Mobius Lattice Strips
+- [hep-th/0105233](https://arxiv.org/abs/hep-th/0105233) · Finitized Conformal Spectra of the Ising Model on the Klein Bottle and Moebius Strip
+- [cond-mat/9609240](https://arxiv.org/abs/cond-mat/9609240) · On the Number of Incipient Spanning Clusters
 
 <a id="refs-leakage"></a>
 
-## 52 · Energy storage
+## 58 · Energy storage
 
 [How much of the future does a battery fleet need to know?](https://phyous.github.io/math/#leakage) · [PDF](docs/papers/leakage.pdf) · [Guide](studies/leakage/GUIDE.md)
 
@@ -652,225 +724,21 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-geodesic"></a>
 
-## 53 · Geometry
+## 59 · Geometry
 
 [Does a bigger world take longer to mix?](https://phyous.github.io/math/#geodesic) · [PDF](docs/papers/geodesic.pdf) · [Guide](studies/geodesic/GUIDE.md)
 
-- [2502.06325](https://arxiv.org/abs/2502.06325v2) · Cutoff for geodesic paths on hyperbolic manifolds · also in [90](#refs-heading), [109](#refs-flight)
+- [2502.06325](https://arxiv.org/abs/2502.06325v2) · Cutoff for geodesic paths on hyperbolic manifolds · also in [71](#refs-heading), [132](#refs-flight)
 - [2103.15176](https://arxiv.org/abs/2103.15176) · Bounded cutoff window for the non-backtracking random walk on Ramanujan Graphs
 - [2508.14874](https://arxiv.org/abs/2508.14874) · Spectral gap with polynomial rate for Weil-Petersson random surfaces
 - [2002.00869](https://arxiv.org/abs/2002.00869) · Benjamini-Schramm convergence and spectrum of random hyperbolic surfaces of high genus
 - [math/0512560](https://arxiv.org/abs/math/0512560) · Finiteness of arithmetic Kleinian reflection groups
 - [2004.00373](https://arxiv.org/abs/2004.00373) · On Sarnak's Density Conjecture and its Applications
-- [math/0505007](https://arxiv.org/abs/math/0505007) · Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups · also in [93](#refs-bose)
-
-<a id="refs-square"></a>
-
-## 54 · Scheduling
-
-[Does having as many jobs as machines improve a scheduling guarantee?](https://phyous.github.io/math/#square) · [PDF](docs/papers/square.pdf) · [Guide](studies/square/GUIDE.md)
-
-- [2612.32663](https://arxiv.org/abs/2612.32663) · A sharp makespan bound for dense open shop schedules: Resolving the Chen-Strusevich conjecture
-
-<a id="refs-massscan"></a>
-
-## 55 · Neutrino tomography
-
-[Could one beam of neutrinos tell us where the rock changes beneath our feet?](https://phyous.github.io/math/#massscan) · [PDF](docs/papers/massscan.pdf) · [Guide](studies/massscan/GUIDE.md)
-
-- [hep-ph/0502154](https://arxiv.org/abs/hep-ph/0502154) · Geotomography with solar and supernova neutrinos
-- [1705.04252](https://arxiv.org/abs/1705.04252) · Attenuation effect and neutrino oscillation tomography
-- [2001.08030](https://arxiv.org/abs/2001.08030) · Oscillation tomography of the Earth with solar neutrinos and future experiments
-
-<a id="refs-pose"></a>
-
-## 56 · Robotics
-
-[How many distances tell a robot where it is and which way it faces?](https://phyous.github.io/math/#pose) · [PDF](docs/papers/pose.pdf) · [Guide](studies/pose/GUIDE.md)
-
-- [10.1109/TRO.2008.2006251](https://doi.org/10.1109/TRO.2008.2006251) · Robot-to-Robot Relative Pose Estimation From Range Measurements
-- [2209.06779](https://arxiv.org/abs/2209.06779) · Efficient Planar Pose Estimation via UWB Measurements
-- [1704.04677](https://arxiv.org/abs/1704.04677) · Kinematically Redundant Octahedral Motion Platform for Virtual Reality Simulations
-- [10.1109/TRO.2015.2409433](https://doi.org/10.1109/TRO.2015.2409433) · Singularity-Free Kinematically Redundant Planar Parallel Mechanisms With Unlimited Rotational Capability
-
-<a id="refs-triangle"></a>
-
-## 57 · Optical interferometry
-
-[Can perfect symmetry hide a star pattern?](https://phyous.github.io/math/#triangle) · [PDF](docs/papers/triangle.pdf) · [Guide](studies/triangle/GUIDE.md)
-
-- [astro-ph/0304259](https://arxiv.org/abs/astro-ph/0304259) · On marginally resolved objects in optical interferometry
-- [2608.23690](https://arxiv.org/abs/2608.23690) · A General Response Theory for Closure Phases through Visibility Nulls and Image Structure
-- [2512.13485](https://arxiv.org/abs/2512.13485) · Towards measuring astrophysical third order correlation functions with the H.E.S.S. optical intensity interferometer
-- [1507.07635](https://arxiv.org/abs/1507.07635) · Capabilities of future intensity interferometers for observing fast-rotating stars: imaging with two- and three-telescope correlations
-- [2312.12168](https://arxiv.org/abs/2312.12168) · Phase Retrieval in Incoherent Diffractive Imaging using higher-order photon correlation functions
-- [10.1109/78.655441](https://doi.org/10.1109/78.655441) · Phase reconstruction from bispectrum slices
-- [10.1049/ip-vis:19990643](https://doi.org/10.1049/ip-vis:19990643) · Blind reconstruction of non-minimum-phase systems from 1-D oblique slices of bispectrum
-
-<a id="refs-compass"></a>
-
-## 58 · Geometry and number theory
-
-[How can a ring look even and still favor a direction?](https://phyous.github.io/math/#compass) · [PDF](docs/papers/compass.pdf) · [Guide](studies/compass/GUIDE.md)
-
-- [1403.4706](https://arxiv.org/abs/1403.4706) · A variant of Lehmer's conjecture, II: The CM-case
-- [2611.32160](https://arxiv.org/abs/2611.32160) · Poisson Statistics for Values of Binary Quadratic Forms in Short Intervals
-- [1004.1520](https://arxiv.org/abs/1004.1520) · Toy models for D. H. Lehmer's conjecture II · also in [132](#refs-shells)
-- [1003.4414](https://arxiv.org/abs/1003.4414) · An elementary approach to toy models for D. H. Lehmer's conjecture
-- [2103.14747](https://arxiv.org/abs/2103.14747) · Mertens' theorem for Chebotarev sets
-- [1404.6271](https://arxiv.org/abs/1404.6271) · The angular distribution of integral ideal numbers with a fixed norm in quadratic extensions
-- [1710.08914](https://arxiv.org/abs/1710.08914) · Primes represented by positive definite binary quadratic forms
-
-<a id="refs-sheargap"></a>
-
-## 59 · Time-delay cosmography
-
-[How close must weak lensing measurements get to rule out a second expansion rate?](https://phyous.github.io/math/#sheargap) · [PDF](docs/papers/sheargap.pdf) · [Guide](studies/sheargap/GUIDE.md)
-
-- [10.5281/zenodo.25727334](https://doi.org/10.5281/zenodo.25727334) · Galaxy-Halo Mass Witnesses with Finite Time Delays and Identical Stellar Spectra · also in [25](#refs-delay)
-- [2404.01513](https://arxiv.org/abs/2404.01513v2) · Breaking the mass-sheet degeneracy in strong lensing mass modeling with weak lensing observations
-- [2408.07026](https://arxiv.org/abs/2408.07026v3) · A new non-parametric method to infer galaxy cluster masses from weak lensing
-- [0903.4182](https://arxiv.org/abs/0903.4182) · Improved Constraints on the Gravitational Lens Q0957+561. I. Weak Lensing
-- [1604.07836](https://arxiv.org/abs/1604.07836v2) · A new method to break the mass sheet degeneracy using aperture moments
-- [10.5281/zenodo.25721006](https://doi.org/10.5281/zenodo.25721006) · Does Spatially Resolved Stellar Spectroscopy Break the Mass-Sheet Degeneracy? · also in [25](#refs-delay)
-- [10.5281/zenodo.25708433](https://doi.org/10.5281/zenodo.25708433) · Free-Exterior Analytic Deprojection for Spherical Mass-Sheet and Force Identifiability · also in [25](#refs-delay)
-
-<a id="refs-corner"></a>
-
-## 60 · Numerical integration
-
-[How accurately can a simple set of directions stand in for every possible rotation?](https://phyous.github.io/math/#corner) · [PDF](docs/papers/corner.pdf) · [Guide](studies/corner/GUIDE.md)
-
-- [10.5802/alco.441](https://doi.org/10.5802/alco.441) · More on the corner-vector construction for spherical designs
-- [1108.3385](https://arxiv.org/abs/1108.3385) · On positive cubature rules on the simplex and isometric embeddings
-- [10.1090/S0025-5718-00-01198-4](https://doi.org/10.1090/S0025-5718-00-01198-4) · Constructing fully symmetric cubature formulae for the sphere
-- [2406.04023](https://arxiv.org/abs/2406.04023) · Orbits of the hyperoctahedral group as Euclidean designs
-- [10.5281/zenodo.25694383](https://doi.org/10.5281/zenodo.25694383) · Minimum orbit counts for fully symmetric cubature on the sphere: the connecting proofs
-
-<a id="refs-timetable"></a>
-
-## 61 · Public transport
-
-[Can you optimize a timetable without trying every tick?](https://phyous.github.io/math/#timetable) · [PDF](docs/papers/timetable.pdf) · [Guide](studies/timetable/GUIDE.md)
-
-- [10.1007/s10951-021-00719-1](https://doi.org/10.1007/s10951-021-00719-1) · An analysis of the parameterized complexity of periodic timetabling
-- [10.1007/s00454-024-00686-2](https://doi.org/10.1007/s00454-024-00686-2) · The Tropical and Zonotopal Geometry of Periodic Timetables
-- [2507.17566](https://arxiv.org/abs/2507.17566) · A Compact Cycle Formulation for the Multiperiodic Event Scheduling Problem
-- [10.1006/jcss.2001.1774](https://doi.org/10.1006/jcss.2001.1774) · Which Problems Have Strongly Exponential Complexity?
-
-<a id="refs-dispatch"></a>
-
-## 62 · Delivery scheduling
-
-[How late can the last delivery be if we send the farthest parcels first?](https://phyous.github.io/math/#dispatch) · [PDF](docs/papers/dispatch.pdf) · [Guide](studies/dispatch/GUIDE.md)
-
-- [2407.16323](https://arxiv.org/abs/2407.16323v2) · Two Results on LPT: A Near-Linear Time Algorithm and Parcel Delivery using Drones
-- [10.1145/3749847](https://doi.org/10.1145/3749847) · Near-Linear Time Scheduling for Drone-Based Parcel Delivery from a Warehouse
-- [10.1007/s00453-008-9224-9](https://doi.org/10.1007/s00453-008-9224-9) · New Approximation Bounds for Lpt Scheduling
-- [10.1016/j.ijpe.2011.04.024](https://doi.org/10.1016/j.ijpe.2011.04.024) · Scheduling with processing set restrictions: PTAS results for several variants
-- [10.1016/j.ejor.2017.01.013](https://doi.org/10.1016/j.ejor.2017.01.013) · Fast approximation algorithms for uniform machine scheduling with processing set restrictions
-
-<a id="refs-formation"></a>
-
-## 63 · Swarm robotics
-
-[How many different programs does a swarm need to arrange itself into a chosen shape?](https://phyous.github.io/math/#formation) · [PDF](docs/papers/formation.pdf) · [Guide](studies/formation/GUIDE.md)
-
-- [2304.02212](https://arxiv.org/abs/2304.02212v4) · Minimum algorithm sizes for self-stabilizing gathering and related problems of autonomous mobile robots
-- [10.1016/j.tcs.2025.115397](https://doi.org/10.1016/j.tcs.2025.115397) · Minimum algorithm sizes for the gathering and related problems of autonomous mobile robots
-- [10.1007/978-3-031-63021-7_36](https://doi.org/10.1007/978-3-031-63021-7_36) · The Minimum Algorithm Size of k-Grouping by Silent Oblivious Robots
-- [1105.5817](https://arxiv.org/abs/1105.5817) · Robot Networks with Homonyms: The Case of Patterns Formation
-- [10.1007/978-3-642-24550-3_9](https://doi.org/10.1007/978-3-642-24550-3_9) · Robot Networks with Homonyms: The Case of Patterns Formation
-
-<a id="refs-fixture"></a>
-
-## 64 · Sports scheduling
-
-[Can a league be fair in two different ways?](https://phyous.github.io/math/#fixture) · [PDF](docs/papers/fixture.pdf) · [Guide](studies/fixture/GUIDE.md)
-
-- [10.1299/jamdsm.2022jamdsm0040](https://doi.org/10.1299/jamdsm.2022jamdsm0040) · Home away table classification and carry-over effect values minimization under restricted breaks for round-robin tournament
-- [10.1007/s10951-022-00744-8](https://doi.org/10.1007/s10951-022-00744-8) · Integrated break and carryover effect minimization
-- [10.1007/s10107-017-1115-x](https://doi.org/10.1007/s10107-017-1115-x) · Round-robin tournaments generated by the Circle Method have maximum carry-over
-- [10.1177/1527002511402932](https://doi.org/10.1177/1527002511402932) · The Carryover Effect Does Not Influence Football Results
-
-<a id="refs-siting"></a>
-
-## 65 · Mechanism design
-
-[How much can a customer save by falsely reporting where they live?](https://phyous.github.io/math/#siting) · [PDF](docs/papers/siting.pdf) · [Guide](studies/siting/GUIDE.md)
-
-- [2507.04485](https://arxiv.org/abs/2507.04485) · Constant-Approximate and Constant-Strategyproof Two-Facility Location
-
-<a id="refs-switchclock"></a>
-
-## 66 · Stochastic clocks
-
-[Can two classical clocks keep better time by reacting to each other?](https://phyous.github.io/math/#switchclock) · [PDF](docs/papers/switchclock.pdf) · [Guide](studies/switchclock/GUIDE.md)
-
-- [2603.04556](https://arxiv.org/abs/2603.04556) · Feedback-Induced Advantage in Quantum Clockworks
-- [10.3929/ethz-c-000785372](https://doi.org/10.3929/ethz-c-000785372) · Incoherent Feedback Protocols in Timekeeping Devices
-- [2406.19450](https://arxiv.org/abs/2406.19450) · Optimal time estimation and the clock uncertainty relation for stochastic processes
-- [2407.09839](https://arxiv.org/abs/2407.09839) · Ultimate Kinetic Uncertainty Relation and Optimal Performance of Stochastic Clocks
-
-<a id="refs-antipodes"></a>
-
-## 67 · Information theory
-
-[How much does it cost to take measurements in parallel?](https://phyous.github.io/math/#antipodes) · [PDF](docs/papers/antipodes.pdf) · [Guide](studies/antipodes/GUIDE.md)
-
-- [2412.06468](https://arxiv.org/abs/2412.06468) · How many continuous measurements are needed to learn a vector?
-- [2610.33781](https://arxiv.org/abs/2610.33781) · A Borsuk-Ulam theorem for adaptive continuous measurements
-- [10.5281/zenodo.25249810](https://doi.org/10.5281/zenodo.25249810) · When Can Adaptive Measurements Reduce Worst-Case Error? · also in [29](#refs-critical)
-- [2510.23213](https://arxiv.org/abs/2510.23213) · Noisy nonlinear information and entropy numbers · also in [29](#refs-critical)
-- [2112.08212](https://arxiv.org/abs/2112.08212) · Nicely structured positive bases with maximal cosine measure
-- [2612.22873](https://arxiv.org/abs/2612.22873) · Recovering Smooth Signals from Noisy Adaptive Measurements
-
-<a id="refs-mobius"></a>
-
-## 68 · Statistical physics
-
-[Does a half twist change the odds of a path around a band?](https://phyous.github.io/math/#mobius) · [PDF](docs/papers/mobius.pdf) · [Guide](studies/mobius/GUIDE.md)
-
-- [cond-mat/0310361](https://arxiv.org/abs/cond-mat/0310361) · Winding clusters in percolation on the Torus and the Moebius strip
-- [math-ph/0604043](https://arxiv.org/abs/math-ph/0604043) · The O(n) model on the annulus
-- [math-ph/0208019](https://arxiv.org/abs/math-ph/0208019) · Crossing Formulae for Critical Percolation in an Annulus
-- [1701.08167](https://arxiv.org/abs/1701.08167) · Conformal partition functions of critical percolation from $D_3$ Thermodynamic Bethe Ansatz equations
-- [cond-mat/0404524](https://arxiv.org/abs/cond-mat/0404524) · Transfer Matrices for the Partition Function of the Potts Model on Cyclic and Mobius Lattice Strips
-- [hep-th/0105233](https://arxiv.org/abs/hep-th/0105233) · Finitized Conformal Spectra of the Ising Model on the Klein Bottle and Moebius Strip
-- [cond-mat/9609240](https://arxiv.org/abs/cond-mat/9609240) · On the Number of Incipient Spanning Clusters
-
-<a id="refs-clockwalk"></a>
-
-## 69 · Quantum transport
-
-[How much can a quantum walker’s clock slip?](https://phyous.github.io/math/#clockwalk) · [PDF](docs/papers/clockwalk.pdf) · [Guide](studies/clockwalk/GUIDE.md)
-
-- [1103.2578](https://arxiv.org/abs/1103.2578) · Average mixing of continuous quantum walks
-- [2308.16378](https://arxiv.org/abs/2308.16378) · Unexpected Averages of Mixing Matrices
-- [2609.14463](https://arxiv.org/abs/2609.14463) · Arithmetic of Bohr Frequencies Governs Uniform Mixing in Randomly Timed Quantum Spin Chains
-- [2612.12347](https://arxiv.org/abs/2612.12347v2) · Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices
-- [10.5281/zenodo.25166576](https://doi.org/10.5281/zenodo.25166576) · Bohr Frequencies and Uniform Average Mixing on Odd Prime-Power Paths
-
-<a id="refs-crossbar"></a>
-
-## 70 · Computational geometry
-
-[How many points can a greedy matching leave behind?](https://phyous.github.io/math/#crossbar) · [PDF](docs/papers/crossbar.pdf) · [Guide](studies/crossbar/GUIDE.md)
-
-- [2610.23130](https://arxiv.org/abs/2610.23130v1) · Online geometric matching and segments block points
-
-<a id="refs-remainder"></a>
-
-## 71 · Special functions
-
-[Can a pattern of alternating signs hold for dozens of steps and then fail?](https://phyous.github.io/math/#remainder) · [PDF](docs/papers/remainder.pdf) · [Guide](studies/remainder/GUIDE.md)
-
-- [2612.47060](https://arxiv.org/abs/2612.47060v1) · On normalized remainders in the asymptotic expansions of the logarithm of the gamma function and of the polygamma functions
-- [10.1515/9783110269338](https://doi.org/10.1515/9783110269338) · Bernstein Functions
+- [math/0505007](https://arxiv.org/abs/math/0505007) · Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups · also in [90](#refs-bose)
 
 <a id="refs-starbands"></a>
 
-## 72 · Stellar astronomy
+## 60 · Stellar astronomy
 
 [Can we map a star’s spots when the whole star looks like a single point of light?](https://phyous.github.io/math/#starbands) · [PDF](docs/papers/starbands.pdf) · [Guide](studies/starbands/GUIDE.md)
 
@@ -885,7 +753,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-horizons"></a>
 
-## 73 · Cosmology
+## 61 · Cosmology
 
 [How much extra energy could shrink three cosmic rulers?](https://phyous.github.io/math/#horizons) · [PDF](docs/papers/horizons.pdf) · [Guide](studies/horizons/GUIDE.md)
 
@@ -898,31 +766,286 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-cusp"></a>
 
-## 74 · Phase transitions on curved surfaces
+## 62 · Phase transitions on curved surfaces
 
 [Where does a new pattern appear first?](https://phyous.github.io/math/#cusp) · [PDF](docs/papers/cusp.pdf) · [Guide](studies/cusp/GUIDE.md)
 
 - [math/0703340](https://arxiv.org/abs/math/0703340) · A spectral interpretation of the zeros of the constant term of certain Eisenstein series
 - [2303.10424](https://arxiv.org/abs/2303.10424) · Perturbation Theory for Pseudo Lapacians
 - [1406.1076](https://arxiv.org/abs/1406.1076) · On topological upper-bounds on the number of small cuspidal eigenvalues
-- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [90](#refs-heading), [137](#refs-echo)
+- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [71](#refs-heading), [140](#refs-echo)
 - [2203.14179](https://arxiv.org/abs/2203.14179) · Ginzburg-Landau Equations on Non-compact Riemann Surfaces
 - [1009.0406](https://arxiv.org/abs/1009.0406) · Survival of near-critical branching Brownian motion
 
-<a id="refs-twist"></a>
+<a id="refs-massscan"></a>
 
-## 75 · Nonlinear dynamics
+## 63 · Neutrino tomography
 
-[How long can a ring of clocks remember a wave?](https://phyous.github.io/math/#twist) · [PDF](docs/papers/twist.pdf) · [Guide](studies/twist/GUIDE.md)
+[Could one beam of neutrinos tell us where the rock changes beneath our feet?](https://phyous.github.io/math/#massscan) · [PDF](docs/papers/massscan.pdf) · [Guide](studies/massscan/GUIDE.md)
 
-- [1512.04266](https://arxiv.org/abs/1512.04266) · Multistability of Phase-Locking and Topological Winding Numbers in Locally Coupled Kuramoto Models on Single-Loop Networks
-- [1801.03028](https://arxiv.org/abs/1801.03028) · Pattern selection in a ring of Kuramoto oscillators
-- [1605.07925](https://arxiv.org/abs/1605.07925) · Topologically Protected Loop Flows in High Voltage AC Power Grids
-- [2601.02089](https://arxiv.org/abs/2601.02089) · Feedback control of twisted states in the Kuramoto model on nearest neighbor and complete simple graphs
+- [hep-ph/0502154](https://arxiv.org/abs/hep-ph/0502154) · Geotomography with solar and supernova neutrinos
+- [1705.04252](https://arxiv.org/abs/1705.04252) · Attenuation effect and neutrino oscillation tomography
+- [2001.08030](https://arxiv.org/abs/2001.08030) · Oscillation tomography of the Earth with solar neutrinos and future experiments
+
+<a id="refs-stump"></a>
+
+## 64 · Interpretable machine learning
+
+[How much accuracy can we lose by asking just one question?](https://phyous.github.io/math/#stump) · [PDF](docs/papers/stump.pdf) · [Guide](studies/stump/GUIDE.md)
+
+- [2002.12538](https://arxiv.org/abs/2002.12538) · Explainable $k$-Means and $k$-Medians Clustering
+- [2107.00774](https://arxiv.org/abs/2107.00774) · Almost Tight Approximation Algorithms for Explainable Clustering
+- [2304.09743](https://arxiv.org/abs/2304.09743) · The Price of Explainability for Clustering
+- [2106.16147](https://arxiv.org/abs/2106.16147) · Nearly-Tight and Oblivious Algorithms for Explainable Clustering
+
+<a id="refs-albedo"></a>
+
+## 65 · Planetary science
+
+[Can two planets look the same but absorb different amounts of sunlight?](https://phyous.github.io/math/#albedo) · [PDF](docs/papers/albedo.pdf) · [Guide](studies/albedo/GUIDE.md)
+
+- [0803.3622](https://arxiv.org/abs/0803.3622) · Inverting Phase Functions to Map Exoplanets
+- [2002.08717](https://arxiv.org/abs/2002.08717) · The Directional Optimal Transport
+- [2110.11837](https://arxiv.org/abs/2110.11837) · Physically-motivated basis functions for temperature maps of exoplanets
+- [2511.18497](https://arxiv.org/abs/2511.18497) · The Albedo Problem and Cloud Cover on Hot Jupiters
+- [2509.09760](https://arxiv.org/abs/2509.09760) · Precise Constraints on the Energy Budget of WASP-121 b from its JWST NIRISS/SOSS Phase Curve
+- [1304.6398](https://arxiv.org/abs/1304.6398) · Lightcurves of Stars & Exoplanets: Estimating Inclination, Obliquity, and Albedo · also in [69](#refs-crescent)
+
+<a id="refs-triangle"></a>
+
+## 66 · Optical interferometry
+
+[Can perfect symmetry hide a star pattern?](https://phyous.github.io/math/#triangle) · [PDF](docs/papers/triangle.pdf) · [Guide](studies/triangle/GUIDE.md)
+
+- [astro-ph/0304259](https://arxiv.org/abs/astro-ph/0304259) · On marginally resolved objects in optical interferometry
+- [2608.23690](https://arxiv.org/abs/2608.23690) · A General Response Theory for Closure Phases through Visibility Nulls and Image Structure
+- [2512.13485](https://arxiv.org/abs/2512.13485) · Towards measuring astrophysical third order correlation functions with the H.E.S.S. optical intensity interferometer
+- [1507.07635](https://arxiv.org/abs/1507.07635) · Capabilities of future intensity interferometers for observing fast-rotating stars: imaging with two- and three-telescope correlations
+- [2312.12168](https://arxiv.org/abs/2312.12168) · Phase Retrieval in Incoherent Diffractive Imaging using higher-order photon correlation functions
+- [10.1109/78.655441](https://doi.org/10.1109/78.655441) · Phase reconstruction from bispectrum slices
+- [10.1049/ip-vis:19990643](https://doi.org/10.1049/ip-vis:19990643) · Blind reconstruction of non-minimum-phase systems from 1-D oblique slices of bispectrum
+
+<a id="refs-lensmap"></a>
+
+## 67 · Gravitational lensing
+
+[Can two paths of background sources reveal a whole map of hidden mass?](https://phyous.github.io/math/#lensmap) · [PDF](docs/papers/lensmap.pdf) · [Guide](studies/lensmap/GUIDE.md)
+
+- [2409.00145](https://arxiv.org/abs/2409.00145) · Which gravitational lensing degeneracies are broken in wave-optics?
+- [10.1103/PhysRevD.110.103024](https://doi.org/10.1103/PhysRevD.110.103024) · Which gravitational lensing degeneracies are broken in wave-optics?
+- [1207.4692](https://arxiv.org/abs/1207.4692) · Lensing degeneracies and mass substructure
+- [2408.03856](https://arxiv.org/abs/2408.03856) · Invariance transformations in wave-optics lensing: implications for gravitational-wave astrophysics and cosmology
+- [2012.08332](https://arxiv.org/abs/2012.08332) · On some geometric aspects of the class of hv-convex switching components
+- [10.5281/zenodo.24547168](https://doi.org/10.5281/zenodo.24547168) · Manuscript and reproducibility materials for "Gravitational Lenses with Identical Broadband Spectra along Prescribed Source Lines"
+- [10.5281/zenodo.24812030](https://doi.org/10.5281/zenodo.24812030) · Gravitational Lenses with Identical Broadband Spectra along Prescribed Source Lines
+
+<a id="refs-catalyst"></a>
+
+## 68 · Quantum thermodynamics
+
+[What happens if a tiny engine’s helper comes back slightly changed?](https://phyous.github.io/math/#catalyst) · [PDF](docs/papers/catalyst.pdf) · [Guide](studies/catalyst/GUIDE.md)
+
+- [2402.10384](https://arxiv.org/abs/2402.10384v2) · Catalytic enhancement in the performance of the microscopic two-stroke heat engine
+- [2401.15173](https://arxiv.org/abs/2401.15173) · Catalytic advantage in Otto-like two-stroke quantum engines
+- [1701.01703](https://arxiv.org/abs/1701.01703) · Energetic instability of passive states in thermodynamics
+- [2010.09070](https://arxiv.org/abs/2010.09070v3) · Catalytic transformations with finite-size environments: applications to cooling and thermometry
+
+<a id="refs-crescent"></a>
+
+## 69 · Astronomical imaging
+
+[Can a dim crescent reveal finer surface patterns than a half-lit planet?](https://phyous.github.io/math/#crescent) · [PDF](docs/papers/crescent.pdf) · [Guide](studies/crescent/GUIDE.md)
+
+- [1802.02075](https://arxiv.org/abs/1802.02075) · Analytic Reflected Lightcurves for Exoplanets
+- [1304.6398](https://arxiv.org/abs/1304.6398) · Lightcurves of Stars & Exoplanets: Estimating Inclination, Obliquity, and Albedo · also in [65](#refs-albedo)
+- [10.1093/mnras/stw068](https://doi.org/10.1093/mnras/stw068) · Inferring planetary obliquity using rotational and orbital photometry
+- [0905.3742](https://arxiv.org/abs/0905.3742) · Alien Maps of an Ocean-Bearing World
+- [1802.06805](https://arxiv.org/abs/1802.06805) · exocartographer: A Bayesian Framework for Mapping Exoplanets in Reflected Light
+
+<a id="refs-compass"></a>
+
+## 70 · Geometry and number theory
+
+[How can a ring look even and still favor a direction?](https://phyous.github.io/math/#compass) · [PDF](docs/papers/compass.pdf) · [Guide](studies/compass/GUIDE.md)
+
+- [1403.4706](https://arxiv.org/abs/1403.4706) · A variant of Lehmer's conjecture, II: The CM-case
+- [2611.32160](https://arxiv.org/abs/2611.32160) · Poisson Statistics for Values of Binary Quadratic Forms in Short Intervals
+- [1004.1520](https://arxiv.org/abs/1004.1520) · Toy models for D. H. Lehmer's conjecture II · also in [126](#refs-shells)
+- [1003.4414](https://arxiv.org/abs/1003.4414) · An elementary approach to toy models for D. H. Lehmer's conjecture
+- [2103.14747](https://arxiv.org/abs/2103.14747) · Mertens' theorem for Chebotarev sets
+- [1404.6271](https://arxiv.org/abs/1404.6271) · The angular distribution of integral ideal numbers with a fixed norm in quadratic extensions
+- [1710.08914](https://arxiv.org/abs/1710.08914) · Primes represented by positive definite binary quadratic forms
+
+<a id="refs-heading"></a>
+
+## 71 · Statistical physics
+
+[Does knowing which way a particle is moving give away where it started?](https://phyous.github.io/math/#heading) · [PDF](docs/papers/heading.pdf) · [Guide](studies/heading/GUIDE.md)
+
+- [1712.10149](https://arxiv.org/abs/1712.10149) · Cutoff on Hyperbolic Surfaces · also in [132](#refs-flight)
+- [2502.06325](https://arxiv.org/abs/2502.06325) · Cutoff for geodesic paths on hyperbolic manifolds · also in [59](#refs-geodesic), [132](#refs-flight)
+- [1504.03897](https://arxiv.org/abs/1504.03897) · Limits of renewal processes and Pitman-Yor distribution
+- [1102.4517](https://arxiv.org/abs/1102.4517) · Entropy-driven cutoff phenomena
+- [2508.21055](https://arxiv.org/abs/2508.21055) · Modern aspects of Markov chains: entropy, curvature and the cutoff phenomenon
+- [1510.02883](https://arxiv.org/abs/1510.02883) · Motion among random obstacles on a hyperbolic space · also in [132](#refs-flight)
+- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [62](#refs-cusp), [140](#refs-echo)
+
+<a id="refs-alias"></a>
+
+## 72 · Statistical physics
+
+[What does it cost to spot a drift that a regular clock hides?](https://phyous.github.io/math/#alias) · [PDF](docs/papers/alias.pdf) · [Guide](studies/alias/GUIDE.md)
+
+- [10.1088/1751-8121/adbc52](https://doi.org/10.1088/1751-8121/adbc52) · Stroboscopic measurements in Markov networks: exact generator reconstruction vs. thermodynamic inference
+- [2412.15642](https://arxiv.org/abs/2412.15642) · Stroboscopic measurements in Markov networks: Exact generator reconstruction vs. thermodynamic inference
+- [1903.08736](https://arxiv.org/abs/1903.08736) · Notes on Markov embedding
+- [2401.00194](https://arxiv.org/abs/2401.00194v2) · On the Identifiability from Modulo Measurements under DFT Sensing Matrix
+- [10.5281/zenodo.25451069](https://doi.org/10.5281/zenodo.25451069) · The Cost of One Off-Grid Measurement in Stroboscopically Aliased Diffusion
+
+<a id="refs-warehouse"></a>
+
+## 73 · Warehouse logistics
+
+[Can a picker come close to the shortest route without leaving an order short?](https://phyous.github.io/math/#warehouse) · [PDF](docs/papers/warehouse.pdf) · [Guide](studies/warehouse/GUIDE.md)
+
+- [2604.27622](https://arxiv.org/abs/2604.27622) · Exact formulations for rectangular-warehouse single-picker routing with scattered storage in single-block and two-block layouts
+- [10.1002/net.70076](https://doi.org/10.1002/net.70076) · The Single Picker Routing Problem with Scattered Storage in Parallel‐Aisle Warehouses With Multiple Blocks
+- [2405.00818](https://arxiv.org/abs/2405.00818) · Approximation Schemes for Orienteering and Deadline TSP in Doubling Metrics
+- [10.1007/3-540-48481-7_4](https://doi.org/10.1007/3-540-48481-7_4) · Approximation Algorithms for the Traveling Purchaser Problem and Its Variants in Network Design
+- [10.1007/s10878-020-00608-x](https://doi.org/10.1007/s10878-020-00608-x) · Parameterized algorithms and complexity for the traveling purchaser problem and its variants
+
+<a id="refs-quietpower"></a>
+
+## 74 · Quantum thermodynamics
+
+[How much power can a heat engine deliver while keeping its electron count unusually steady?](https://phyous.github.io/math/#quietpower) · [PDF](docs/papers/quietpower.pdf) · [Guide](studies/quietpower/GUIDE.md)
+
+- [2607.11704](https://arxiv.org/pdf/2607.11704v2) · Thermodynamic bound on the Fano factor of a coherent thermoelectric heat engine
+- [2502.07917](https://arxiv.org/pdf/2502.07917v2) · Thermodynamic Uncertainty Relations for Coherent Transport · also in [91](#refs-heatmodes)
+- [2612.07836](https://arxiv.org/pdf/2612.07836v1) · Thermodynamic uncertainty relations for heat currents in coherent conductors · also in [91](#refs-heatmodes)
+- [2106.10205](https://arxiv.org/pdf/2106.10205) · Quantum thermoelectric transmission functions with minimal current fluctuations
+
+<a id="refs-pump"></a>
+
+## 75 · Stochastic thermodynamics
+
+[How many settings does a tiny pump need to steer flow around every loop?](https://phyous.github.io/math/#pump) · [PDF](docs/papers/pump.pdf) · [Guide](studies/pump/GUIDE.md)
+
+- [10.5281/zenodo.25169472](https://doi.org/10.5281/zenodo.25169472) · The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
+- [10.1137/0401025](https://doi.org/10.1137/0401025) · The Union of Matroids and the Rigidity of Frameworks
+- [0808.0205](https://arxiv.org/abs/0808.0205) · Pumping-Restriction Theorem for Stochastic Networks
+- [1509.06323](https://arxiv.org/abs/1509.06323) · Mimicking Nonequilibrium Steady States with Stochastic Pumps
+- [2302.09796](https://arxiv.org/abs/2302.09796) · Fast Algorithms via Dynamic-Oracle Matroids
+- [2303.01478](https://arxiv.org/abs/2303.01478) · Faster exact and approximation algorithms for packing and covering matroids via push-relabel
+
+<a id="refs-icarotation"></a>
+
+## 76 · Signal separation
+
+[How much harder is it to recover the mixing angle with one more signal?](https://phyous.github.io/math/#icarotation) · [PDF](docs/papers/icarotation.pdf) · [Guide](studies/icarotation/GUIDE.md)
+
+- [2611.11852](https://arxiv.org/pdf/2611.11852v1#page=16) · Identifiable but Hard to Estimate: Rotation in Equally Spaced Overcomplete ICA
+- [10.1090/S0002-9947-1941-0003498-3](https://doi.org/10.1090/S0002-9947-1941-0003498-3) · The accuracy of the Gaussian approximation to the sum of independent variates
+
+<a id="refs-sheargap"></a>
+
+## 77 · Time-delay cosmography
+
+[How close must weak lensing measurements get to rule out a second expansion rate?](https://phyous.github.io/math/#sheargap) · [PDF](docs/papers/sheargap.pdf) · [Guide](studies/sheargap/GUIDE.md)
+
+- [10.5281/zenodo.25727334](https://doi.org/10.5281/zenodo.25727334) · Galaxy-Halo Mass Witnesses with Finite Time Delays and Identical Stellar Spectra · also in [36](#refs-delay)
+- [2404.01513](https://arxiv.org/abs/2404.01513v2) · Breaking the mass-sheet degeneracy in strong lensing mass modeling with weak lensing observations
+- [2408.07026](https://arxiv.org/abs/2408.07026v3) · A new non-parametric method to infer galaxy cluster masses from weak lensing
+- [0903.4182](https://arxiv.org/abs/0903.4182) · Improved Constraints on the Gravitational Lens Q0957+561. I. Weak Lensing
+- [1604.07836](https://arxiv.org/abs/1604.07836v2) · A new method to break the mass sheet degeneracy using aperture moments
+- [10.5281/zenodo.25721006](https://doi.org/10.5281/zenodo.25721006) · Does Spatially Resolved Stellar Spectroscopy Break the Mass-Sheet Degeneracy? · also in [36](#refs-delay)
+- [10.5281/zenodo.25708433](https://doi.org/10.5281/zenodo.25708433) · Free-Exterior Analytic Deprojection for Spherical Mass-Sheet and Force Identifiability · also in [36](#refs-delay)
+
+<a id="refs-qubitnoise"></a>
+
+## 78 · Quantum information
+
+[Can random noise make two quantum states look easier to tell apart?](https://phyous.github.io/math/#qubitnoise) · [PDF](docs/papers/qubitnoise.pdf) · [Guide](studies/qubitnoise/GUIDE.md)
+
+- [2606.31205](https://arxiv.org/pdf/2606.31205v1) · Cumulant-based quantum relative R'enyi functional
+- [10.1088/1742-6596/3168/1/012014](https://doi.org/10.1088/1742-6596/3168/1/012014) · A Preliminary Study on Some Properties of the Cumulant-Based Quantum Relative Rényi Functional
+- [1306.0495](https://arxiv.org/pdf/1306.0495v2) · A universal set of qubit quantum channels
+- [1112.3141](https://arxiv.org/pdf/1112.3141v2) · Necessary and sufficient conditions for local creation of quantum correlation
+
+<a id="refs-dispatch"></a>
+
+## 79 · Delivery scheduling
+
+[How late can the last delivery be if we send the farthest parcels first?](https://phyous.github.io/math/#dispatch) · [PDF](docs/papers/dispatch.pdf) · [Guide](studies/dispatch/GUIDE.md)
+
+- [2407.16323](https://arxiv.org/abs/2407.16323v2) · Two Results on LPT: A Near-Linear Time Algorithm and Parcel Delivery using Drones
+- [10.1145/3749847](https://doi.org/10.1145/3749847) · Near-Linear Time Scheduling for Drone-Based Parcel Delivery from a Warehouse
+- [10.1007/s00453-008-9224-9](https://doi.org/10.1007/s00453-008-9224-9) · New Approximation Bounds for Lpt Scheduling
+- [10.1016/j.ijpe.2011.04.024](https://doi.org/10.1016/j.ijpe.2011.04.024) · Scheduling with processing set restrictions: PTAS results for several variants
+- [10.1016/j.ejor.2017.01.013](https://doi.org/10.1016/j.ejor.2017.01.013) · Fast approximation algorithms for uniform machine scheduling with processing set restrictions
+
+<a id="refs-fixture"></a>
+
+## 80 · Sports scheduling
+
+[Can a league be fair in two different ways?](https://phyous.github.io/math/#fixture) · [PDF](docs/papers/fixture.pdf) · [Guide](studies/fixture/GUIDE.md)
+
+- [10.1299/jamdsm.2022jamdsm0040](https://doi.org/10.1299/jamdsm.2022jamdsm0040) · Home away table classification and carry-over effect values minimization under restricted breaks for round-robin tournament
+- [10.1007/s10951-022-00744-8](https://doi.org/10.1007/s10951-022-00744-8) · Integrated break and carryover effect minimization
+- [10.1007/s10107-017-1115-x](https://doi.org/10.1007/s10107-017-1115-x) · Round-robin tournaments generated by the Circle Method have maximum carry-over
+- [10.1177/1527002511402932](https://doi.org/10.1177/1527002511402932) · The Carryover Effect Does Not Influence Football Results
+
+<a id="refs-traffic"></a>
+
+## 81 · Traffic flow and statistical physics
+
+[At the point where traffic first slows down, how long does it take to settle?](https://phyous.github.io/math/#traffic) · [PDF](docs/papers/traffic.pdf) · [Guide](studies/traffic/GUIDE.md)
+
+- [nlin/0105045](https://arxiv.org/abs/nlin/0105045) · Exact limiting solutions for certain deterministic traffic rules
+- [nlin/0610078](https://arxiv.org/abs/nlin/0610078) · Critical behavior of number-conserving cellular automata with nonlinear fundamental diagrams
+- [10.1088/1742-5468/2004/07/P07005](https://doi.org/10.1088/1742-5468/2004/07/P07005) · Critical behaviour of number-conserving cellular automata with nonlinear fundamental diagrams
+- [nlin/0101037](https://arxiv.org/abs/nlin/0101037) · Convergence to equilibrium in a class of interacting particle systems evolving in discrete time
+
+<a id="refs-clockwalk"></a>
+
+## 82 · Quantum transport
+
+[How much can a quantum walker’s clock slip?](https://phyous.github.io/math/#clockwalk) · [PDF](docs/papers/clockwalk.pdf) · [Guide](studies/clockwalk/GUIDE.md)
+
+- [1103.2578](https://arxiv.org/abs/1103.2578) · Average mixing of continuous quantum walks
+- [2308.16378](https://arxiv.org/abs/2308.16378) · Unexpected Averages of Mixing Matrices
+- [2609.14463](https://arxiv.org/abs/2609.14463) · Arithmetic of Bohr Frequencies Governs Uniform Mixing in Randomly Timed Quantum Spin Chains
+- [2612.12347](https://arxiv.org/abs/2612.12347v2) · Uniform Average Mixing on Paths: Computer-Assisted Certificates and Classification up to 63 Vertices
+- [10.5281/zenodo.25166576](https://doi.org/10.5281/zenodo.25166576) · Bohr Frequencies and Uniform Average Mixing on Odd Prime-Power Paths
+
+<a id="refs-crossbar"></a>
+
+## 83 · Computational geometry
+
+[How many points can a greedy matching leave behind?](https://phyous.github.io/math/#crossbar) · [PDF](docs/papers/crossbar.pdf) · [Guide](studies/crossbar/GUIDE.md)
+
+- [2610.23130](https://arxiv.org/abs/2610.23130v1) · Online geometric matching and segments block points
+
+<a id="refs-remainder"></a>
+
+## 84 · Special functions
+
+[Can a pattern of alternating signs hold for dozens of steps and then fail?](https://phyous.github.io/math/#remainder) · [PDF](docs/papers/remainder.pdf) · [Guide](studies/remainder/GUIDE.md)
+
+- [2612.47060](https://arxiv.org/abs/2612.47060v1) · On normalized remainders in the asymptotic expansions of the logarithm of the gamma function and of the polygamma functions
+- [10.1515/9783110269338](https://doi.org/10.1515/9783110269338) · Bernstein Functions
+
+<a id="refs-square"></a>
+
+## 85 · Scheduling
+
+[Does having as many jobs as machines improve a scheduling guarantee?](https://phyous.github.io/math/#square) · [PDF](docs/papers/square.pdf) · [Guide](studies/square/GUIDE.md)
+
+- [2612.32663](https://arxiv.org/abs/2612.32663) · A sharp makespan bound for dense open shop schedules: Resolving the Chen-Strusevich conjecture
 
 <a id="refs-kerr"></a>
 
-## 76 · Gravitational waves
+## 86 · Gravitational waves
 
 [How fast does an orbit lose angular momentum?](https://phyous.github.io/math/#kerr) · [PDF](docs/papers/kerr.pdf) · [Guide](studies/kerr/GUIDE.md)
 
@@ -935,31 +1058,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2308.13606](https://arxiv.org/abs/2308.13606) · Spin effects in gravitational waveforms and fluxes for binaries on eccentric orbits to the third post-Newtonian order
 - [2612.12376](https://arxiv.org/abs/2612.12376) · Quasi-Keplerian parametrization of eccentric equatorial Kerr geodesics in harmonic coordinates through fifth post-Newtonian order
 
-<a id="refs-stump"></a>
-
-## 77 · Interpretable machine learning
-
-[How much accuracy can we lose by asking just one question?](https://phyous.github.io/math/#stump) · [PDF](docs/papers/stump.pdf) · [Guide](studies/stump/GUIDE.md)
-
-- [2002.12538](https://arxiv.org/abs/2002.12538) · Explainable $k$-Means and $k$-Medians Clustering
-- [2107.00774](https://arxiv.org/abs/2107.00774) · Almost Tight Approximation Algorithms for Explainable Clustering
-- [2304.09743](https://arxiv.org/abs/2304.09743) · The Price of Explainability for Clustering
-- [2106.16147](https://arxiv.org/abs/2106.16147) · Nearly-Tight and Oblivious Algorithms for Explainable Clustering
-
-<a id="refs-averaging"></a>
-
-## 78 · Distributed computation
-
-[Can one missed conversation cost more than a lost round?](https://phyous.github.io/math/#averaging) · [PDF](docs/papers/averaging.pdf) · [Guide](studies/averaging/GUIDE.md)
-
-- [1206.0992](https://arxiv.org/abs/1206.0992) · Finite-time Convergent Gossiping
-- [10.1002/net.20259](https://doi.org/10.1002/net.20259) · New bounds on the minimum number of calls in failure‐tolerant gossiping
-- [10.1109/ACCESS.2018.2886130](https://doi.org/10.1109/ACCESS.2018.2886130) · Robust Gossiping for Distributed Average Consensus in IoT Environments
-- [1608.08358](https://arxiv.org/abs/1608.08358) · Finite time distributed averaging over ring networks
-
 <a id="refs-visible"></a>
 
-## 79 · Mathematical diffraction
+## 87 · Mathematical diffraction
 
 [Can two viewpoints squeeze a diffraction pattern onto one line?](https://phyous.github.io/math/#visible) · [PDF](docs/papers/visible.pdf) · [Guide](studies/visible/GUIDE.md)
 
@@ -970,90 +1071,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1904.00279](https://arxiv.org/abs/1904.00279) · Scaling of the diffraction measure of $k$-free integers near the origin
 - [1907.04845](https://arxiv.org/abs/1907.04845) · Asymptotics of the $k$-free diffraction measure via discretisation
 
-<a id="refs-traps"></a>
-
-## 80 · Random walks
-
-[Where should four detectors go if the particle sometimes takes long jumps?](https://phyous.github.io/math/#traps) · [PDF](docs/papers/traps.pdf) · [Guide](studies/traps/GUIDE.md)
-
-- [1707.05843](https://arxiv.org/abs/1707.05843) · On recurrence of random walks with long-range steps generated by fractional Laplacian matrices on regular networks and simple cubic lattices
-- [2504.12084](https://arxiv.org/abs/2504.12084v2) · Green's functions of the fractional Laplacian on a square -- boundary considerations and applications to the Lévy flight narrow capture problem
-- [1511.01916](https://arxiv.org/abs/1511.01916) · Graphs that are simultaneously efficient open domination and efficient closed domination graphs
-- [1011.1058](https://arxiv.org/abs/1011.1058) · An entropy based proof of the Moore bound for irregular graphs
-- [1509.02533](https://arxiv.org/abs/1509.02533) · Absorbing random-walk centrality: Theory and algorithms
-- [math/0607446](https://arxiv.org/abs/math/0607446) · Universally optimal distribution of points on spheres
-- [1212.1913](https://arxiv.org/abs/1212.1913) · Energy-minimizing error-correcting codes
-
-<a id="refs-crystal"></a>
-
-## 81 · Condensed matter
-
-[Why do extra electron states carry so little current?](https://phyous.github.io/math/#crystal) · [PDF](docs/papers/crystal.pdf) · [Guide](studies/crystal/GUIDE.md)
-
-- [1211.5666](https://arxiv.org/abs/1211.5666) · Lattice Green's functions for kagome, diced and hyperkagome lattices
-- [2608.28141](https://arxiv.org/abs/2608.28141v3) · Lattice Green's function of the hyperkagome lattice: modular uniformization at level 30 from an orthogonal differential Galois group
-- [1609.09762](https://arxiv.org/abs/1609.09762) · Three-dimensional higher-spin Dirac and Weyl dispersions in the strongly isotropic $K_4$ crystal
-- [1305.6999](https://arxiv.org/abs/1305.6999) · Transport functions for hypercubic and Bethe lattices
-- [2202.02133](https://arxiv.org/abs/2202.02133) · Electron Spectrum Topology and Giant Density-of-States Singularities in Cubic Lattices
-
-<a id="refs-scar"></a>
-
-## 82 · Quantum dynamics
-
-[Why can a search for a repeating quantum motion slow down as the system grows?](https://phyous.github.io/math/#scar) · [PDF](docs/papers/scar.pdf) · [Guide](studies/scar/GUIDE.md)
-
-- [2504.12383](https://arxiv.org/abs/2504.12383) · ScarFinder: a detector of optimal scar trajectories in quantum many-body dynamics
-- [10.1103/8g8w-nkwx](https://doi.org/10.1103/8g8w-nkwx) · ScarFinder: A Detector of Optimal Scar Trajectories in Quantum Many-Body Dynamics
-- [2303.05407](https://arxiv.org/abs/2303.05407) · Asymptotic Quantum Many-Body Scars
-- [2511.17476](https://arxiv.org/abs/2511.17476) · Thermalization of exact quantum many-body scars in spin-1 XY chain under perturbation
-- [2503.22618](https://arxiv.org/abs/2503.22618) · Enhancing Revivals Via Projective Measurements in a Quantum Scarred System
-
-<a id="refs-albedo"></a>
-
-## 83 · Planetary science
-
-[Can two planets look the same but absorb different amounts of sunlight?](https://phyous.github.io/math/#albedo) · [PDF](docs/papers/albedo.pdf) · [Guide](studies/albedo/GUIDE.md)
-
-- [0803.3622](https://arxiv.org/abs/0803.3622) · Inverting Phase Functions to Map Exoplanets
-- [2002.08717](https://arxiv.org/abs/2002.08717) · The Directional Optimal Transport
-- [2110.11837](https://arxiv.org/abs/2110.11837) · Physically-motivated basis functions for temperature maps of exoplanets
-- [2511.18497](https://arxiv.org/abs/2511.18497) · The Albedo Problem and Cloud Cover on Hot Jupiters
-- [2509.09760](https://arxiv.org/abs/2509.09760) · Precise Constraints on the Energy Budget of WASP-121 b from its JWST NIRISS/SOSS Phase Curve
-- [1304.6398](https://arxiv.org/abs/1304.6398) · Lightcurves of Stars & Exoplanets: Estimating Inclination, Obliquity, and Albedo · also in [89](#refs-crescent)
-
-<a id="refs-rossby"></a>
-
-## 84 · Oceanography
-
-[How many wave trios could resonate?](https://phyous.github.io/math/#rossby) · [PDF](docs/papers/rossby.pdf) · [Guide](studies/rossby/GUIDE.md)
-
-- [1210.2036](https://arxiv.org/abs/1210.2036v2) · Complete classification of discrete resonant Rossby/drift wave triads on periodic domains
-- [1605.04637](https://arxiv.org/abs/1605.04637) · The arithmetic geometry of resonant Rossby wave triads
-- [1804.03092](https://arxiv.org/abs/1804.03092) · Discrete resonant Rossby/drift wave triads: an explicit parameterisation and a fast direct numerical search algorithm
-- [1212.5336](https://arxiv.org/abs/1212.5336) · Percolation transition in the kinematics of nonlinear resonance broadening in Charney-Hasegawa-Mima model of Rossby wave turbulence
-- [1307.8272](https://arxiv.org/abs/1307.8272) · Discrete exact and quasi-resonances of Rossby/drift waves on β-plane with periodic boundary conditions
-- [1309.0992](https://arxiv.org/abs/1309.0992) · Comment to the note "Counting of discrete Rossby/drift wave resonant triads", arXiv:1309.0405
-- [1310.5625](https://arxiv.org/abs/1310.5625) · Final comment to the results of Bustamante et al. on discrete Rossby/drift wave resonant and quasi-resonant triads
-- [1309.0405](https://arxiv.org/abs/1309.0405) · Counting of discrete Rossby/drift wave resonant triads
-- [1309.5513](https://arxiv.org/abs/1309.5513) · Counting of discrete Rossby/drift wave resonant triads (again)
-
-<a id="refs-lensmap"></a>
-
-## 85 · Gravitational lensing
-
-[Can two paths of background sources reveal a whole map of hidden mass?](https://phyous.github.io/math/#lensmap) · [PDF](docs/papers/lensmap.pdf) · [Guide](studies/lensmap/GUIDE.md)
-
-- [2409.00145](https://arxiv.org/abs/2409.00145) · Which gravitational lensing degeneracies are broken in wave-optics?
-- [10.1103/PhysRevD.110.103024](https://doi.org/10.1103/PhysRevD.110.103024) · Which gravitational lensing degeneracies are broken in wave-optics?
-- [1207.4692](https://arxiv.org/abs/1207.4692) · Lensing degeneracies and mass substructure
-- [2408.03856](https://arxiv.org/abs/2408.03856) · Invariance transformations in wave-optics lensing: implications for gravitational-wave astrophysics and cosmology
-- [2012.08332](https://arxiv.org/abs/2012.08332) · On some geometric aspects of the class of hv-convex switching components
-- [10.5281/zenodo.24547168](https://doi.org/10.5281/zenodo.24547168) · Manuscript and reproducibility materials for "Gravitational Lenses with Identical Broadband Spectra along Prescribed Source Lines"
-- [10.5281/zenodo.24812030](https://doi.org/10.5281/zenodo.24812030) · Gravitational Lenses with Identical Broadband Spectra along Prescribed Source Lines
-
 <a id="refs-ghost"></a>
 
-## 86 · Astronomical imaging
+## 88 · Astronomical imaging
 
 [Can two bright sources make a telescope see a third?](https://phyous.github.io/math/#ghost) · [PDF](docs/papers/ghost.pdf) · [Guide](studies/ghost/GUIDE.md)
 
@@ -1067,82 +1087,21 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1412.3661](https://arxiv.org/abs/1412.3661) · Central Limit Theorems and Bootstrap in High Dimensions
 - [1301.4807](https://arxiv.org/abs/1301.4807) · Comparison and anti-concentration bounds for maxima of Gaussian random vectors
 
-<a id="refs-ford"></a>
-
-## 87 · Number theory
-
-[Do two ways of scanning the same circles see the same changes?](https://phyous.github.io/math/#ford) · [PDF](docs/papers/ford.pdf) · [Guide](studies/ford/GUIDE.md)
-
-- [1409.6352](https://arxiv.org/abs/1409.6352) · Radial Density in Apollonian Packings
-- [2612.09915](https://arxiv.org/abs/2612.09915v1) · A mean-square lower bound for the Ford-circle density
-- [2207.07722](https://arxiv.org/abs/2207.07722) · The Distribution of Error Terms of Smoothed Summatory Totient Functions
-- [1601.04493](https://arxiv.org/abs/1601.04493) · A New $k$-th Derivative Estimate for Exponential Sums via Vinogradov's Mean Value
-- [10.5281/zenodo.23674086](https://doi.org/10.5281/zenodo.23674086) · Riemann zeros seen from the Zeta Atlas. Explicit formulas on Ford circles, an inverse problem, and a dilation correlation at half height
-
-<a id="refs-catalyst"></a>
-
-## 88 · Quantum thermodynamics
-
-[What happens if a tiny engine’s helper comes back slightly changed?](https://phyous.github.io/math/#catalyst) · [PDF](docs/papers/catalyst.pdf) · [Guide](studies/catalyst/GUIDE.md)
-
-- [2402.10384](https://arxiv.org/abs/2402.10384v2) · Catalytic enhancement in the performance of the microscopic two-stroke heat engine
-- [2401.15173](https://arxiv.org/abs/2401.15173) · Catalytic advantage in Otto-like two-stroke quantum engines
-- [1701.01703](https://arxiv.org/abs/1701.01703) · Energetic instability of passive states in thermodynamics
-- [2010.09070](https://arxiv.org/abs/2010.09070v3) · Catalytic transformations with finite-size environments: applications to cooling and thermometry
-
-<a id="refs-crescent"></a>
-
-## 89 · Astronomical imaging
-
-[Can a dim crescent reveal finer surface patterns than a half-lit planet?](https://phyous.github.io/math/#crescent) · [PDF](docs/papers/crescent.pdf) · [Guide](studies/crescent/GUIDE.md)
-
-- [1802.02075](https://arxiv.org/abs/1802.02075) · Analytic Reflected Lightcurves for Exoplanets
-- [1304.6398](https://arxiv.org/abs/1304.6398) · Lightcurves of Stars & Exoplanets: Estimating Inclination, Obliquity, and Albedo · also in [83](#refs-albedo)
-- [10.1093/mnras/stw068](https://doi.org/10.1093/mnras/stw068) · Inferring planetary obliquity using rotational and orbital photometry
-- [0905.3742](https://arxiv.org/abs/0905.3742) · Alien Maps of an Ocean-Bearing World
-- [1802.06805](https://arxiv.org/abs/1802.06805) · exocartographer: A Bayesian Framework for Mapping Exoplanets in Reflected Light
-
-<a id="refs-heading"></a>
-
-## 90 · Statistical physics
-
-[Does knowing which way a particle is moving give away where it started?](https://phyous.github.io/math/#heading) · [PDF](docs/papers/heading.pdf) · [Guide](studies/heading/GUIDE.md)
-
-- [1712.10149](https://arxiv.org/abs/1712.10149) · Cutoff on Hyperbolic Surfaces · also in [109](#refs-flight)
-- [2502.06325](https://arxiv.org/abs/2502.06325) · Cutoff for geodesic paths on hyperbolic manifolds · also in [53](#refs-geodesic), [109](#refs-flight)
-- [1504.03897](https://arxiv.org/abs/1504.03897) · Limits of renewal processes and Pitman-Yor distribution
-- [1102.4517](https://arxiv.org/abs/1102.4517) · Entropy-driven cutoff phenomena
-- [2508.21055](https://arxiv.org/abs/2508.21055) · Modern aspects of Markov chains: entropy, curvature and the cutoff phenomenon
-- [1510.02883](https://arxiv.org/abs/1510.02883) · Motion among random obstacles on a hyperbolic space · also in [109](#refs-flight)
-- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [74](#refs-cusp), [137](#refs-echo)
-
 <a id="refs-scatter"></a>
 
-## 91 · Gas dynamics
+## 89 · Gas dynamics
 
 [How fast can a gas simulation forget a collision?](https://phyous.github.io/math/#scatter) · [PDF](docs/papers/scatter.pdf) · [Guide](studies/scatter/GUIDE.md)
 
-- [1606.05880](https://arxiv.org/abs/1606.05880) · Spatial statistics for lattice points on the sphere I: Individual results · also in [136](#refs-sky)
-- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [115](#refs-waves), [136](#refs-sky)
-- [math/0405171](https://arxiv.org/abs/math/0405171) · Lattice Points on Circles and Discrete Velocity Models for the Boltzmann Equation · also in [132](#refs-shells)
+- [1606.05880](https://arxiv.org/abs/1606.05880) · Spatial statistics for lattice points on the sphere I: Individual results · also in [135](#refs-sky)
+- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [133](#refs-waves), [135](#refs-sky)
+- [math/0405171](https://arxiv.org/abs/math/0405171) · Lattice Points on Circles and Discrete Velocity Models for the Boltzmann Equation · also in [126](#refs-shells)
 - [1405.3968](https://arxiv.org/abs/1405.3968) · Lagrange Discrete Ordinates: a new angular discretization for the three dimensional linear Boltzmann equation
 - [10.1080/10407790.2012.709163](https://doi.org/10.1080/10407790.2012.709163) · Phase-Function Normalization in the 3-D Discrete-Ordinates Solution of Radiative Transfer—PART I: Conservation of Scattered Energy and Asymmetry Factor
 
-<a id="refs-alias"></a>
-
-## 92 · Statistical physics
-
-[What does it cost to spot a drift that a regular clock hides?](https://phyous.github.io/math/#alias) · [PDF](docs/papers/alias.pdf) · [Guide](studies/alias/GUIDE.md)
-
-- [10.1088/1751-8121/adbc52](https://doi.org/10.1088/1751-8121/adbc52) · Stroboscopic measurements in Markov networks: exact generator reconstruction vs. thermodynamic inference
-- [2412.15642](https://arxiv.org/abs/2412.15642) · Stroboscopic measurements in Markov networks: Exact generator reconstruction vs. thermodynamic inference
-- [1903.08736](https://arxiv.org/abs/1903.08736) · Notes on Markov embedding
-- [2401.00194](https://arxiv.org/abs/2401.00194v2) · On the Identifiability from Modulo Measurements under DFT Sensing Matrix
-- [10.5281/zenodo.25451069](https://doi.org/10.5281/zenodo.25451069) · The Cost of One Off-Grid Measurement in Stroboscopically Aliased Diffusion
-
 <a id="refs-bose"></a>
 
-## 93 · Statistical physics
+## 90 · Statistical physics
 
 [Do the two biggest groups in a quantum gas grow together?](https://phyous.github.io/math/#bose) · [PDF](docs/papers/bose.pdf) · [Guide](studies/bose/GUIDE.md)
 
@@ -1151,57 +1110,31 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2502.10880](https://arxiv.org/abs/2502.10880) · On the fluctuations of the number of atoms in the condensate
 - [2610.36118](https://arxiv.org/abs/2610.36118) · Ensemble-dependent condensate statistics and correlations in an ideal Bose gas
 - [math/0407288](https://arxiv.org/abs/math/0407288) · Selberg's trace formula: an introduction
-- [math/0505007](https://arxiv.org/abs/math/0505007) · Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups · also in [53](#refs-geodesic)
+- [math/0505007](https://arxiv.org/abs/math/0505007) · Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups · also in [59](#refs-geodesic)
 - [cond-mat/9905198](https://arxiv.org/abs/cond-mat/9905198) · Transition Temperature of the homogeneous, weakly interacting Bose gas
-
-<a id="refs-warehouse"></a>
-
-## 94 · Warehouse logistics
-
-[Can a picker come close to the shortest route without leaving an order short?](https://phyous.github.io/math/#warehouse) · [PDF](docs/papers/warehouse.pdf) · [Guide](studies/warehouse/GUIDE.md)
-
-- [2604.27622](https://arxiv.org/abs/2604.27622) · Exact formulations for rectangular-warehouse single-picker routing with scattered storage in single-block and two-block layouts
-- [10.1002/net.70076](https://doi.org/10.1002/net.70076) · The Single Picker Routing Problem with Scattered Storage in Parallel‐Aisle Warehouses With Multiple Blocks
-- [2405.00818](https://arxiv.org/abs/2405.00818) · Approximation Schemes for Orienteering and Deadline TSP in Doubling Metrics
-- [10.1007/3-540-48481-7_4](https://doi.org/10.1007/3-540-48481-7_4) · Approximation Algorithms for the Traveling Purchaser Problem and Its Variants in Network Design
-- [10.1007/s10878-020-00608-x](https://doi.org/10.1007/s10878-020-00608-x) · Parameterized algorithms and complexity for the traveling purchaser problem and its variants
 
 <a id="refs-heatmodes"></a>
 
-## 95 · Mesoscopic thermodynamics
+## 91 · Mesoscopic thermodynamics
 
 [Can more reservoirs replace a second channel for steady heat flow?](https://phyous.github.io/math/#heatmodes) · [PDF](docs/papers/heatmodes.pdf) · [Guide](studies/heatmodes/GUIDE.md)
 
-- [2612.07836](https://arxiv.org/abs/2612.07836) · Thermodynamic uncertainty relations for heat currents in coherent conductors · also in [96](#refs-quietpower)
-- [2502.07917](https://arxiv.org/abs/2502.07917) · Thermodynamic Uncertainty Relations for Coherent Transport · also in [96](#refs-quietpower)
+- [2612.07836](https://arxiv.org/abs/2612.07836) · Thermodynamic uncertainty relations for heat currents in coherent conductors · also in [74](#refs-quietpower)
+- [2502.07917](https://arxiv.org/abs/2502.07917) · Thermodynamic Uncertainty Relations for Coherent Transport · also in [74](#refs-quietpower)
 - [2507.01214](https://arxiv.org/abs/2507.01214) · Thermodynamic bound on current fluctuations in coherent conductors
 
-<a id="refs-quietpower"></a>
+<a id="refs-ballotgap"></a>
 
-## 96 · Quantum thermodynamics
+## 92 · Voting and optimization
 
-[How much power can a heat engine deliver while keeping its electron count unusually steady?](https://phyous.github.io/math/#quietpower) · [PDF](docs/papers/quietpower.pdf) · [Guide](studies/quietpower/GUIDE.md)
+[What do we lose by counting only head-to-head votes?](https://phyous.github.io/math/#ballotgap) · [PDF](docs/papers/ballotgap.pdf) · [Guide](studies/ballotgap/GUIDE.md)
 
-- [2607.11704](https://arxiv.org/pdf/2607.11704v2) · Thermodynamic bound on the Fano factor of a coherent thermoelectric heat engine
-- [2502.07917](https://arxiv.org/pdf/2502.07917v2) · Thermodynamic Uncertainty Relations for Coherent Transport · also in [95](#refs-heatmodes)
-- [2612.07836](https://arxiv.org/pdf/2612.07836v1) · Thermodynamic uncertainty relations for heat currents in coherent conductors · also in [95](#refs-heatmodes)
-- [2106.10205](https://arxiv.org/pdf/2106.10205) · Quantum thermoelectric transmission functions with minimal current fluctuations
-
-<a id="refs-percentile"></a>
-
-## 97 · Voting theory
-
-[How much farther can a vote send people?](https://phyous.github.io/math/#percentile) · [PDF](docs/papers/percentile.pdf) · [Guide](studies/percentile/GUIDE.md)
-
-- [2507.17981](https://arxiv.org/abs/2507.17981v1) · $k$-Approval Veto: A Spectrum of Voting Rules Balancing Metric Distortion and Minority Protection
-- [2612.20914](https://arxiv.org/pdf/2612.20914v1#page=2) · The Percentile Distortion of Asymmetric Maximal Lotteries and the Surprising Equivalence to the Caccetta-H"aggkvist Conjecture · also in [127](#refs-ballotgap)
-- [2610.26535](https://arxiv.org/pdf/2610.26535v1#page=7) · Regularizing the Veto Core
-- [10.5281/zenodo.24536065](https://doi.org/10.5281/zenodo.24536065) · Exact Metric Distortion of the Rank Score Veto Core
-- [10.5281/zenodo.24710749](https://doi.org/10.5281/zenodo.24710749) · Equality in the metric distortion bound for the rank score veto core
+- [2612.20914](https://arxiv.org/abs/2612.20914v1) · The Percentile Distortion of Asymmetric Maximal Lotteries and the Surprising Equivalence to the Caccetta-H"aggkvist Conjecture · also in [118](#refs-percentile)
+- [10.5281/zenodo.25833411](https://doi.org/10.5281/zenodo.25833411) · Exact 1-3-5 maximal lotteries narrow the finite-candidate distortion gap
 
 <a id="refs-verdict"></a>
 
-## 98 · Computational social choice
+## 93 · Computational social choice
 
 [How few results can prove a team lost?](https://phyous.github.io/math/#verdict) · [PDF](docs/papers/verdict.pdf) · [Guide](studies/verdict/GUIDE.md)
 
@@ -1209,39 +1142,48 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2509.09312](https://arxiv.org/abs/2509.09312) · Explaining Tournament Solutions with Minimal Supports
 - [10.1137/1008062](https://doi.org/10.1137/1008062) · Possible Winners in Partially Completed Tournaments
 
+<a id="refs-shearlayers"></a>
+
+## 94 · Seismology
+
+[Can one earthquake signal reveal the order of rock layers?](https://phyous.github.io/math/#shearlayers) · [PDF](docs/papers/shearlayers.pdf) · [Guide](studies/shearlayers/GUIDE.md)
+
+- [10.1111/j.1365-246X.2010.04927.x](https://doi.org/10.1111/j.1365-246X.2010.04927.x) · The non-commutivity of shear wave splitting operators at low frequencies and implications for anisotropy tomography
+- [10.1111/j.1365-246X.2011.05301.x](https://doi.org/10.1111/j.1365-246X.2011.05301.x) · On the interpretation of SKS splitting measurements in the presence of several layers of anisotropy
+- [10.1046/j.1365-246X.2003.01937.x](https://doi.org/10.1046/j.1365-246X.2003.01937.x) · The cross-convolution method for interpreting SKS splitting observations, with application to one and two-layer anisotropic earth models
+- [10.31223/X5R67Z](https://doi.org/10.31223/X5R67Z) · Automated shear-wave splitting analysis for single- and multi- layer anisotropic media
+- [1806.10236](https://arxiv.org/abs/1806.10236) · Product Decomposition of Periodic Functions in Quantum Signal Processing
+- [10.1364/JOSA.54.001267](https://doi.org/10.1364/JOSA.54.001267) · Optical Network Synthesis Using Birefringent Crystals* I Synthesis of Lossless Networks of Equal-Length Crystals
+- [10.1117/12.835380](https://doi.org/10.1117/12.835380) · A low-loss interferometric sensor array with unequal segments
+
+<a id="refs-induced"></a>
+
+## 95 · Ultrafast optics
+
+[When does a laser signal reveal the pulse that made it?](https://phyous.github.io/math/#induced) · [PDF](docs/papers/induced.pdf) · [Guide](studies/induced/GUIDE.md)
+
+- [2505.22534](https://arxiv.org/abs/2505.22534) · Bayesian reconstruction of primordial perturbations from induced gravitational waves
+- [2501.11320](https://arxiv.org/abs/2501.11320) · Reconstructing Primordial Curvature Perturbations via Scalar-Induced Gravitational Waves with LISA
+- [2308.05632](https://arxiv.org/abs/2308.05632) · Model-independent reconstruction of the primordial curvature power spectrum from PTA data
+- [1804.08577](https://arxiv.org/abs/1804.08577) · Semianalytic Calculation of Gravitational Wave Spectrum Nonlinearly Induced from Primordial Curvature Perturbations
+- [2011.05420](https://arxiv.org/abs/2011.05420) · Letter to the editor: A short complex-variable proof of the Titchmarsh convolution theorem
+- [2212.06534](https://arxiv.org/abs/2212.06534) · On uniqueness and ill-posedness for the deautoconvolution problem in the multi-dimensional case
+- [1301.6061](https://arxiv.org/abs/1301.6061) · Regularization of an autoconvolution problem in ultrashort laser pulse characterization
+- [1508.00701](https://arxiv.org/abs/1508.00701) · Variational regularization of complex deautoconvolution and phase retrieval in ultrashort laser pulse characterization
+- [10.5281/zenodo.25728658](https://doi.org/10.5281/zenodo.25728658) · Reproducibility code for "One-octave uniqueness and edge-dependent stability for scalar-induced gravitational waves"
+
 <a id="refs-scaffolds"></a>
 
-## 99 · 3D printing
+## 96 · 3D printing
 
 [How high should two supports meet under a 3D print?](https://phyous.github.io/math/#scaffolds) · [PDF](docs/papers/scaffolds.pdf) · [Guide](studies/scaffolds/GUIDE.md)
 
 - [1409.1714](https://arxiv.org/abs/1409.1714) · A level set based method for fixing overhangs in 3D printing
 - [10.1007/s00453-013-9867-z](https://doi.org/10.1007/s00453-013-9867-z) · Angle-Restricted Steiner Arborescences for Flow Map Layout
 
-<a id="refs-watch"></a>
-
-## 100 · Quantum dynamics
-
-[Can a quantum particle hide forever from a moving detector?](https://phyous.github.io/math/#watch) · [PDF](docs/papers/watch.pdf) · [Guide](studies/watch/GUIDE.md)
-
-- [1906.08112](https://arxiv.org/abs/1906.08112) · Dark states of quantum search cause imperfect detection
-- [2604.03593](https://arxiv.org/abs/2604.03593) · Moving Detector Quantum Walk with Random Relocation
-- [1203.0129](https://arxiv.org/abs/1203.0129) · Controllability and observability of grid graphs via reduction and symmetries
-- [10.1109/TAC.2026.3698015](https://doi.org/10.1109/TAC.2026.3698015) · Minimal Controllability of Sphere and Torus Grid Graphs
-- [1410.5688](https://arxiv.org/abs/1410.5688) · Quantum union bounds for sequential projective measurements
-
-<a id="refs-flyby"></a>
-
-## 101 · Space geodesy
-
-[What parts of an asteroid’s gravity can a perfect flyby still miss?](https://phyous.github.io/math/#flyby) · [PDF](docs/papers/flyby.pdf) · [Guide](studies/flyby/GUIDE.md)
-
-- [10.2514/6.2014-4358](https://doi.org/10.2514/6.2014-4358) · Flyby Characterization of Lower-degree Spherical Harmonics around Small Bodies
-- [10.1093/rasti/rzag112](https://doi.org/10.1093/rasti/rzag112) · Machine Learning priors for Phobos gravity inversion and higher-degree spherical-harmonic completion
-
 <a id="refs-pulses"></a>
 
-## 102 · Quantum computing
+## 97 · Quantum computing
 
 [What if a qubit remembers the previous pulse?](https://phyous.github.io/math/#pulses) · [PDF](docs/papers/pulses.pdf) · [Guide](studies/pulses/GUIDE.md)
 
@@ -1257,14 +1199,79 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [quant-ph/0208056](https://arxiv.org/abs/quant-ph/0208056) · Robust dynamical decoupling with bounded controls
 - [2601.01988](https://arxiv.org/abs/2601.01988) · Continuous Unitary Designs for Universally Robust Quantum Control
 
-<a id="refs-ripples"></a>
+<a id="refs-faircuts"></a>
 
-## 103 · Fluid dynamics
+## 98 · Fair division
 
-[Can a crest and two troughs hide a standing wave?](https://phyous.github.io/math/#ripples) · [PDF](docs/papers/ripples.pdf) · [Guide](studies/ripples/GUIDE.md)
+[How many handovers does a fair split of jobs need?](https://phyous.github.io/math/#faircuts) · [PDF](docs/papers/faircuts.pdf) · [Guide](studies/faircuts/GUIDE.md)
 
-- [10.1017/jfm.2026.11815](https://doi.org/10.1017/jfm.2026.11815) · Three-dimensional gravity-capillary standing waves: computation, resonance and instability
-- [2512.11191](https://arxiv.org/abs/2512.11191v2) · Three-dimensional gravity-capillary standing waves: computation, resonance and instability
+- [1808.09406](https://arxiv.org/abs/1808.09406) · Almost Envy-Free Allocations with Connected Bundles
+- [10.1613/jair.1.22553](https://doi.org/10.1613/jair.1.22553) · Efficient Constructions of EFX Allocations for Two Types of Indivisible Goods
+- [10.1609/aaai.v31i1.10584](https://doi.org/10.1609/aaai.v31i1.10584) · Envy-Free Mechanisms with Minimum Number of Cuts
+- [1707.04769](https://arxiv.org/abs/1707.04769) · Almost Envy-Freeness with General Valuations
+- [10.37236/168](https://doi.org/10.37236/168) · Combinatorial Necklace Splitting
+
+<a id="refs-twist"></a>
+
+## 99 · Nonlinear dynamics
+
+[How long can a ring of clocks remember a wave?](https://phyous.github.io/math/#twist) · [PDF](docs/papers/twist.pdf) · [Guide](studies/twist/GUIDE.md)
+
+- [1512.04266](https://arxiv.org/abs/1512.04266) · Multistability of Phase-Locking and Topological Winding Numbers in Locally Coupled Kuramoto Models on Single-Loop Networks
+- [1801.03028](https://arxiv.org/abs/1801.03028) · Pattern selection in a ring of Kuramoto oscillators
+- [1605.07925](https://arxiv.org/abs/1605.07925) · Topologically Protected Loop Flows in High Voltage AC Power Grids
+- [2601.02089](https://arxiv.org/abs/2601.02089) · Feedback control of twisted states in the Kuramoto model on nearest neighbor and complete simple graphs
+
+<a id="refs-traps"></a>
+
+## 100 · Random walks
+
+[Where should four detectors go if the particle sometimes takes long jumps?](https://phyous.github.io/math/#traps) · [PDF](docs/papers/traps.pdf) · [Guide](studies/traps/GUIDE.md)
+
+- [1707.05843](https://arxiv.org/abs/1707.05843) · On recurrence of random walks with long-range steps generated by fractional Laplacian matrices on regular networks and simple cubic lattices
+- [2504.12084](https://arxiv.org/abs/2504.12084v2) · Green's functions of the fractional Laplacian on a square -- boundary considerations and applications to the Lévy flight narrow capture problem
+- [1511.01916](https://arxiv.org/abs/1511.01916) · Graphs that are simultaneously efficient open domination and efficient closed domination graphs
+- [1011.1058](https://arxiv.org/abs/1011.1058) · An entropy based proof of the Moore bound for irregular graphs
+- [1509.02533](https://arxiv.org/abs/1509.02533) · Absorbing random-walk centrality: Theory and algorithms
+- [math/0607446](https://arxiv.org/abs/math/0607446) · Universally optimal distribution of points on spheres
+- [1212.1913](https://arxiv.org/abs/1212.1913) · Energy-minimizing error-correcting codes
+
+<a id="refs-rossby"></a>
+
+## 101 · Oceanography
+
+[How many wave trios could resonate?](https://phyous.github.io/math/#rossby) · [PDF](docs/papers/rossby.pdf) · [Guide](studies/rossby/GUIDE.md)
+
+- [1210.2036](https://arxiv.org/abs/1210.2036v2) · Complete classification of discrete resonant Rossby/drift wave triads on periodic domains
+- [1605.04637](https://arxiv.org/abs/1605.04637) · The arithmetic geometry of resonant Rossby wave triads
+- [1804.03092](https://arxiv.org/abs/1804.03092) · Discrete resonant Rossby/drift wave triads: an explicit parameterisation and a fast direct numerical search algorithm
+- [1212.5336](https://arxiv.org/abs/1212.5336) · Percolation transition in the kinematics of nonlinear resonance broadening in Charney-Hasegawa-Mima model of Rossby wave turbulence
+- [1307.8272](https://arxiv.org/abs/1307.8272) · Discrete exact and quasi-resonances of Rossby/drift waves on β-plane with periodic boundary conditions
+- [1309.0992](https://arxiv.org/abs/1309.0992) · Comment to the note "Counting of discrete Rossby/drift wave resonant triads", arXiv:1309.0405
+- [1310.5625](https://arxiv.org/abs/1310.5625) · Final comment to the results of Bustamante et al. on discrete Rossby/drift wave resonant and quasi-resonant triads
+- [1309.0405](https://arxiv.org/abs/1309.0405) · Counting of discrete Rossby/drift wave resonant triads
+- [1309.5513](https://arxiv.org/abs/1309.5513) · Counting of discrete Rossby/drift wave resonant triads (again)
+
+<a id="refs-watch"></a>
+
+## 102 · Quantum dynamics
+
+[Can a quantum particle hide forever from a moving detector?](https://phyous.github.io/math/#watch) · [PDF](docs/papers/watch.pdf) · [Guide](studies/watch/GUIDE.md)
+
+- [1906.08112](https://arxiv.org/abs/1906.08112) · Dark states of quantum search cause imperfect detection
+- [2604.03593](https://arxiv.org/abs/2604.03593) · Moving Detector Quantum Walk with Random Relocation
+- [1203.0129](https://arxiv.org/abs/1203.0129) · Controllability and observability of grid graphs via reduction and symmetries
+- [10.1109/TAC.2026.3698015](https://doi.org/10.1109/TAC.2026.3698015) · Minimal Controllability of Sphere and Torus Grid Graphs
+- [1410.5688](https://arxiv.org/abs/1410.5688) · Quantum union bounds for sequential projective measurements
+
+<a id="refs-flyby"></a>
+
+## 103 · Space geodesy
+
+[What parts of an asteroid’s gravity can a perfect flyby still miss?](https://phyous.github.io/math/#flyby) · [PDF](docs/papers/flyby.pdf) · [Guide](studies/flyby/GUIDE.md)
+
+- [10.2514/6.2014-4358](https://doi.org/10.2514/6.2014-4358) · Flyby Characterization of Lower-degree Spherical Harmonics around Small Bodies
+- [10.1093/rasti/rzag112](https://doi.org/10.1093/rasti/rzag112) · Machine Learning priors for Phobos gravity inversion and higher-degree spherical-harmonic completion
 
 <a id="refs-coronagraph"></a>
 
@@ -1287,9 +1294,284 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1016/j.compstruct.2018.05.120](https://doi.org/10.1016/j.compstruct.2018.05.120) · Quasi-trivial stacking sequences for the design of thick laminates
 - [1912.03491](https://arxiv.org/abs/1912.03491) · Littlewood Polynomials, Spectral-Null Codes, and Equipowerful Partitions
 
+<a id="refs-polarfly"></a>
+
+## 106 · Computer networks
+
+[Can 993 routers stay four hops apart after losing half their links?](https://phyous.github.io/math/#polarfly) · [PDF](docs/papers/polarfly.pdf) · [Guide](studies/polarfly/GUIDE.md)
+
+- [2208.01695](https://arxiv.org/abs/2208.01695) · PolarFly: A Cost-Effective and Flexible Low-Diameter Topology
+- [10.1090/S0002-9947-1981-0621971-7](https://doi.org/10.1090/S0002-9947-1981-0621971-7) · The diameter of random graphs
+
+<a id="refs-powder"></a>
+
+## 107 · Materials science
+
+[Can two different crystals give the same diffraction rings?](https://phyous.github.io/math/#powder) · [PDF](docs/papers/powder.pdf) · [Guide](studies/powder/GUIDE.md)
+
+- [math-ph/0610012](https://arxiv.org/abs/math-ph/0610012) · Pinwheel patterns and powder diffraction
+- [10.4064/aa-83-3-271-281](https://doi.org/10.4064/aa-83-3-271-281) · Distinct zeros of L-functions
+
+<a id="refs-talbot"></a>
+
+## 108 · Wave optics
+
+[How soon can a light pattern come back into focus?](https://phyous.github.io/math/#talbot) · [PDF](docs/papers/talbot.pdf) · [Guide](studies/talbot/GUIDE.md)
+
+- [1204.5994](https://arxiv.org/abs/1204.5994) · Aberration-like cusped focusing in the post-paraxial Talbot effect
+- [10.1364/JOSA.73.000707](https://doi.org/10.1364/JOSA.73.000707) · Aberration-free nonparaxial self-imaging
+- [10.1364/OE.20.014284](https://doi.org/10.1364/OE.20.014284) · Talbot effect beyond the paraxial limit at optical frequencies
+- [10.1364/JOSAA.32.002365](https://doi.org/10.1364/JOSAA.32.002365) · Influence of oblique illumination on perfect Talbot imaging and nearly perfect self-imaging for gratings beyond five diffraction orders
+- [10.1364/opticaopen.34070454](https://doi.org/10.1364/opticaopen.34070454) · Greatest-common-divisor arithmetic in self-imaging revivals
+
+<a id="refs-spectra"></a>
+
+## 109 · Astronomical spectroscopy
+
+[Which three lines in a quasar spectrum matter most?](https://phyous.github.io/math/#spectra) · [PDF](docs/papers/spectra.pdf) · [Guide](studies/spectra/GUIDE.md)
+
+- [1812.03628](https://arxiv.org/abs/1812.03628) · H$_2$/HD molecular data for analysis of quasar spectra in search of varying constants
+- [1611.05191](https://arxiv.org/abs/1611.05191) · Constraint on a varying proton-to-electron mass ratio from H2 and HD absorption at z = 2.34
+- [1001.4078](https://arxiv.org/abs/1001.4078) · Keck telescope constraint on cosmological variation of the proton-to-electron mass ratio
+- [2103.10676](https://arxiv.org/abs/2103.10676) · HD molecules at high redshift: cosmic-ray ionization rate in the diffuse interstellar medium
+- [1409.4467](https://arxiv.org/abs/1409.4467) · Impact of instrumental systematic errors on fine-structure constant measurements with quasar spectra
+
+<a id="refs-shadow"></a>
+
+## 110 · Exoplanets
+
+[Could two planets cast the same spectral shadow?](https://phyous.github.io/math/#shadow) · [PDF](docs/papers/shadow.pdf) · [Guide](studies/shadow/GUIDE.md)
+
+- [0911.5361](https://arxiv.org/abs/0911.5361) · Line-profile tomography of exoplanet transits I: The Doppler shadow of HD 189733b
+- [1709.00680](https://arxiv.org/abs/1709.00680) · Characterising exo-ringsystems around fast-rotating stars using the Rossiter-McLaughlin effect
+- [2608.13163](https://arxiv.org/abs/2608.13163) · A Radon Transform Perspective on Exoplanet Transits
+- [2612.29542](https://arxiv.org/abs/2612.29542) · On the Detectability of Planetary Shape Distortions with Shadow Imaging
+- [1804.01490](https://arxiv.org/abs/1804.01490) · Sparse non-negative super-resolution -- simplified and stabilised
+- [2603.13463](https://arxiv.org/abs/2603.13463) · Exploring the surface of HD 189733 via Doppler shadow analysis of planetary transits
+
+<a id="refs-supports"></a>
+
+## 111 · Mechanical design
+
+[How far off center can a load sit if two supports fail?](https://phyous.github.io/math/#supports) · [PDF](docs/papers/supports.pdf) · [Guide](studies/supports/GUIDE.md)
+
+- [10.1007/978-3-642-57678-2_36](https://doi.org/10.1007/978-3-642-57678-2_36) · Computing zonoid trimmed regions of bivariate data sets
+- [1903.07999](https://arxiv.org/abs/1903.07999) · Feasible Region: an Actuation-Aware Extension of the Support Region
+- [10.1109/LRA.2022.3184806](https://doi.org/10.1109/LRA.2022.3184806) · Feasible Wrench Set Computation for Legged Robots
+
+<a id="refs-diode"></a>
+
+## 112 · Heat transfer
+
+[How much more heat can a rod pass in one direction than the other?](https://phyous.github.io/math/#diode) · [PDF](docs/papers/diode.pdf) · [Guide](studies/diode/GUIDE.md)
+
+- [10.1038/srep12677](https://doi.org/10.1038/srep12677) · Maximal rectification ratios for idealized bi-segment thermal rectifiers
+- [1808.06593](https://arxiv.org/abs/1808.06593) · On the thermal rectification factor in steady heat conduction
+- [10.1088/1674-1056/acc78c](https://doi.org/10.1088/1674-1056/acc78c) · Enhancement of thermal rectification by asymmetry engineering of thermal conductivity and geometric structure for multi-segment thermal rectifier
+- [10.1103/PhysRevE.98.042131](https://doi.org/10.1103/PhysRevE.98.042131) · Optimal thermal rectification of heterojunctions under Fourier law
+- [10.21203/rs.3.rs-11058050/v1](https://doi.org/10.21203/rs.3.rs-11058050/v1) · Geometry-independent limits of passive thermal rectification: optimal bilayers and gains from material diversity
+
+<a id="refs-shaping"></a>
+
+## 113 · Vibration control
+
+[How fast can a machine take a step without ringing afterward?](https://phyous.github.io/math/#shaping) · [PDF](docs/papers/shaping.pdf) · [Guide](studies/shaping/GUIDE.md)
+
+- [10.1049/ip-cta:19971439](https://doi.org/10.1049/ip-cta:19971439) · Convolved and simultaneous two-modeinput shapers
+- [10.1371/journal.pone.0276669](https://doi.org/10.1371/journal.pone.0276669) · Specified-duration shapers for suppressing residual vibrations
+- [math/0601021](https://arxiv.org/abs/math/0601021) · On the gaps between zeros of trigonometric polynomials
+- [10.1109/ACC.1994.735015](https://doi.org/10.1109/ACC.1994.735015) · A zero-placement technique for designing shaped inputs to suppress multiple-mode vibration
+- [10.1109/ACC.1998.688422](https://doi.org/10.1109/ACC.1998.688422) · An analysis and comparison of frequency-domain and time-domain input shaping
+
+<a id="refs-rockloss"></a>
+
+## 114 · Computational geophysics
+
+[How much memory does a simulation need to model how rock absorbs earthquake waves?](https://phyous.github.io/math/#rockloss) · [PDF](docs/papers/rockloss.pdf) · [Guide](studies/rockloss/GUIDE.md)
+
+- [10.1093/gji/ggw024](https://doi.org/10.1093/gji/ggw024) · Highly accurate stability-preserving optimization of the Zener viscoelastic model, with application to wave propagation in the presence of strong attenuation
+- [10.1190/1.1759468](https://doi.org/10.1190/1.1759468) · Finite-difference modeling of viscoelastic materials with quality factors of arbitrary magnitude
+- [2106.05098](https://arxiv.org/abs/2106.05098) · On the rational approximation of Markov functions,with applications to the computation of Markovfunctions of Toeplitz matrices
+
+<a id="refs-helicity"></a>
+
+## 115 · Radio astronomy
+
+[Can radio light tell which way a magnetic field twists?](https://phyous.github.io/math/#helicity) · [PDF](docs/papers/helicity.pdf) · [Guide](studies/helicity/GUIDE.md)
+
+- [1401.4152](https://arxiv.org/abs/1401.4152) · Magnetic field tomography, helical magnetic fields and Faraday depolarization
+- [1401.4102](https://arxiv.org/abs/1401.4102) · Faraday signature of magnetic helicity from reduced depolarization
+- [1008.1243](https://arxiv.org/abs/1008.1243) · Imprints of magnetic power and helicity spectra on radio polarimetry statistics
+- [2607.09569](https://arxiv.org/abs/2607.09569) · Hamiltonian variational reconstruction of the 3D magnetic geometry of relativistic jets
+- [2608.24490](https://arxiv.org/abs/2608.24490) · Probing the Three-Dimensional Structure of a Jet with Faraday Tomography
+
+<a id="refs-dustscreen"></a>
+
+## 116 · Cosmic microwave background
+
+[Can dust in our galaxy look exactly like light from the early universe?](https://phyous.github.io/math/#dustscreen) · [PDF](docs/papers/dustscreen.pdf) · [Guide](studies/dustscreen/GUIDE.md)
+
+- [1709.07897](https://arxiv.org/abs/1709.07897) · Mitigating Complex Dust Foregrounds in Future CMB Polarization Experiments
+- [2101.09291](https://arxiv.org/abs/2101.09291) · Evidence for Line-of-Sight Frequency Decorrelation of Polarized Dust Emission in $Planck$ Data
+- [2607.21247](https://arxiv.org/abs/2607.21247) · Contribution to the 2026 Cosmology session of the 60th Rencontres de Moriond: Galactic moments: Understanding polarized foregrounds complexity in the quest for CMB primordial $B$ modes with LiteBIRD
+- [2110.00483](https://arxiv.org/abs/2110.00483) · BICEP / Keck XIII: Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season
+- [2012.04047](https://arxiv.org/abs/2012.04047) · Receiver development for BICEP Array, a next-generation CMB polarimeter at the South Pole
+- [2401.13415](https://arxiv.org/abs/2401.13415) · Least response method to separate CMB spectral distortions from foregrounds
+
+<a id="refs-lattice"></a>
+
+## 117 · Mathematical crystallography
+
+[How much can one measurement tell us about the shape of a crystal grid?](https://phyous.github.io/math/#lattice) · [PDF](docs/papers/lattice.pdf) · [Guide](studies/lattice/GUIDE.md)
+
+- [2212.10727](https://arxiv.org/abs/2212.10727) · On Minima of Difference of Epstein Zeta Functions and Exact Solutions to Lennard-Jones Lattice Energy
+- [2607.21505](https://arxiv.org/abs/2607.21505) · Statistical properties of Hecke correspondences
+- [1902.04180](https://arxiv.org/abs/1902.04180v3) · Modular graph functions and odd cuspidal functions -- Fourier and Poincaré series
+- [2307.07491](https://arxiv.org/abs/2307.07491v2) · Two string theory flavours of generalised Eisenstein series
+- [1512.01299](https://arxiv.org/abs/1512.01299) · The Second Moment of Sums of Coefficients of Cusp Forms
+
+<a id="refs-percentile"></a>
+
+## 118 · Voting theory
+
+[How much farther can a vote send people?](https://phyous.github.io/math/#percentile) · [PDF](docs/papers/percentile.pdf) · [Guide](studies/percentile/GUIDE.md)
+
+- [2507.17981](https://arxiv.org/abs/2507.17981v1) · $k$-Approval Veto: A Spectrum of Voting Rules Balancing Metric Distortion and Minority Protection
+- [2612.20914](https://arxiv.org/pdf/2612.20914v1#page=2) · The Percentile Distortion of Asymmetric Maximal Lotteries and the Surprising Equivalence to the Caccetta-H"aggkvist Conjecture · also in [92](#refs-ballotgap)
+- [2610.26535](https://arxiv.org/pdf/2610.26535v1#page=7) · Regularizing the Veto Core
+- [10.5281/zenodo.24536065](https://doi.org/10.5281/zenodo.24536065) · Exact Metric Distortion of the Rank Score Veto Core
+- [10.5281/zenodo.24710749](https://doi.org/10.5281/zenodo.24710749) · Equality in the metric distortion bound for the rank score veto core
+
+<a id="refs-neutrinos"></a>
+
+## 119 · Neutrino astrophysics
+
+[Can two neutrino beams look the same and barely overlap?](https://phyous.github.io/math/#neutrinos) · [PDF](docs/papers/neutrinos.pdf) · [Guide](studies/neutrinos/GUIDE.md)
+
+- [2206.08444](https://arxiv.org/abs/2206.08444) · Evaluating Approximate Flavor Instability Metrics in Neutron Star Mergers
+- [2104.04106](https://arxiv.org/abs/2104.04106) · Fast flavor instabilities and the search for neutrino angular crossings
+- [2506.20723](https://arxiv.org/abs/2506.20723) · Diagnosing electron-neutrino lepton number crossings in core-collapse supernovae: A comparison of methods
+- [2212.05820](https://arxiv.org/abs/2212.05820) · Lower Bounds for the Total Variation Distance Given Means and Variances of Distributions
+- [2607.12558](https://arxiv.org/abs/2607.12558) · Machine Learning Detection of Non-Axisymmetric Fast Flavor Instabilities in Compact Objects
+- [1310.5325](https://arxiv.org/abs/1310.5325) · Compatibility of state assignments and pooling of information
+- [1311.4722](https://arxiv.org/abs/1311.4722v4) · A new quantum version of f-divergence
+
+<a id="refs-crystal"></a>
+
+## 120 · Condensed matter
+
+[Why do extra electron states carry so little current?](https://phyous.github.io/math/#crystal) · [PDF](docs/papers/crystal.pdf) · [Guide](studies/crystal/GUIDE.md)
+
+- [1211.5666](https://arxiv.org/abs/1211.5666) · Lattice Green's functions for kagome, diced and hyperkagome lattices
+- [2608.28141](https://arxiv.org/abs/2608.28141v3) · Lattice Green's function of the hyperkagome lattice: modular uniformization at level 30 from an orthogonal differential Galois group
+- [1609.09762](https://arxiv.org/abs/1609.09762) · Three-dimensional higher-spin Dirac and Weyl dispersions in the strongly isotropic $K_4$ crystal
+- [1305.6999](https://arxiv.org/abs/1305.6999) · Transport functions for hypercubic and Bethe lattices
+- [2202.02133](https://arxiv.org/abs/2202.02133) · Electron Spectrum Topology and Giant Density-of-States Singularities in Cubic Lattices
+
+<a id="refs-scar"></a>
+
+## 121 · Quantum dynamics
+
+[Why can a search for a repeating quantum motion slow down as the system grows?](https://phyous.github.io/math/#scar) · [PDF](docs/papers/scar.pdf) · [Guide](studies/scar/GUIDE.md)
+
+- [2504.12383](https://arxiv.org/abs/2504.12383) · ScarFinder: a detector of optimal scar trajectories in quantum many-body dynamics
+- [10.1103/8g8w-nkwx](https://doi.org/10.1103/8g8w-nkwx) · ScarFinder: A Detector of Optimal Scar Trajectories in Quantum Many-Body Dynamics
+- [2303.05407](https://arxiv.org/abs/2303.05407) · Asymptotic Quantum Many-Body Scars
+- [2511.17476](https://arxiv.org/abs/2511.17476) · Thermalization of exact quantum many-body scars in spin-1 XY chain under perturbation
+- [2503.22618](https://arxiv.org/abs/2503.22618) · Enhancing Revivals Via Projective Measurements in a Quantum Scarred System
+
+<a id="refs-ford"></a>
+
+## 122 · Number theory
+
+[Do two ways of scanning the same circles see the same changes?](https://phyous.github.io/math/#ford) · [PDF](docs/papers/ford.pdf) · [Guide](studies/ford/GUIDE.md)
+
+- [1409.6352](https://arxiv.org/abs/1409.6352) · Radial Density in Apollonian Packings
+- [2612.09915](https://arxiv.org/abs/2612.09915v1) · A mean-square lower bound for the Ford-circle density
+- [2207.07722](https://arxiv.org/abs/2207.07722) · The Distribution of Error Terms of Smoothed Summatory Totient Functions
+- [1601.04493](https://arxiv.org/abs/1601.04493) · A New $k$-th Derivative Estimate for Exponential Sums via Vinogradov's Mean Value
+- [10.5281/zenodo.23674086](https://doi.org/10.5281/zenodo.23674086) · Riemann zeros seen from the Zeta Atlas. Explicit formulas on Ford circles, an inverse problem, and a dilation correlation at half height
+
+<a id="refs-hall"></a>
+
+## 123 · Quantum Hall physics
+
+[How big a blank spot can a magnetic sweep leave?](https://phyous.github.io/math/#hall) · [PDF](docs/papers/hall.pdf) · [Guide](studies/hall/GUIDE.md)
+
+- [1308.3334](https://arxiv.org/abs/1308.3334) · A numerical study of the window condition for Chern numbers of Hofstadter Butterflies
+- [2507.13418](https://arxiv.org/abs/2507.13418) · The Hofstadter Butterfly: Bridging Condensed Matter, Topology, and Number Theory
+- [2411.17823](https://arxiv.org/abs/2411.17823) · Triple sums of Kloosterman sums and the discrepancy of modular inverses
+- [2003.09955](https://arxiv.org/abs/2003.09955) · Distributing Points on the Torus via Modular Inverses
+- [10.1017/S0027763000006358](https://doi.org/10.1017/S0027763000006358) · On plain lattice points whose coordinates are reciprocals modulo a prime
+- [10.3792/pjaa.68.198](https://doi.org/10.3792/pjaa.68.198) · On a problem of Dinaburg and Sinai
+- [10.5281/zenodo.25506092](https://doi.org/10.5281/zenodo.25506092) · Modular inverses with their denominators and balanced products in progressions
+- [cond-mat/0503172](https://arxiv.org/abs/cond-mat/0503172) · Chern Numbers in Discretized Brillouin Zone: Efficient Method of Computing (Spin) Hall Conductances
+
+<a id="refs-paths"></a>
+
+## 124 · Discrete geometry
+
+[Can a rule win a thousand times and still lose?](https://phyous.github.io/math/#paths) · [PDF](docs/papers/paths.pdf) · [Guide](studies/paths/GUIDE.md)
+
+- [1603.09587](https://arxiv.org/abs/1603.09587) · On the number of lattice convex chains
+- [1606.05062](https://arxiv.org/abs/1606.05062) · Convex lattice polygonal lines with a constrained number of vertices
+- [1706.06394](https://arxiv.org/abs/1706.06394) · Chebyshev's bias for analytic L-functions
+- [1910.08983](https://arxiv.org/abs/1910.08983) · Chebyshev's conjecture and the prime number race
+
+<a id="refs-origami"></a>
+
+## 125 · Mathematical origami
+
+[How many fold choices can we switch independently?](https://phyous.github.io/math/#origami) · [PDF](docs/papers/origami.pdf) · [Guide](studies/origami/GUIDE.md)
+
+- [2203.14173](https://arxiv.org/abs/2203.14173) · Maximal origami flip graphs of flat-foldable vertices: properties and algorithms
+- [2506.19700](https://arxiv.org/abs/2506.19700) · The Origami flip graph of the $2\times n$ Miura-ori
+- [1410.5022](https://arxiv.org/abs/1410.5022) · Counting mountain-valley assignments for flat folds
+
+<a id="refs-shells"></a>
+
+## 126 · Geometry and gas simulations
+
+[Can a finer grid erase a directional bias?](https://phyous.github.io/math/#shells) · [PDF](docs/papers/shells.pdf) · [Guide](studies/shells/GUIDE.md)
+
+- [1004.1520](https://arxiv.org/abs/1004.1520) · Toy models for D. H. Lehmer's conjecture II · also in [70](#refs-compass)
+- [2104.06846](https://arxiv.org/abs/2104.06846) · Statistics for Kneser p-neighbors
+- [math/0405171](https://arxiv.org/abs/math/0405171) · Lattice Points on Circles and Discrete Velocity Models for the Boltzmann Equation · also in [89](#refs-scatter)
+- [10.2307/1970831](https://doi.org/10.2307/1970831) · On Modular Forms of Half Integral Weight
+
+<a id="refs-ripples"></a>
+
+## 127 · Fluid dynamics
+
+[Can a crest and two troughs hide a standing wave?](https://phyous.github.io/math/#ripples) · [PDF](docs/papers/ripples.pdf) · [Guide](studies/ripples/GUIDE.md)
+
+- [10.1017/jfm.2026.11815](https://doi.org/10.1017/jfm.2026.11815) · Three-dimensional gravity-capillary standing waves: computation, resonance and instability
+- [2512.11191](https://arxiv.org/abs/2512.11191v2) · Three-dimensional gravity-capillary standing waves: computation, resonance and instability
+
+<a id="refs-magnet"></a>
+
+## 128 · Statistical physics
+
+[Which spin measurement distinguishes two rings with the same bulk behavior?](https://phyous.github.io/math/#magnet) · [PDF](docs/papers/magnet.pdf) · [Guide](studies/magnet/GUIDE.md)
+
+- [1312.1261](https://arxiv.org/abs/1312.1261) · Decision problems, complexity, traces, and representations
+- [1307.1114](https://arxiv.org/abs/1307.1114) · Hearing the Shape of the Ising Model with a Programmable Superconducting-Flux Annealer
+- [2005.01241](https://arxiv.org/abs/2005.01241) · Discriminating Non-Isomorphic Graphs with an Experimental Quantum Annealer
+- [1403.2439](https://arxiv.org/abs/1403.2439) · String Reconstruction from Substring Compositions
+
+<a id="refs-pickup"></a>
+
+## 129 · Electrical engineering
+
+[Why do equations in a 2015 pickup preprint predict growth?](https://phyous.github.io/math/#pickup) · [PDF](docs/papers/pickup.pdf) · [Guide](studies/pickup/GUIDE.md)
+
+- [1508.01246](https://arxiv.org/pdf/1508.01246v1) · Inter-winding Distributed Capacitance and Guitar Pickup Transient Response
+- [10.1109/TMAG.2014.2364041](https://doi.org/10.1109/TMAG.2014.2364041) · Interwinding Distributed Capacitance and Guitar Pickup Transient Response
+- [1107.2006](https://arxiv.org/abs/1107.2006) · Port-Hamiltonian systems on graphs
+
 <a id="refs-cadence"></a>
 
-## 106 · Exoplanet surveys
+## 130 · Exoplanet surveys
 
 [When should a telescope take three pictures?](https://phyous.github.io/math/#cadence) · [PDF](docs/papers/cadence.pdf) · [Guide](studies/cadence/GUIDE.md)
 
@@ -1299,20 +1581,11 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [0804.1150](https://arxiv.org/abs/0804.1150) · Predicting the Yields of Photometric Surveys for Transiting Extrasolar Planets
 - [1406.6381](https://arxiv.org/abs/1406.6381) · Transit and Radial Velocity Survey Efficiency Comparison for a Habitable Zone Earth
 - [math/0603373](https://arxiv.org/abs/math/0603373) · Escape from a circle and Riemann hypotheses
-- [1103.1225](https://arxiv.org/abs/1103.1225) · New horizons in multidimensional diffusion: The Lorentz gas and the Riemann Hypothesis · also in [48](#refs-corridors)
-
-<a id="refs-polarfly"></a>
-
-## 107 · Computer networks
-
-[Can 993 routers stay four hops apart after losing half their links?](https://phyous.github.io/math/#polarfly) · [PDF](docs/papers/polarfly.pdf) · [Guide](studies/polarfly/GUIDE.md)
-
-- [2208.01695](https://arxiv.org/abs/2208.01695) · PolarFly: A Cost-Effective and Flexible Low-Diameter Topology
-- [10.1090/S0002-9947-1981-0621971-7](https://doi.org/10.1090/S0002-9947-1981-0621971-7) · The diameter of random graphs
+- [1103.1225](https://arxiv.org/abs/1103.1225) · New horizons in multidimensional diffusion: The Lorentz gas and the Riemann Hypothesis · also in [53](#refs-corridors)
 
 <a id="refs-updates"></a>
 
-## 108 · Wireless scheduling
+## 131 · Wireless scheduling
 
 [Can a sensor send fresher news on the same battery?](https://phyous.github.io/math/#updates) · [PDF](docs/papers/updates.pdf) · [Guide](studies/updates/GUIDE.md)
 
@@ -1326,115 +1599,31 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-flight"></a>
 
-## 109 · Statistical physics
+## 132 · Statistical physics
 
 [How long does a particle remember where it started?](https://phyous.github.io/math/#flight) · [PDF](docs/papers/flight.pdf) · [Guide](studies/flight/GUIDE.md)
 
-- [1712.10149](https://arxiv.org/abs/1712.10149) · Cutoff on Hyperbolic Surfaces · also in [90](#refs-heading)
-- [2502.06325](https://arxiv.org/abs/2502.06325) · Cutoff for geodesic paths on hyperbolic manifolds · also in [53](#refs-geodesic), [90](#refs-heading)
-- [1510.02883](https://arxiv.org/abs/1510.02883) · Motion among random obstacles on a hyperbolic space · also in [90](#refs-heading)
+- [1712.10149](https://arxiv.org/abs/1712.10149) · Cutoff on Hyperbolic Surfaces · also in [71](#refs-heading)
+- [2502.06325](https://arxiv.org/abs/2502.06325) · Cutoff for geodesic paths on hyperbolic manifolds · also in [59](#refs-geodesic), [71](#refs-heading)
+- [1510.02883](https://arxiv.org/abs/1510.02883) · Motion among random obstacles on a hyperbolic space · also in [71](#refs-heading)
 - [2512.04667](https://arxiv.org/abs/2512.04667) · Random walks on rank one symmetric spaces of noncompact type
 - [2611.09890](https://arxiv.org/abs/2611.09890) · Global Two-Sided Estimates for Time-Fractional Diffusion Kernels on Hyperbolic Space
 
-<a id="refs-neutrinos"></a>
-
-## 110 · Neutrino astrophysics
-
-[Can two neutrino beams look the same and barely overlap?](https://phyous.github.io/math/#neutrinos) · [PDF](docs/papers/neutrinos.pdf) · [Guide](studies/neutrinos/GUIDE.md)
-
-- [2206.08444](https://arxiv.org/abs/2206.08444) · Evaluating Approximate Flavor Instability Metrics in Neutron Star Mergers
-- [2104.04106](https://arxiv.org/abs/2104.04106) · Fast flavor instabilities and the search for neutrino angular crossings
-- [2506.20723](https://arxiv.org/abs/2506.20723) · Diagnosing electron-neutrino lepton number crossings in core-collapse supernovae: A comparison of methods
-- [2212.05820](https://arxiv.org/abs/2212.05820) · Lower Bounds for the Total Variation Distance Given Means and Variances of Distributions
-- [2607.12558](https://arxiv.org/abs/2607.12558) · Machine Learning Detection of Non-Axisymmetric Fast Flavor Instabilities in Compact Objects
-- [1310.5325](https://arxiv.org/abs/1310.5325) · Compatibility of state assignments and pooling of information
-- [1311.4722](https://arxiv.org/abs/1311.4722v4) · A new quantum version of f-divergence
-
-<a id="refs-shearlayers"></a>
-
-## 111 · Seismology
-
-[Can one earthquake signal reveal the order of rock layers?](https://phyous.github.io/math/#shearlayers) · [PDF](docs/papers/shearlayers.pdf) · [Guide](studies/shearlayers/GUIDE.md)
-
-- [10.1111/j.1365-246X.2010.04927.x](https://doi.org/10.1111/j.1365-246X.2010.04927.x) · The non-commutivity of shear wave splitting operators at low frequencies and implications for anisotropy tomography
-- [10.1111/j.1365-246X.2011.05301.x](https://doi.org/10.1111/j.1365-246X.2011.05301.x) · On the interpretation of SKS splitting measurements in the presence of several layers of anisotropy
-- [10.1046/j.1365-246X.2003.01937.x](https://doi.org/10.1046/j.1365-246X.2003.01937.x) · The cross-convolution method for interpreting SKS splitting observations, with application to one and two-layer anisotropic earth models
-- [10.31223/X5R67Z](https://doi.org/10.31223/X5R67Z) · Automated shear-wave splitting analysis for single- and multi- layer anisotropic media
-- [1806.10236](https://arxiv.org/abs/1806.10236) · Product Decomposition of Periodic Functions in Quantum Signal Processing
-- [10.1364/JOSA.54.001267](https://doi.org/10.1364/JOSA.54.001267) · Optical Network Synthesis Using Birefringent Crystals* I Synthesis of Lossless Networks of Equal-Length Crystals
-- [10.1117/12.835380](https://doi.org/10.1117/12.835380) · A low-loss interferometric sensor array with unequal segments
-
-<a id="refs-powder"></a>
-
-## 112 · Materials science
-
-[Can two different crystals give the same diffraction rings?](https://phyous.github.io/math/#powder) · [PDF](docs/papers/powder.pdf) · [Guide](studies/powder/GUIDE.md)
-
-- [math-ph/0610012](https://arxiv.org/abs/math-ph/0610012) · Pinwheel patterns and powder diffraction
-- [10.4064/aa-83-3-271-281](https://doi.org/10.4064/aa-83-3-271-281) · Distinct zeros of L-functions
-
-<a id="refs-talbot"></a>
-
-## 113 · Wave optics
-
-[How soon can a light pattern come back into focus?](https://phyous.github.io/math/#talbot) · [PDF](docs/papers/talbot.pdf) · [Guide](studies/talbot/GUIDE.md)
-
-- [1204.5994](https://arxiv.org/abs/1204.5994) · Aberration-like cusped focusing in the post-paraxial Talbot effect
-- [10.1364/JOSA.73.000707](https://doi.org/10.1364/JOSA.73.000707) · Aberration-free nonparaxial self-imaging
-- [10.1364/OE.20.014284](https://doi.org/10.1364/OE.20.014284) · Talbot effect beyond the paraxial limit at optical frequencies
-- [10.1364/JOSAA.32.002365](https://doi.org/10.1364/JOSAA.32.002365) · Influence of oblique illumination on perfect Talbot imaging and nearly perfect self-imaging for gratings beyond five diffraction orders
-- [10.1364/opticaopen.34070454](https://doi.org/10.1364/opticaopen.34070454) · Greatest-common-divisor arithmetic in self-imaging revivals
-
-<a id="refs-spectra"></a>
-
-## 114 · Astronomical spectroscopy
-
-[Which three lines in a quasar spectrum matter most?](https://phyous.github.io/math/#spectra) · [PDF](docs/papers/spectra.pdf) · [Guide](studies/spectra/GUIDE.md)
-
-- [1812.03628](https://arxiv.org/abs/1812.03628) · H$_2$/HD molecular data for analysis of quasar spectra in search of varying constants
-- [1611.05191](https://arxiv.org/abs/1611.05191) · Constraint on a varying proton-to-electron mass ratio from H2 and HD absorption at z = 2.34
-- [1001.4078](https://arxiv.org/abs/1001.4078) · Keck telescope constraint on cosmological variation of the proton-to-electron mass ratio
-- [2103.10676](https://arxiv.org/abs/2103.10676) · HD molecules at high redshift: cosmic-ray ionization rate in the diffuse interstellar medium
-- [1409.4467](https://arxiv.org/abs/1409.4467) · Impact of instrumental systematic errors on fine-structure constant measurements with quasar spectra
-
 <a id="refs-waves"></a>
 
-## 115 · Particle physics
+## 133 · Particle physics
 
 [Can a box give a fair view in every direction?](https://phyous.github.io/math/#waves) · [PDF](docs/papers/waves.pdf) · [Guide](studies/waves/GUIDE.md)
 
 - [math/0505510](https://arxiv.org/abs/math/0505510) · Construction of spherical cubature formulas using lattices
-- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [91](#refs-scatter), [136](#refs-sky)
+- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [89](#refs-scatter), [135](#refs-sky)
 - [1910.04973](https://arxiv.org/abs/1910.04973) · Partial Wave Mixing in Hamiltonian Effective Field Theory
 - [2501.11437](https://arxiv.org/abs/2501.11437) · More on the corner-vector construction for spherical designs
 - [2611.25516](https://arxiv.org/abs/2611.25516) · Rational Designs and Prouhet--Tarry--Escott Problems
 
-<a id="refs-shadow"></a>
-
-## 116 · Exoplanets
-
-[Could two planets cast the same spectral shadow?](https://phyous.github.io/math/#shadow) · [PDF](docs/papers/shadow.pdf) · [Guide](studies/shadow/GUIDE.md)
-
-- [0911.5361](https://arxiv.org/abs/0911.5361) · Line-profile tomography of exoplanet transits I: The Doppler shadow of HD 189733b
-- [1709.00680](https://arxiv.org/abs/1709.00680) · Characterising exo-ringsystems around fast-rotating stars using the Rossiter-McLaughlin effect
-- [2608.13163](https://arxiv.org/abs/2608.13163) · A Radon Transform Perspective on Exoplanet Transits
-- [2612.29542](https://arxiv.org/abs/2612.29542) · On the Detectability of Planetary Shape Distortions with Shadow Imaging
-- [1804.01490](https://arxiv.org/abs/1804.01490) · Sparse non-negative super-resolution -- simplified and stabilised
-- [2603.13463](https://arxiv.org/abs/2603.13463) · Exploring the surface of HD 189733 via Doppler shadow analysis of planetary transits
-
-<a id="refs-supports"></a>
-
-## 117 · Mechanical design
-
-[How far off center can a load sit if two supports fail?](https://phyous.github.io/math/#supports) · [PDF](docs/papers/supports.pdf) · [Guide](studies/supports/GUIDE.md)
-
-- [10.1007/978-3-642-57678-2_36](https://doi.org/10.1007/978-3-642-57678-2_36) · Computing zonoid trimmed regions of bivariate data sets
-- [1903.07999](https://arxiv.org/abs/1903.07999) · Feasible Region: an Actuation-Aware Extension of the Support Region
-- [10.1109/LRA.2022.3184806](https://doi.org/10.1109/LRA.2022.3184806) · Feasible Wrench Set Computation for Legged Robots
-
 <a id="refs-plasma"></a>
 
-## 118 · Ionospheric sounding
+## 134 · Ionospheric sounding
 
 [Can a radio signal miss a 766-meter shift in the sky?](https://phyous.github.io/math/#plasma) · [PDF](docs/papers/plasma.pdf) · [Guide](studies/plasma/GUIDE.md)
 
@@ -1445,56 +1634,25 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1104.2248](https://arxiv.org/abs/1104.2248) · A method to test HF ray tracing algorithm in the ionosphere by means of the virtual time delay
 - [0809.3714](https://arxiv.org/abs/0809.3714) · Existence, uniqueness and a constructive solution algorithm for a class of finite Markov moment problems
 
-<a id="refs-pump"></a>
+<a id="refs-sky"></a>
 
-## 119 · Stochastic thermodynamics
+## 135 · Cosmology
 
-[How many settings does a tiny pump need to steer flow around every loop?](https://phyous.github.io/math/#pump) · [PDF](docs/papers/pump.pdf) · [Guide](studies/pump/GUIDE.md)
+[What can one simulated sky pattern tell us after hiding its axes and power?](https://phyous.github.io/math/#sky) · [PDF](docs/papers/sky.pdf) · [Guide](studies/sky/GUIDE.md)
 
-- [10.5281/zenodo.25169472](https://doi.org/10.5281/zenodo.25169472) · The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
-- [10.1137/0401025](https://doi.org/10.1137/0401025) · The Union of Matroids and the Rigidity of Frameworks
-- [0808.0205](https://arxiv.org/abs/0808.0205) · Pumping-Restriction Theorem for Stochastic Networks
-- [1509.06323](https://arxiv.org/abs/1509.06323) · Mimicking Nonequilibrium Steady States with Stochastic Pumps
-- [2302.09796](https://arxiv.org/abs/2302.09796) · Fast Algorithms via Dynamic-Oracle Matroids
-- [2303.01478](https://arxiv.org/abs/2303.01478) · Faster exact and approximation algorithms for packing and covering matroids via push-relabel
-
-<a id="refs-diode"></a>
-
-## 120 · Heat transfer
-
-[How much more heat can a rod pass in one direction than the other?](https://phyous.github.io/math/#diode) · [PDF](docs/papers/diode.pdf) · [Guide](studies/diode/GUIDE.md)
-
-- [10.1038/srep12677](https://doi.org/10.1038/srep12677) · Maximal rectification ratios for idealized bi-segment thermal rectifiers
-- [1808.06593](https://arxiv.org/abs/1808.06593) · On the thermal rectification factor in steady heat conduction
-- [10.1088/1674-1056/acc78c](https://doi.org/10.1088/1674-1056/acc78c) · Enhancement of thermal rectification by asymmetry engineering of thermal conductivity and geometric structure for multi-segment thermal rectifier
-- [10.1103/PhysRevE.98.042131](https://doi.org/10.1103/PhysRevE.98.042131) · Optimal thermal rectification of heterojunctions under Fourier law
-- [10.21203/rs.3.rs-11058050/v1](https://doi.org/10.21203/rs.3.rs-11058050/v1) · Geometry-independent limits of passive thermal rectification: optimal bilayers and gains from material diversity
-
-<a id="refs-shaping"></a>
-
-## 121 · Vibration control
-
-[How fast can a machine take a step without ringing afterward?](https://phyous.github.io/math/#shaping) · [PDF](docs/papers/shaping.pdf) · [Guide](studies/shaping/GUIDE.md)
-
-- [10.1049/ip-cta:19971439](https://doi.org/10.1049/ip-cta:19971439) · Convolved and simultaneous two-modeinput shapers
-- [10.1371/journal.pone.0276669](https://doi.org/10.1371/journal.pone.0276669) · Specified-duration shapers for suppressing residual vibrations
-- [math/0601021](https://arxiv.org/abs/math/0601021) · On the gaps between zeros of trigonometric polynomials
-- [10.1109/ACC.1994.735015](https://doi.org/10.1109/ACC.1994.735015) · A zero-placement technique for designing shaped inputs to suppress multiple-mode vibration
-- [10.1109/ACC.1998.688422](https://doi.org/10.1109/ACC.1998.688422) · An analysis and comparison of frequency-domain and time-domain input shaping
-
-<a id="refs-rockloss"></a>
-
-## 122 · Computational geophysics
-
-[How much memory does a simulation need to model how rock absorbs earthquake waves?](https://phyous.github.io/math/#rockloss) · [PDF](docs/papers/rockloss.pdf) · [Guide](studies/rockloss/GUIDE.md)
-
-- [10.1093/gji/ggw024](https://doi.org/10.1093/gji/ggw024) · Highly accurate stability-preserving optimization of the Zener viscoelastic model, with application to wave propagation in the presence of strong attenuation
-- [10.1190/1.1759468](https://doi.org/10.1190/1.1759468) · Finite-difference modeling of viscoelastic materials with quality factors of arbitrary magnitude
-- [2106.05098](https://arxiv.org/abs/2106.05098) · On the rational approximation of Markov functions,with applications to the computation of Markovfunctions of Toeplitz matrices
+- [1606.05880](https://arxiv.org/abs/1606.05880) · Spatial statistics for lattice points on the sphere I: Individual results · also in [89](#refs-scatter)
+- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [89](#refs-scatter), [133](#refs-waves)
+- [1106.5110](https://arxiv.org/abs/1106.5110) · Siegel cusp forms of degree 2 are determined by their fundamental Fourier coefficients
+- [2306.17112](https://arxiv.org/abs/2306.17112) · Cosmic topology. Part IIa. Eigenmodes, correlation matrices, and detectability of orientable Euclidean manifolds
+- [2404.01236](https://arxiv.org/abs/2404.01236) · Cosmic topology. Part IVa. Classification of manifolds using machine learning: a case study with small toroidal universes
+- [2602.15527](https://arxiv.org/abs/2602.15527) · Cosmic topology. Part IIc. Detectability with non-standard primordial power spectrum
+- [astro-ph/0510164](https://arxiv.org/abs/astro-ph/0510164) · Constraining topology in harmonic space
+- [0804.2437](https://arxiv.org/abs/0804.2437) · The study of topology of the universe using multipole vectors
+- [0704.3657](https://arxiv.org/abs/0704.3657) · Probability Density of the Multipole Vectors for a Gaussian Cosmic Microwave Background
 
 <a id="refs-photon"></a>
 
-## 123 · Quantum optics
+## 136 · Quantum optics
 
 [How often will a light detector click?](https://phyous.github.io/math/#photon) · [PDF](docs/papers/photon.pdf) · [Guide](studies/photon/GUIDE.md)
 
@@ -1505,21 +1663,22 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [quant-ph/0606201](https://arxiv.org/abs/quant-ph/0606201) · Joint multipartite photon statistics by on/off detection
 - [10.1103/49wr-wgf7](https://doi.org/10.1103/49wr-wgf7) · Fundamental limits on determination of photon number statistics from measurements with multiplexed on/off detectors
 
-<a id="refs-helicity"></a>
+<a id="refs-cell"></a>
 
-## 124 · Radio astronomy
+## 137 · Materials science
 
-[Can radio light tell which way a magnetic field twists?](https://phyous.github.io/math/#helicity) · [PDF](docs/papers/helicity.pdf) · [Guide](studies/helicity/GUIDE.md)
+[How many sizes does a crystal simulation need?](https://phyous.github.io/math/#cell) · [PDF](docs/papers/cell.pdf) · [Guide](studies/cell/GUIDE.md)
 
-- [1401.4152](https://arxiv.org/abs/1401.4152) · Magnetic field tomography, helical magnetic fields and Faraday depolarization
-- [1401.4102](https://arxiv.org/abs/1401.4102) · Faraday signature of magnetic helicity from reduced depolarization
-- [1008.1243](https://arxiv.org/abs/1008.1243) · Imprints of magnetic power and helicity spectra on radio polarimetry statistics
-- [2607.09569](https://arxiv.org/abs/2607.09569) · Hamiltonian variational reconstruction of the 3D magnetic geometry of relativistic jets
-- [2608.24490](https://arxiv.org/abs/2608.24490) · Probing the Three-Dimensional Structure of a Jet with Faraday Tomography
+- [2211.05106](https://arxiv.org/abs/2211.05106) · Optimal Diophantine Exponents for $\mathrm{SL}(n)$
+- [10.1017/S0017089500007047](https://doi.org/10.1017/S0017089500007047) · Minimal theta functions
+- [1702.00933](https://arxiv.org/abs/1702.00933) · Method for determining optimal supercell representation of interfaces
+- [2410.14356](https://arxiv.org/abs/2410.14356) · Optimizing Supercell Structures for Heisenberg Exchange Interaction Calculations
+- [10.1007/s002220100126](https://doi.org/10.1007/s002220100126) · Hecke operators and equidistribution of Hecke points
+- [10.1006/jnth.1995.1077](https://doi.org/10.1006/jnth.1995.1077) · Covering With Hecke Points
 
 <a id="refs-radiopair"></a>
 
-## 125 · Radio astronomy
+## 138 · Radio astronomy
 
 [Can two radio echoes arrive at exactly the same time?](https://phyous.github.io/math/#radiopair) · [PDF](docs/papers/radiopair.pdf) · [Guide](studies/radiopair/GUIDE.md)
 
@@ -1529,104 +1688,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1810.09058](https://arxiv.org/abs/1810.09058) · Wave asymptotics and their application to astrophysical plasma lensing
 - [2104.00940](https://arxiv.org/abs/2104.00940) · Plasma microlensing dynamic spectrum probing fine structures in the ionized interstellar medium
 
-<a id="refs-lattice"></a>
-
-## 126 · Mathematical crystallography
-
-[How much can one measurement tell us about the shape of a crystal grid?](https://phyous.github.io/math/#lattice) · [PDF](docs/papers/lattice.pdf) · [Guide](studies/lattice/GUIDE.md)
-
-- [2212.10727](https://arxiv.org/abs/2212.10727) · On Minima of Difference of Epstein Zeta Functions and Exact Solutions to Lennard-Jones Lattice Energy
-- [2607.21505](https://arxiv.org/abs/2607.21505) · Statistical properties of Hecke correspondences
-- [1902.04180](https://arxiv.org/abs/1902.04180v3) · Modular graph functions and odd cuspidal functions -- Fourier and Poincaré series
-- [2307.07491](https://arxiv.org/abs/2307.07491v2) · Two string theory flavours of generalised Eisenstein series
-- [1512.01299](https://arxiv.org/abs/1512.01299) · The Second Moment of Sums of Coefficients of Cusp Forms
-
-<a id="refs-ballotgap"></a>
-
-## 127 · Voting and optimization
-
-[What do we lose by counting only head-to-head votes?](https://phyous.github.io/math/#ballotgap) · [PDF](docs/papers/ballotgap.pdf) · [Guide](studies/ballotgap/GUIDE.md)
-
-- [2612.20914](https://arxiv.org/abs/2612.20914v1) · The Percentile Distortion of Asymmetric Maximal Lotteries and the Surprising Equivalence to the Caccetta-H"aggkvist Conjecture · also in [97](#refs-percentile)
-- [10.5281/zenodo.25833411](https://doi.org/10.5281/zenodo.25833411) · Exact 1-3-5 maximal lotteries narrow the finite-candidate distortion gap
-
-<a id="refs-hall"></a>
-
-## 128 · Quantum Hall physics
-
-[How big a blank spot can a magnetic sweep leave?](https://phyous.github.io/math/#hall) · [PDF](docs/papers/hall.pdf) · [Guide](studies/hall/GUIDE.md)
-
-- [1308.3334](https://arxiv.org/abs/1308.3334) · A numerical study of the window condition for Chern numbers of Hofstadter Butterflies
-- [2507.13418](https://arxiv.org/abs/2507.13418) · The Hofstadter Butterfly: Bridging Condensed Matter, Topology, and Number Theory
-- [2411.17823](https://arxiv.org/abs/2411.17823) · Triple sums of Kloosterman sums and the discrepancy of modular inverses
-- [2003.09955](https://arxiv.org/abs/2003.09955) · Distributing Points on the Torus via Modular Inverses
-- [10.1017/S0027763000006358](https://doi.org/10.1017/S0027763000006358) · On plain lattice points whose coordinates are reciprocals modulo a prime
-- [10.3792/pjaa.68.198](https://doi.org/10.3792/pjaa.68.198) · On a problem of Dinaburg and Sinai
-- [10.5281/zenodo.25506092](https://doi.org/10.5281/zenodo.25506092) · Modular inverses with their denominators and balanced products in progressions
-- [cond-mat/0503172](https://arxiv.org/abs/cond-mat/0503172) · Chern Numbers in Discretized Brillouin Zone: Efficient Method of Computing (Spin) Hall Conductances
-
-<a id="refs-induced"></a>
-
-## 129 · Ultrafast optics
-
-[When does a laser signal reveal the pulse that made it?](https://phyous.github.io/math/#induced) · [PDF](docs/papers/induced.pdf) · [Guide](studies/induced/GUIDE.md)
-
-- [2505.22534](https://arxiv.org/abs/2505.22534) · Bayesian reconstruction of primordial perturbations from induced gravitational waves
-- [2501.11320](https://arxiv.org/abs/2501.11320) · Reconstructing Primordial Curvature Perturbations via Scalar-Induced Gravitational Waves with LISA
-- [2308.05632](https://arxiv.org/abs/2308.05632) · Model-independent reconstruction of the primordial curvature power spectrum from PTA data
-- [1804.08577](https://arxiv.org/abs/1804.08577) · Semianalytic Calculation of Gravitational Wave Spectrum Nonlinearly Induced from Primordial Curvature Perturbations
-- [2011.05420](https://arxiv.org/abs/2011.05420) · Letter to the editor: A short complex-variable proof of the Titchmarsh convolution theorem
-- [2212.06534](https://arxiv.org/abs/2212.06534) · On uniqueness and ill-posedness for the deautoconvolution problem in the multi-dimensional case
-- [1301.6061](https://arxiv.org/abs/1301.6061) · Regularization of an autoconvolution problem in ultrashort laser pulse characterization
-- [1508.00701](https://arxiv.org/abs/1508.00701) · Variational regularization of complex deautoconvolution and phase retrieval in ultrashort laser pulse characterization
-- [10.5281/zenodo.25728658](https://doi.org/10.5281/zenodo.25728658) · Reproducibility code for "One-octave uniqueness and edge-dependent stability for scalar-induced gravitational waves"
-
-<a id="refs-paths"></a>
-
-## 130 · Discrete geometry
-
-[Can a rule win a thousand times and still lose?](https://phyous.github.io/math/#paths) · [PDF](docs/papers/paths.pdf) · [Guide](studies/paths/GUIDE.md)
-
-- [1603.09587](https://arxiv.org/abs/1603.09587) · On the number of lattice convex chains
-- [1606.05062](https://arxiv.org/abs/1606.05062) · Convex lattice polygonal lines with a constrained number of vertices
-- [1706.06394](https://arxiv.org/abs/1706.06394) · Chebyshev's bias for analytic L-functions
-- [1910.08983](https://arxiv.org/abs/1910.08983) · Chebyshev's conjecture and the prime number race
-
-<a id="refs-origami"></a>
-
-## 131 · Mathematical origami
-
-[How many fold choices can we switch independently?](https://phyous.github.io/math/#origami) · [PDF](docs/papers/origami.pdf) · [Guide](studies/origami/GUIDE.md)
-
-- [2203.14173](https://arxiv.org/abs/2203.14173) · Maximal origami flip graphs of flat-foldable vertices: properties and algorithms
-- [2506.19700](https://arxiv.org/abs/2506.19700) · The Origami flip graph of the $2\times n$ Miura-ori
-- [1410.5022](https://arxiv.org/abs/1410.5022) · Counting mountain-valley assignments for flat folds
-
-<a id="refs-shells"></a>
-
-## 132 · Geometry and gas simulations
-
-[Can a finer grid erase a directional bias?](https://phyous.github.io/math/#shells) · [PDF](docs/papers/shells.pdf) · [Guide](studies/shells/GUIDE.md)
-
-- [1004.1520](https://arxiv.org/abs/1004.1520) · Toy models for D. H. Lehmer's conjecture II · also in [58](#refs-compass)
-- [2104.06846](https://arxiv.org/abs/2104.06846) · Statistics for Kneser p-neighbors
-- [math/0405171](https://arxiv.org/abs/math/0405171) · Lattice Points on Circles and Discrete Velocity Models for the Boltzmann Equation · also in [91](#refs-scatter)
-- [10.2307/1970831](https://doi.org/10.2307/1970831) · On Modular Forms of Half Integral Weight
-
-<a id="refs-magnet"></a>
-
-## 133 · Statistical physics
-
-[Which spin measurement distinguishes two rings with the same bulk behavior?](https://phyous.github.io/math/#magnet) · [PDF](docs/papers/magnet.pdf) · [Guide](studies/magnet/GUIDE.md)
-
-- [1312.1261](https://arxiv.org/abs/1312.1261) · Decision problems, complexity, traces, and representations
-- [1307.1114](https://arxiv.org/abs/1307.1114) · Hearing the Shape of the Ising Model with a Programmable Superconducting-Flux Annealer
-- [2005.01241](https://arxiv.org/abs/2005.01241) · Discriminating Non-Isomorphic Graphs with an Experimental Quantum Annealer
-- [1403.2439](https://arxiv.org/abs/1403.2439) · String Reconstruction from Substring Compositions
-
 <a id="refs-spin"></a>
 
-## 134 · Quantum dynamics
+## 139 · Quantum dynamics
 
 [What happens when one magnetic pulse turns sideways?](https://phyous.github.io/math/#spin) · [PDF](docs/papers/spin.pdf) · [Guide](studies/spin/GUIDE.md)
 
@@ -1638,71 +1702,20 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2606.16873](https://arxiv.org/abs/2606.16873) · The Grothendieck-Katz Conjecture for privileged local systems
 - [2501.13175](https://arxiv.org/abs/2501.13175) · Algebraicity and integrality of solutions to differential equations
 
-<a id="refs-pickup"></a>
-
-## 135 · Electrical engineering
-
-[Why do equations in a 2015 pickup preprint predict growth?](https://phyous.github.io/math/#pickup) · [PDF](docs/papers/pickup.pdf) · [Guide](studies/pickup/GUIDE.md)
-
-- [1508.01246](https://arxiv.org/pdf/1508.01246v1) · Inter-winding Distributed Capacitance and Guitar Pickup Transient Response
-- [10.1109/TMAG.2014.2364041](https://doi.org/10.1109/TMAG.2014.2364041) · Interwinding Distributed Capacitance and Guitar Pickup Transient Response
-- [1107.2006](https://arxiv.org/abs/1107.2006) · Port-Hamiltonian systems on graphs
-
-<a id="refs-sky"></a>
-
-## 136 · Cosmology
-
-[What can one simulated sky pattern tell us after hiding its axes and power?](https://phyous.github.io/math/#sky) · [PDF](docs/papers/sky.pdf) · [Guide](studies/sky/GUIDE.md)
-
-- [1606.05880](https://arxiv.org/abs/1606.05880) · Spatial statistics for lattice points on the sphere I: Individual results · also in [91](#refs-scatter)
-- [2108.00726](https://arxiv.org/abs/2108.00726) · Variance estimates in Linnik's problem · also in [91](#refs-scatter), [115](#refs-waves)
-- [1106.5110](https://arxiv.org/abs/1106.5110) · Siegel cusp forms of degree 2 are determined by their fundamental Fourier coefficients
-- [2306.17112](https://arxiv.org/abs/2306.17112) · Cosmic topology. Part IIa. Eigenmodes, correlation matrices, and detectability of orientable Euclidean manifolds
-- [2404.01236](https://arxiv.org/abs/2404.01236) · Cosmic topology. Part IVa. Classification of manifolds using machine learning: a case study with small toroidal universes
-- [2602.15527](https://arxiv.org/abs/2602.15527) · Cosmic topology. Part IIc. Detectability with non-standard primordial power spectrum
-- [astro-ph/0510164](https://arxiv.org/abs/astro-ph/0510164) · Constraining topology in harmonic space
-- [0804.2437](https://arxiv.org/abs/0804.2437) · The study of topology of the universe using multipole vectors
-- [0704.3657](https://arxiv.org/abs/0704.3657) · Probability Density of the Multipole Vectors for a Gaussian Cosmic Microwave Background
-
 <a id="refs-echo"></a>
 
-## 137 · Wave sensing
+## 140 · Wave sensing
 
 [How can 1,024 sensors all miss the same thing?](https://phyous.github.io/math/#echo) · [PDF](docs/papers/echo.pdf) · [Guide](studies/echo/GUIDE.md)
 
 - [1904.05235](https://arxiv.org/abs/1904.05235) · On the Random Wave Conjecture for Dihedral Maaß Forms
-- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [74](#refs-cusp), [90](#refs-heading)
+- [1803.06016](https://arxiv.org/abs/1803.06016) · Twist-minimal trace formulas and the Selberg eigenvalue conjecture · also in [62](#refs-cusp), [71](#refs-heading)
 - [1005.1839](https://arxiv.org/abs/1005.1839) · Some planar isospectral domains
 - [2611.19755](https://arxiv.org/abs/2611.19755) · Fourier Ratio Bounds and Sensitivity to Sensor Placement
 
-<a id="refs-dustscreen"></a>
-
-## 138 · Cosmic microwave background
-
-[Can dust in our galaxy look exactly like light from the early universe?](https://phyous.github.io/math/#dustscreen) · [PDF](docs/papers/dustscreen.pdf) · [Guide](studies/dustscreen/GUIDE.md)
-
-- [1709.07897](https://arxiv.org/abs/1709.07897) · Mitigating Complex Dust Foregrounds in Future CMB Polarization Experiments
-- [2101.09291](https://arxiv.org/abs/2101.09291) · Evidence for Line-of-Sight Frequency Decorrelation of Polarized Dust Emission in $Planck$ Data
-- [2607.21247](https://arxiv.org/abs/2607.21247) · Contribution to the 2026 Cosmology session of the 60th Rencontres de Moriond: Galactic moments: Understanding polarized foregrounds complexity in the quest for CMB primordial $B$ modes with LiteBIRD
-- [2110.00483](https://arxiv.org/abs/2110.00483) · BICEP / Keck XIII: Improved Constraints on Primordial Gravitational Waves using Planck, WMAP, and BICEP/Keck Observations through the 2018 Observing Season
-- [2012.04047](https://arxiv.org/abs/2012.04047) · Receiver development for BICEP Array, a next-generation CMB polarimeter at the South Pole
-- [2401.13415](https://arxiv.org/abs/2401.13415) · Least response method to separate CMB spectral distortions from foregrounds
-
-<a id="refs-faircuts"></a>
-
-## 139 · Fair division
-
-[How many handovers does a fair split of jobs need?](https://phyous.github.io/math/#faircuts) · [PDF](docs/papers/faircuts.pdf) · [Guide](studies/faircuts/GUIDE.md)
-
-- [1808.09406](https://arxiv.org/abs/1808.09406) · Almost Envy-Free Allocations with Connected Bundles
-- [10.1613/jair.1.22553](https://doi.org/10.1613/jair.1.22553) · Efficient Constructions of EFX Allocations for Two Types of Indivisible Goods
-- [10.1609/aaai.v31i1.10584](https://doi.org/10.1609/aaai.v31i1.10584) · Envy-Free Mechanisms with Minimum Number of Cuts
-- [1707.04769](https://arxiv.org/abs/1707.04769) · Almost Envy-Freeness with General Valuations
-- [10.37236/168](https://doi.org/10.37236/168) · Combinatorial Necklace Splitting
-
 <a id="refs-cavity"></a>
 
-## 140 · Quantum chaos
+## 141 · Quantum chaos
 
 [Can six strong waves cancel one another?](https://phyous.github.io/math/#cavity) · [PDF](docs/papers/cavity.pdf) · [Guide](studies/cavity/GUIDE.md)
 
@@ -1713,23 +1726,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 <a id="refs-ring"></a>
 
-## 141 · Combinatorics
+## 142 · Combinatorics
 
 [Can two linked counts act like coin flips?](https://phyous.github.io/math/#ring) · [PDF](docs/papers/ring.pdf) · [Guide](studies/ring/GUIDE.md)
 
 - [0803.1682](https://arxiv.org/abs/0803.1682) · An open image theorem for a general class of abelian varieties
 - [2106.13759](https://arxiv.org/abs/2106.13759) · Sato-Tate groups of abelian threefolds
 - [2002.08807](https://arxiv.org/abs/2002.08807) · Effective Sato-Tate conjecture for abelian varieties and applications
-
-<a id="refs-cell"></a>
-
-## 142 · Materials science
-
-[How many sizes does a crystal simulation need?](https://phyous.github.io/math/#cell) · [PDF](docs/papers/cell.pdf) · [Guide](studies/cell/GUIDE.md)
-
-- [2211.05106](https://arxiv.org/abs/2211.05106) · Optimal Diophantine Exponents for $\mathrm{SL}(n)$
-- [10.1017/S0017089500007047](https://doi.org/10.1017/S0017089500007047) · Minimal theta functions
-- [1702.00933](https://arxiv.org/abs/1702.00933) · Method for determining optimal supercell representation of interfaces
-- [2410.14356](https://arxiv.org/abs/2410.14356) · Optimizing Supercell Structures for Heisenberg Exchange Interaction Calculations
-- [10.1007/s002220100126](https://doi.org/10.1007/s002220100126) · Hecke operators and equidistribution of Hecke points
-- [10.1006/jnth.1995.1077](https://doi.org/10.1006/jnth.1995.1077) · Covering With Hecke Points

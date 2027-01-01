@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bridge) · [Full paper](../../docs/papers/bridge.pdf) · [Source](../../studies/bridge/paper.md) · [Lean](../../formal/Bridge.lean)
 
-**05 · Radiative transport · Significant · 5/5** · Research draft awaiting independent review
+**30 · Radiative transport · Significant · 14/20** · Research draft awaiting independent review
 
 At fixed scattering anisotropy below one, the scaled midpoint depth follows a Maxwell law. A shortcut that accounts for absorption by flight count underestimates the total return but can overestimate the light reaching a distant receiver by an exponentially growing factor.
 
@@ -16,7 +16,9 @@ For a photon that first returns on flight n, the peak mean depth grows like the 
 
 Measurements of light returning from a cloudy medium depend on which paths reach the surface and how much light the medium absorbs along them.
 
-**Impact 5/5.** The path law resolves six linked questions about returning light. It also shows why a counting shortcut can badly overstate the signal at a distant detector.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+The path law resolves six related questions about returning light. It also shows when a common counting shortcut can overstate the signal at a distant detector. The material must be uniform with fixed scattering properties.
 
 This proves the later excursion prediction at exact counts, resolves six asymptotic questions in the original study and corrects a count-dependent absorption claim.
 

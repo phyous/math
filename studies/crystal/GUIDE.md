@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crystal) · [Full paper](../../docs/papers/crystal.pdf) · [Source](../../studies/crystal/paper/paper.tex) · [Lean](../../formal/Crystal.lean)
 
-**81 · Condensed matter · Significant · 3/5** · Research draft awaiting independent review
+**120 · Condensed matter · Minor · 9/20** · Research draft awaiting independent review
 
 A model crystal has two energies where the number of ways an electron can move shoots up. Many of those states are very slow. When we give faster states more weight, the two spikes disappear and we get the same finite value at both energies. A trace of the spikes remains in how fast the value changes.
 
@@ -10,7 +10,9 @@ A model crystal has two energies where the number of ways an electron can move s
 
 The formula gives a benchmark for software that estimates how electrons carry current.
 
-**Impact 3/5.** Weighting by speed removes two peaks that appear in the ordinary count of states. Turning this prediction into conductivity would require a model for scattering.
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
+
+Equal transport weights at two singular energies give a check for simulation code. This concerns one ideal lattice and omits the scattering needed to predict conductivity.
 
 
 

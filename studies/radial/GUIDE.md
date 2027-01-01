@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radial) · [Full paper](../../docs/papers/radial.pdf) · [Source](../../studies/radial/paper.md) · [Lean](../../formal/Radial.lean)
 
-**39 · Power engineering · Significant · 4/5** · Research draft awaiting independent review
+**44 · Power engineering · Significant · 14/20** · Research draft awaiting independent review
 
 Every extra line gives a grid operator more choices of where to open a switch. The goal is to waste as little power as possible while keeping a single path to every customer. A surprising distinction appears even on a network without dead ends. The difference between allowing one demand level and allowing two can matter more than how far apart those two levels are.
 
@@ -16,7 +16,9 @@ If every junction has at least two lines, identical demands let us optimize a ra
 
 A 2026 study suggested counting how many spare lines operators can switch. We show when that count supports an exact algorithm and when a small error allowance changes what is feasible.
 
-**Impact 4/5.** The result isolates the change between one and two distinct demands in radial grid design. It concerns a single-source model with linear balance and quadratic losses.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+Few spare lines support exact equal-demand optimization without dead ends and a separate approximation for variable demands. The approximation omits capacity limits and neither result tests a live grid.
 
 Earlier work explains the unrestricted hardness result. The new proof distinguishes one load from any two, even for a single common line limit on networks without dead ends. It also gives an approximation scheme when lines have no imposed limits.
 

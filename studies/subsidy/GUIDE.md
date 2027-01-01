@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#subsidy) · [Full paper](../../docs/papers/subsidy.pdf) · [Source](../../studies/subsidy/paper.md) · [Lean](../../formal/Subsidy.lean)
 
-**11 · Mechanism design · Significant · 4/5** · Research draft awaiting independent review
+**29 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 If the allowed expected deficit is optimal welfare times n to a fixed power α below one, the leading factor is 1−α times the self-financing loss. We also give the order for arbitrary subsidy levels.
 
@@ -16,7 +16,9 @@ Even if bidders can pay one another, a self-financing rule can lose a factor of 
 
 Paying people who go without service can reveal information that rising prices alone would destroy. The source of those payments changes what this method can achieve.
 
-**Impact 4/5.** The funding curve shows how much outside money a simple auction needs before its worst-case efficiency improves. The strongest guarantees depend on two recent preprints and constructed hard markets.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+A tight subsidy curve shows that internal transfers alone still leave a logarithmic welfare loss divided by log log n. The bound uses worst-case downward-closed markets and two recent preprints.
 
 This quantifies the outside funding needed to obtain the welfare gains associated with paying unserved bidders.
 

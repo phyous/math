@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shrink) · [Full paper](../../docs/papers/shrink.pdf) · [Source](../../studies/shrink/paper.md) · [Lean](../../formal/Shrink.lean)
 
-**35 · Dependence modeling · Significant · 4/5** · Research draft awaiting independent review
+**42 · Dependence modeling · Significant · 14/20** · Research draft awaiting independent review
 
 Rank here has two meanings. A person’s rank is their place in a sorted list. Matrix rank counts the independent directions behind the table. Only the second meaning determines where the guarantee changes.
 
@@ -16,7 +16,9 @@ For a table of n variables, the fraction of each off-diagonal entry we can alway
 
 A table can pass the usual matrix tests and still describe ranks that no joint population can have. The result measures how far a worst-case target must change to become possible.
 
-**Impact 4/5.** The worst possible adjustment needed to make a table of rank correlations valid is now sharp in the large-table limit. Actual data may require much less adjustment.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+The sharp Spearman retention law closes the factor-three gap and identifies the rank transition. It gives a worst-case asymptotic design limit without a small-table sampler.
 
 Gives a sharp worst-case rate for the shrinkage question in a December revision, including how the rate changes with the number of factors.
 

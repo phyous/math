@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#seismic) · [Full paper](../../docs/papers/seismic.pdf) · [Source](../../studies/seismic/paper.md) · [Lean](../../formal/Seismic.lean)
 
-**31 · Statistical seismology · Significant · 4/5** · Research draft awaiting independent review
+**39 · Statistical seismology · Significant · 14/20** · Research draft awaiting independent review
 
 With only earlier events, the rule flagged about 66 of 80. We found a separate association in Indonesia and a way to correct a bias in how scores are compared when large events restart the count.
 
@@ -16,7 +16,9 @@ An apparent warning sign flagged nearly 79 of the 80 largest earthquakes across 
 
 To test a possible warning sign, we need to know what was observable before each earthquake. Even a single row of overlap can make a signal look convincing on randomly ordered data.
 
-**Impact 4/5.** Reconstructing eight regional records exposes how a warning score can look nearly perfect without using timing. The evidence concerns a scoring convention, without establishing which code generated each published figure.
+**Potential impact 14/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 2/4
+
+Using only earlier events cuts the average earthquake prediction score from 0.822 to 0.529 in four regions. The check can expose timing errors in other tests. We could not establish which processing produced each published figure.
 
 Shows how near-perfect coverage of extreme events can arise without time information and derives an exact correction for comparisons within reset cycles.
 

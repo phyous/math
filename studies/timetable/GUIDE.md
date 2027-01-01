@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#timetable) · [Full paper](../../docs/papers/timetable.pdf) · [Source](../../studies/timetable/paper.md) · [Lean](../../formal/Timetable.lean)
 
-**61 · Public transport · Significant · 3/5** · Research draft awaiting independent review
+**43 · Public transport · Significant · 14/20** · Research draft awaiting independent review
 
 A train might have to leave 4 to 8 minutes after another arrives. A few such times can connect the rules for a much larger network. We show how to pin down those key times by testing combinations where some rules are met exactly. The remaining events can then be scheduled separately.
 
@@ -16,7 +16,9 @@ If a fixed number of arrivals or departures touch every timing rule, the best ti
 
 The algorithm checks combinations of tight timing rules. Making the clock more precise no longer forces a search through every extra tick.
 
-**Impact 3/5.** A small set of key station events makes exact optimization possible. The cost still rises quickly as that set grows.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+Answers the 2022 scheduling question by eliminating tick-by-tick search for bounded vertex cover or tree-depth. Growing structural parameters raise the polynomial exponent and railway speedups remain untested.
 
 
 

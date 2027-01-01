@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#verdict) · [Full paper](../../docs/papers/verdict.pdf) · [Source](../../studies/verdict/paper.md) · [Lean](../../formal/Verdict.lean)
 
-**98 · Computational social choice · Minor · 2/5** · Research draft awaiting independent review
+**93 · Computational social choice · Significant · 13/20** · Research draft awaiting independent review
 
 If a contender finished at or above the average, a shortest proof can always use a single rival or the average of all rivals except one. A scan of the table decides which wins. Below the mean it is enough to reveal just over half the contender’s games as losses.
 
@@ -16,7 +16,9 @@ In a five-team league, proving that one particular rival finished ahead can requ
 
 A league or voting system can justify a loss with the fewest possible disclosures even when different rivals might finish ahead in different completions.
 
-**Impact 2/5.** The proof counts how much evidence a league ruling can require. The number changes if results are disclosed in groups or schedules are unequal.
+**Potential impact 13/20** · Research 3/4 · Practice 3/4 · Advance 3/4 · Reach 1/4
+
+A quadratic-time method finds the shortest way to prove a team lost. It saves 100 disclosures in a five-team example, answering a published question under equal schedules with individually reportable results.
 
 The best certificate depends on how results are recorded. This count is specific to equal schedules and individually disclosable binary results.
 

@@ -3,6 +3,7 @@
 import re
 import sys
 
+from impact import breakdown
 from library import (
     check,
     count,
@@ -46,7 +47,7 @@ def anchor(g):
 
 def entry(i, d):
     k = d["id"]
-    heading = f"**{i:02} · {d['field']}** · {d['impact'].title()} · {d['impactRating']}/5<br><br>[{d['title']}]({site}#{k})"
+    heading = f"**{i:02} · {d['field']}** · {d['impact'].title()} · {d['impactRating']}/20<br><br>[{d['title']}]({site}#{k})"
     files = f"[Paper](docs/papers/{k}.pdf) · [Proof](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
@@ -88,7 +89,7 @@ This collection by Philip Youssef with AI assistance includes **[{significant} s
 
 ## Assessing impact
 
-Significant findings address substantive open questions, change a conclusion or improve a method in a consequential way. Minor findings include narrower applications, technical corrections and limited benchmarks. We score the potential impact of each paper’s strongest surviving contribution from 1 to 5. Scores of 3–5 count as Significant. Each study guide explains its score. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
+Each finding has four scores from 0 to 4 for research it enables, practical use, advance over prior work and reach. We double the larger of Research and Practice, double Advance and add Reach, for up to 20 points. Significant findings need at least 13, including at least 3 in Research or Practice and at least 2 in Advance. Other findings are Minor. Each study guide gives the reasoning and limitations. These are editorial estimates of potential impact if the claims hold. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
 
 ## Start here
 
@@ -199,7 +200,7 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
-**{i:02} · {d["field"]} · {d["impact"].title()} · {d["impactRating"]}/5** · Research draft awaiting independent review
+**{i:02} · {d["field"]} · {d["impact"].title()} · {d["impactRating"]}/20** · Research draft awaiting independent review
 
 {d["detail"]}{result}
 
@@ -207,7 +208,9 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 {d["why"]}
 
-**Impact {d["impactRating"]}/5.** {d["impactReason"]}
+**Potential impact {d["impactRating"]}/20** · {breakdown(d)}
+
+{d["impactReason"]}
 
 {d.get("impactNote", "")}
 

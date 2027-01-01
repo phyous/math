@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pickup) · [Full paper](../../docs/papers/pickup.pdf) · [Source](../../studies/pickup/paper.md) · [Lean](../../formal/Pickup.lean)
 
-**135 · Electrical engineering · Minor · 1/5** · Research draft awaiting independent review
+**129 · Electrical engineering · Minor · 9/20** · Research draft awaiting independent review
 
 Pluck a guitar string, then stop it. Without any more energy coming in, a passive coil should never produce a signal that keeps getting stronger. We found that a set of equations designed to model the coil allows exactly that, even when the model includes resistance.
 
@@ -16,7 +16,9 @@ The printed equations in a 2015 preprint predict a growing signal even with no e
 
 An artificial growing signal can spoil a simulation of how the coil rings. Two exact checks can catch mistakes before a large model is fitted to data.
 
-**Impact 1/5.** The inconsistency appears in equations from a preprint and has a standard repair. The journal version was outside the comparison.
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+
+Every connected capacitance graph in the printed preprint equation admits unphysical growth. An incidence repair restores energy balance. No journal comparison or physical instability is established.
 
 This diagnosis applies only to equations in a 2015 preprint. We did not compare the journal equations. The repair uses a standard pairing of voltage differences and current balance.
 

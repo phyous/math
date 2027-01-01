@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#helicity) · [Full paper](../../docs/papers/helicity.pdf) · [Source](../../studies/helicity/paper.md) · [Lean](../../formal/Helicity.lean)
 
-**124 · Radio astronomy · Minor · 2/5** · Research draft awaiting independent review
+**115 · Radio astronomy · Minor · 11/20** · Research draft awaiting independent review
 
 Radio waves rotate as they pass through magnetized gas. We found that the rotation can mask the direction of the field’s twist even if we could look from every angle. In our simple model, whether a certain curve closes on itself decides when there are two possible answers.
 
@@ -16,7 +16,9 @@ In a uniform slab, imagine following the path made by adding up the magnetic fie
 
 The two orientations can give opposite magnetic twists. Knowing exactly which ambiguity remains helps separate information in the light from assumptions about the field.
 
-**Impact 2/5.** The result describes all fields compatible with a particular slab measurement. It requires observations from every direction.
+**Potential impact 11/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+
+The calculation identifies exactly which field orientations remain ambiguous after a full cone of observations. It extends a known reversal symmetry in a uniform slab. A single telescope view cannot supply these data.
 
 The result characterizes all the fields consistent with the data for a simple path in a uniform slab. It requires views from every azimuth at one tilt. Buffoli derived the underlying reversal symmetry.
 

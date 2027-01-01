@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#orbitclock) · [Full paper](../../docs/papers/orbitclock.pdf) · [Source](../../studies/orbitclock/paper.md) · [Lean](../../formal/Orbitclock.lean)
 
-**43 · Celestial mechanics · Significant · 4/5** · Research draft awaiting independent review
+**47 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
 
 As a transmitter approaches, its signal shifts in pitch. As it recedes, the shift reverses. A single station rotating with a planet samples the motion from changing angles. We allow uncertainty in the planet’s mass, its rotation rate and the calibration of the signal.
 
@@ -16,7 +16,9 @@ We show that 19 readings at almost any times can tell every eccentric orbit apar
 
 Uniqueness and precision can pull apart. Halving a short observation window can make the hardest combination of parameters about 512 times harder to measure.
 
-**Impact 4/5.** Nineteen generic readings can distinguish an entire family of eccentric orbits despite unknown nuisance parameters. Real orbits and instrument noise need a separate analysis.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+One rotating receiver uniquely identifies an eccentric orbit despite polynomial drift, unknown scales and resonance. Sampling once per rotation generally preserves a mirror ambiguity, and continuous uniqueness gives no noise guarantee.
 
 
 

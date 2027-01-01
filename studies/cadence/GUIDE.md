@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cadence) · [Full paper](../../docs/papers/cadence.pdf) · [Source](../../studies/cadence/paper/paper.tex) · [Lean](../../formal/Cadence.lean)
 
-**106 · Exoplanet surveys · Minor · 2/5** · Research draft awaiting independent review
+**130 · Exoplanet surveys · Minor · 9/20** · Research draft awaiting independent review
 
 A daily schedule can pass over the same brief transit again and again. In a simulation, the uneven schedule missed 0.7996% on average, compared with 0.9124% for even spacing and 0.3100% with visits randomized within eight-hour blocks.
 
@@ -12,7 +12,9 @@ A daily schedule can pass over the same brief transit again and again. In a simu
 
 With a fixed schedule, the best possible leading coefficient is 7/24. Random times are outside that restriction and can avoid repeated misses.
 
-**Impact 2/5.** The schedule comparison adds a specific observing constraint. Earlier work supplied the limiting formula and the evenly spaced benchmark.
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+
+The sharp endpoint classifies optimal fixed triples within a known miss formula. A 3,477-planet simulation favors random blocks over those triples, and small input changes can reverse the fixed-schedule comparison.
 
 Zhang and Cui had the limiting formula, the gap-excess calculation and the evenly spaced value first. Soga studied the moving-window optimum. The contribution retained here is the lower endpoint for triples that stay fixed and exactly which triples attain it.
 

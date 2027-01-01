@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#percentile) · [Full paper](../../docs/papers/percentile.pdf) · [Source](../../studies/percentile/paper.md) · [Lean](../../formal/Percentile.lean)
 
-**97 · Voting theory · Minor · 2/5** · Research draft awaiting independent review
+**118 · Voting theory · Minor · 10/20** · Research draft awaiting independent review
 
 We found the exact cutoffs between unbounded cost, a factor of five and a factor of three for any fixed shortlist and any nonincreasing rank scores. With four sites and two approvals the cutoffs are two thirds and seven ninths.
 
@@ -16,7 +16,9 @@ For four sites and two approvals per voter, an eligible winner can be five times
 
 A public service choosing a site by rankings may care about travel for people far from the site. The guarantee changes with both the size of the shortlist and how many ranks receive points.
 
-**Impact 2/5.** The sharp factor gives a benchmark for choosing how many sites voters can approve. It is tied to one distance objective and voting rule.
+**Potential impact 10/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 2/4
+
+The exact cutoffs for a fixed number of sites let a planner check a vote’s worst-case travel guarantee. The factors were known in wider settings, and this applies to a particular set of eligible winners.
 
 An exact guarantee for one rule under a specific distance objective. It gives a useful benchmark for choosing the approval count.
 

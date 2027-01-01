@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tolman) · [Full paper](../../docs/papers/tolman.pdf) · [Source](../../studies/tolman/paper.md) · [Lean](../../formal/Tolman.lean)
 
-**26 · Interfacial thermodynamics · Significant · 4/5** · Research draft awaiting independent review
+**37 · Interfacial thermodynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The model contains a term that vanishes on every flat profile. Its coefficient sets the leading curvature correction for spherical droplets. At 300 K, two trial lengths of −0.90 and −0.55 Å both pass a smallness check with ratios below 0.057 at five tested radii.
 
@@ -16,7 +16,9 @@ Even liquids with the same bulk equation of state and the same energy for every 
 
 The curvature correction affects the work needed to form a small droplet. A proposed way to infer it from fluctuations in homogeneous water would avoid measuring tiny curved interfaces.
 
-**Impact 4/5.** Matching every flat-interface measurement can still give opposite corrections for curved droplets. The result identifies missing information, with a material-specific test still needed.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+Identical bulk and all planar energetics can yield any leading droplet curvature correction. The construction exposes a missing input in continuum inference without establishing the actual water value.
 
 The result identifies an extra measurement needed to translate accurate bulk data into a curvature correction for droplet formation.
 

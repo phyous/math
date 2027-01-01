@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tradewelfare) · [Full paper](../../docs/papers/tradewelfare.pdf) · [Source](../../studies/tradewelfare/paper.md) · [Lean](../../formal/Tradewelfare.lean)
 
-**32 · Mechanism design · Significant · 4/5** · Research draft awaiting independent review
+**40 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 The sharp fraction is explicit for every finite list of buyer type probabilities. A polynomial-time algorithm achieves it. Optimizing exactly is tractable for distinct scalar values and NP-hard when the list of product variants grows, even with only two positive values per buyer.
 
@@ -18,7 +18,9 @@ With two equally likely production costs, a deterministic sale can always captur
 
 A random choice between two acceptable products can keep a more selective buyer from claiming a discount. That extra revenue can determine whether a separate large sale can take place.
 
-**Impact 4/5.** It gives a sharp welfare guarantee for deterministic trade across finite priors. The result requires independent private information and common production costs across goods.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+An explicit rule attains the best deterministic trade guarantee for every finite buyer prior, including three quarters for two equiprobable costs. Costs must be common across variants and types independent.
 
 The result gives the exact price of deterministic trade for any finite prior in this model and settles the Bayesian variants of an open mechanism design problem.
 

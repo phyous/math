@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#magnet) · [Full paper](../../docs/papers/magnet.pdf) · [Source](../../studies/magnet/paper.md) · [Lean](../../formal/Magnet.lean)
 
-**133 · Statistical physics · Minor · 1/5** · Research draft awaiting independent review
+**128 · Statistical physics · Minor · 9/20** · Research draft awaiting independent review
 
 The two rings contain the same kinds of bonds in different orders. Every bulk measurement derived from the partition function agrees. With the field off, even averaging pairs at every distance leaves a tie. In a field, a single three-step comparison breaks it for all unequal bond strengths.
 
@@ -16,7 +16,9 @@ A known pair of twelve-bond rings has identical bulk thermodynamics. We found a 
 
 We show why measuring every pair distance without a field can still miss the difference. Turning on a field and checking one distance can reveal which pattern a model magnet has.
 
-**Impact 1/5.** The pair of rings and its minimal length were already known. This gives a way to distinguish that particular pair.
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+
+A three-site separation in a nonzero field distinguishes a known pair of thermodynamically identical rings through arbitrary repetitions. Detectability may fail at small field and this does not reconstruct general rings.
 
 The pair and minimal length appear in Lawton, Louder and McReynolds. Our contribution is a way to distinguish that particular pair in an Ising model, including arbitrary repetitions.
 

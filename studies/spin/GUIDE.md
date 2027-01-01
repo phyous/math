@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spin) · [Full paper](../../docs/papers/spin.pdf) · [Source](../../studies/spin/paper/paper.tex) · [Lean](../../formal/Spin.lean)
 
-**134 · Quantum dynamics · Minor · 1/5** · Research draft awaiting independent review
+**139 · Quantum dynamics · Minor · 6/20** · Research draft awaiting independent review
 
 Imagine using two magnetic pulses to turn a single quantum spin. What’s the chance it ends up pointing up when you measure it? With both pulses pointing the same way, the fractions in the exact calculation need just two primes in their denominators, 2 and 7. Turn one pulse 90° and we found 9,587 more.
 
@@ -10,7 +10,9 @@ Imagine using two magnetic pulses to turn a single quantum spin. What’s the ch
 
 The result narrows where a new prime can first enter the exact series. Some appear two terms later than their size would suggest.
 
-**Impact 1/5.** The restriction on prime factors applies to the first possible term of one probability series. It leaves the long-run pattern unresolved.
+**Potential impact 6/20** · Research 1/4 · Practice 0/4 · Advance 2/4 · Reach 0/4
+
+A denominator rule limits where primes can first appear in one pulse calculation. It concerns exact coefficients of an exploratory example, with infinitely many hits conditional and no distinct detector signature.
 
 The example proves a restriction on the first term where a prime can appear in one probability series. Infinitely many prime hits require the stated p-curvature hypothesis. The calculation is unconditional for each tested prime.
 

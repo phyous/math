@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#irrigation) · [Full paper](../../docs/papers/irrigation.pdf) · [Source](../../studies/irrigation/paper.md) · [Lean](../../formal/Irrigation.lean)
 
-**03 · Branched optimal transport · Significant · 5/5** · Research draft awaiting independent review
+**04 · Branched optimal transport · Significant · 16/20** · Research draft awaiting independent review
 
 With one source in dimension d≥2, every optimal plan has a finite exponential moment of length raised to d/(d−1), with a sufficiently small coefficient. One example defeats every higher power. For mixed sources we prove a finite moment of order 1+1/α.
 
@@ -16,7 +16,9 @@ Yes. We found a bounded region with one source where every cheapest plan sends s
 
 Sharing a trunk saves cost in an irrigation network. It can be cheaper to send a tiny amount of flow all the way along that trunk than to give it a short route of its own.
 
-**Impact 5/5.** Even in bounded terrain, every optimal network can require arbitrarily long trips. The example settles a long-standing question and the tail bound tells us how rare those trips can be.
+**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+
+Even in bounded terrain, every cheapest network can require arbitrarily long trips. That settles a long-standing question. A sharp bound now tells researchers how rare the long trips must be, though the example needs infinitely many destinations.
 
 This gives a negative answer to the uniform-length question and proves the strongest possible power in an exponential tail bound for a single source.
 

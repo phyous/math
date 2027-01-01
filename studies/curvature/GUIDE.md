@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#curvature) · [Full paper](../../docs/papers/curvature.pdf) · [Source](../../studies/curvature/paper.md) · [Lean](../../formal/Curvature.lean)
 
-**13 · Flame propagation and homogenization · Significant · 4/5** · Research draft awaiting independent review
+**31 · Flame propagation and homogenization · Significant · 14/20** · Research draft awaiting independent review
 
 The derivative estimate holds at every strength above an exponentially small diffusivity and at every positive diffusivity outside the excluded set. A nonsymmetric three-wave example has exactly one positive crossing of the unsmoothed speed and a unique global maximum for every sufficiently weak amplitude.
 
@@ -16,7 +16,9 @@ For a fixed symmetric shear and a nonresonant front direction, stronger curvatur
 
 A three-dimensional shear can speed up a flame under smoothing. Previous predictions for symmetric weak flow left a gap at extremely small diffusivity.
 
-**Impact 4/5.** The result controls arbitrarily weak smoothing and settles how often the speed crosses its starting value in a debated example. Some symmetric flow strengths remain unresolved.
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+
+The slowdown theorem reaches all diffusivities at once except on an exponentially small set of shear amplitudes. Analytic shears and a direction condition leave the full conjecture open.
 
 This controls arbitrarily weak curvature effects for all but a set of small symmetric flow strengths of exponentially small total length and settles the crossing count in an open three-wave example.
 

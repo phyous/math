@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scaffolds) · [Full paper](../../docs/papers/scaffolds.pdf) · [Source](../../studies/scaffolds/paper.md) · [Lean](../../formal/Scaffolds.lean)
 
-**99 · 3D printing · Minor · 2/5** · Research draft awaiting independent review
+**96 · 3D printing · Minor · 12/20** · Research draft awaiting independent review
 
 To hold up an overhang, you could print a separate post under every contact. Branching lets posts share a trunk. There are two decisions. Which branches should meet, and how far down should they meet? We found the angle where the usual rule for the second decision stops working. The search over groupings follows a method that Buchin, Speckmann and Verbeek published in 2015 for drawing flow maps with curved branches. The 45° threshold for straight struts is our addition.
 
@@ -14,7 +14,9 @@ For 3D print supports in one straight row, with the order of merging fixed, join
 
 This gives a benchmark for slicer software. On one row of eight contacts the shortest branching support is 47 units long, compared with 192 for separate posts.
 
-**Impact 2/5.** The rule guides support placement when contacts form a straight row. Even a small departure from that geometry can break it.
+**Potential impact 12/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+Finds the sharp 45-degree boundary for highest joins with a fixed branching order in one row. Three off-row contacts can invalidate it at any angle. Length excludes strength and print time.
 
 The optimum requires contacts in a single vertical plane. A small deviation from a straight row can break the rule.
 

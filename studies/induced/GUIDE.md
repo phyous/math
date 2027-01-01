@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induced) · [Full paper](../../docs/papers/induced.pdf) · [Source](../../studies/induced/paper.md) · [Lean](../../formal/Induced.lean)
 
-**129 · Ultrafast optics · Minor · 1/5** · Research draft awaiting independent review
+**95 · Ultrafast optics · Minor · 12/20** · Research draft awaiting independent review
 
 The signal adds up products of the pulse with itself, weighted by the response of the apparatus. In principle two different pulses could give the same sum. We prove that an analytic weight that is nonzero at the edge cannot hide the first trace of a difference. The same theorem applies to gravitational waves from the early universe, where the upper half of the frequency range determines the source. Christian Balfagon announced that result on 28 December 2026, before us, together with a warning about stability. We add a written proof and an explicit example.
 
@@ -14,7 +14,9 @@ An ultrashort laser pulse can be measured by mixing it with itself. We give a co
 
 Gerth and coauthors asked in 2013 which kinds of apparatus leave only this sign ambiguity. We answer part of that question. The condition also covers responses that do not split into one factor for each frequency.
 
-**Impact 1/5.** The main result had been announced earlier. The additional recovery condition covers a restricted set of laser pulses.
+**Potential impact 12/20** · Research 2/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
+
+A new sufficient condition extends a pulse recovery test beyond product responses, but needs both phase and amplitude. The main gravitational-wave application was announced earlier, so it earns no additional credit here.
 
 A prior announcement covers the principal result. The remaining extension addresses part of the problem under restrictive assumptions about the measured signal.
 

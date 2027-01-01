@@ -6,6 +6,7 @@ from hashlib import sha256
 from html import escape as e
 
 from additional import examples
+from impact import AXES, breakdown
 from library import (
     check,
     earlier,
@@ -76,20 +77,25 @@ def pdf(k, label="Read the paper", css="paper"):
 def eyebrow(i, d, view):
     key = f'rating-{view}-{d["id"]}'
     score, label = d["impactRating"], d["impact"].title()
+    axes = " ".join(
+        f'<span class="score-axis" style="--points:{d["impactProfile"][axis]}">{name} <em>{d["impactProfile"][axis]}/4</em></span>'
+        for axis, name in AXES.items()
+    )
     return f'''<span class="tag">
         <span class="discipline"><b>{i:02}</b><span class="subject">{e(d["field"])}</span></span>
         <span class="grade">
-          <button class="rating {d["impact"]}" type="button" aria-label="{label}, impact {score} out of 5. Why this score?" aria-expanded="false" aria-describedby="{key}" aria-controls="{key}">
-            <span class="impact {d["impact"]}">{label}</span><span class="score">{score}/5</span>{ico("info")}
+          <button class="rating {d["impact"]}" type="button" aria-label="{label}, impact {score} out of 20. Why this score?" aria-expanded="false" aria-describedby="{key}" aria-controls="{key}">
+            <span class="impact {d["impact"]}">{label}</span><span class="score">{score}/20</span>{ico("info")}
           </button>
-          <span class="score-tip" id="{key}" role="tooltip"><strong>Impact {score}/5</strong> <span>{e(d["impactReason"])}</span></span>
+          <span class="score-tip" id="{key}" role="tooltip"><strong>Potential impact · {score}/20</strong> <span class="score-axes">{axes}</span> <span class="score-reason">{e(d["impactReason"])}</span></span>
         </span>
     </span>'''
 
 
 def card(i, d):
     k = d["id"]
-    return f'''<article class="card" data-key="{k}" data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}">
+    profile = " ".join(f'data-{axis}="{d["impactProfile"][axis]}"' for axis in AXES)
+    return f'''<article class="card" data-key="{k}" {profile} data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}">
     <a class="art" href="#{k}" tabindex="-1" aria-hidden="true"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></a>
     {eyebrow(i, d, "card")}
     <h3><a class="primary" href="#{k}">{e(d["title"])}</a></h3>
@@ -154,8 +160,7 @@ def reader(i, d):
         <div class="links">{xlink("https://arxiv.org/pdf/2611.30437#page=19", "Starting paper · Eq. B9")}{xlink(url("studies/kerr/family/combined.md"), "Second derivation")}</div>"""
     if "sourceLink" in d and k not in highlights:
         extra += f'<div class="links">{xlink(d["sourceLink"], e(d["sourceLabel"]))}</div>'
-    if "impactNote" in d:
-        extra += f"<h3>Why the {d['impact']} tag?</h3><p>{e(d['impactNote'])}</p>"
+    extra += f'<h3>Potential impact · {d["impactRating"]}/20</h3><p class="score-line">{breakdown(d)}</p><p>{e(d["impactReason"])}</p>'
     if "followup" in d:
         extra += f'<h3>What happened next?</h3><p>{e(d["update"])}</p><div class="links">{xlink(d["followup"], "Read the outside calculation")}</div>'
     return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))} {e(d.get("paper", ""))}" tabindex="-1">
@@ -171,7 +176,7 @@ def reader(i, d):
         {result}
         <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}{compare}</section>
         <section><h2>What we checked</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
-        <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>Connection to the math release</h2><p>{e(d["connection"])}</p>
+        <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>{"How the math enters" if d["relation"] == "independent" else "Connection to the gln release"}</h2><p>{e(d["connection"])}</p>
         {statement}<div class="links"><a class="ext" href="#release">About the release {ico("go")}</a></div></section>
        </div></div>
       <section class="evidence">
@@ -264,7 +269,7 @@ def make():
    <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts</p></div>
    <div class="tools">
      <label class="find">{ico("search")}<input id="search" type="search" autocomplete="off" placeholder="Search studies" aria-label="Search studies"></label>
-     <label class="select"><select id="relation" aria-label="Connection to the math release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
+     <label class="select"><select id="relation" aria-label="Connection to the gln release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
    </div>
  </div>
  <div class="tabs" role="group" aria-label="Browse by collection or subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button><button data-topic="highlights" id="highlight-tab" aria-pressed="false">Highlights <small>{len(highlights)}</small></button>{buttons}</div>
@@ -275,12 +280,19 @@ def make():
     <button id="minor" data-impact="minor" aria-pressed="false">Minor <small>{minor}</small></button>
    </div>
    <div id="summary" aria-live="polite"><span class="sr">{len(records)} studies</span></div><button id="reset" hidden>Clear filters {ico("clear")}</button>
- <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Impact</option><option value="subject">Field A–Z</option><option value="recent">Newest first</option></select></div></div>
+ <div class="sort"><label for="order">Order</label><select id="order"><option value="curated" hidden>Reading order</option><option value="book" selected>Impact</option><option value="research">Future research</option><option value="practice">Practical use</option><option value="advance">Advance</option><option value="reach">Reach</option><option value="subject">Field A–Z</option><option value="recent">Newest first</option></select></div></div>
  <details class="grading">
  <summary>How we assess impact</summary>
- <p><strong>Significant</strong> means we think the result answers a substantive open question, changes a scientific conclusion or improves what an existing method can do. <strong>Minor</strong> covers narrower results, worked applications and corrections. We count related claims in one paper together.</p>
- <p>Tap, hover over or focus a score to see why we chose it. We give <strong>1/5</strong> to a narrow illustration, <strong>2/5</strong> to a useful but limited result, <strong>3/5</strong> to a consequential result in a restricted setting, <strong>4/5</strong> to a substantial advance in a field and <strong>5/5</strong> to an answer with especially broad or far-reaching consequences.</p>
- <p>We estimate potential impact assuming the result holds. Scores of 3–5 count as Significant. They measure neither confidence nor citations. Independent peer review and priority checks remain open. {xlink(url("REVIEW.md"), "Read the review process")}</p>
+ <p>Tap, hover over or focus a badge to see the four scores and the evidence behind them. Use the Order menu to start with the kind of impact you care about. Each scale runs from 0 to 4.</p>
+ <dl class="criteria">
+  <div><dt>Research</dt><dd>What can others study next? A 3 resolves a substantive question or enables a new line of work. A 4 removes a barrier across several lines.</dd></div>
+  <div><dt>Practice</dt><dd>What changes in an experiment, design or decision? A 3 gives a usable method with a quantified benefit. A 4 needs evidence from real use.</dd></div>
+  <div><dt>Advance</dt><dd>How much does this add to the closest earlier work? A 3 changes a bound, conclusion or method materially. A 4 breaks a barrier or settles a central problem.</dd></div>
+  <div><dt>Reach</dt><dd>Where else does the result apply? We count one example as 0, a narrow class as 1, a subfield as 2, a broad field as 3 and distinct fields as 4.</dd></div>
+ </dl>
+ <p>We double the higher of Research and Practice, double Advance, then add Reach. A foundational theorem and a practical tool can each earn <strong>20/20</strong>.</p>
+ <p><strong>Significant</strong> requires at least 13 points, a 3 or higher in Research or Practice, and at least 2 in Advance. Other findings are <strong>Minor</strong>. One question counts once.</p>
+ <p>Scores estimate potential impact if the claims hold. They give no measure of certainty, citations or independent validation. Peer review and priority checks remain open. {xlink(url("REVIEW.md") + "#how-we-rate-impact", "Full scoring guide")}</p>
  </details>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#paths) · [Full paper](../../docs/papers/paths.pdf) · [Source](../../studies/paths/paper/paper.tex) · [Lean](../../formal/Paths.lean)
 
-**130 · Discrete geometry · Minor · 1/5** · Research draft awaiting independent review
+**124 · Discrete geometry · Minor · 9/20** · Research draft awaiting independent review
 
 Draw a path across a square grid, making each line steeper than the last. We compared two rules for when you have to turn. Rule 3 gives more paths on every grid we counted from size 2 to 1,024. We found much larger grids where Rule 1 wins by a factor of more than 10¹⁵⁰. Then Rule 3 wins again. The two rules are our own choice and the two huge sizes were picked after an exploratory scan. The counting machinery is the work of Bureaux and Enriquez from 2016, who already tied the unrestricted count to the Riemann hypothesis.
 
@@ -10,7 +10,9 @@ Draw a path across a square grid, making each line steeper than the last. We com
 
 It is a concrete test of whether an apparently perfect numerical trend survives at larger scales.
 
-**Impact 1/5.** The counts eventually reverse, but both path rules were introduced for this example. The first reversal is still unknown.
+**Potential impact 9/20** · Research 2/4 · Practice 0/4 · Advance 2/4 · Reach 1/4
+
+Two large-grid reversals and infinite oscillations overturn a 1,024-grid trend. The two restrictions were chosen by the authors and the first crossover remains unknown.
 
 The example proves a reversal between two counts at widely separated sizes. Its scale and the unknown first reversal limit the conclusion.
 

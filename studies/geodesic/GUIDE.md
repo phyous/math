@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#geodesic) · [Full paper](../../docs/papers/geodesic.pdf) · [Source](../../studies/geodesic/paper/paper.tex) · [Lean](../../formal/Geodesic.lean)
 
-**53 · Geometry · Significant · 4/5** · Research draft awaiting independent review
+**59 · Geometry · Significant · 14/20** · Research draft awaiting independent review
 
 Start in a small patch of a curved space and travel straight ahead in a random direction. Could someone guess where you started by looking at your position later? In the spaces we studied, that clue lasts longer as the space gets bigger. Once it starts to disappear, it can fade just as quickly. Bordenave and Mathien proved this for one fixed space. For typical surfaces they allowed a change that slowly takes longer as the surface grows. We remove that growth.
 
@@ -10,7 +10,9 @@ Start in a small patch of a curved space and travel straight ahead in a random d
 
 It tells a simulation team when to start recording and how long to watch.
 
-**Impact 4/5.** The result pinpoints how quickly a spreading cloud loses its starting position on typical curved surfaces. It requires observing a patch of positive size.
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+
+The bounded mixing window removes a growing loss on typical random surfaces for most starting centers. The unconditional three-dimensional example needs shrinking launch patches.
 
 
 

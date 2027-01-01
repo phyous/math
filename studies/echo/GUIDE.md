@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#echo) · [Full paper](../../docs/papers/echo.pdf) · [Source](../../studies/echo/paper/paper.tex) · [Lean](../../formal/Echo.lean)
 
-**137 · Wave sensing · Minor · 1/5** · Research draft awaiting independent review
+**140 · Wave sensing · Minor · 4/20** · Research draft awaiting independent review
 
 We built a model where 1,024 different wave patterns all give the same reading at 1,024 separate spots. Mix the waves together and the sensors still agree. We found a way to tell the patterns apart by comparing readings just to either side of each spot.
 
@@ -10,7 +10,9 @@ We built a model where 1,024 different wave patterns all give the same reading a
 
 A sensor algorithm can be tested on a case where the symmetry and the correct answer are known in detail.
 
-**Impact 1/5.** The conditioning result uses a deliberately symmetric surface and a known subspace. A claim about the entire eigenspace would need additional work.
+**Potential impact 4/20** · Research 1/4 · Practice 1/4 · Advance 1/4 · Reach 0/4
+
+Paired readings separate 1,024 modes with condition number near 1.016 in an engineered symmetry test. Standard transforms suffice and even full eigenspace coverage is conditional.
 
 This deliberately symmetric surface gives a conditioning benchmark for a known subspace. The claim that this exhausts the eigenspace is conditional on an Artin correspondence with matching conductor.
 

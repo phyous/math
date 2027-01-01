@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#laminate) · [Full paper](../../docs/papers/laminate.pdf) · [Source](../../studies/laminate/paper.md) · [Lean](../../formal/Laminate.lean)
 
-**105 · Composite structures · Minor · 2/5** · Research draft awaiting independent review
+**105 · Composite structures · Minor · 11/20** · Research draft awaiting independent review
 
 Fiber layers make a panel stronger in some directions than others. The order of those layers matters, because layers near the outside do more of the work when the panel bends. We found the shortest stack in a four-angle family that preserves the balance even when stiffness varies with depth according to a cubic curve.
 
@@ -16,7 +16,9 @@ A mirrored panel needs 128 layers for exact balance under every cubic change of 
 
 A requirement of exact balance more than doubles the minimum layer count here. The best 128-layer design still has eight places where fibers turn through a right angle.
 
-**Impact 2/5.** The search proves a minimum layer count for one restricted class of panels. The general higher-order balance conditions were already available.
+**Potential impact 11/20** · Research 2/4 · Practice 3/4 · Advance 2/4 · Reach 1/4
+
+The exhaustive search sets a minimum of 128 layers for exact balance. In one example, a 48-layer design comes within 0.2%. Earlier work gives higher-order balance conditions, and the restricted designs still need strength tests.
 
 Higher-order isotropy conditions already appear in Montemurro’s work. The result here is an exhaustive minimum within a restricted design class. Allowing 0.2% variation in the example metric makes 48 layers sufficient.
 

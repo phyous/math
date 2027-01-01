@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#precisiongap) · [Full paper](../../docs/papers/precisiongap.pdf) · [Source](../../studies/precisiongap/paper.md) · [Lean](../../formal/Precisiongap.lean)
 
-**34 · Quantum metrology · Significant · 4/5** · Research draft awaiting independent review
+**16 · Quantum metrology · Significant · 16/20** · Research draft awaiting independent review
 
 At the maximally mixed state, with d parameters in dimension d, the collective benchmark equals d, the relaxation grows as d to the power 3/2 and the single-copy cost grows as d squared. An explicit 25-parameter Pauli example gives the three exact costs 25, 125 and 156.25.
 
@@ -18,7 +18,9 @@ The best single-copy measurement can cost arbitrarily more variance than a widel
 
 Estimates of the benefit of measuring many quantum systems together often use a computable lower bound for measuring copies individually. The actual benefit can exceed that estimate by an unbounded factor.
 
-**Impact 4/5.** The ratio between a matrix bound and actual single-copy measurement costs can grow without limit. The clearest explicit examples require many qubits.
+**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+
+A widely used estimate can understate the cost of measuring copies one at a time by an arbitrarily large factor. That rules out a universal shortcut for planning these experiments. The largest possible gap is still unknown.
 
 A frequently used relaxation can underestimate the cost of real single-copy measurements by an arbitrarily large factor. The example gives a quantitative separation.
 

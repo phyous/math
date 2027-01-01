@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traffic) · [Full paper](../../docs/papers/traffic.pdf) · [Source](../../studies/traffic/paper.md) · [Lean](../../formal/Traffic.lean)
 
-**51 · Traffic flow and statistical physics · Significant · 4/5** · Research draft awaiting independent review
+**81 · Traffic flow and statistical physics · Significant · 13/20** · Research draft awaiting independent review
 
 Place cars randomly on a road made of squares. Cars can move either alone or in pairs. Below a certain density the road eventually clears. At that density the cars still approach full speed, but watching for twice as long gives only a modest improvement. Kujala and Lukka worked out the steady flow in 2002. Fukś measured how fast it is approached in 2004. We prove that rate and find the constant in front of it.
 
@@ -14,7 +14,9 @@ In a traffic model where pairs of cars can move together, simulations by Fukś i
 
 A short simulation can mistake a slow approach to steady flow for a lasting traffic jam. Our formula estimates that error and says how the required run time grows as the desired accuracy increases.
 
-**Impact 4/5.** The proof resolves a convergence rate suggested by a 2004 traffic simulation and gives the missing constant. It applies at the first slowdown in that road model.
+**Potential impact 13/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 1/4
+
+The predicted inverse square-root relaxation now has an exact amplitude and crossover for paired moves. These supply a simulation benchmark for one ideal road rule with random initialization.
 
 
 

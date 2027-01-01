@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
+from impact import AXES, breakdown
 from library import check, records, repo, root, site
 
 docs = root / "docs"
@@ -22,6 +23,7 @@ class Parser(HTMLParser):
         self.rating_ids = []
         self.tip_text = {}
         self.tip = None
+        self.depth = 0
         self.inside_link = False
 
     def handle_data(self, data):
@@ -32,7 +34,9 @@ class Parser(HTMLParser):
         if name == "a":
             self.inside_link = False
         if name == "span" and self.tip:
-            self.tip = None
+            self.depth -= 1
+            if not self.depth:
+                self.tip = None
 
     def handle_starttag(self, name, attributes):
         a = dict(attributes)
@@ -45,6 +49,8 @@ class Parser(HTMLParser):
         if a.get("class") == "reader":
             self.readers.append(a["id"])
         if a.get("class") == "card":
+            d = records[len(self.cards)]
+            assert all(a[f"data-{k}"] == str(d["impactProfile"][k]) for k in AXES)
             self.cards.append(a["data-key"])
             self.levels.append(a["data-level"])
         if a.get("class", "").startswith("impact "):
@@ -60,6 +66,8 @@ class Parser(HTMLParser):
             assert a["role"] == "tooltip"
             self.tip = a["id"]
             self.tip_text[self.tip] = ""
+        if name == "span" and self.tip:
+            self.depth += 1
         if name == "img":
             assert "alt" in a
         if name == "meta" and (a.get("name") == "twitter:image" or a.get("property") == "og:image"):
@@ -95,7 +103,10 @@ if __name__ == "__main__":
     assert page.levels == [d["impact"] for d in records]
     assert page.badges == page.levels * 2, "Check the card and reader badges"
     expected = {
-        f'rating-{view}-{d["id"]}': f'Impact {d["impactRating"]}/5 {d["impactReason"]}'
+        f'rating-{view}-{d["id"]}': (
+            f'Potential impact · {d["impactRating"]}/20 '
+            f'{breakdown(d).replace(" · ", " ")} {d["impactReason"]}'
+        )
         for view in ("card", "reader")
         for d in records
     }

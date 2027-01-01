@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pairing) · [Full paper](../../docs/papers/pairing.pdf) · [Source](../../studies/pairing/paper.md) · [Lean](../../formal/Pairing.lean)
 
-**04 · Econometric identification · Significant · 5/5** · Research draft awaiting independent review
+**01 · Econometric identification · Significant · 19/20** · Research draft awaiting independent review
 
 After choosing origins and a common unit, rich population variation identifies each type’s joint taste distribution. With smoothness and overlap, the optimal worst-case error from N preselected markets scales as N to the power −1/D for central distribution values, where D is the largest number of partner types.
 
@@ -16,7 +16,9 @@ Across markets with the same underlying preferences, changes in type populations
 
 The same matching table can be explained by different combinations of match values and personal tastes. The result specifies which comparisons separate them and how precisely.
 
-**Impact 5/5.** Population changes alone can identify both the value of a match and how preferences vary. The sharp error bound says how many markets researchers need in this model.
+**Potential impact 19/20** · Research 4/4 · Practice 2/4 · Advance 4/4 · Reach 3/4
+
+Researchers can infer both the value of a match and how preferences vary, then calculate how many markets to compare. This works without observing payments. It needs stable preferences, varied populations and complete counts, including singles.
 
 The result gives a population-only design for separating surplus from nonparametric private tastes and a sharp accuracy limit for finite market comparisons.
 

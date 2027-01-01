@@ -35,16 +35,21 @@
     const height = window.innerHeight;
     if (!rect.width || rect.bottom < 0 || rect.top > height) return hideScore();
     const left = rect.left + (rect.width - tip.offsetWidth) / 2;
-    const top = rect.bottom + 8 + tip.offsetHeight <= height - 12
-      ? rect.bottom + 8 : rect.top - tip.offsetHeight - 8;
+    const roomAbove = rect.top - 20;
+    const roomBelow = height - rect.bottom - 20;
+    const below = roomBelow >= tip.scrollHeight || roomBelow >= roomAbove;
+    const space = below ? roomBelow : roomAbove;
+    tip.style.maxHeight = Math.min(height - 24, Math.max(120, space)) + 'px';
+    const top = below ? rect.bottom + 8 : rect.top - tip.offsetHeight - 8;
     tip.style.left = Math.max(12, Math.min(width - tip.offsetWidth - 12, left)) + 'px';
-    tip.style.top = Math.max(12, top) + 'px';
+    tip.style.top = Math.max(12, Math.min(top, height - tip.offsetHeight - 12)) + 'px';
   }
   function showScore(button) {
     clearTimeout(dismissTimer);
     if (rating === button) return;
     hideScore();
     rating = button;
+    button.nextElementSibling.scrollTop = 0;
     button.setAttribute('aria-expanded', 'true');
     placeScore();
   }
@@ -104,9 +109,13 @@
     curated = $('#order [value="curated"]');
   let savedOrder = order.value;
   function arrange() {
+    hideScore();
     let visible = cards.map(({ el }) => el);
     if (order.value === 'curated') {
       visible.sort((a, b) => Number(a.dataset.featured) - Number(b.dataset.featured));
+    }
+    if (['research', 'practice', 'advance', 'reach'].includes(order.value)) {
+      visible.sort((a, b) => Number(b.dataset[order.value]) - Number(a.dataset[order.value]));
     }
     if (order.value === 'recent') {
       visible.sort((a,b) => Number(b.dataset.recent) - Number(a.dataset.recent));
@@ -122,6 +131,7 @@
   order.addEventListener('change', arrange);
   arrange();
   function apply() {
+    hideScore();
     if (topic === 'highlights' && curated.hidden) {
       savedOrder = order.value;
       curated.hidden = false;

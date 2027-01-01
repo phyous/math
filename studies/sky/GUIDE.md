@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sky) · [Full paper](../../docs/papers/sky.pdf) · [Source](../../studies/sky/paper/paper.tex) · [Lean](../../formal/Sky.lean)
 
-**136 · Cosmology · Minor · 1/5** · Research draft awaiting independent review
+**135 · Cosmology · Minor · 9/20** · Research draft awaiting independent review
 
 Imagine two simulated skies. In one, space repeats like a cube in a video game. In the other, every direction is alike on average. From the shape of one big hot-and-cold pattern, the best possible guess scores 56.73% if you know which way the cube faces. Hide that clue and it scores 50.03%. A coin flip scores 50%.
 
@@ -10,7 +10,9 @@ Imagine two simulated skies. In one, space repeats like a cube in a video game. 
 
 That score puts a ceiling on what an algorithm can learn from this single sky pattern.
 
-**Impact 1/5.** The ceiling concerns one symmetric sky pattern with hidden axes and equal prior odds. A change in those assumptions changes the experiment.
+**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
+
+Hiding orientation removes two orders of a classification signal when total power is discarded. This diagnoses an information loss in one Gaussian quadrupole benchmark, with no claim about observed topology.
 
 This ceiling holds for one normalized Gaussian quadrupole with cubic symmetry, equal prior probabilities and uniformly hidden axes. Keeping power restores a second-order signal. The shell estimate is separately conditional on generalized Riemann hypotheses.
 

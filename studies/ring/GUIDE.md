@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ring) · [Full paper](../../docs/papers/ring.pdf) · [Source](../../studies/ring/paper/paper.tex) · [Lean](../../formal/Ring.lean)
 
-**141 · Combinatorics · Minor · 1/5** · Research draft awaiting independent review
+**142 · Combinatorics · Minor · 4/20** · Research draft awaiting independent review
 
 Walk around a circular board. Count the routes home and the routes to the opposite side. Round each count to the nearest multiple of the board’s size plus one and look at what’s left, including the sign. The two leftovers always agree on odd versus even in our test. Yet their signs matched only 50.03% of the time.
 
@@ -10,7 +10,9 @@ Walk around a circular board. Count the routes home and the routes to the opposi
 
 Counting points on curves gives a second way to check huge counts without listing all the routes.
 
-**Impact 1/5.** The parity law is exact for a specially constructed walk. Predicting all sign patterns still requires an additional assumption.
+**Potential impact 4/20** · Research 1/4 · Practice 0/4 · Advance 1/4 · Reach 0/4
+
+Exact parity illustrates linked counts in a designed walk. The headline frequency prediction relies on an unproved joint distribution and has no general walk guarantee.
 
 The walk is designed to realize a point count. The parity relation is exact. Predicting all 64 sign patterns requires the joint Sato–Tate law on the sixfold product.
 

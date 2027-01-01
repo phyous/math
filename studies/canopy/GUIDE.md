@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#canopy) · [Full paper](../../docs/papers/canopy.pdf) · [Source](../../studies/canopy/paper.md) · [Lean](../../formal/Canopy.lean)
 
-**12 · Online network design · Significant · 4/5** · Research draft awaiting independent review
+**05 · Online network design · Significant · 16/20** · Research draft awaiting independent review
 
 The guarantee holds after each terminal insertion in any fixed finite metric. The algorithm tracks the value of alternate connections serving at most four terminals each.
 
@@ -16,7 +16,9 @@ Yes, if all possible junctions are known in advance. A deterministic algorithm s
 
 Connecting only the locations requested so far can cost almost twice the optimum. Using a junction early can help, but replacing an entire network on each arrival would defeat the point of a limit on changes.
 
-**Impact 4/5.** Allowing extra junctions breaks the factor-of-two barrier for growing networks. The number of changes per arrival is bounded, but the bound is too large for practical use.
+**Potential impact 16/20** · Research 3/4 · Practice 1/4 · Advance 4/4 · Reach 2/4
+
+Breaks the factor-two barrier with bounded changes on every insertion, showing known spare junctions help. The 1.9998 ratio needs a prohibitive update constant and excludes deletions.
 
 The terminal-only factor of two can be beaten with a fixed number of edge changes per new request when extra junctions are available.
 

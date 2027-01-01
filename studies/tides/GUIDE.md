@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tides) · [Full paper](../../docs/papers/tides.pdf) · [Source](../../studies/tides/paper.md) · [Lean](../../formal/Tides.lean)
 
-**50 · Planetary science · Significant · 4/5** · Research draft awaiting independent review
+**55 · Planetary science · Significant · 14/20** · Research draft awaiting independent review
 
 Two planets can have the same mass and radius and still behave differently. Put more mass close to the surface and it takes more effort to change how fast the planet spins. A nearby moon also raises a bulge. If we know the first measurement, how small could the bulge be?
 
@@ -14,7 +14,9 @@ We determine the missing part of a tidal limit for planets whose mass is spread 
 
 A proposed interior must fit the measured tide and moment of inertia at once. The new curve rules out combinations that Ragazzo’s earlier universal bound still allowed. The change is small, at most about 0.14%.
 
-**Impact 4/5.** It completes a missing range in the bound on tidal response. The limit applies to static Newtonian planets with density that never increases outward.
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
+
+The missing high-inertia branch completes a sharp tidal exclusion curve by a scalar inversion. It covers monotone Newtonian fluids under static tides and approaches its limit through singular profiles.
 
 
 

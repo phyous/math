@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#powder) · [Full paper](../../docs/papers/powder.pdf) · [Source](../../studies/powder/paper.md) · [Lean](../../formal/Powder.lean)
 
-**112 · Materials science · Minor · 2/5** · Research draft awaiting independent review
+**107 · Materials science · Minor · 11/20** · Research draft awaiting independent review
 
 A detector sees rings when waves scatter from tiny crystals pointing in many directions. Changing the spacing between atoms shifts all the rings. Mixing several spacings can make square and triangular arrangements look identical, right down to the brightness of each ring.
 
@@ -16,7 +16,9 @@ For our ideal model of varying crystal spacings, two samples can have 13 identic
 
 A scan ending exactly on a needed peak can identify a pattern in the ideal calculation yet fail with a small position error. The paper quantifies the benefit of extending one such scan by 1.25%.
 
-**Impact 2/5.** The result sets a finite scan threshold for a restricted range of crystal spacings. The wider comparison uses an existing theorem.
+**Potential impact 11/20** · Research 2/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+
+An exact cutoff tells when mixed-scale square and triangular diffraction become distinguishable. The finite rule covers a specified two-dimensional model over a squared-radius ratio below 2.5.
 
 This is a scale-mixture question posed for an ideal model. The finite scan threshold is proved for a spacing range parameter below 5/2. The all-scales result applies a theorem of Bombieri and Perelli.
 

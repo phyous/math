@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cavity) · [Full paper](../../docs/papers/cavity.pdf) · [Source](../../studies/cavity/paper/paper.tex) · [Lean](../../formal/Cavity.lean)
 
-**140 · Quantum chaos · Minor · 1/5** · Research draft awaiting independent review
+**141 · Quantum chaos · Minor · 4/20** · Research draft awaiting independent review
 
 Yes. Where waves overlap, they can cancel. We simulated a detector on a curved surface. At 790 spots, all six nearby frequencies gave a strong enough reading on their own. At 594 of those same spots, a carefully chosen mixture fell below half the expected reading.
 
@@ -10,7 +10,9 @@ Yes. Where waves overlap, they can cancel. We simulated a detector on a curved s
 
 Testing one wave at a time can miss a detector’s blind spots.
 
-**Impact 1/5.** The example illustrates cancellation, but the comparison changes both the wave profiles and the frequency spacing. It cannot isolate the effect of spacing alone.
+**Potential impact 4/20** · Research 1/4 · Practice 1/4 · Advance 1/4 · Reach 0/4
+
+Mixture tests detect 594 failures missed by solo tests on one sampled surface. They illustrate generic cancellation while changes in mode shape prevent isolating a spacing effect.
 
 Cancellation is a generic possibility for nearby waves. The comparison changes the spatial profiles as well as the frequency spacing. Its separate uniform bound assumes generalized Lindelöf estimates.
 

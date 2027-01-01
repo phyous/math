@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#updates) · [Full paper](../../docs/papers/updates.pdf) · [Source](../../studies/updates/paper.md) · [Lean](../../formal/Updates.lean)
 
-**108 · Wireless scheduling · Minor · 2/5** · Research draft awaiting independent review
+**131 · Wireless scheduling · Minor · 9/20** · Research draft awaiting independent review
 
 One comparison saved 54% in the average age of the reading by alternating waits. It needs a link that flips between working and failing 90% of the time. On the four persistent links we also tried, the savings ranged from almost zero to 3.25%.
 
@@ -16,7 +16,9 @@ A sensor can use a known scheduling rule even when its connection fails in burst
 
 The sensor gets no acknowledgments. The calculation identifies when it can stick to one interval without giving up freshness for the price.
 
-**Impact 2/5.** The extension treats bursty sensor failures. The ordering and price range already follow from a known scheduling rule.
+**Potential impact 9/20** · Research 2/4 · Practice 2/4 · Advance 2/4 · Reach 1/4
+
+Extends a known timing recursion to a certificate against all positive integer waits with nonnegative Markov correlation. The headline 54 percent saving uses a rapidly alternating channel outside that persistent regime.
 
 The two-gap ordering and price interval already follow from an earlier affine recursion. The remaining result reduces Markov losses to this recursion and proves a sufficient certificate against all positive integer periods and mixtures at nonnegative correlation.
 

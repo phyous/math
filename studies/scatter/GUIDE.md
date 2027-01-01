@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scatter) · [Full paper](../../docs/papers/scatter.pdf) · [Source](../../studies/scatter/paper.md) · [Lean](../../formal/Scatter.lean)
 
-**91 · Gas dynamics · Significant · 3/5** · Research draft awaiting independent review
+**89 · Gas dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns, so we first remove from the detailed one the parts that belong to stress or stay constant. What remains exposes the limits of a physically allowed probability rule. We found exactly which settings break the continuous limits, and proved that the effect disappears as the directions fill the sphere evenly.
 
@@ -14,7 +14,9 @@ We checked 75 velocity grids used to model collisions. On five, which are only t
 
 Simulation designers can tell whether a target pair of rates is possible before tuning collision probabilities. Even two grids with the same number of directions can give very different limits.
 
-**Impact 3/5.** Three grid shapes allow a hidden change in decay rate while matching the prescribed stress law. This limits what the calibration establishes in one collision model.
+**Potential impact 13/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 1/4
+
+Exact feasible intervals flag three grid shapes violating continuum relaxation limits and show when they recover. The rates apply only to a projected pattern within one collision block.
 
 
 

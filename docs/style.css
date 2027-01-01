@@ -1738,7 +1738,7 @@ html:not(.js) .visual {
   display: none;
   position: fixed;
   z-index: 10;
-  width: min(21rem, 100vw - 24px);
+  width: min(23.5rem, 100vw - 24px);
   max-height: calc(100dvh - 24px);
   overflow: auto;
   font-size: 0.96rem;
@@ -1759,6 +1759,43 @@ html:not(.js) .visual {
   font-size: 0.91rem;
   font-weight: 685;
   margin-bottom: 0.26rem;
+}
+.score-axes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.1rem;
+  margin: 0.62rem 0 0.83rem;
+  font-size: 0.86rem;
+}
+.score-axis {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto 1fr;
+  gap: 0.21rem 0.3rem;
+}
+.score-axis em {
+  color: #9ee9cb;
+  font-style: normal;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+.score-axis::after {
+  content: '';
+  height: 4px;
+  border-radius: 2px;
+  grid-column: 1 / -1;
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(25% - 3px), #102e35 calc(25% - 3px) 25%),
+    linear-gradient(to right, #9ee9cb calc(25% * var(--points)), #476165 0);
+}
+.read-copy .score-line {
+  color: var(--green);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  font-weight: 600;
+  word-spacing: 0.04em;
+  text-wrap: balance;
 }
 .rating[aria-expanded="true"] + .score-tip {
   display: block;
@@ -1820,6 +1857,25 @@ html:not(.js) .grade:is(:hover, :focus-within) .score-tip {
   font-size: 0.92rem;
   font-weight: 580;
   width: fit-content;
+}
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  column-gap: 1.8rem;
+  row-gap: 1rem;
+  margin: 1.25rem 0;
+}
+.criteria div {
+  border-top: 1px solid #afc4b9;
+  padding-top: 0.67rem;
+}
+.criteria dt {
+  color: var(--green);
+  font-size: 1.03rem;
+  font-weight: 665;
+}
+.criteria dd {
+  margin: 0.3rem 0 0;
 }
 .grading p {
   max-width: 73ch;

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#queue) · [Full paper](../../docs/papers/queue.pdf) · [Source](../../studies/queue/paper.md) · [Lean](../../formal/Queue.lean)
 
-**37 · Communications · Significant · 4/5** · Research draft awaiting independent review
+**19 · Communications · Significant · 16/20** · Research draft awaiting independent review
 
 Imagine eight packets arriving before the switch can send one. The last is worth just a little more than the others. If a full batch of even better packets is about to arrive, sending that last one now is optimal. But reaching it means throwing away the first seven. What if the forecast is wrong? The question is the open problem in Section 5 of an April 2026 preprint by Hsieh and Liang. A later formalization by Google DeepMind reports that the four headline claims of that preprint's Section 4 fail as stated for queues with two or more places. Nothing in our proof uses them. On a long stream, where both totals grow without bound, the full queue-size factor needs packet values with no ceiling.
 
@@ -16,7 +16,9 @@ We prove that with room for eight packets, any rule that is perfect whenever its
 
 A designer can see the worst price of promising perfection. If packet values have a fixed ceiling, we also calculate how much extra loss must be allowed to get a stronger guarantee on long streams.
 
-**Impact 4/5.** The guarantee exposes a large unavoidable loss from relying on perfect forecasts. The precise tradeoff depends on how the switch can discard and serve packets.
+**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+
+The proof sets an unavoidable price for acting on a perfect packet forecast and gives a rule that meets it. The largest losses need packets whose relative values have no upper limit.
 
 
 
