@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#horizons) · [Full paper](../../docs/papers/horizons.pdf) · [Source](../../studies/horizons/paper.md) · [Lean](../../formal/Horizons.lean)
 
-**63 · Cosmology · Significant** · Research draft awaiting independent review
+**70 · Cosmology · Significant · 3/5** · Research draft awaiting independent review
 
 The early universe left patterns whose sizes help us work out how fast it grew. A faster expansion can shrink these patterns. We tried to shrink three together while adding as little energy as possible when the universe became transparent. With the number of free electrons held fixed, at least 22.3% of the total energy must be new. When the electrons respond to the faster expansion, a model with 14.35% does the job. Knox and Millea described this response in 2019 without calculating it. Davide Pedrotti’s lower bound of about 15% extra expansion leaves it out.
 
@@ -13,6 +13,8 @@ Pedrotti argued in 2026 that shrinking three early-universe lengths by 7% takes 
 ## Why it matters
 
 A common simplification can rule out expansion histories too early. A published lower bound does not survive the fuller calculation. We also checked what a telescope would see. This example fails the observed angular size test and leaves the Hubble tension unresolved.
+
+**Impact 3/5.** A sharper expansion bound changes the numerical target for early-universe models. It depends on fixed ionization and restrictions on the extra component.
 
 
 

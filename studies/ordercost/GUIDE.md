@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ordercost) · [Full paper](../../docs/papers/ordercost.pdf) · [Source](../../studies/ordercost/paper.md) · [Lean](../../formal/Ordercost.lean)
 
-**45 · Statistical inference · Significant** · Research draft awaiting independent review
+**41 · Statistical inference · Significant · 4/5** · Research draft awaiting independent review
 
 For three components with a common covariance the order-testing and parameter-risk transitions both use the twelfth power of separation. With individual covariances they use powers 16 and 20. The room between these powers makes reliable count selection possible before the faster estimation regime begins.
 
@@ -15,6 +15,8 @@ When all components share one unknown covariance, the best worst-case penalty fo
 ## Why it matters
 
 A broader Gaussian peak can hide several narrower ones. Whether estimating the number of components is as hard as recovering their parameters determines the cost of adapting to an unknown count.
+
+**Impact 4/5.** The study pins down the extra statistical cost of learning the number of components. It requires the components to share one unknown covariance.
 
 The comparison isolates an unavoidable cost of estimating the number of components. The cost changes when a common unknown covariance is replaced by separate ones.
 

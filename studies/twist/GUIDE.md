@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#twist) · [Full paper](../../docs/papers/twist.pdf) · [Source](../../studies/twist/paper.md) · [Lean](../../formal/Twist.lean)
 
-**66 · Nonlinear dynamics · Significant** · Research draft awaiting independent review
+**72 · Nonlinear dynamics · Significant · 3/5** · Research draft awaiting independent review
 
 Imagine a ring of clocks where each one ticks a little later than the last. The delays add up to one full turn. Break a link and the ends start to catch up. Even if you reconnect just before the ends are half a turn apart, the remaining motion can still erase the wave.
 
@@ -13,6 +13,8 @@ A wave of timing differences runs once around a ring of coupled clocks. Break a 
 ## Why it matters
 
 Two repairs made on the same side of the apparent halfway mark can leave different waves. The formula predicts the change and gives a test for simulators of coupled oscillators.
+
+**Impact 3/5.** The result explains how a broken link unwinds a wave in a large ring. Identical oscillators and a specific coupling law limit the prediction.
 
 
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corridors) · [Full paper](../../docs/papers/corridors.pdf) · [Source](../../studies/corridors/paper.md) · [Lean](../../formal/Corridors.lean)
 
-**51 · Kinetic theory · Significant** · Research draft awaiting independent review
+**45 · Kinetic theory · Significant · 4/5** · Research draft awaiting independent review
 
 Some particles can travel a very long way by slipping through open lanes in a grid of obstacles. As the obstacles shrink, new lanes open in groups. We found that the resulting jumps can be too large for a proposed smooth prediction, even when that prediction gets the leading term right. The two- and three-dimensional grids a physicist would care about stay undecided. There we settle a one-parameter family of stretched grids, with unidentified exceptions, and not the square or cubic cell. None of this proves the Riemann hypothesis.
 
@@ -13,6 +13,8 @@ Dettmann suggested in 2011 that the accuracy of a long-flight formula is tied to
 ## Why it matters
 
 As obstacles shrink, whole sets of new paths open at once. We can tell when these jumps overwhelm the signal a simulation is looking for and how averaging can recover it.
+
+**Impact 4/5.** The proof isolates what controls the error in an old long-flight prediction. The conclusion concerns a periodic mathematical model of scattering.
 
 
 

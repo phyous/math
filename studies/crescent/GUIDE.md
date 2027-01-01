@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crescent) · [Full paper](../../docs/papers/crescent.pdf) · [Source](../../studies/crescent/paper.md) · [Lean](../../formal/Crescent.lean)
 
-**83 · Astronomical imaging · Significant** · Research draft awaiting independent review
+**86 · Astronomical imaging · Significant · 3/5** · Research draft awaiting independent review
 
 Say all your telescope can measure is the total light from a planet. Seeing a big bright disk sounds ideal. But a bright patch and a dark patch can cancel out in the total. A thin crescent samples a narrower strip. We calculated when that extra detail is worth giving up most of the light. Cowan and colleagues noted in 2009 that crescents should show the finest detail, but that weak signal and glare from the star spoil this in practice. We put numbers on that tradeoff.
 
@@ -13,6 +13,8 @@ In theory a thin crescent shows the finest detail, as Cowan and colleagues noted
 ## Why it matters
 
 The formula gives an exposure benchmark for mapping a distant surface from its total brightness. We also show when background light erases the advantage in scaling.
+
+**Impact 3/5.** The calculation identifies when a thinner crescent loses more to photon noise than it gains in detail. Other sources of noise could change the best angle.
 
 
 

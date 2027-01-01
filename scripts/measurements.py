@@ -767,5 +767,75 @@ def draw(k, p, q, elem, point, glint, path, oval):
             label(sx(n), 278, f"{n:,}", white, 19)
             glint(sx(n), sy(t), 6.4, p)
         label(372, 314, "Flight count at return, log scale", white, 20)
+    elif k == "canopy":
+
+        def sx(n):
+            return 85 + (n - 2) * 77
+
+        def sy(x):
+            return 262 - 13.6 * x
+
+        for v in (2, 6, 10, 14):
+            rule(sy(v), 75, 653)
+            label(59, sy(v) + 6, v, white, 19, "end")
+        path([(sx(2), sy(2)), (sx(9), sy(16))], q, 3.4)
+        path([(sx(2), sy(2)), (sx(9), sy(9))], white, 2, 0.85, dash)
+        costs = [2, 3, 5, 5, 7, 7, 9, 9]
+        path([(sx(n), sy(x)) for n, x in enumerate(costs, 2)], p, 4)
+        for n, x in enumerate(costs, 2):
+            glint(sx(n), sy(x), 4.4, p)
+            label(sx(n), 281, n, white, 19)
+        label(69, 32, "Network cost", white, 20, "start")
+        label(514, 44, "Direct links", q, 21, "end", True)
+        label(650, sy(16) + 7, 16, q, 20, "start")
+        label(650, sy(9) + 7, 9, p, 20, "start")
+        label(535, 181, "With a hub", p, 21, "start", True)
+        label(352, 314, "Sites requested", white, 20)
+        path([(413, 237), (487, 237)], white, 2, 0.8, dash)
+        label(502, 243, "Optimum", white, 19, "start")
+    elif k == "pauligain":
+        data = [
+            (4, 2.838410, 2.838410, 1.284783),
+            (8, 6.227883, 6.204599, 2.109089),
+            (16, 12.696289, 10.892033, 3.667707),
+            (32, 25.493133, 18.592083, 6.239515),
+        ]
+
+        def sx(i):
+            return 96 + 115 * i
+
+        def sy(v):
+            return 245 - 7.64 * v
+
+        label(54, 32, "Fidelity loss per unit error", white, 20, "start")
+        for v in [0, 5, 10, 15, 20, 25]:
+            rule(sy(v), 82, 466)
+            label(65, sy(v) + 6, v, white, 19, "end")
+        for j, color, name in [
+            (1, white, "Linear"),
+            (2, q, "Cubic upper"),
+            (3, p, "Mixture lower"),
+        ]:
+            path(
+                [(sx(i), sy(v[j])) for i, v in enumerate(data)],
+                color,
+                3.4,
+                1,
+                dash if j == 1 else "",
+            )
+            for i, v in enumerate(data):
+                point(sx(i), sy(v[j]), 5.5, color)
+            label(
+                476,
+                sy(data[-1][j]) + 6,
+                f"{name}   {data[-1][j]:.2f}",
+                color,
+                20,
+                "start",
+                True,
+            )
+        for i, (v, *_) in enumerate(data):
+            label(sx(i), 274, v, white, 20)
+        label(276, 310, "Gate dimension", white, 20)
     else:
         raise ValueError(k)

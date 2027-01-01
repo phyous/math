@@ -17,7 +17,7 @@ A specific hypothesis is needed for part of the result. The concrete examples an
 
 <a id="cusp"></a>
 
-### 64 · Phase transitions on curved surfaces
+### 71 · Phase transitions on curved surfaces
 
 **The Selberg bound and the eigenvalue ¼ correspondence**
 
@@ -30,7 +30,7 @@ The family-wide law is equivalent to excluding cusp waves at or below the spectr
 
 <a id="spin"></a>
 
-### 107 · Quantum dynamics
+### 131 · Quantum dynamics
 
 **Grothendieck’s p-curvature conjecture**
 
@@ -43,7 +43,7 @@ The statement concerns solutions of differential equations. We use its contrapos
 
 <a id="echo"></a>
 
-### 129 · Wave sensing
+### 134 · Wave sensing
 
 **The eigenvalue ¼ correspondence**
 
@@ -55,7 +55,7 @@ We need the statement relating certain waves to finite representations, includin
 
 <a id="ring"></a>
 
-### 134 · Combinatorics
+### 138 · Combinatorics
 
 **Joint Sato–Tate distribution**
 
@@ -69,21 +69,9 @@ Each count is tied to a curve. Knowing the distribution for each curve separatel
 
 The core result stands on its own. Additional assumptions extend the prediction to a wider range or make it more precise.
 
-<a id="ghost"></a>
-
-### 80 · Astronomical imaging
-
-**Joint Sato–Tate distribution**
-
-For a typical integer scene, the proposed law applied to a product of curves would give the same distribution at one fixed empty position as the prime length varies. The six-source check uses 57 curves. Symmetric scenes can behave differently.
-
-- [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
-
-[Evidence and limitations](../ghost/GUIDE.md) · [Full derivation](../../studies/ghost/paper.md) · [Illustration](https://phyous.github.io/math/#ghost)
-
 <a id="compass"></a>
 
-### 84 · Geometry and number theory
+### 55 · Geometry and number theory
 
 **Riemann hypotheses for ring class fields**
 
@@ -93,9 +81,21 @@ The density theorem, the discrepancy estimate and the existence of suitable new 
 
 [Evidence and limitations](../compass/GUIDE.md) · [Full derivation](../../studies/compass/paper.md) · [Illustration](https://phyous.github.io/math/#compass)
 
+<a id="ghost"></a>
+
+### 83 · Astronomical imaging
+
+**Joint Sato–Tate distribution**
+
+For a typical integer scene, the proposed law applied to a product of curves would give the same distribution at one fixed empty position as the prime length varies. The six-source check uses 57 curves. Symmetric scenes can behave differently.
+
+- [`Results.riemann_hypothesis_automorphic_and_sato_tate`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37664-L37670)
+
+[Evidence and limitations](../ghost/GUIDE.md) · [Full derivation](../../studies/ghost/paper.md) · [Illustration](https://phyous.github.io/math/#ghost)
+
 <a id="heading"></a>
 
-### 85 · Statistical physics
+### 87 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -107,7 +107,7 @@ The proposed bound of one quarter controls the full nonconstant spectrum once th
 
 <a id="scatter"></a>
 
-### 86 · Gas dynamics
+### 88 · Gas dynamics
 
 **Riemann hypotheses for automorphic functions**
 
@@ -119,7 +119,7 @@ Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for s
 
 <a id="bose"></a>
 
-### 88 · Statistical physics
+### 90 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -131,7 +131,7 @@ The proposed one-quarter bound, via Jacquet–Langlands transfer, excludes unusu
 
 <a id="flight"></a>
 
-### 113 · Statistical physics
+### 106 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -144,7 +144,7 @@ The broader argument uses a spectral lower bound of one quarter for nonconstant 
 
 <a id="powder"></a>
 
-### 116 · Materials science
+### 109 · Materials science
 
 **Riemann hypotheses for two Dirichlet functions**
 
@@ -156,7 +156,7 @@ The sharp measurement ranges and the full-pattern uniqueness proof are unconditi
 
 <a id="waves"></a>
 
-### 119 · Particle physics
+### 112 · Particle physics
 
 **Riemann hypotheses for automorphic functions**
 
@@ -168,7 +168,7 @@ We use a conditional estimate of Shubin for the variation in the number of integ
 
 <a id="sky"></a>
 
-### 126 · Cosmology
+### 133 · Cosmology
 
 **Riemann hypotheses for automorphic functions**
 
@@ -180,7 +180,7 @@ The link runs through earlier work on how evenly integer points spread over a sp
 
 <a id="cavity"></a>
 
-### 133 · Quantum chaos
+### 137 · Quantum chaos
 
 **Bounds for products of waves**
 
@@ -194,7 +194,7 @@ The paper assumes uniform estimates for L-functions of pairs and triples of wave
 
 <a id="cell"></a>
 
-### 135 · Materials science
+### 139 · Materials science
 
 **Ramanujan bounds and Riemann hypotheses**
 
@@ -212,7 +212,7 @@ We propose two-way links between measurable quantities and specific statements i
 
 <a id="corridors"></a>
 
-### 51 · Kinetic theory
+### 45 · Kinetic theory
 
 **The ordinary Riemann hypothesis**
 
@@ -224,7 +224,7 @@ The proposed accuracy for long free flights through a four-dimensional cubic gri
 
 <a id="visible"></a>
 
-### 72 · Mathematical diffraction
+### 76 · Mathematical diffraction
 
 **The ordinary Riemann hypothesis**
 
@@ -236,7 +236,7 @@ The detector estimate after subtracting two explicit terms holds precisely under
 
 <a id="ford"></a>
 
-### 81 · Number theory
+### 84 · Number theory
 
 **The ordinary Riemann hypothesis**
 
@@ -246,33 +246,9 @@ For a step of X divided by log X, a bound on the average squared difference in e
 
 [Evidence and limitations](../ford/GUIDE.md) · [Full derivation](../../studies/ford/paper.md) · [Illustration](https://phyous.github.io/math/#ford)
 
-<a id="hall"></a>
-
-### 95 · Quantum Hall physics
-
-**The ordinary Riemann hypothesis**
-
-The sharp error estimate for the limiting density under a specified smooth weight is equivalent to the ordinary Riemann hypothesis. The covering constants and the local profile formula do not require that hypothesis.
-
-- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
-
-[Evidence and limitations](../hall/GUIDE.md) · [Full derivation](../../studies/hall/paper.md) · [Illustration](https://phyous.github.io/math/#hall)
-
-<a id="paths"></a>
-
-### 97 · Discrete geometry
-
-**Riemann hypotheses for Dirichlet functions**
-
-The proposed equivalence compares a family of rules and all sufficiently large grids. A reversal in one particular game does not answer that question.
-
-- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
-
-[Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../../studies/paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)
-
 <a id="cadence"></a>
 
-### 110 · Exoplanet surveys
+### 103 · Exoplanet surveys
 
 **Riemann hypotheses for even Dirichlet characters**
 
@@ -284,7 +260,7 @@ The number-theory test compares two visits every five days and then generalizes 
 
 <a id="photon"></a>
 
-### 128 · Quantum optics
+### 120 · Quantum optics
 
 **Riemann hypothesis**
 
@@ -296,7 +272,7 @@ The proposed equivalence concerns the speed of convergence of an inversion formu
 
 <a id="lattice"></a>
 
-### 137 · Mathematical crystallography
+### 123 · Mathematical crystallography
 
 **Ramanujan’s bound for Maass forms**
 
@@ -305,3 +281,27 @@ At the prime 2 the proposed bound on level-one Maass forms is equivalent to a li
 - [`Results.ramanujan_selberg`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37630-L37632)
 
 [Evidence and limitations](../lattice/GUIDE.md) · [Full derivation](../../studies/lattice/paper.md) · [Illustration](https://phyous.github.io/math/#lattice)
+
+<a id="hall"></a>
+
+### 125 · Quantum Hall physics
+
+**The ordinary Riemann hypothesis**
+
+The sharp error estimate for the limiting density under a specified smooth weight is equivalent to the ordinary Riemann hypothesis. The covering constants and the local profile formula do not require that hypothesis.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../hall/GUIDE.md) · [Full derivation](../../studies/hall/paper.md) · [Illustration](https://phyous.github.io/math/#hall)
+
+<a id="paths"></a>
+
+### 127 · Discrete geometry
+
+**Riemann hypotheses for Dirichlet functions**
+
+The proposed equivalence compares a family of rules and all sufficiently large grids. A reversal in one particular game does not answer that question.
+
+- [`Results.riemann_hypothesis_standard_and_pairs`](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)
+
+[Evidence and limitations](../paths/GUIDE.md) · [Full derivation](../../studies/paths/note.md) · [Illustration](https://phyous.github.io/math/#paths)

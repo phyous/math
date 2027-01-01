@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#forecast) · [Full paper](../../docs/papers/forecast.pdf) · [Source](../../studies/forecast/paper.md) · [Lean](../../formal/Forecast.lean)
 
-**15 · Online algorithms and stochastic packing · Significant** · Research draft awaiting independent review
+**18 · Online algorithms and stochastic packing · Significant · 4/5** · Research draft awaiting independent review
 
 For optimum M≥2 and sampled fraction 0<p<1, the worst expected excess with optimal decisions is of order 1+min(M,√(M(1−p)/p)). With random arrivals the upper bound is O(√M) for known length and O(√M log^(3/4)(2+M)) for unknown length.
 
@@ -15,6 +15,8 @@ Pack a random fraction first, then accept the rest in any order. To make the ave
 ## Why it matters
 
 A list can contain huge numbers of tiny items. The number of bins needed gives a different measure of how much information a preview provides.
+
+**Impact 4/5.** The result pins down how much sampling is needed to pack nearly optimally against a hostile arrival order. It assumes the sample is packed first and items stay put.
 
 The result identifies the sampling threshold for optimal online packing and quantifies the extra bins needed across sample sizes.
 

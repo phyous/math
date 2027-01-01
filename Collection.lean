@@ -9,6 +9,7 @@ import formal.Bose
 import formal.Bridge
 import formal.Burnin
 import formal.Cadence
+import formal.Canopy
 import formal.Catalyst
 import formal.Cavity
 import formal.Cell
@@ -65,6 +66,7 @@ import formal.Ordercost
 import formal.Origami
 import formal.Pairing
 import formal.Paths
+import formal.Pauligain
 import formal.Percentile
 import formal.Phonons
 import formal.Photon

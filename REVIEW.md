@@ -20,11 +20,21 @@ The useful test is what would change. Would a result reverse the answer to an op
 4. **Resolve disagreements against evidence.** For the original hundred candidates, separate Codex and Claude assessments led to a further comparison of disagreements. A revision may change the theorem, the prior-work comparison or only the summary. We check the revised claim again. Individual reviews and study guides identify the available evidence and its limits.
 5. **Repeat the checks on the released files.** The replay runner works on temporary copies. Lean is run again with axiom reports, including checks against placeholders. The PDF, index and source links are built from the same catalogue. These checks protect the record. The mathematical and scientific arguments still need outside review.
 
-## What the two tags mean
+## How we rate impact
 
 **[Significant](https://phyous.github.io/math/#significant)** marks a result we judge to have a substantive consequence beyond an illustration. Examples include an answer to an explicit open question, a sharp limit with a matching construction, or a change in what a physical measurement could establish.
 
 **[Minor](https://phyous.github.io/math/#minor)** includes narrower examples, applications of known results, corrections and observations whose effect depends strongly on a particular benchmark. A minor finding can be exact. A significant finding can be conditional.
+
+We rate the likely consequences if the claim holds. Each study guide and each score on the site explains the judgment. A higher score says nothing about the probability that a draft is correct.
+
+| Score | Tag | What the result contributes |
+| --- | --- | --- |
+| 5/5 | Significant | An answer with unusually broad reach or a major consequence for an active question |
+| 4/5 | Significant | A substantial advance within a field, such as a new limit or a change in a decision |
+| 3/5 | Significant | A consequential answer within a restricted setting |
+| 2/5 | Minor | A useful correction, test or application with limited reach |
+| 1/5 | Minor | A narrow illustration or a highly specific calculation |
 
 We count one research question once, even when the paper has several theorems, counterexamples or parameter regimes. Reproducing an existing result alone does not add to the count. The default order reflects our estimate of likely impact, including how definite the surviving result is, what the nearest earlier work gives, whether the question is active now and who could use the answer. It is a judgment about these drafts, with no claim of measured citations or community consensus.
 

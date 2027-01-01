@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#origami) · [Full paper](../../docs/papers/origami.pdf) · [Source](../../studies/origami/paper.md) · [Lean](../../formal/Origami.lean)
 
-**100 · Mathematical origami · Minor** · Research draft awaiting independent review
+**128 · Mathematical origami · Minor · 1/5** · Research draft awaiting independent review
 
 Take four creases in a row and pair up the remaining eight. Three switches operate inside the group of four and one inside each pair. Any combination works. Move that special group around the vertex and you get all twelve maximum arrangements.
 
@@ -15,6 +15,8 @@ For 12 equally spaced creases meeting at a point, we found exactly 12 ways to ch
 ## Why it matters
 
 The count tells a designer which switches are compatible in every combination. Other shapes in the original question remain open.
+
+**Impact 1/5.** Earlier work identified cube components. The new count covers the cube case for one crease configuration.
 
 Only the cube case of the wider subgraph problem is counted here. Ter-Saakov's 2022 slides already describe cube components after successive crimps.
 

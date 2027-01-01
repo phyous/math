@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#antipodes) · [Full paper](../../docs/papers/antipodes.pdf) · [Source](../../studies/antipodes/paper.md) · [Lean](../../formal/Antipodes.lean)
 
-**54 · Information theory · Significant** · Research draft awaiting independent review
+**64 · Information theory · Significant · 3/5** · Research draft awaiting independent review
 
 Each batch adds one to its own size as a factor. Multiply those factors and subtract one to get the largest dimension. With bounded sensitivity, the amount of noise the fewest yes-or-no answers can tolerate jumps as the dimension passes a power of two minus one.
 
@@ -15,6 +15,8 @@ Ten measurements can improve on guessing zero for a ball of 1,023 dimensions if 
 ## Why it matters
 
 The formula gives the exact penalty for grouping measurements, even if the grouped instruments report real numbers and the sequential ones return only yes or no.
+
+**Impact 3/5.** The example separates adaptive measurements from a small number of fixed batches. Its success criterion allows an arbitrarily small improvement over guessing.
 
 The exact batch penalty applies even to unrestricted continuous real readings. A separate estimate quantifies how much noise binary measurements can withstand.
 

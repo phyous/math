@@ -243,6 +243,8 @@ Otherwise suppose $p=|Y|<|Y\cup Z|/2$. Exhaust $Y$ and pay $p$ from $Z\setminus 
 
 ## 7. Scope and related guarantees
 
+[Gölz and Yaghoubizade, Proposition D.12](https://arxiv.org/abs/2608.27605v1) already rule out every constant $\alpha$ for **Pareto-optimal** welfarist rules under this same residual-budget test. We remove the strict increase assumption on the score, obtain an obstruction already at two seats and determine the leading growth and several exact optima. Their Theorem 2.3 gives a positive result for locally optimal PAV when the same party can receive multiple seats. Here a candidate can win only once.
+
 [Brill and Peters, §§3–4](https://arxiv.org/abs/2312.08187) study affordable partial committees and completion. [Baychkov, Corollary 12](https://arxiv.org/abs/2611.33521) gives priceable completions under deletion stability for a sufficiently high threshold. Optimizing a score over partial committees and then using approval information to complete the result permits choices that the fixed-size maximizer correspondence cannot make.
 
 [Boehmer, Kreisel and Peters, §4.1](https://arxiv.org/abs/2604.24307) keep residual stability and minimize a discrepancy between voter budgets. Here the budgets are equal, and (1) measures the balance on each losing support set. Neither the factors here nor the bounds on the existence of a Pareto optimum are claims about Lindahl prices, core stability or any particular tie-breaking algorithm. [Berker et al.](https://arxiv.org/abs/2512.16895) mention the 57-seat example when discussing the scale of earlier counterexamples. The precise hypothesis and conjecture we use are those of §4.3 of Peters and Skowron's October 2022 text.

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#icarotation) · [Full paper](../../docs/papers/icarotation.pdf) · [Source](../../studies/icarotation/paper.md) · [Lean](../../formal/Icarotation.lean)
 
-**08 · Signal separation · Significant** · Research draft awaiting independent review
+**13 · Signal separation · Significant · 4/5** · Research draft awaiting independent review
 
 The exact exponential rate agrees with the November conjecture. A pilot can learn the unknown kurtosis while retaining the sharp sample requirement, even as the signals approach Gaussian distributions.
 
@@ -15,6 +15,8 @@ With two sensors and equally spaced mixing lines, adding one independent source 
 ## Why it matters
 
 The mixing angle is uniquely identifiable in principle. As more sources overlap, every fixed-order moment eventually loses all information about that angle.
+
+**Impact 4/5.** It pinpoints how the data requirement grows as sources are added and shows how to learn the unknown orientation. The sharp result assumes equally spaced mixing directions.
 
 This proves the proposed sample exponent, determines the correction and confidence constant, and shows a pilot can learn the unknown signal kurtosis at no asymptotic loss.
 

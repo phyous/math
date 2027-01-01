@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#warehouse) · [Full paper](../../docs/papers/warehouse.pdf) · [Source](../../studies/warehouse/paper.md) · [Lean](../../formal/Warehouse.lean)
 
-**89 · Warehouse logistics · Significant** · Research draft awaiting independent review
+**91 · Warehouse logistics · Significant · 3/5** · Research draft awaiting independent review
 
 A shelf can be on several possible routes. Treating its stock as a fresh supply on every pass can leave an order short. We give each shelf a single place in the calculation and prove that the total number of extra fragments needed is at most the number of product types.
 
@@ -13,6 +13,8 @@ A picker can fill the whole order and get as close as desired to the shortest wa
 ## Why it matters
 
 A warehouse may split one product across many shelves. The guarantee lets a planner trade extra walking for a simpler search while still filling every order.
+
+**Impact 3/5.** The routing guarantee preserves every order quantity while approaching the shortest walk. It requires a narrow network and a fixed number of product types.
 
 
 

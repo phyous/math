@@ -19,6 +19,20 @@ class Parser(HTMLParser):
         self.readers = []
         self.levels = []
         self.badges = []
+        self.rating_ids = []
+        self.tip_text = {}
+        self.tip = None
+        self.inside_link = False
+
+    def handle_data(self, data):
+        if self.tip:
+            self.tip_text[self.tip] += data
+
+    def handle_endtag(self, name):
+        if name == "a":
+            self.inside_link = False
+        if name == "span" and self.tip:
+            self.tip = None
 
     def handle_starttag(self, name, attributes):
         a = dict(attributes)
@@ -35,6 +49,17 @@ class Parser(HTMLParser):
             self.levels.append(a["data-level"])
         if a.get("class", "").startswith("impact "):
             self.badges.append(a["class"].split()[1])
+        if name == "a":
+            self.inside_link = True
+        if a.get("class", "").startswith("rating "):
+            assert not self.inside_link and name == "button"
+            assert a["aria-expanded"] == "false"
+            assert a["aria-describedby"] == a["aria-controls"]
+            self.rating_ids.append(a["aria-controls"])
+        if a.get("class") == "score-tip":
+            assert a["role"] == "tooltip"
+            self.tip = a["id"]
+            self.tip_text[self.tip] = ""
         if name == "img":
             assert "alt" in a
         if name == "meta" and (a.get("name") == "twitter:image" or a.get("property") == "og:image"):
@@ -69,6 +94,13 @@ if __name__ == "__main__":
     assert page.cards == page.readers == [d["id"] for d in records]
     assert page.levels == [d["impact"] for d in records]
     assert page.badges == page.levels * 2, "Check the card and reader badges"
+    expected = {
+        f'rating-{view}-{d["id"]}': f'Impact {d["impactRating"]}/5 {d["impactReason"]}'
+        for view in ("card", "reader")
+        for d in records
+    }
+    assert page.rating_ids == list(expected)
+    assert page.tip_text == expected
     assert {"minor", "significant"} <= page.names
     for s in page.links:
         validate(s, docs / "index.html")

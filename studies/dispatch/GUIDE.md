@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dispatch) · [Full paper](../../docs/papers/dispatch.pdf) · [Source](../../studies/dispatch/paper.md) · [Lean](../../formal/Dispatch.lean)
 
-**37 · Delivery scheduling · Significant** · Research draft awaiting independent review
+**59 · Delivery scheduling · Significant · 3/5** · Research draft awaiting independent review
 
 Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work. Chandran, Gajjala, Mehra and Rahul proved the 61.81% bound for drones in 2024 and asked whether it could be improved.
 
@@ -15,6 +15,8 @@ Sending the farthest parcels first never needs more than 57.74% extra time, even
 ## Why it matters
 
 The dispatcher can assign each trip to the drone that would finish it first. The guarantee known for drones with unlimited range still holds when some drones can only handle nearby deliveries.
+
+**Impact 3/5.** A single performance bound now covers drones with different speeds and ranges. The best possible percentage is still unknown.
 
 
 

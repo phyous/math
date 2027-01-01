@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#eshelby) · [Full paper](../../docs/papers/eshelby.pdf) · [Source](../../studies/eshelby/paper.md) · [Lean](../../formal/Eshelby.lean)
 
-**14 · Elasticity and geometric analysis · Significant** · Research draft awaiting independent review
+**17 · Elasticity and geometric analysis · Significant · 4/5** · Research draft awaiting independent review
 
 After rescaling to equal spread in all directions, the mismatch in any one direction is less than three times the average for a nonellipsoid. This prevents a small set of directions from hiding a different shape.
 
@@ -15,6 +15,8 @@ For every orientation and every measured set of second moments, explicit new loa
 ## Why it matters
 
 An embedded region that wants to change shape strains the surrounding solid. Knowing when a uniform internal response determines the region’s shape is a long-standing problem in elasticity.
+
+**Impact 4/5.** A small set of measurements can force the shape of a hidden inclusion over new ranges of applied loads. Intermediate loads still leave an open question.
 
 A difficult inverse problem now has explicit sufficient tests that require only the load and the inclusion’s second moments, with no prior estimate of its closeness to an ellipsoid.
 

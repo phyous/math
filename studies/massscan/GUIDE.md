@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#massscan) · [Full paper](../../docs/papers/massscan.pdf) · [Source](../../studies/massscan/paper.md) · [Lean](../../formal/Massscan.lean)
 
-**67 · Neutrino tomography · Significant** · Research draft awaiting independent review
+**52 · Neutrino tomography · Significant · 4/5** · Research draft awaiting independent review
 
 Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer. With three or more neutrino masses the method needs two conditions. The mass gaps from the incoming state must all differ, and one detector coefficient must not cancel to zero.
 
@@ -13,6 +13,8 @@ In an ideal model with distinct mass gaps, one neutrino spectrum fixes the order
 ## Why it matters
 
 This separates a limit of the measurement from a flaw in the reconstruction. In a three-layer example, halving the width of the region where the profiles differ cuts the signal difference about sixteenfold.
+
+**Impact 4/5.** A single ideal neutrino spectrum can determine both the density and order of layers. The result separates uniqueness from the stronger conditions needed for stable recovery.
 
 
 

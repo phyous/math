@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#polarfly) · [Full paper](../../docs/papers/polarfly.pdf) · [Source](../../studies/polarfly/paper.md) · [Lean](../../formal/Polarfly.lean)
 
-**111 · Computer networks · Minor** · Research draft awaiting independent review
+**104 · Computer networks · Minor · 2/5** · Research draft awaiting independent review
 
 Picture a machine with 993 routers, each directly wired to just 31 or 32 others. We asked whether all 492,528 pairs can still reach each other in four cable crossings. We accounted for routes that fail together because they use a common cable.
 
@@ -15,6 +15,8 @@ If each cable fails independently with 55% probability, the chance every pair in
 ## Why it matters
 
 A network designer gets a guaranteed probability for the entire layout. Counting backup routes alone can be misleading because several routes can depend on the same first cable.
+
+**Impact 2/5.** The finite risk bound applies to one router layout and specified failure laws. The underlying limiting approximation has wider precedents.
 
 The finite reliability bound is for one layout under specified failure laws. The limiting threshold and Poisson count follow the template of Bollobás’s 1981 diameter theorem.
 

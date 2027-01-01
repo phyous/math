@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#qubitnoise) · [Full paper](../../docs/papers/qubitnoise.pdf) · [Source](../../studies/qubitnoise/paper.md) · [Lean](../../formal/Qubitnoise.lean)
 
-**36 · Quantum information · Significant** · Research draft awaiting independent review
+**35 · Quantum information · Significant · 4/5** · Research draft awaiting independent review
 
 A second proposed score, for failure to commute, rises from 1.224 to 1.288 even with only a 2 percent chance of flipping phase and a smaller eigenvalue of 0.001. We characterize every qubit channel that permits an unbounded increase in either score.
 
@@ -15,6 +15,8 @@ One proposed score says yes. A random phase flip raises it from 0.93 to 1.80 for
 ## Why it matters
 
 The amount of useful information cannot increase when the same noisy operation is applied to both preparations. This test shows why the proposed score can mislead, even at orders close to one.
+
+**Impact 4/5.** A two-state example reverses the proposed inequality and the violation has no finite ceiling. This rules out the proposed scores for a particular use as information measures.
 
 A two-state counterexample reverses a proposed information inequality. The violation can grow without bound, and a second example needs only a 2% phase-flip probability.
 

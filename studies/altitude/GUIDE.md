@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#altitude) · [Full paper](../../docs/papers/altitude.pdf) · [Source](../../studies/altitude/paper.md) · [Lean](../../formal/Altitude.lean)
 
-**18 · Graph theory · Significant** · Research draft awaiting independent review
+**09 · Graph theory · Significant · 5/5** · Research draft awaiting independent review
 
 The guarantee applies even after deleting vertices or edges, with average degree replacing dimension. It also holds for subgraphs of products of trees, and there is a deterministic polynomial-time search.
 
@@ -17,6 +17,8 @@ If the edges of a cube of dimension d are used once each, in any order, we can a
 ## Why it matters
 
 A recent counterexample ruled out the conjectured guarantee of d contacts. The new lower bound shows that a fixed fraction of d always survives.
+
+**Impact 5/5.** A recent counterexample ruled out the strongest proposed path length. This proof settles the growth rate for every edge order in every dimension, leaving the optimal fraction open.
 
 A recent counterexample ruled out a path of full dimension. The proof settles the remaining growth question for hypercubes and extends to every subgraph of a product of forests.
 

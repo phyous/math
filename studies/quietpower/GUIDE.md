@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#quietpower) · [Full paper](../../docs/papers/quietpower.pdf) · [Source](../../studies/quietpower/paper.md) · [Lean](../../formal/Quietpower.lean)
 
-**91 · Quantum thermodynamics · Minor** · Research draft awaiting independent review
+**93 · Quantum thermodynamics · Minor · 2/5** · Research draft awaiting independent review
 
 The lowest noise ratio falls continuously from one. At a temperature ratio of three it is about 0.919. As the ratio approaches two from above, both the available power and the possible noise reduction vanish exponentially in the reciprocal distance to two.
 
@@ -15,6 +15,8 @@ At a hot-to-cold temperature ratio of 2.1, an ideal electron heat engine can bea
 ## Why it matters
 
 A recent threshold of two tells designers when lower noise first becomes possible. The power bound shows how little of the engine's capacity can be used just above that threshold.
+
+**Impact 2/5.** The power bounds sharpen when a quieter heat engine can operate. The analysis assumes ideal filters and reservoirs.
 
 These power limits sharpen a known onset criterion for a particular model of ideal filters and thermal reservoirs. They have yet to be tested on a physical device.
 

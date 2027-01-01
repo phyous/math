@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heading) · [Full paper](../../docs/papers/heading.pdf) · [Source](../../studies/heading/paper.md) · [Lean](../../formal/Heading.lean)
 
-**85 · Statistical physics · Significant** · Research draft awaiting independent review
+**87 · Statistical physics · Significant · 3/5** · Research draft awaiting independent review
 
 Suppose you know where a particle is and roughly which way it’s moving. Trace the path backwards from each plausible direction. If most of those paths can only have come from a small part of the surface, you still have a clue about the starting point. How long that clue lasts depends on how concentrated the errors in the reading are, and on the test. The usual wait is the time after which position alone gives almost nothing away. In our designed example a yes-or-no test loses its advantage after 2.47 times the usual wait, while rare spikes keep the squared error large until 2.95. Ordinary measurement errors need not separate the two tests. The estimate of how positions spread is due to Golubev and Kamber.
 
@@ -13,6 +13,8 @@ An imperfect reading of a particle’s direction can reveal where it started. Fo
 ## Why it matters
 
 A simulation can pass one test of whether particles have spread evenly and still fail another. The formulas show how the choice of test and the precision of the direction reading change the wait.
+
+**Impact 3/5.** The example separates two ways of measuring how quickly a system forgets its start. The split is proved for a deliberately chosen pattern of directional errors.
 
 Keeping partial information about direction can split two standard tests of mixing. The local proof now obtains both limiting thresholds without the eigenvalue conjecture for the stated starting regions.
 

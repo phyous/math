@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#coronagraph) · [Full paper](../../docs/papers/coronagraph.pdf) · [Source](../../studies/coronagraph/paper.md) · [Lean](../../formal/Coronagraph.lean)
 
-**105 · Astronomical optics · Minor** · Research draft awaiting independent review
+**101 · Astronomical optics · Minor · 2/5** · Research draft awaiting independent review
 
 The filters must keep at least half the planet light at every angle around a circle. At a stellar radius of 0.06 diffraction units, the optimized design passes about 6 parts in a quadrillion of the starlight. Exact rejection passes about 199. A planet ten billion times fainter than the star would contribute at least 50,000 parts in the same units.
 
@@ -15,6 +15,8 @@ For a very small star with unknown bright patches, the new filter cuts worst-cas
 ## Why it matters
 
 Both filters already leak much less starlight than the light of the example planet. The calculation gives a limit on one source of interference.
+
+**Impact 2/5.** The filter improves worst-case glare over a uniform-disk design. The gain applies in the small-star limit under a restricted brightness model.
 
 The improvement over a design for a uniform disk is about 2.23 in limiting worst-case leakage. A comparison only to exact rejection makes the gain look much larger. At the tested radii even that higher leakage is small against the stated planet example.
 

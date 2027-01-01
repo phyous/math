@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossbar) · [Full paper](../../docs/papers/crossbar.pdf) · [Source](../../studies/crossbar/paper.md) · [Lean](../../formal/Crossbar.lean)
 
-**59 · Computational geometry · Significant** · Research draft awaiting independent review
+**67 · Computational geometry · Significant · 3/5** · Research draft awaiting independent review
 
 With m existing segments, at most 2m points can remain if joining any two would create three mutually crossing segments. Known examples leave almost m points.
 
@@ -15,6 +15,8 @@ If no three chosen segments may cross one another pairwise, a greedy rule that a
 ## Why it matters
 
 The earlier count of blocked points grew quadratically with the number of matches. The new linear bound guarantees a fixed share of points even when the arrival order is chosen against the rule.
+
+**Impact 3/5.** The greedy rule guarantees a substantial share of the matches despite crossing restrictions. The sharper target remains open.
 
 The upper bound drops from quadratic to linear. This gives a fixed fraction of points matched by any maximal solution under the stated crossing constraint.
 

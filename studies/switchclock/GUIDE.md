@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#switchclock) · [Full paper](../../docs/papers/switchclock.pdf) · [Source](../../studies/switchclock/paper.md) · [Lean](../../formal/Switchclock.lean)
 
-**49 · Stochastic clocks · Significant** · Research draft awaiting independent review
+**63 · Stochastic clocks · Significant · 3/5** · Research draft awaiting independent review
 
 Even when both readouts remember all past state information they need, feedback helps. With the upper rate set to five times the number of clocks, the shortfall from twice the array size grows like the cube root of the size under feedback and the square root at fixed rates.
 
@@ -15,6 +15,8 @@ Yes. Counting every flip equally, two clocks reach a precision rate of 2.507 by 
 ## Why it matters
 
 A proposed distinction between classical and quantum clocks depended on whether feedback could ever help the classical ones. Different control limits in the two directions suffice for a gain.
+
+**Impact 3/5.** Feedback beats the fixed comparison even after counting all jumps. The model does not charge for the energy or delay of observing and switching.
 
 A classical feedback protocol beats the best fixed clock even with optimized counting. This changes the interpretation of the proposed test for a quantum advantage.
 

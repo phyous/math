@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dustscreen) · [Full paper](../../docs/papers/dustscreen.pdf) · [Source](../../studies/dustscreen/paper.md) · [Lean](../../formal/Dustscreen.lean)
 
-**131 · Cosmic microwave background · Minor** · Research draft awaiting independent review
+**135 · Cosmic microwave background · Minor · 1/5** · Research draft awaiting independent review
 
 Dust grains emit polarized light. Light from different clouds can cancel at one frequency and add up at another. In the worst case their sum looks exactly like the same polarization from the early universe in every measured band.
 
@@ -15,6 +15,8 @@ Four dust clouds in our model can imitate the same tiny signal from the early un
 ## Why it matters
 
 An extra frequency can help less than expected. In this test, adding 270 GHz reduces the ideal uncertainty to 2.722 nanokelvin, but barely helps at all with a 5 nanokelvin error allowance per channel.
+
+**Impact 1/5.** Earlier work established the ambiguity and its bound. The added contribution is a tight numerical enclosure for selected dust models.
 
 Zhang and Cui gave the finite-channel ambiguity and the dual bound. This calculation supplies tight numerical enclosures for specified microwave bands with a varying emissivity index.
 

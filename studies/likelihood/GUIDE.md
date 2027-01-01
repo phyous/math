@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#likelihood) · [Full paper](../../docs/papers/likelihood.pdf) · [Source](../../studies/likelihood/paper.md) · [Lean](../../formal/Likelihood.lean)
 
-**33 · Statistical inference · Significant** · Research draft awaiting independent review
+**33 · Statistical inference · Significant · 4/5** · Research draft awaiting independent review
 
 With k available components, the penalty starts at Wasserstein order 4k minus 2 for mean or joint recovery, and 2k minus 1 for covariance recovery. At and above that order p, worst-case expected distance is proportional to (log log n divided by n) raised to 1/(2p). Below the variance threshold the minimax rate holds for all fixed finite orders.
 
@@ -15,6 +15,8 @@ Maximum likelihood stays optimal for average transport distance. When the larges
 ## Why it matters
 
 A fit with a fixed number of components can use one to explain extreme observations and miss a real, rare group. Which losses detect the damage depends on how heavily they penalize moving a little mass a long way.
+
+**Impact 4/5.** It locates a sharp change in the cost of estimating mixtures by maximum likelihood. The threshold is derived with dimension and the parameter range held fixed.
 
 The result identifies when a standard statistical fit pays a logarithmic penalty and shows that the effect remains even for a global optimum.
 

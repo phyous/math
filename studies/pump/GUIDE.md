@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pump) · [Full paper](../../docs/papers/pump.pdf) · [Source](../../studies/pump/paper.md) · [Lean](../../formal/Pump.lean)
 
-**123 · Stochastic thermodynamics · Minor** · Research draft awaiting independent review
+**116 · Stochastic thermodynamics · Minor · 2/5** · Research draft awaiting independent review
 
 Imagine a particle hopping between four places. Changing how easy each hop is can produce a steady flow around loops. If we must pick the barrier settings before we know which flow is wanted, the pattern of links determines how many settings to prepare.
 
@@ -15,6 +15,8 @@ A four-state pump with every pair connected can produce all small loop currents 
 ## Why it matters
 
 Counting the available current directions does not tell us how much can flow in one cycle. The reachable region can be bounded even when site rates have no fixed ceiling.
+
+**Impact 2/5.** Freezing some barriers changes which currents the pump can control. The unrestricted result had already been established.
 
 The controllable span and the unrestricted dimension have antecedents. The contribution here is the rank with frozen barriers at a fixed budget, attainment in one hold per setting and the exact reachable region when site rates have no upper bound.
 

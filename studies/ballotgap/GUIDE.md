@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballotgap) · [Full paper](../../docs/papers/ballotgap.pdf) · [Source](../../studies/ballotgap/paper.md) · [Lean](../../formal/Ballotgap.lean)
 
-**92 · Voting and optimization · Minor** · Research draft awaiting independent review
+**124 · Voting and optimization · Minor · 1/5** · Research draft awaiting independent review
 
 A polynomial-time rule has a strict advantage for every fixed percentile above about 61.8034% and below two thirds. The improvement holds uniformly as the number of sites and voters grows.
 
@@ -15,6 +15,8 @@ For travel at the 66th percentile, a lottery using complete ballots can guarante
 ## Why it matters
 
 Two elections can agree on every pairwise count but differ in which voters support several comparisons at once. A site selection rule can use that extra information to improve its guarantee.
+
+**Impact 1/5.** The lottery improvement is strict but small and depends on an unusual travel percentile and a large set of candidates.
 
 The separation is strict but numerically small. The comparison uses an unusual percentile and a large candidate set.
 

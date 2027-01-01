@@ -46,7 +46,7 @@ def anchor(g):
 
 def entry(i, d):
     k = d["id"]
-    heading = f"**{i:02} · {d['field']}** · {d['impact'].title()}<br><br>[{d['title']}]({site}#{k})"
+    heading = f"**{i:02} · {d['field']}** · {d['impact'].title()} · {d['impactRating']}/5<br><br>[{d['title']}]({site}#{k})"
     files = f"[Paper](docs/papers/{k}.pdf) · [Proof](studies/{k}/GUIDE.md) · [Lean]({lean(k)})"
     claim = f"{d['finding']}<br><br>**Why it matters**<br>{d['why']}"
     link = f"<br><br>[{d['theorem']}]({d['statement']})" if "statement" in d else ""
@@ -88,7 +88,7 @@ This collection by Philip Youssef with AI assistance includes **[{significant} s
 
 ## Assessing impact
 
-Significant findings address substantive open questions, change a conclusion or improve a method in a consequential way. Minor findings include narrower applications, technical corrections and limited benchmarks. We judge each paper by its strongest surviving contribution. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
+Significant findings address substantive open questions, change a conclusion or improve a method in a consequential way. Minor findings include narrower applications, technical corrections and limited benchmarks. We score the potential impact of each paper’s strongest surviving contribution from 1 to 5. Scores of 3–5 count as Significant. Each study guide explains its score. [How we search, test and review](REVIEW.md) explains the criteria and caveats. [Edition history and prior work](HISTORY.md) records earlier decisions.
 
 ## Start here
 
@@ -199,13 +199,15 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
-**{i:02} · {d["field"]} · {d["impact"].title()}** · Research draft awaiting independent review
+**{i:02} · {d["field"]} · {d["impact"].title()} · {d["impactRating"]}/5** · Research draft awaiting independent review
 
 {d["detail"]}{result}
 
 ## Why it matters
 
 {d["why"]}
+
+**Impact {d["impactRating"]}/5.** {d["impactReason"]}
 
 {d.get("impactNote", "")}
 

@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#geodesic) · [Full paper](../../docs/papers/geodesic.pdf) · [Source](../../studies/geodesic/paper/paper.tex) · [Lean](../../formal/Geodesic.lean)
 
-**60 · Geometry · Significant** · Research draft awaiting independent review
+**50 · Geometry · Significant · 4/5** · Research draft awaiting independent review
 
 Start in a small patch of a curved space and travel straight ahead in a random direction. Could someone guess where you started by looking at your position later? In the spaces we studied, that clue lasts longer as the space gets bigger. Once it starts to disappear, it can fade just as quickly. Bordenave and Mathien proved this for one fixed space. For typical surfaces they allowed a change that slowly takes longer as the surface grows. We remove that growth.
 
 ## Why it matters
 
 It tells a simulation team when to start recording and how long to watch.
+
+**Impact 4/5.** The result pinpoints how quickly a spreading cloud loses its starting position on typical curved surfaces. It requires observing a patch of positive size.
 
 
 

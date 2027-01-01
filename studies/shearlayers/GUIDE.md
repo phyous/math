@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shearlayers) · [Full paper](../../docs/papers/shearlayers.pdf) · [Source](../../studies/shearlayers/paper.md) · [Lean](../../formal/Shearlayers.lean)
 
-**115 · Seismology · Minor** · Research draft awaiting independent review
+**108 · Seismology · Minor · 2/5** · Research draft awaiting independent review
 
 The recorded pulse can have an unknown shape. Only the relative size and phase of the two components are used. At seven specified frequencies an error of 0.01 between two eligible models can grow to just over 0.026 between measurements, on a scale from zero to one.
 
@@ -15,6 +15,8 @@ An aligned first layer can be invisible. After removing that ambiguity and combi
 ## Why it matters
 
 Two stacks can match at every measured frequency and predict perpendicular waves elsewhere. The sharp sample count tells us when exact matches force agreement throughout the band.
+
+**Impact 2/5.** The frequency count is sharp once equivalent layers are combined. Removing layers one at a time has precedents in optics.
 
 Removing layers one at a time has precedents in optics. The retained result is the sharp number of frequencies for a reduced stack on a known delay grid. The first layer cannot be identified if an incident wave lies along one of its axes.
 

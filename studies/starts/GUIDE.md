@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starts) · [Full paper](../../docs/papers/starts.pdf) · [Source](../../studies/starts/paper.md) · [Lean](../../formal/Starts.lean)
 
-**42 · Automata and query complexity · Significant** · Research draft awaiting independent review
+**39 · Automata and query complexity · Significant · 4/5** · Research draft awaiting independent review
 
 With n types and at most p starting items, set b to the ceiling of n divided by p. The threshold cost scales as n b log n divided by log(1+b). Reporting every exact count along a run has the same order through p = n. At p = n², exact reports reduce the order from n log n to n.
 
@@ -15,6 +15,8 @@ Yes. In a hidden branching system, deciding whether any command sequence keeps o
 ## Why it matters
 
 A tester can choose which types to initialize, but the number of items available per reset can limit what one experiment reveals.
+
+**Impact 4/5.** The proof identifies the exact cost of a bounded test for a specified starting item. Changing what the observer sees can change that cost.
 
 The result settles the cost of a single bounded-run decision for every reset size and locates where exact population readings can start to save experiments.
 

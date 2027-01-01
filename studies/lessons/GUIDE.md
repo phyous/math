@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lessons) · [Full paper](../../docs/papers/lessons.pdf) · [Source](../../studies/lessons/paper.md) · [Lean](../../formal/Lessons.lean)
 
-**06 · Bayesian social learning · Significant** · Research draft awaiting independent review
+**12 · Bayesian social learning · Significant · 4/5** · Research draft awaiting independent review
 
 Each person can watch just O(log n) earlier decisions, with a guarantee across all ways of resolving ties. When the strongest private signals in both directions have positive probability, a fixed number of observations suffices under the stated tie rule.
 
@@ -15,6 +15,8 @@ Even with limited private evidence, a fixed pattern of who watches whom can make
 ## Why it matters
 
 People who see a convincing consensus may stop using their own information. To keep learning, a group needs fresh evidence even from people who are already usually right.
+
+**Impact 4/5.** The observation pattern gives a learning rate for every equilibrium. Its practical reach depends on who can observe whom and how informative each private signal is.
 
 A power rate for each person's error can coexist with a limited number of observations, even when everyone acts in their own interest.
 

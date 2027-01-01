@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cell) · [Full paper](../../docs/papers/cell.pdf) · [Source](../../studies/cell/paper/paper.tex) · [Lean](../../formal/Cell.lean)
 
-**135 · Materials science · Minor** · Research draft awaiting independent review
+**139 · Materials science · Minor · 1/5** · Research draft awaiting independent review
 
 A simulation repeats one patch of a crystal. Suppose we want the copies to line up in a triangular grid without stretching the crystal by more than 1%. Of the sizes from 400 to 450 building blocks, the best single choice fits 40% of our model shapes. Five fit 92%. We checked every smaller list.
 
 ## Why it matters
 
 This identifies the best five sizes for a specified distribution. For a square starting lattice all five fail, while size 418 works.
+
+**Impact 1/5.** The best five sizes are certified only in one search window for a fixed target distribution, shape model and distortion limit.
 
 The five sizes are optimal for one target, shape distribution, distortion limit and search window. At the square parent the winning list fails and size 418 works. The separate scaling bound is conditional and its priority remains unchecked.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shaping) · [Full paper](../../docs/papers/shaping.pdf) · [Source](../../studies/shaping/paper.md) · [Lean](../../formal/Shaping.lean)
 
-**125 · Vibration control · Minor** · Research draft awaiting independent review
+**118 · Vibration control · Minor · 2/5** · Research draft awaiting independent review
 
 If a platform shakes after a move, a second well-timed push can cancel the vibration from the first. We asked how quickly a controller could cancel several different vibrations at once, including small errors in their predicted frequencies.
 
@@ -15,6 +15,8 @@ We can tell when a known timing limit for a vibration-free command can be reache
 ## Why it matters
 
 Nine pushes cancel four harmonics and their first-order sensitivity, saving 23.2% of the delay of four filters in series. When the frequencies shift and the four decay rates differ, a checked example with uneven delays saves 23.6%.
+
+**Impact 2/5.** The tests determine when a known timing bound is attainable. The new construction covers nearby frequencies and selected certified examples.
 
 The timing bound and the grid construction have earlier sources. The tests here decide when equality is possible. A new continuation argument and four interval certificates extend the shortest-time proof to detuned modes.
 

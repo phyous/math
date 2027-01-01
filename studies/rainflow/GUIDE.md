@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rainflow) · [Full paper](../../docs/papers/rainflow.pdf) · [Source](../../studies/rainflow/paper.md) · [Lean](../../formal/Rainflow.lean)
 
-**48 · Fatigue monitoring · Significant** · Research draft awaiting independent review
+**43 · Fatigue monitoring · Significant · 4/5** · Research draft awaiting independent review
 
 A small load cycle can finish inside a much bigger one. Even after many more readings, the monitor needs to remember which cycles are still open. We counted exactly how many histories a later reading can tell apart.
 
@@ -15,6 +15,8 @@ To track every change in a wear model within a one-sided 1% tolerance, any deter
 ## Why it matters
 
 A monitor that stays within 1% on the total can overstate one step by 11%. A controller that acts on each new reading needs a different memory budget.
+
+**Impact 4/5.** A lower bound on memory shows why tracking total fatigue accurately can still miss damaging changes. It applies to deterministic monitors under the specified error rule.
 
 A lower bound for all deterministic monitors separates the memory needed for individual changes from the cost of keeping the running total accurate. The upper and lower bounds have the same leading growth rate for updates.
 

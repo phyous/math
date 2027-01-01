@@ -191,6 +191,13 @@ def count(k):
 def check():
     ids = {d["id"] for d in records}
     assert [x["impact"] for x in records] == ["significant"] * significant + ["minor"] * minor
+    scores = [d["impactRating"] for d in records]
+    assert scores == sorted(scores, reverse=True)
+    assert len({d["impactReason"] for d in records}) == len(records)
+    for d, score in zip(records, scores, strict=True):
+        assert type(score) is int and 1 <= score <= 5, d["id"]
+        assert (score >= 3) == (d["impact"] == "significant"), d["id"]
+        assert 40 <= len(d["impactReason"].strip()) <= 390, d["id"]
     assert set(highlights) <= {d["id"] for d in records if d["impact"] == "significant"}
     assert len(records) == len({d["illustration"] for d in records})
     assert set(highlights) <= ids

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#waves) · [Full paper](../../docs/papers/waves.pdf) · [Source](../../studies/waves/paper/paper.tex) · [Lean](../../formal/Waves.lean)
 
-**119 · Particle physics · Minor** · Research draft awaiting independent review
+**112 · Particle physics · Minor · 2/5** · Research draft awaiting independent review
 
 A particle in a simulated box can travel in only certain directions at a given momentum. That can make different patterns of motion look alike. We found 102 directions and a way to weight them that separates 25 patterns exactly. We also found the first usable sets for 19 other levels of detail.
 
@@ -11,6 +11,8 @@ A particle in a simulated box can travel in only certain directions at a given m
 ## Why it matters
 
 The weights let researchers check whether their simulation is confusing two patterns of motion.
+
+**Impact 2/5.** These are exact sampling benchmarks on single shells. The weights still need a separate physical justification.
 
 The minima are exact finite benchmarks for angular sampling on single shells. The weights require a separate physical derivation before any use in a lattice Hamiltonian. The growing-shell estimate depends on generalized Riemann hypotheses.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#diode) · [Full paper](../../docs/papers/diode.pdf) · [Source](../../studies/diode/paper.md) · [Lean](../../formal/Diode.lean)
 
-**124 · Heat transfer · Minor** · Research draft awaiting independent review
+**117 · Heat transfer · Minor · 2/5** · Research draft awaiting independent review
 
 Turn a layered rod around between a hot wall and a cold one. Each layer now operates at a different temperature. We designed four ideal materials that all conduct poorly in one orientation, giving more than 21 times as much heat flow in the other.
 
@@ -15,6 +15,8 @@ For materials with U-shaped conductivity curves the best ratio of heat flow in o
 ## Why it matters
 
 The design tells researchers where each material’s conductivity should reach its minimum. It also shows why repeating the same layers cannot indefinitely increase the effect.
+
+**Impact 2/5.** The result adds a sharp growth rate for a family of polynomial conductivity laws. The basic linear ceiling was already known.
 
 The result is a sharp growth exponent for a growing library of polynomial laws. The linear ceiling of three follows from earlier bounds. Unbounded growth requires the conductivity contrast itself to increase without limit.
 

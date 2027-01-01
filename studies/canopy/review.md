@@ -1,0 +1,28 @@
+## Audit, 1 January 2027 UTC
+
+The surviving claim is 1.9998 against the static optimum on each prefix, deterministic with an absolute worst-case edge budget. The metric and all potential extra points are available from the start. Polynomial time is theoretical. Even the slot counts are prohibitive. A three-edit algorithm and the problem with deletions remain separate questions.
+
+### Attempts to break the argument
+
+* Counting arbitrary links as if gains summed gave an invalid static comparison. The marginal assignment now telescopes, and conditioning on the same and earlier colors is paid jointly once per tier.
+* A representative leaf can lie far below a cut, beyond other cuts. The connectivity induction uses the entire subtree below each cut. The upper extension pays for its representative once. The half-unit entering an edge immediately below a cut is essential to the constant.
+* The beginning of a color suffix need not have a quiet base tree. Lemma 4 extends only the base accounting backward and charges all extra arrival slots against the geometric exchange count. A bound on base weight at the end of each arrival would be insufficient.
+* The higher boundary may itself remove a component at the lower score. An independent internal review raised this case. Equation (8) covers it with one later arrival. With none, no move in that tier can follow the last lower quiet state. Applying only the higher threshold would fail to reserve credit for recent moves.
+* Maximum exchange score is essential. An arbitrary improving replacement may change many partitions outside its interval. We checked the maximum property, the two partial intervals and the dyadic delay sum. The reported forest always contains one connected component on all used vertices, since every chosen tree touches current terminals.
+* Tests recompute contracted MST costs, enumerate all ordered binary shapes up to nine leaves and replay small prefixes with saturated and artificially shortened budgets. The formal checks assume graph inequalities. Neither route gives a full independent verification of the universal theorem.
+
+### Literature screen
+
+Checked through the 31 December 2026 arXiv releases and metadata available on 1 January 2027. Searches included online and dynamic Steiner trees, metric insertion recourse, swaps, MST, bounded components, and the identifiers 2612.42804 and 2612.47091. Sources included arXiv, Crossref, DataCite, Semantic Scholar, HexagonMath, RStation and the World Research State index. No earlier matching guarantee was identified.
+
+The direct comparison is [Maharjan et al., Theorem 4.1](https://arxiv.org/abs/2612.42804v2). Lemma 3 uses their argument. The static construction belongs to [restricted Steiner trees](https://doi.org/10.1137/S0097539795281086). The numerical gap concerns online edge changes. A smaller offline approximation alone does not give the result. [Gu et al., p. 2](https://arxiv.org/abs/1307.3757v2) clarifies the MST benchmark. I checked the abstract of [Megow et al.](https://doi.org/10.1137/130917703), without relying on the precise lower-bound theorem. I did not identify an unrestricted Steiner lower bound at ratio two.
+
+[Raikwar and Karmakar](https://doi.org/10.1109/CANDAR60563.2023.00030) and the [extended journal study](https://doi.org/10.1002/cpe.70040), abstracts, address input edge updates. [Balev et al.](https://normandie-univ.hal.science/hal-04735967v1) consider keeping one set over time. The [Raikwar, Patel and Karmakar preprint](https://doi.org/10.2139/ssrn.5576285) surfaced as a title only and its full text was inaccessible in this check. Database coverage and unindexed recent results are possible gaps in priority.
+
+## Additional proof and scheduling check
+
+I checked the static assignment, the arbitrary-suffix and last-slot estimates against the terminal algorithm in [Theorem 4.1](https://arxiv.org/abs/2612.42804v2), the two threshold accounts, the integration of earlier colors and the final numerical constants. For instance, each increase of the base potential in a longer suffix is included before charging the intervening slots. A replacement need not be a merger outside its stated range unless the selected old edge was maximal on its path. This is why the order of the base exchanges matters. In the restricted comparison, an assigned descendant leaf need not remain in the adjacent piece. Connectivity through the entire lower subtree is sufficient. The slots in the higher suffix cannot pay for a lower-scoring removal at its own opening boundary. That issue identified in the first review is addressed in (8).
+
+The separate [exact scheduling test](challenge.py) uses six vertices, five possible components and 6,600 prefixes of a single tier. It recomputes rank integrals by minimum spanning tree cost differences after truncating weights at both interval endpoints. It allows other tiers to preempt moves and external links to change the rank between blocks. The first test with wide margins missed the lower-score removal. With one cost chosen near the removal threshold, 141 prefixes needed the extra term in (8). There were 3,315 prefixes with no delay after the lower boundary. The single-tier progress inequality and (8) held throughout. These are stress cases for a lemma. They permit abstract component costs and competing moves that need not come from full metric instances. They give no estimate of typical performance.
+
+A second search for the Raikwar, Patel and Karmakar manuscript confirmed its bibliographic record but did not yield the abstract or paper. The published works found on changing graph edges are different update models. Priority remains provisional.

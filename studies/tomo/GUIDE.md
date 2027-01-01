@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tomo) · [Full paper](../../docs/papers/tomo.pdf) · [Source](../../studies/tomo/paper.md) · [Lean](../../formal/Tomo.lean)
 
-**16 · Quantum tomography · Significant** · Research draft awaiting independent review
+**19 · Quantum tomography · Significant · 4/5** · Research draft awaiting independent review
 
 The two bounds narrow the known interval at every fixed intermediate rank exponent. At fixed accuracy, polynomial rank needs only a polynomial factor more copies than pure states. All measurement settings in the new algorithm can be chosen before collecting data.
 
@@ -15,6 +15,8 @@ At rank equal to the square root of the dimension, a new reconstruction method l
 ## Why it matters
 
 Every measurement consumes a copy. Even a small change in the exponent becomes a large difference as the number of qubits grows.
+
+**Impact 4/5.** The upper and lower estimates both improve for states of intermediate rank. They narrow the number of quantum copies needed without yet giving an exact rate.
 
 Two complementary methods narrow the possible copy-complexity exponents throughout the open intermediate-rank regime, including a polynomial-factor guarantee for polynomial rank.
 

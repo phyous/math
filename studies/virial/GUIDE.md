@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#virial) · [Full paper](../../docs/papers/virial.pdf) · [Source](../../studies/virial/paper.md) · [Lean](../../formal/Virial.lean)
 
-**41 · Quantum mechanics · Significant** · Research draft awaiting independent review
+**38 · Quantum mechanics · Significant · 4/5** · Research draft awaiting independent review
 
 The failure persists for arbitrarily many levels above the first energy test as the degree of the trap increases. For each fixed trap with a strictly positive leading form, a weighted energy estimate proves that every fixed set of averages eventually approaches the physical set.
 
@@ -15,6 +15,8 @@ Yes. For one three-dimensional trap, a test with 28 energy equations and 210 sta
 ## Why it matters
 
 The quantum bootstrap rules out impossible energies by checking a finite table of averages. A conjectured bound would have kept the kinetic energy under control as soon as certain equations entered that table. These examples show why a calculation can need many more equations.
+
+**Impact 4/5.** Even hundreds of constraints can accept every trial energy in the example. This limits what the proposed test can establish at the studied degree cutoffs.
 
 The counterexample allows every trial energy in a system of hundreds of constraints. It identifies a failure of a proposed way to bound a quantum system.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thaw) · [Full paper](../../docs/papers/thaw.pdf) · [Source](../../studies/thaw/paper.md) · [Lean](../../formal/Thaw.lean)
 
-**29 · Planetary climate dynamics · Significant** · Research draft awaiting independent review
+**30 · Planetary climate dynamics · Significant · 4/5** · Research draft awaiting independent review
 
 The printed model constants give an attracting cycle with three upward crossings of 273 K. Computing two reference values directly gives a four-crossing cycle lasting 20,324.24 years. In the first model the exact test at one starting phase goes from −0.726 to +0.380 per million years as the window grows from five to 25 intervals.
 
@@ -17,6 +17,8 @@ At a setting illustrated as chaotic, a model planet can repeat its climate every
 ## Why it matters
 
 Climate forecasts for other planets depend on whether small changes really grow. Motion along the same cycle can separate two climates during a fast transition.
+
+**Impact 4/5.** A certified repeating climate cycle passes a test used to identify chaos. That changes what the test alone can establish, while leaving the other simulated planets unclassified.
 
 A certified planetary climate cycle produces the same positive sign used to classify simulated planets as chaotic.
 

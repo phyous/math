@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sheargap) · [Full paper](../../docs/papers/sheargap.pdf) · [Source](../../studies/sheargap/paper.md) · [Lean](../../formal/Sheargap.lean)
 
-**22 · Time-delay cosmography · Significant** · Research draft awaiting independent review
+**56 · Time-delay cosmography · Significant · 3/5** · Research draft awaiting independent review
 
 The benchmark requires at least 37.6387 angular mass units when coverage starts at 15 stellar radii and 16.8895 units when it starts at 29. In a different experiment with the reference lens fixed, the surviving ambiguity can shrink as the tenth or eleventh power of a narrow gap in coverage.
 
@@ -15,6 +15,8 @@ In a benchmark with two Hubble constants 8.47% apart, the dividing line for exac
 ## Why it matters
 
 Gravity changes the arrival times of images of a distant source. Weak lensing farther out can test how much hidden mass is available to mimic a change in the inferred cosmic expansion rate.
+
+**Impact 3/5.** The calculation gives an exact observing threshold for telling two expansion rates apart. Its numerical value depends on a particular lens and mass assumptions.
 
 For one published three-image lens benchmark the analysis gives the exact coverage needed to exclude a second Hubble constant, even with unrestricted shared matter beyond the first measured radius.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#unlinked) · [Full paper](../../docs/papers/unlinked.pdf) · [Source](../../studies/unlinked/paper.md) · [Lean](../../formal/Unlinked.lean)
 
-**05 · Statistical identifiability · Significant** · Research draft awaiting independent review
+**05 · Statistical identifiability · Significant · 5/5** · Research draft awaiting independent review
 
 With d independent non-Gaussian predictors and all moments, at most d! different lists of absolute weights can occur. Smooth strongly log-concave laws attain this number even after the weights are sorted. With only finite variance the largest possible dimension is d minus two for d at least two.
 
@@ -15,6 +15,8 @@ Two predictors allow at most eight coefficient vectors. With three or more, even
 ## Why it matters
 
 Knowing the exact predictor and response distributions can still leave different regression weights after accounting for sign changes and relabeling.
+
+**Impact 5/5.** The jump from finitely many to a continuum of explanations changes what separate data sets can identify, even with smooth distributions and large samples.
 
 This settles a proposed identification principle and gives sharp limits on what separate predictor and response samples can determine.
 

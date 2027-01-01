@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ripples) · [Full paper](../../docs/papers/ripples.pdf) · [Source](../../studies/ripples/paper.md) · [Lean](../../formal/Ripples.lean)
 
-**104 · Fluid dynamics · Minor** · Research draft awaiting independent review
+**100 · Fluid dynamics · Minor · 2/5** · Research draft awaiting independent review
 
 The computer needs a starting point. If we insist on starting at a crest of the first wave and a positive total water height, one combination disappears. Fixing only the first wave lets us see how the others pull it down.
 
@@ -15,6 +15,8 @@ A standing wave that seemed to be missing continues a branch Guan already comput
 ## Why it matters
 
 Following one component through zero recovers the missing sign in finite models. Existence and stability for the full fluid equations remain open.
+
+**Impact 2/5.** The analysis explains how a change of coordinates concealed part of an existing wave branch. The original branch was already known.
 
 The missing sign continues a branch Guan had already computed. The result explains how the choice of coordinates can hide it. It adds no physically distinct family.
 

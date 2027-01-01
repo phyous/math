@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lattice) · [Full paper](../../docs/papers/lattice.pdf) · [Source](../../studies/lattice/paper.md) · [Lean](../../formal/Lattice.lean)
 
-**137 · Mathematical crystallography · Minor** · Research draft awaiting independent review
+**123 · Mathematical crystallography · Minor · 2/5** · Research draft awaiting independent review
 
 Distances between points stay the same in a mirror. We also measure how two energy sums respond when we stretch and shear the grid. Taking the signed area between their gradients gives a number that changes sign in the mirror.
 
@@ -15,6 +15,8 @@ Two crystal grids can differ in shape by about 0.025 in the natural distance, ye
 ## Why it matters
 
 Combining ideal measurements can recover a wide range of shape information in an average sense. For these particular grids, even choosing the next measurement after seeing the earlier results cannot defeat the error bound.
+
+**Impact 2/5.** A concrete pair of grids shows severe sensitivity to noise in one statistic. Other measurements could still distinguish them.
 
 Two reflected shapes nearly a fortieth of a unit apart have differences below four parts in ten to the twenty-second for every cell index. The negative result concerns noisy measurements of a specific statistic.
 

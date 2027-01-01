@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#delay) · [Full paper](../../docs/papers/delay.pdf) · [Source](../../studies/delay/paper.md) · [Lean](../../formal/Delay.lean)
 
-**20 · Strong gravitational lensing and stellar dynamics · Significant** · Research draft awaiting independent review
+**22 · Strong gravitational lensing and stellar dynamics · Significant · 4/5** · Research draft awaiting independent review
 
 The sharp error law separates uncertainty in the stellar population, the absence of weakly bound stars and errors in the measured line profiles. For a quadratic energy law, four velocity readings at each of eight positions attain the predicted order at positive resolution.
 
@@ -15,6 +15,8 @@ For a lens with five images, one unknown parameter in the distribution of stella
 ## Why it matters
 
 A time delay gives a distance only after accounting for how gravity changes the travel time. The motions of stars in a foreground galaxy are used to supply that information.
+
+**Impact 4/5.** A continuous range of cosmic expansion rates survives even after adding stellar observations to a five-image lens. This isolates a calibration assumption in the ideal model.
 
 The analysis separates what stellar spectroscopy can establish about a time-delay distance from what depends on a calibrated model of stellar energies.
 

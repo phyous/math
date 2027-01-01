@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#faircuts) · [Full paper](../../docs/papers/faircuts.pdf) · [Source](../../studies/faircuts/paper.md) · [Lean](../../formal/Faircuts.lean)
 
-**132 · Fair division · Minor** · Research draft awaiting independent review
+**136 · Fair division · Minor · 1/5** · Research draft awaiting independent review
 
 One person divides a row of jobs, the other chooses a share. We require a strong form of fairness. If someone would prefer the other share, setting aside any single job from their own must remove that envy. The exact worst-case handover count depends on the ratio of the two job sizes as judged by the divider.
 
@@ -15,6 +15,8 @@ If one person treats each job as either one or three units of work, we proved th
 ## Why it matters
 
 The first person divides and the other chooses. The number of handovers depends on the relative weights of the jobs, even if the list is very long. Any envy disappears on setting aside any one task from the heavier share.
+
+**Impact 1/5.** The exact number of handovers applies to a new restricted division problem. The general existence argument was already known.
 
 The exact cut count is for a specific ordered division problem introduced here. The general existence method is due to Plaut and Roughgarden. A necklace-splitting theorem already gives a closely related bound.
 

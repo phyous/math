@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ridges) · [Full paper](../../docs/papers/ridges.pdf) · [Source](../../studies/ridges/paper.md) · [Lean](../../formal/Ridges.lean)
 
-**52 · Mixture models · Significant** · Research draft awaiting independent review
+**46 · Mixture models · Significant · 4/5** · Research draft awaiting independent review
 
 Some long, nearly parallel ridges first form peaks with other families and then meet each other far away. Three lines there can produce four peaks. The count still improves after subtracting all crossings sacrificed to make the new ones.
 
@@ -15,6 +15,8 @@ A mixture of k planar Gaussian densities with equal weights can have at least (2
 ## Why it matters
 
 Counting density peaks can badly overestimate the number of underlying groups. Even the best construction we found in the literature left room for another family of peaks.
+
+**Impact 4/5.** A small but quadratic gain rules out a proposed leading coefficient for the number of peaks, even at equal weights. The construction can require extreme variances.
 
 The gain is a small fraction of the leading term. Because it grows quadratically it rules out the proposed leading coefficient even for equal mixture weights.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spectra) · [Full paper](../../docs/papers/spectra.pdf) · [Source](../../studies/spectra/paper.md) · [Lean](../../formal/Spectra.lean)
 
-**118 · Astronomical spectroscopy · Minor** · Research draft awaiting independent review
+**111 · Astronomical spectroscopy · Minor · 2/5** · Research draft awaiting independent review
 
 Calibration errors can imitate a change in the ratio of the proton mass to the electron mass. On the old list just three lines match the guarantee from eleven. The later reference table offers other combinations. A separate quasar study used ten lines, nine from the original set.
 
@@ -15,6 +15,8 @@ Dropping one line from a 2010 list of eleven hydrogen-deuteride lines raises the
 ## Why it matters
 
 Choosing the best set of lines can protect a comparison of particle masses at two cosmic epochs. Which lines matter depends on the available list.
+
+**Impact 2/5.** The test identifies a particularly influential spectral line in one historical list. Its importance falls in the larger comparison set.
 
 The large jump is specific to eleven hydrogen-deuteride lines from Malec et al. (2010). With a later 28-line list, removing the same transition does not change the optimum.
 

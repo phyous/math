@@ -2,13 +2,15 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#photon) · [Full paper](../../docs/papers/photon.pdf) · [Source](../../studies/photon/paper/paper.tex) · [Lean](../../formal/Photon.lean)
 
-**128 · Quantum optics · Minor** · Research draft awaiting independent review
+**120 · Quantum optics · Minor · 2/5** · Research draft awaiting independent review
 
 Two lights can give off the same average number of photons. One makes a detector click half the time. The other, in short bright bursts, makes it click only 9% of the time. In our thermal model, a second reading at four times the frequency gives the best possible two-reading prediction.
 
 ## Why it matters
 
 With each average accurate to 0.001 photon, the predicted click rate is within 2.46 percentage points.
+
+**Impact 2/5.** The example sharply limits what an average photon count predicts. The best fixed detector setting depends on how error and temperature are bounded.
 
 The fixed pair depends on an absolute error limit. With positive relative error allowances and unbounded temperature even the best estimator can be out by one half. The Riemann hypothesis discussion reformulates a classical criterion.
 

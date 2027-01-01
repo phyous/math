@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#stepwise) · [Full paper](../../docs/papers/stepwise.pdf) · [Source](../../studies/stepwise/paper.md) · [Lean](../../formal/Stepwise.lean)
 
-**17 · Online scheduling and migration · Significant** · Research draft awaiting independent review
+**20 · Online scheduling and migration · Significant · 4/5** · Research draft awaiting independent review
 
 For each accuracy ε, there is a deterministic algorithm with makespan at most (1+ε) times optimum and migration at most f(ε)p on every arrival or departure of work p. The factor does not depend on machine count, speeds or job sizes.
 
@@ -15,6 +15,8 @@ Yes. Even on machines of very different speeds, a scheduler can stay arbitrarily
 ## Why it matters
 
 A bound averaged over a long history can still permit a single small cancellation to trigger a costly reorganization.
+
+**Impact 4/5.** The number of changes required after one scheduling update no longer grows with the number of machines. Finding the schedule efficiently remains open.
 
 The result removes the machine-count dependence from the guarantee for an individual update, resolving the question posed by Fischer and Jansen.
 

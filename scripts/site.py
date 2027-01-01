@@ -42,6 +42,7 @@ icons = {
     "play": '<path d="m7 4 12 8-12 8z" fill="currentColor" stroke="none"/>',
     "book": '<path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>',
     "copy": '<path d="M9 14l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/>',
+    "info": '<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3" stroke-width="2.4"/>',
     "clear": '<path d="m6 6 12 12M6 18 18 6"/>',
     "github": '<path stroke="none" fill="currentColor" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.6.1.8-.25.8-.55v-2.12c-3.25.7-3.93-1.38-3.93-1.38-.54-1.36-1.3-1.72-1.3-1.72-1.05-.72.08-.71.08-.71 1.18.08 1.79 1.21 1.79 1.21 1.04 1.79 2.74 1.27 3.41.97.11-.76.41-1.27.75-1.57-2.6-.3-5.32-1.29-5.32-5.75 0-1.27.45-2.31 1.2-3.13-.13-.29-.53-1.49.11-3.09 0 0 .98-.32 3.2 1.19a11.3 11.3 0 0 1 5.82 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.8.12 3.09.74.82 1.19 1.86 1.19 3.13 0 4.47-2.73 5.44-5.33 5.73.42.36.79 1.07.79 2.17v3.16c0 .3.21.66.81.55A11.4 11.4 0 0 0 12 .8Z"/>',
 }
@@ -72,18 +73,26 @@ def pdf(k, label="Read the paper", css="paper"):
     return xlink(f"papers/{k}.pdf", label + ' <span class="pdf">PDF</span>', css)
 
 
-def eyebrow(i, d):
-    return f'<span class="tag"><b>{i:02}</b><span class="subject">{e(d["field"])}</span><span class="impact {d["impact"]}">{d["impact"].title()}</span></span>'
+def eyebrow(i, d, view):
+    key = f'rating-{view}-{d["id"]}'
+    score, label = d["impactRating"], d["impact"].title()
+    return f'''<span class="tag">
+        <span class="discipline"><b>{i:02}</b><span class="subject">{e(d["field"])}</span></span>
+        <span class="grade">
+          <button class="rating {d["impact"]}" type="button" aria-label="{label}, impact {score} out of 5. Why this score?" aria-expanded="false" aria-describedby="{key}" aria-controls="{key}">
+            <span class="impact {d["impact"]}">{label}</span><span class="score">{score}/5</span>{ico("info")}
+          </button>
+          <span class="score-tip" id="{key}" role="tooltip"><strong>Impact {score}/5</strong> <span>{e(d["impactReason"])}</span></span>
+        </span>
+    </span>'''
 
 
 def card(i, d):
     k = d["id"]
     return f'''<article class="card" data-key="{k}" data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}">
-    <a class="primary" href="#{k}">
-        <div class="art"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></div>
-        {eyebrow(i, d)}
-        <h3>{e(d["title"])}</h3>
-    </a>
+    <a class="art" href="#{k}" tabindex="-1" aria-hidden="true"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></a>
+    {eyebrow(i, d, "card")}
+    <h3><a class="primary" href="#{k}">{e(d["title"])}</a></h3>
     <p>{e(d["finding"])}</p>
     <div class="card-foot"><a href="#{k}" tabindex="-1" aria-hidden="true">Read the story {ico("go")}</a>{xlink("papers/" + k + ".pdf", 'Paper <span class="sr">' + e(d["field"]) + ", PDF</span>", "pdf-link")}</div>
     </article>'''
@@ -153,7 +162,7 @@ def reader(i, d):
     <div class="wrap">
       <div class="backbar"><a href="#studies" class="return">{ico("left")} Back to studies</a><button class="copy">{ico("copy")}<span>Copy link</span></button></div>
       <div class="read-grid">
-       <div class="read-intro">{eyebrow(i, d)}
+       <div class="read-intro">{eyebrow(i, d, "reader")}
         <h1 id="heading-{k}">{e(d["title"])}</h1>
         <p class="lead">{e(d["detail"])}</p>
         <div class="links">{pdf(k, "Read the paper", "button")}{orig}</div></div>
@@ -270,7 +279,8 @@ def make():
  <details class="grading">
  <summary>How we assess impact</summary>
  <p><strong>Significant</strong> means we think the result answers a substantive open question, changes a scientific conclusion or improves what an existing method can do. <strong>Minor</strong> covers narrower results, worked applications and corrections. We count related claims in one paper together.</p>
- <p>The order reflects our estimates of impact, correctness and originality. We check the source question, look for earlier solutions and challenge the argument and its assumptions. The tags are editorial judgments. Independent peer review and priority checks remain open. {xlink(url("REVIEW.md"), "Read the review process")}</p>
+ <p>Tap, hover over or focus a score to see why we chose it. We give <strong>1/5</strong> to a narrow illustration, <strong>2/5</strong> to a useful but limited result, <strong>3/5</strong> to a consequential result in a restricted setting, <strong>4/5</strong> to a substantial advance in a field and <strong>5/5</strong> to an answer with especially broad or far-reaching consequences.</p>
+ <p>We estimate potential impact assuming the result holds. Scores of 3–5 count as Significant. They measure neither confidence nor citations. Independent peer review and priority checks remain open. {xlink(url("REVIEW.md"), "Read the review process")}</p>
  </details>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}

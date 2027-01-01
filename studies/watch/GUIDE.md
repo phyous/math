@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#watch) · [Full paper](../../docs/papers/watch.pdf) · [Source](../../studies/watch/paper.md) · [Lean](../../formal/Watch.lean)
 
-**99 · Quantum dynamics · Minor** · Research draft awaiting independent review
+**97 · Quantum dynamics · Minor · 2/5** · Research draft awaiting independent review
 
 In a quantum model a particle can spread out in a wave and still have exactly zero chance of appearing in certain places. We designed the shortest repeating routes that leave it nowhere to hide, even when a different check fails on each trip. On even grids, entire waves can fit along individual diagonals. There Ruge Lin had already shown on 3 December 2026 that 2n − 2 fixed detectors are needed and enough. We add connected routes, odd grids and skipped checks. On a 100-by-100 grid the shortest reliable loop with a skipped check takes 200 steps. On odd grids of side seven or more it takes only ten steps, but those ten steps must be repeated many times. On a 101-by-101 grid the ten-step loop needs more than 39 million steps on average from a random site.
 
@@ -13,6 +13,8 @@ On a 99-by-99 wraparound grid, repeating one ten-step loop detects a quantum par
 ## Why it matters
 
 The result tells experiment designers when a short scan can rule out a permanently hidden state. It also shows that ruling one out is not the same as finding the particle soon.
+
+**Impact 2/5.** The loop guarantees eventual detection despite an unknown start. Long waits and exact timing limit its practical value.
 
 The guarantee is eventual detection in a precisely timed ideal model. The waiting time can be very large, limiting the operational benefit.
 

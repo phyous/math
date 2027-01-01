@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shadow) · [Full paper](../../docs/papers/shadow.pdf) · [Source](../../studies/shadow/paper.md) · [Lean](../../formal/Shadow.lean)
 
-**120 · Exoplanets · Minor** · Research draft awaiting independent review
+**113 · Exoplanets · Minor · 2/5** · Research draft awaiting independent review
 
 A rotating star gives light from different strips of its surface slightly different colors. As a planet passes, the missing light can tell us what blocked each strip. In our model seven perfect measurements can distinguish three opaque bands from any translucent alternative. We built a pair that shows just how perfect the measurements might have to be.
 
@@ -15,6 +15,8 @@ In our model, seven perfect spectra can distinguish three opaque bands from any 
 ## Why it matters
 
 For any number of opaque bands, one extra perfect profile distinguishes them from all partially transparent alternatives. Small measurement errors can still hide large changes in the shape.
+
+**Impact 2/5.** A known moment method gives a measurement count for a specific opacity model. The scope depends on how the bands and alternatives are defined.
 
 The count uses the classical theory of Chebyshev systems and bounded-density moments. The restriction to three intervals was unnecessary. The revised proof gives all finite counts and sharp error exponents for resolved profiles.
 

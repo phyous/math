@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#burnin) · [Full paper](../../docs/papers/burnin.pdf) · [Source](../../studies/burnin/paper.md) · [Lean](../../formal/Burnin.lean)
 
-**24 · Markov chain mixing · Significant** · Research draft awaiting independent review
+**25 · Markov chain mixing · Significant · 4/5** · Research draft awaiting independent review
 
 The proof tracks how much of the noise from earlier steps survives in each direction. In a separate example we can pick a starting point so the average after ten steps is correct while the variance is still too small.
 
@@ -15,6 +15,8 @@ Yes. Even a sampler started at the most likely point can remain far from equilib
 ## Why it matters
 
 Throwing away the first part of a simulation only works if we wait long enough. Tracking a few averages can miss a small error repeated across many directions.
+
+**Impact 4/5.** It proves an abrupt transition for the dense random example behind a sampling conjecture. The conjecture for more general inputs remains open.
 
 Proves abrupt mixing for the dense random model used to illustrate a December conjecture and gives a sharp uniform criterion for two other nonlinear families.
 

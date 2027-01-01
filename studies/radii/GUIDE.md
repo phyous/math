@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radii) · [Full paper](../../docs/papers/radii.pdf) · [Source](../../studies/radii/paper.md) · [Lean](../../formal/Radii.lean)
 
-**23 · Relativistic stellar structure · Significant** · Research draft awaiting independent review
+**24 · Relativistic stellar structure · Significant · 4/5** · Research draft awaiting independent review
 
 On one stable branch, compactness rises with central pressure and the largest logarithmic radius slope at each compactness is set by matter with sound speed equal to the speed of light. Across branches, a lighter stable star can be more than 31 times as compact as the most massive stable star. There is no universal upper bound on that ratio.
 
@@ -17,6 +17,8 @@ For a star of 1.4 solar masses that shares a stable sequence with a star of 2 so
 ## Why it matters
 
 A precise mass is easier to obtain than a precise radius. Turning one star’s measured mass into a limit on another star’s radius requires knowing how the two equilibrium configurations are connected.
+
+**Impact 4/5.** The bound shows exactly when a heavy star constrains the radius of a lighter one. Which stable branch the stars occupy is essential to applying it.
 
 The result identifies the branch information needed to turn an observed heavy star into a sharp radius constraint at every lower mass.
 

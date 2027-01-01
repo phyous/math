@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rockloss) · [Full paper](../../docs/papers/rockloss.pdf) · [Source](../../studies/rockloss/paper.md) · [Lean](../../formal/Rockloss.lean)
 
-**127 · Computational geophysics · Minor** · Research draft awaiting independent review
+**119 · Computational geophysics · Minor · 2/5** · Research draft awaiting independent review
 
 Each extra number a model keeps about how a rock has been shaken has to live at many points underground. We found the smallest counts that work across a hundredfold range of frequencies. A fit at a handful of frequencies can miss the worst error in between.
 
@@ -13,6 +13,8 @@ On a benchmark for how rock absorbs waves from 0.15 to 15 Hz, five relaxation me
 ## Why it matters
 
 A mechanism needs a stored value for each affected stress component at each point of a simulation. The best five-mechanism fit reaches 0.104679% error. More tuning cannot bring it below 0.1%.
+
+**Impact 2/5.** The count helps choose how many relaxation mechanisms to simulate for a particular frequency band and error target.
 
 The count answers one approximation benchmark with a chosen error target. A mechanism uses a memory variable for each affected stress component. Other simulation costs and time-step restrictions remain open.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shells) · [Full paper](../../docs/papers/shells.pdf) · [Source](../../studies/shells/paper.md) · [Lean](../../formal/Shells.lean)
 
-**103 · Geometry and gas simulations · Minor** · Research draft awaiting independent review
+**129 · Geometry and gas simulations · Minor · 1/5** · Research draft awaiting independent review
 
 Pick every dot on a sphere that lands exactly on a three-dimensional grid. Treat each dot as equally likely. In a gas simulation that looks like a fair way to choose where two particles go after a collision. A test based on the fourth power of direction shows the flaw. For 506,597 starting spheres we proved it persists even if you multiply the radius by any whole number.
 
@@ -15,6 +15,8 @@ Give each grid point on a sphere equal weight. The resulting directions miss an 
 ## Why it matters
 
 A simulation that must reproduce this average exactly can change the weights on directions. Simply making these spheres bigger can never get the error all the way to zero.
+
+**Impact 1/5.** The identity underlying the calculation is classical. The added result is a parity test and a finite range of certified checks.
 
 The neighbor identity is a classical Hecke relation. The narrower contribution is the parity test together with a certified range of starting classes, which it extends to every integer enlargement.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#square) · [Full paper](../../docs/papers/square.pdf) · [Source](../../studies/square/paper.md) · [Lean](../../formal/Square.lean)
 
-**65 · Scheduling · Significant** · Research draft awaiting independent review
+**51 · Scheduling · Significant · 4/5** · Research draft awaiting independent review
 
 With m machines and m jobs, a rule that never leaves both ends of an available operation idle has ratio at most 2 − 1/(m − 1/160). With unrestricted jobs the sharp ratio is 2 − 1/m.
 
@@ -15,6 +15,8 @@ With as many jobs as machines, the worst completion-time ratio improves over the
 ## Why it matters
 
 The known upper bound guaranteed only an inverse-cube improvement. The new bound matches the order in the examples, even when operation lengths vary.
+
+**Impact 4/5.** This closes a gap in the order of the scheduling guarantee for square instances with arbitrary job lengths. The exact leading constant remains open.
 
 The result closes an order-of-magnitude gap for square scheduling instances with arbitrary positive job lengths. Determining the leading constant is still open.
 

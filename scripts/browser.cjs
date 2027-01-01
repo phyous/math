@@ -105,6 +105,33 @@ async function run(engine) {
       studies.map((d) => d.impact === 'minor' ? 'Minor' : 'Significant'),
     );
     assert.equal(studies.some((d,i) => d.impact === 'significant' && i > 0 && studies[i-1].impact === 'minor'),false);
+    assert.equal(
+      await page.locator('.card .tag b').evaluateAll((els) =>
+        els.every((el) => el.offsetHeight <= 1.5 * parseFloat(getComputedStyle(el).fontSize))),
+      true,
+    );
+    assert.deepEqual(
+      await page.locator('.card .score').allTextContents(),
+      studies.map((d) => d.impactRating + '/5'),
+    );
+    assert.deepEqual(
+      await page.locator('.reader .score-tip span').allTextContents(),
+      studies.map((d) => d.impactReason),
+    );
+    const firstScore = page.locator('.card .rating').first();
+    await firstScore.hover();
+    assert.equal(await see('.score-tip:visible span'), studies[0].impactReason);
+    await page.locator('.score-tip:visible').hover();
+    assert.equal(await firstScore.getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.score-tip:visible').count(), 0);
+    await page.mouse.move(5, 5);
+    await firstScore.focus();
+    assert.equal(await firstScore.getAttribute('aria-expanded'), 'true');
+    // On macOS WebKit, Option-Tab includes links in sequential navigation.
+    await page.keyboard.press(engine === 'webkit' ? 'Alt+Tab' : 'Tab');
+    assert.equal(await page.locator('.score-tip:visible').count(), 0);
+    assert.equal(await page.locator('.primary:focus').count(), 1);
     for (const level of ['minor', 'significant']) {
       await page.click('[data-impact="'+level+'"]');
       assert.equal(new URL(page.url()).hash,'#'+level);
@@ -118,6 +145,10 @@ async function run(engine) {
       await page.locator('.card:visible .primary').first().click();
       await page.waitForSelector('#'+first.id+':visible');
       assert.equal((await see('.reader.current .impact')).toLowerCase(),level);
+      await page.click('.reader.current .rating');
+      assert.equal(await see('.score-tip:visible span'), first.impactReason);
+      await page.click('.reader.current .rating');
+      assert.equal(await page.locator('.score-tip:visible').count(), 0);
       await page.click('.reader.current .return');
       await page.waitForSelector('#home:visible');
       assert.equal(await count(),wanted.length);
@@ -233,6 +264,23 @@ async function run(engine) {
         }
       }
     }
+    const phone = await browser.newPage({
+      viewport: {width: 320, height: 600}, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+    });
+    await phone.goto(base + '#minor');
+    const badge = phone.locator('.card:visible .rating').first();
+    await badge.tap();
+    const tip = phone.locator('.score-tip:visible');
+    const box = await tip.boundingBox();
+    assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= 320 && box.y + box.height <= 600);
+    assert.equal(await tip.locator('span').textContent(), studies.find((d) => d.impact === 'minor').impactReason);
+    assert.equal(new URL(phone.url()).hash, '#minor');
+    await badge.tap();
+    assert.equal(await tip.count(), 0);
+    await badge.tap();
+    await phone.touchscreen.tap(4, 40);
+    assert.equal(await tip.count(), 0);
+    await phone.close();
     for (const k of ['kerr', 'queue']) {
       await page.goto(base + '#' + k);
       await page.reload({ waitUntil: 'domcontentloaded' });

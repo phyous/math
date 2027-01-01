@@ -18,6 +18,66 @@
       .toLowerCase()
       .replace(/[\u2010-\u2015-]/g, ' ')
       .replace(/(?<=\d),(?=\d)/g, '');
+  // Only one explanation can be open. A tap or click pins it while readers
+  // move between the label and the text. Keep the explanation on screen.
+  let rating = null, pinned = false, dismissTimer;
+  function hideScore() {
+    clearTimeout(dismissTimer);
+    if (rating) rating.setAttribute('aria-expanded', 'false');
+    rating = null;
+    pinned = false;
+  }
+  function placeScore() {
+    if (!rating) return;
+    const rect = rating.getBoundingClientRect();
+    const tip = rating.nextElementSibling;
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    if (!rect.width || rect.bottom < 0 || rect.top > height) return hideScore();
+    const left = rect.left + (rect.width - tip.offsetWidth) / 2;
+    const top = rect.bottom + 8 + tip.offsetHeight <= height - 12
+      ? rect.bottom + 8 : rect.top - tip.offsetHeight - 8;
+    tip.style.left = Math.max(12, Math.min(width - tip.offsetWidth - 12, left)) + 'px';
+    tip.style.top = Math.max(12, top) + 'px';
+  }
+  function showScore(button) {
+    clearTimeout(dismissTimer);
+    if (rating === button) return;
+    hideScore();
+    rating = button;
+    button.setAttribute('aria-expanded', 'true');
+    placeScore();
+  }
+  for (const button of all('.rating')) {
+    const group = button.parentElement;
+    group.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && !pinned) showScore(button);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (button === rating && !pinned && !button.matches(':focus-visible')) {
+        dismissTimer = setTimeout(hideScore, 180);
+      }
+    });
+    button.addEventListener('focus', () => showScore(button));
+    button.addEventListener('blur', () => {
+      if (rating === button) hideScore();
+    });
+    button.addEventListener('click', () => {
+      if (rating === button && pinned) return hideScore();
+      showScore(button);
+      pinned = true;
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideScore();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (rating && !rating.parentElement.contains(e.target)) hideScore();
+  });
+  window.addEventListener('scroll', placeScore, { passive: true });
+  window.addEventListener('resize', placeScore);
+  window.addEventListener('hashchange', hideScore);
+
   const extra = {
     kerr: 'Kerr B9 precession relativity gravity black holes spin eccentricity gravitational waves',
     paths: 'lattice paths',
