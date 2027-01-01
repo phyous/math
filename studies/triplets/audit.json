@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "A computer-assisted proof gives a gap above 0.266 for every periodic spin-one antiferromagnetic Heisenberg ring with at least two sites and unit coupling. At 132 sites or more the same bound allows any spin rotation on the closing bond.",
+  "sha256": {
+    "paper.md": "2940e833d5ad352b55d85920f5994f0f476b3aad9cd2699d8b7c90ea98f94087",
+    "review.md": "0c7c41cbb04d79d92d00e70848f1addef649613742b086a5538dcffdddcb2dd5"
+  },
+  "premise": "proved-here",
+  "question": "Can the certified lower bound on the periodic spin-one Heisenberg gap be increased on every even length from 2304 onward?",
+  "sharedContext": "Two separate readers had the earlier proofs. One considered a temporal twist and the other independently reached the thermal floor idea. The second later helped extend the result to all spin rotations.",
+  "survivingClaim": "A computer-assisted proof gives a gap above 0.266 for every periodic spin-one antiferromagnetic Heisenberg ring with at least two sites and unit coupling. At 132 sites or more the same bound allows any spin rotation on the closing bond.",
+  "hardStep": "Force weight into many distinct sectors while still allowing an unknown singlet competitor. Then prove concentration on overlapping windows uniformly for every rotation.",
+  "formalScope": "StudyTriplets.cubeCap and dominant bound cubic sums over triples and unrestricted weights. StudyTriplets.convexBudget proves the extension given two convexity hypotheses. The spectral argument, symmetry, numerical certificates and propagation need the paper.",
+  "objection": "A large triplet could absorb residual mass, and a singlet of unknown energy might lie below all trials. Both extrema have to be included.",
+  "recheck": "The thermal computation and trial contractions were replayed. A short-chain calculation checks the odd and even displacements. Modular comparisons cover 78 residues. All 24 chosen changes failed at the intended comparisons. The Hermite remainder uses a signed moment bound.",
+  "summaryCheck": "The earlier statement-only reading captured the unit-coupling gap and twists in Theorem 1. We checked the stronger statements against Theorems 7 and 8. The 0.266 gap covers every length from 2 for the ordinary ring and from 132 with rotations. Theorem 6 keeps its length threshold of 140.",
+  "limits": "The numerical estimate for the infinite chain is about 0.41048. We give a lower bound. Our short-ring calculation leaves twisted rings below 132 sites open.",
+  "search": {
+    "journals": {
+      "query": "Crossref, uniform periodic spin-one Haldane gap and spin-1 antiferromagnetic matrix product excitation ansatz. Followed up by DOI lookup.",
+      "source": "https://doi.org/10.1103/PhysRevB.55.2164",
+      "comparison": "Rommer and Östlund already used the marked virtual bond and momentum sum in §V and gave transfer formulas in Appendix A. We use them to constrain cold spectral weight."
+    },
+    "terminology": {
+      "query": "Heisenberg AND elementary excitations AND matrix product, Haldane gap AND periodic, spin twists",
+      "source": "https://hexagonmath.org/pdf/2612.05411",
+      "comparison": "Goel §1.2 and Theorem 3.1 address the uniform limiting gap. Here there is a specific stronger finite-size threshold and a uniform energy response bound."
+    },
+    "baseline": {
+      "query": "Big O Haldane gap refinements, exact coefficient and denominator in RESULT.json and inverse temperature in verify_beta13_refinement.py",
+      "source": "https://github.com/priyam-awasthi/haldane-gap-01543337/tree/dc681fd1bd01a0c51fee8a2404c35871949365a4",
+      "comparison": "At J=1, 0.1543337 is claimed for all integers from 24. Our proposed lower bound improves this by 0.1116663 on that entire range. The computation uses the earlier engine with new data."
+    },
+    "source": {
+      "query": "The periodic spin-one Haldane gap, ordered histories, purity iteration and Appendix C",
+      "source": "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-periodic-spin-one-Haldane-gap-September-24-2026",
+      "comparison": "The source supplies spatial moments and a periodic trial. Simultaneous trial floors in different excited sectors change both initial defects and give a new lower bound."
+    }
+  }
+}

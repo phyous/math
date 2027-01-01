@@ -1,0 +1,269 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Allow the cube after the two biclique exclusions",
+        "edits": [
+          [
+            "check.py",
+            "and not twins and not cube",
+            "and not twins"
+          ]
+        ],
+        "guard": "dimension-four prime obstruction",
+        "target": "headline"
+      },
+      {
+        "name": "Allow K2,3 after the star and cube exclusions",
+        "edits": [
+          [
+            "check.py",
+            "and not twins and not cube",
+            "and not cube"
+          ]
+        ],
+        "guard": "dimension-four prime obstruction",
+        "target": "headline"
+      },
+      {
+        "name": "Admit degree four at d=4",
+        "edits": [
+          [
+            "check.py",
+            "accepts = delta <= 3",
+            "accepts = delta <= 4"
+          ]
+        ],
+        "guard": "dimension-four prime obstruction",
+        "target": "headline"
+      },
+      {
+        "name": "Treat K2,3 as fatal to complete intersection",
+        "edits": [
+          [
+            "check.py",
+            "== (not complete)",
+            "== (not twins)"
+          ]
+        ],
+        "guard": "subcubic complete intersection",
+        "target": "headline"
+      },
+      {
+        "name": "Replace two losses per cyclic omission by one",
+        "edits": [
+          [
+            "check.py",
+            "prediction = r * (2 * m - r) - 2 * m",
+            "prediction = r * (2 * m - r) - m"
+          ]
+        ],
+        "guard": "cycle rank profile",
+        "target": "headline"
+      },
+      {
+        "name": "Lose the strict Hall step on the cycle",
+        "edits": [
+          [
+            "check.py",
+            "max(rectangles) == m - 1",
+            "max(rectangles) == m"
+          ]
+        ],
+        "guard": "largest cycle rectangle",
+        "target": "headline"
+      },
+      {
+        "name": "Count the first excess but miss higher ranks",
+        "edits": [
+          [
+            "check.py",
+            "predicted = max(0, (m + 1) ** 2 // 4 - 2 * m)",
+            "predicted = max(0, m - 6)"
+          ]
+        ],
+        "guard": "cycle excess dimension",
+        "target": "headline"
+      },
+      {
+        "name": "Include the tie at six in the domain range",
+        "edits": [
+          [
+            "check.py",
+            "prime_test = (m - 1 > threshold)",
+            "prime_test = (m - 1 >= threshold)"
+          ]
+        ],
+        "guard": "cycle equality is nonprime",
+        "target": "headline"
+      },
+      {
+        "name": "Exclude the tie at six from the CI range",
+        "edits": [
+          [
+            "check.py",
+            "ci_test = (m - 1 >= threshold)",
+            "ci_test = (m - 1 > threshold)"
+          ]
+        ],
+        "guard": "cycle CI boundary",
+        "target": "headline"
+      },
+      {
+        "name": "Price a rank by d minus one",
+        "edits": [
+          [
+            "check.py",
+            "expected - d * r",
+            "expected - (d - 1) * r"
+          ]
+        ],
+        "guard": "finite stress identity",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "branches.py",
+    "cases": [
+      {
+        "name": "Charge one divisor per endpoint even in a matching",
+        "edits": [
+          [
+            "branches.py",
+            "want = k if delta <= 1",
+            "want = 2 * k if delta <= 1"
+          ]
+        ],
+        "guard": "forest divisor recurrence",
+        "target": "headline"
+      },
+      {
+        "name": "Charge a vertical divisor even above the degree threshold",
+        "edits": [
+          [
+            "branches.py",
+            "int(degree[u] == d - 1)",
+            "int(degree[u] <= d - 1)"
+          ]
+        ],
+        "guard": "forest class stabilization",
+        "target": "component"
+      },
+      {
+        "name": "Miss the second radical vector in characteristic two",
+        "edits": [
+          [
+            "branches.py",
+            "2 * p ** 3 + (p ** 3 - 2) * p ** 2",
+            "p ** 3 + (p ** 3 - 1) * p ** 2"
+          ]
+        ],
+        "guard": "isotropic edge count",
+        "target": "component"
+      },
+      {
+        "name": "Pick the first single edge regardless of components",
+        "edits": [
+          [
+            "branches.py",
+            "clean = [e for e in singles if not creates_biclique(rem, [e])]",
+            "clean = [e for e in singles[:1] if not creates_biclique(rem, [e])]"
+          ]
+        ],
+        "guard": "CI needs a repairable missing edge",
+        "target": "component"
+      },
+      {
+        "name": "Insist the first perfect matching always works",
+        "edits": [
+          [
+            "branches.py",
+            "clean_m = [p for p in match if not creates_biclique(rem, p)]",
+            "clean_m = [p for p in match[:1] if not creates_biclique(rem, p)]"
+          ]
+        ],
+        "guard": "cube is the matching obstruction",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "only two largest components at six",
+        "edits": [
+          [
+            "challenge.py",
+            "else 3 if m == 6",
+            "else 2 if m == 6"
+          ]
+        ],
+        "guard": "cycle growth",
+        "target": "component"
+      },
+      {
+        "name": "reverse the component parity for larger sizes",
+        "edits": [
+          [
+            "challenge.py",
+            "1 + int(m % 2 == 0)",
+            "1 + int(m % 2 != 0)"
+          ]
+        ],
+        "guard": "cycle growth",
+        "target": "component"
+      },
+      {
+        "name": "lower the positive excess by one at seven",
+        "edits": [
+          [
+            "challenge.py",
+            "(m + 1) ** 2 // 4 - 2 * m",
+            "(m + 1) ** 2 // 4 - 2 * m - int(m == 7)"
+          ]
+        ],
+        "guard": "cycle growth",
+        "target": "component"
+      },
+      {
+        "name": "move the singular full cycle into the full rank class",
+        "edits": [
+          [
+            "challenge.py",
+            "counts[m - 1] +=",
+            "counts[m] +="
+          ]
+        ],
+        "guard": "finite-field rank distribution",
+        "target": "component"
+      },
+      {
+        "name": "remove one column of free lifts",
+        "edits": [
+          [
+            "challenge.py",
+            "lifts = q ** (m * (d - t))",
+            "lifts = q ** ((m-1) * (d - t))"
+          ]
+        ],
+        "guard": "solution count from a separate method",
+        "target": "component"
+      },
+      {
+        "name": "allow a redundant column to serve as a new basis vector",
+        "edits": [
+          [
+            "challenge.py",
+            "q**d - q**j",
+            "q**d - int(j!=1)*q**j"
+          ]
+        ],
+        "guard": "solution count from a separate method",
+        "target": "component"
+      }
+    ]
+  }
+]

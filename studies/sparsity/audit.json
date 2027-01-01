@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "Three forbidden subgraphs characterize primality over every field in dimension four. In every dimension from five on, a connected bipartite graph defeats the proposed test based only on complete bipartite subgraphs.",
+  "sha256": {
+    "paper.md": "2594f7c03392f05571fbf8f95fe4522ddac3abbfd218224c9739fc3f1cfc29ab",
+    "review.md": "90eb2955f492263e305e76b76c0562f29c6e6c19a968be9e621e5a59acd84992"
+  },
+  "premise": "proved-here",
+  "question": "Which subgraphs forbid a prime ideal of orthogonality equations in dimension four or in a bipartite graph with d+1 left vertices?",
+  "sharedContext": "The principal internal reviewer knew the cited paper and the candidate sign for Question 9.3. For Question 9.2 the proposed conclusions were shared before the reviewer independently derived the proof. A further reader summarized the statements without the introduction.",
+  "survivingClaim": "Three forbidden subgraphs exactly characterize primality at d=4 over every field. The large-biclique criterion fails on connected bipartite examples for every d≥5, with an exact threshold on that family.",
+  "hardStep": "To exclude a rank-zero two-by-two defect, the first attempted restoration may create a complete bipartite component on six vertices. Either the original graph was the cube or switching the matching avoids that obstruction.",
+  "formalScope": "Lean proves the all-length strict cyclic rectangle bound, counterexample arithmetic, matching implications, discrete optimum and selected dimension comparisons. Algebraic geometry, rank dimensions and divisor arguments are written proofs.",
+  "objection": "A fixed matching does not guarantee a valid smaller complete intersection. A spurious rank-zero incidence stratum might also spoil the strict test at d=m−2.",
+  "recheck": "The switch to a second matching and the exceptional cube were independently checked. The additional projection onto the missing cycle recovers all five small counts, with rank data confirmed on 110,275 matrices. Another reader checked the torus and bundle arguments. All 21 variants failed as intended.",
+  "summaryCheck": "A separate reader used the theorem statements alone and identified the exact forbidden family at four and a connected counterexample for each d from five onward. The catalogue line preserves both statements and the field quantifier.",
+  "limits": "Degree at most three is needed for the stated CI classification. The partition criterion assumes at most two omissions in each column. Lovász's cited lecture text and the Padua thesis were inaccessible.",
+  "search": {
+    "journals": {
+      "query": "Crossref query.bibliographic=Conca Welker Lovasz Saks Schrijver prime bipartite orthogonal representations, OpenAlex cites:W2785022358 and OpenCitations for DOIs 10.2140/ant.2019.13.455 and 10.1216/jca.2025.17.219",
+      "source": "https://doi.org/10.1216/jca.2025.17.219",
+      "comparison": "Tolosa Villarreal, preprint Conjecture 1.2, Theorems A–C and Propositions 5.5 and 5.11. Earlier forest normality and star/path class groups are separate from the uniform forest class proof here."
+    },
+    "terminology": {
+      "query": "arXiv title and abstract searches “orthogonal representation” AND (“graph” OR “Lovasz”), “Lovasz-Saks-Schrijver” AND “graph”. Crossref “graph varieties orthogonality rank strata sparse matrices”. AI indexes for positive matching and LSS ideals.",
+      "source": "https://arxiv.org/abs/2512.25058v2",
+      "comparison": "Casabella and Sammartano, Theorems 1–3 and Corollary 5, concern complete graphs and uniform bounds by number of vertices, not the exact obstructions on subcubic graphs of arbitrary order."
+    },
+    "baseline": {
+      "query": "Kapon Theorem A in the introduction and again in §3.1. Compare the two thresholds with Tolosa Villarreal, Theorem 2.9.",
+      "source": "https://arxiv.org/abs/1905.05847",
+      "comparison": "For a cubic graph maximum degree and degeneracy are three. The complete intersection guarantee is five and the irreducibility guarantee six. A bound two times maximum degree alone is not claimed as new."
+    },
+    "source": {
+      "query": "Conca and Welker, Bₙ definition, Remarks 2.3, 4.2, Theorem 4.1, Proposition 4.4, Theorem 8.6, Questions 9.2 and 9.3. Read 9.4–9.5 and Section 7 for related implications.",
+      "source": "https://msp.org/ant/2019/13-2/ant-v13-n2-p06-s.pdf#page=27",
+      "comparison": "Biclique obstruction, vertex elimination and stabilization already appear there. Q9.2 proposes the correct three forbidden subgraphs. In Q9.3 rank one is insufficient and the connected deletion family gives a strict failure."
+    }
+  }
+}

@@ -31,6 +31,8 @@ def latex(s):
             "latex",
             "--shift-heading-level-by=-1",
             "--wrap=none",
+            # The article template uses plain verbatim blocks.
+            "--syntax-highlighting=none",
         ],
         input=s,
         capture_output=True,

@@ -1,0 +1,298 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Project rank by twice the loss without its radical",
+        "edits": [
+          [
+            "check.py",
+            "4 - d - radical",
+            "max(0,4 - 2*d)"
+          ]
+        ],
+        "guard": "projected rank in the high-rank estimate",
+        "target": "component"
+      },
+      {
+        "name": "Forget prescribed nonzero values",
+        "edits": [
+          [
+            "check.py",
+            "if dot(v, vals) == 0 else -1",
+            "if dot(v, vals) == 0 else 2"
+          ]
+        ],
+        "guard": "two-sided Fourier containment",
+        "target": "component"
+      },
+      {
+        "name": "Use only ambient codimension",
+        "edits": [
+          [
+            "check.py",
+            "symplectic_rank(u, tgt)//2",
+            "(4 - dl[u])//2"
+          ]
+        ],
+        "guard": "two-sided Fourier containment",
+        "target": "component"
+      },
+      {
+        "name": "Multiply uncorrected containment costs",
+        "edits": [
+          [
+            "check.py",
+            "(4-su)*(3-rw)",
+            "12 - 3*su - 4*rw"
+          ]
+        ],
+        "guard": "two-sided Fourier containment",
+        "target": "component"
+      },
+      {
+        "name": "Omit Gaussian factor during inversion",
+        "edits": [
+          [
+            "check.py",
+            "Q**(j*(j-1)//2) * predicted",
+            "1 * predicted"
+          ]
+        ],
+        "guard": "one inversion gives both exact kernels",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "frames.py",
+    "cases": [
+      {
+        "name": "Ordinary independent rows in place of isotropy",
+        "edits": [
+          [
+            "frames.py",
+            "q**(n-k+1)-q**(k-1)",
+            "q**n-q**(k-1)"
+          ]
+        ],
+        "guard": "isotropic one-line loss",
+        "target": "headline"
+      },
+      {
+        "name": "Half the mask-degree contribution to the exponent",
+        "edits": [
+          [
+            "frames.py",
+            "F(q**(2*(k-1)), q**n)",
+            "F(q**(k-1), q**n)"
+          ]
+        ],
+        "guard": "critical clique transition",
+        "target": "headline"
+      },
+      {
+        "name": "Geometric collision coefficient q",
+        "edits": [
+          [
+            "frames.py",
+            "q**D/D - (q-1)",
+            "q**D/D - q"
+          ]
+        ],
+        "guard": "geometric leading coefficient",
+        "target": "headline"
+      },
+      {
+        "name": "Wrong subtraction of unrestricted pair mass",
+        "edits": [
+          [
+            "frames.py",
+            "q**n/D - (q*q-1)",
+            "q**n/D - (q*q+q)"
+          ]
+        ],
+        "guard": "pairing leading coefficient",
+        "target": "headline"
+      },
+      {
+        "name": "Equate pair and path conditioning",
+        "edits": [
+          [
+            "frames.py",
+            "dependence(geometric) == F(7, 16)",
+            "dependence(geometric) == dependence(mask)"
+          ]
+        ],
+        "guard": "geometric coincidence law",
+        "target": "headline"
+      },
+      {
+        "name": "Reduce the exact geometric distance",
+        "edits": [
+          [
+            "frames.py",
+            "11175657569,27549901440",
+            "11175657568,27549901440"
+          ]
+        ],
+        "guard": "two-path joint distances",
+        "target": "headline"
+      },
+      {
+        "name": "Raise the exact masked distance",
+        "edits": [
+          [
+            "frames.py",
+            "2123487040,10983291147",
+            "2123487041,10983291147"
+          ]
+        ],
+        "guard": "two-path joint distances",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "parity.py",
+    "cases": [
+      {
+        "name": "Change sign of rank-two character",
+        "edits": [
+          [
+            "parity.py",
+            "chi = -F(1,q**",
+            "chi = F(1,q**"
+          ]
+        ],
+        "guard": "rank-two character sign",
+        "target": "component"
+      },
+      {
+        "name": "Set odd parity to even in the clique ratio",
+        "edits": [
+          [
+            "parity.py",
+            "p = T % 2",
+            "p = 0"
+          ]
+        ],
+        "guard": "maximal alternating type in a clique",
+        "target": "headline"
+      },
+      {
+        "name": "Evaluate moments on consecutive powers",
+        "edits": [
+          [
+            "parity.py",
+            "sum(x**j*y for x,y in zip(nodes,values))",
+            "sum((3**i)**j*y for i,y in enumerate(values))"
+          ]
+        ],
+        "guard": "parity interpolation",
+        "target": "component"
+      },
+      {
+        "name": "Ignore the remote relation term",
+        "edits": [
+          [
+            "parity.py",
+            "(local+remote)",
+            "local"
+          ]
+        ],
+        "guard": "relative local and remote terms",
+        "target": "headline"
+      },
+      {
+        "name": "Ignore geometric coincidences",
+        "edits": [
+          [
+            "parity.py",
+            "(local+remote)",
+            "remote"
+          ]
+        ],
+        "guard": "relative local and remote terms",
+        "target": "headline"
+      },
+      {
+        "name": "Replace relative oriented scale by a larger one",
+        "edits": [
+          [
+            "parity.py",
+            "ratio = probability*q**(s*T)",
+            "ratio = probability*q**(s*(T-1))"
+          ]
+        ],
+        "guard": "relative oriented upper tail",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "all-zero maximum at four columns",
+        "edits": [
+          [
+            "challenge.py",
+            "best[1][0] > best_zero[1]",
+            "best[1][0] == best_zero[1]"
+          ]
+        ],
+        "guard": "nonzero mask strictly larger",
+        "target": "component"
+      },
+      {
+        "name": "increase the four-column lower bound",
+        "edits": [
+          [
+            "challenge.py",
+            "0.0620",
+            "0.0621"
+          ]
+        ],
+        "guard": "lower distance nonzero",
+        "target": "component"
+      },
+      {
+        "name": "decrease the upper bound on zero masks",
+        "edits": [
+          [
+            "challenge.py",
+            "0.0512",
+            "0.0511"
+          ]
+        ],
+        "guard": "upper distance zero",
+        "target": "component"
+      },
+      {
+        "name": "forget the subtracted dependent vectors",
+        "edits": [
+          [
+            "challenge.py",
+            "(Q ** (n - h) - 1)",
+            "(Q ** (n - h) - 0)"
+          ]
+        ],
+        "guard": "total orbit size",
+        "target": "component"
+      },
+      {
+        "name": "forget the kernel on the radical",
+        "edits": [
+          [
+            "challenge.py",
+            "T - u, u - k",
+            "T - u, u"
+          ]
+        ],
+        "guard": "total orbit size",
+        "target": "component"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crystal) · [Full paper](../../docs/papers/crystal.pdf) · [Source](../../studies/crystal/paper/paper.tex) · [Lean](../../formal/Crystal.lean)
 
-**137 · Condensed matter · Minor · 9/20** · Research draft awaiting independent review
+**142 · Condensed matter · Minor · 9/20** · Research draft awaiting independent review
 
 A model crystal has two energies where the number of ways an electron can move shoots up. Many of those states are very slow. When we give faster states more weight, the two spikes disappear and we get the same finite value at both energies. A trace of the spikes remains in how fast the value changes.
 

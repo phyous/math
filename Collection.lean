@@ -146,8 +146,10 @@ import formal.Siting
 import formal.Sky
 import formal.Snapshot
 import formal.Sparserows
+import formal.Sparsity
 import formal.Spectra
 import formal.Spin
+import formal.Spinflux
 import formal.Square
 import formal.Starbands
 import formal.Starts
@@ -167,9 +169,11 @@ import formal.Tolman
 import formal.Tomo
 import formal.Tradewelfare
 import formal.Traffic
+import formal.Transition
 import formal.Transport
 import formal.Traps
 import formal.Triangle
+import formal.Triplets
 import formal.Turning
 import formal.Twist
 import formal.Unlinked
@@ -181,6 +185,7 @@ import formal.Vortex
 import formal.Warehouse
 import formal.Watch
 import formal.Waves
+import formal.Wheels
 import formal.Widths
 import formal.Workload
 import studies.kerr.formal.Certificate

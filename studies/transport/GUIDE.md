@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#transport) · [Full paper](../../docs/papers/transport.pdf) · [Source](../../studies/transport/paper.md) · [Lean](../../formal/Transport.lean)
 
-**115 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
+**120 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The noise must reach a minimum frequency or intensity as the allowed initial norm grows. One fixed initial flow has positive probability of breakdown under every such finite system. The fixed-system obstruction extends to countably many sufficiently smooth currents.
 

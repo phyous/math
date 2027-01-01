@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "For a spin-one Heisenberg antiferromagnet cut into two arcs of at least 66 sites each, the entire ground-state entanglement spectrum lies within 0.003785 in total variation of a common list with four identical blocks. The bound decays exponentially with the shorter length.",
+  "sha256": {
+    "paper.md": "c5d7d826b86dc44f2e6c3bbf1f30e01f496e6e8cbdd1f4e929f7ae0ba36ee1c0",
+    "review.md": "d3d075b07fd765094119e4a7aab8963347c4f0a3af641251363fd40486069e9f"
+  },
+  "premise": "proved-here",
+  "question": "How accurately does a single limiting list in four equal blocks predict the entire finite spin-chain entanglement spectrum?",
+  "sharedContext": "The parity reader supplied the projected moment argument and an approach via seam characters. Another internal reader had produced the companion thermal input. The general theorem and the finite application were checked separately.",
+  "survivingClaim": "Theorem 3 gives the explicit exponential comparison from a finite purity criterion. The companion proof supplies two sets of inputs sharing a thermal engine, the stronger covering arc lengths from 66.",
+  "hardStep": "Estimate arbitrary entangling operators on a growing interval, then compare spectra at two scales and four different boundary charges without losing control of tiny Schmidt values.",
+  "formalScope": "StudySpinflux.chargeMoment and moment prove the adjacent-ratio scalar test. The quartet proof covers a finite telescoping bound. Operator identities, numerical inputs, physical signs and passage to a limit use separate arguments.",
+  "objection": "An odd temporal moment can be negative. Reversal of a complex operator risks transposing the time-ordered words. Moving a seam changes the density on the observed arc.",
+  "recheck": "A projected moment is squared and both neighbors use even powers. A separate exact four-site computation tested reflected complex insertions through degree five. Equation (23) explicitly uses the conjugated marginal when needed.",
+  "summaryCheck": "Matched the earlier summary to Theorem 1 and §10. The improved criterion gives total variation at most half of exp(−0.074s) on arcs from 66 sites, with arbitrary seam rotations. The ordinary-ring twist sign follows from 42 bonds under §9 and 35 in the added calculation under §10.",
+  "limits": "Absolute errors on squared Schmidt coefficients only. The thermal input data are checked in the companion paper. The general criterion has no external numerical premise.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles entanglement spectrum spin-one chain Haldane gap finite-size, DOI 10.1103/PhysRevB.94.235155",
+      "source": "https://arxiv.org/abs/1612.04686",
+      "comparison": "Section IV.C gives the pairing under inversion parity. Here we prove that parity for all stated sizes, label the partners and compare four sectors with explicit error."
+    },
+    "terminology": {
+      "query": "Symmetry resolved entanglement, equidecomposition, Haldane and fourfold degeneracy, Berry phase and twist",
+      "source": "https://arxiv.org/abs/2008.09332",
+      "comparison": "Equidecomposition is known for cocycle fixed points. This covers the physical Heisenberg ring with a quantitative finite separation guarantee."
+    },
+    "baseline": {
+      "query": "Exponential decay of mutual correlations, GNS split property, Teufel 2612.37712 and Tasaki 2609.34119",
+      "source": "https://arxiv.org/abs/2511.14699",
+      "comparison": "Theorem 4.6 and (32), combined with Teufel and Tasaki, imply qualitative exponential convergence as detailed in section 11. They leave no usable numerical bound at the specified sizes."
+    },
+    "source": {
+      "query": "OpenAI periodic spin-one Haldane gap sections 3–4, Tasaki ordered histories, insertions and local convergence, companion trial inputs",
+      "source": "https://arxiv.org/abs/2610.34330",
+      "comparison": "Equations (3.11)–(3.15) give the block insertion and limiting functional. Its elementary estimate grows exponentially in block length times temperature. Reflection replaces this by a scaled cost close to one."
+    }
+  }
+}

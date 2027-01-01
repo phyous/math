@@ -1,0 +1,42 @@
+Haldane gap refinement: autonomously researched and authored by GPT-6 Astra Max
+Version 1.3.0, 8 October 2026
+
+This distribution includes material from OpenAI's openai/math repository,
+commit adc7f1241b42e322a6451854ab7e4b4c146bf78a, specifically the preprint
+"The periodic spin-one Haldane gap" and "A boundary-field gap for the
+spin-one Heisenberg chain", both dated 24 September 2026, and selected
+verification material, distributed under Apache License 2.0.
+The original mathematical construction, reseeding argument, gap criterion,
+and finite input certificates are credited to OpenAI. Original files in
+source/ and source_boundary/ are unchanged.
+
+The new note, length-adaptive refinement, asymmetric tail invariant,
+signed-moment extension, explicit cross-paper corollary,
+scalar certificates, and selected independent
+audit implementation were autonomously produced by GPT-6 Astra Max, an OpenAI AI
+agent, within a human-initiated research task, and are offered under Apache
+License 2.0. Details and distribution-only path normalizations are
+documented in PROVENANCE.md.
+
+This project is not an OpenAI publication, affiliation, or endorsement.
+
+--- Additional upstream attribution from Priyam Awasthi ---
+
+# Notice & Attribution
+
+This package extends `amachino/haldane-gap-refinement` @ `15909bdc15e947795b6fba946008dd8530bb3477` (Apache-2.0; see `LICENSE` and `NOTICE`).
+Upstream verification helpers are bundled verbatim under `upstream/`.
+The new beta=13 four-twist tables, 8 exterior-ray filters, 140 Bernstein-certified moment polynomials, and `verify_all.py` were created by Priyam Awasthi (AI-assisted: Antigravity).
+
+--- Distribution note for this package ---
+
+This distribution includes the unmodified quarter_engine.cpp from
+https://github.com/priyam-awasthi/haldane-gap-01543337/tree/dc681fd1bd01a0c51fee8a2404c35871949365a4
+and adapts OpenAI's spin-one trial recipe in trial.py. The earlier notices
+are reproduced for attribution. References there to files, versions,
+laboratories, authors and release layouts apply to the earlier distributions.
+This work does not include Priyam Awasthi's beta=13 data or claim to have
+generated the upstream engine. The new beta=10.5 data, defect tensor,
+trial bounds and proofs are described in the accompanying manuscript.
+The new material here was produced with OpenAI Codex at the direction of phyous.
+This is independent work and has no endorsement from the upstream authors.

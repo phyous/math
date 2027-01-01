@@ -2,17 +2,17 @@
   "version": 1,
   "finding": "Four six-edge stars set the sharp exponent 5 − D in a count used in the Sidorenko counterexample. A general rule predicts the leading probability for other graphs, including two exceptions at the dimension threshold.",
   "sha256": {
-    "paper.md": "1ed9a04a061dddebec3d02bf7b57e6f108280d701a1c2dfc286bbe42e43fae44",
-    "review.md": "e97699337e8eaac7eb9713727dcdb0f294dcf455d00469b020273f4e7aad8c05"
+    "paper.md": "c6874eca78be30dacb864dbd2d07b32f3af4b465866f4b80d99e1c58cb748d33",
+    "review.md": "6ddf86397f5ad7e1109e3cbce0d1eb5a036afd4fdb1ab6562b7d96918c9dfe5a"
   },
   "premise": "proved-here",
   "question": "How large can the weighted nondirect probability be on the 28 allowed pairs and the full 33 pairs? Which dependencies give the main term for arbitrary graphs with fixed prescribed dimensions?",
   "sharedContext": "Two internal reviewers knew the OpenAI source and the existence of earlier sequential bounds. The second had checked a different wheel estimate. Both froze independent arguments from question briefs before receiving the proposed proof of their part.",
   "survivingClaim": "The pair-space exponent 5−D is sharp. For any fixed simple graph with positive labels and selected nonedge exclusions, the leading probability is determined at D at least the sum of the labels minus one. These results need no analytic transfer theorem.",
   "hardStep": "For the original count a spectral deletion bound and rank count overlap. The first critical double requires two additional orthogonality equations. For general labels a fixed minimal local relation controls all extensions and a disconnected disjointness graph explains the two boundary ties.",
-  "formalScope": "StudyLagrangians.residual assumes recurrence or charge evidence. Additional Lean lemmas check support implications and exponent comparisons. The separate public weighted_bound_8 theorem covers actual restricted profiles. The sharp count and general asymptotics are written results.",
+  "formalScope": "StudyLagrangians.residual assumes recurrence or charge evidence. Our separately pinned weighted_zero_excess in Lean 4.34.1 proves the actual upper bound on exact 0-or-2 profiles with zero separation excess from D = 5. It leaves optimality and the leading terms to the written proof. We read skudo492's separate full-support and optimality statements.",
   "objection": "The first rank proof assumed the current edge realizes the smallest degree sum in a prefix. A different edge can realize that minimum. A separate concern was whether a global relation can tie the largest local one at the threshold.",
-  "recheck": "A lower bound of eight at the current edge supplies disjoint predecessors even if the minimum is elsewhere. An independent reader checked the repair. Another reader independently recovered both boundary corrections and tested all nonedge prescriptions on twelve small hosts. Eighteen mutations failed at their intended assertions.",
+  "recheck": "A lower bound of eight at the current edge supplies disjoint predecessors even if the minimum is elsewhere. A separate reader confirmed both boundary corrections. After the competition update, 44 Lean modules matched, 24 axiom reports passed and a fresh kernel replay took 1,080 seconds. The comparison distinguishes the earlier manuscript from the later restricted Lean proof.",
   "summaryCheck": "Checked 5 − D against Theorem 1 and the leading coefficient against (2). The host has four vertices of degree six. The two exceptions in Theorem 3 change the leading coefficient only at D = T−1 with all edge dimensions one.",
   "limits": "The graph and dimensions stay fixed as the field grows. The sharp exponent is for the indicated weighted dependence count, not a threshold for the entire signed construction. The board lists only the weaker proof as Claimed.",
   "search": {

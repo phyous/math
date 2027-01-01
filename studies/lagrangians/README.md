@@ -16,6 +16,6 @@ The checks compare 4,485,600 incidence values, exact star probabilities, 107,727
 
 The graph and dimensions stay fixed as the field grows. This estimate alone does not settle the dimension needed for the entire construction.
 
-Local Lean checks the host data, exceptional paths, exponent bounds, conditional recursions and selected support implications. A companion Lean proof gives the restricted count at 8. The sharp 5, finite geometry and leading coefficients use written proofs.
+Local Lean checks the host data, exceptional paths, exponent bounds, conditional recursions and selected support implications. A companion Lean proof gives the restricted upper bound at 5. Optimality, all 33 pairs and the leading terms require the written proof.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fusion) · [Full paper](../../docs/papers/fusion.pdf) · [Source](../../studies/fusion/paper.md) · [Lean](../../formal/Fusion.lean)
 
-**33 · Quantum optics · Significant · 14/20** · Research draft awaiting independent review
+**38 · Quantum optics · Significant · 14/20** · Research draft awaiting independent review
 
 For every fixed output dimension d above two, success with local filtering tends to a constant between 1/(d−1) and (d−2)/(d−1). The three-level ceiling of one half holds at every input dimension. For d at least four, a positive success probability is possible without filters even as the number of input modes grows.
 

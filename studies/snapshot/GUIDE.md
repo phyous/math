@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#snapshot) · [Full paper](../../docs/papers/snapshot.pdf) · [Source](../../studies/snapshot/paper.md) · [Lean](../../formal/Snapshot.lean)
 
-**114 · Relativistic optics · Minor · 9/20** · Research draft awaiting independent review
+**119 · Relativistic optics · Minor · 9/20** · Research draft awaiting independent review
 
 Under the optical assumptions in the December preprint, contrast grows like the square root of a triple logarithm. We recover the ratio of two angular contraction rates and, when they differ, a preferred axis on the sky. We derive matching worst-case angular precision bounds and quantify the savings from looking again in a smaller region.
 

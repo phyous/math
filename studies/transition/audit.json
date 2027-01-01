@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "For square matrices over a fixed odd finite field, the joint law of both kernels approaches the unrestricted law uniformly exactly when the allowed pairing degree falls below half the dimension by a growing gap. Bases of shared Lagrangian subspaces have a different sharp error rate.",
+  "sha256": {
+    "paper.md": "c31b54ed8bf4d08729a151db081120ac485f875ce23d44be177435ceffa07f66",
+    "review.md": "0562e8766043eee648057c2a5ba73d4586892814ffd9ab2147752f1035631561"
+  },
+  "premise": "proved-here",
+  "question": "How close are the two kernels jointly to their finite uniform-matrix law under prescribed alternating Gram entries, and when columns arise from fixed intersections of Lagrangians?",
+  "sharedContext": "The fixed-graph growing-field companion and OpenAI source were known. One reader independently solved a related growing-field question. A second reader independently obtained convergence from the critical fixed-field question before receiving the proof. They later contributed sharper rectangular, projection and tail arguments.",
+  "survivingClaim": "For square matrices over a fixed odd finite field the sharp uniform discrepancy is of order min(1,(n/Δ)q^(−n+2Δ)) for positive degree bounds. At bounded geometric graph degree and labels, bases of Lagrangian intersections give order nq^(−n/2) near square.",
+  "hardStep": "The comparison concerns actual subspaces. Containment estimates with alternating-form phases are inverted on the source side only using equality of rank. On shorter matrices one must recover the type of the image by interpolation on one parity.",
+  "formalScope": "Lean proves the signed Gaussian recursion cancellation, inversion and truncation inequalities, the quadratic rank bounds and selected deterministic estimates. The character identity, counting interpretations, probability comparisons and limits are written proofs.",
+  "objection": "Symplectic symmetry does not identify all subspaces of one dimension. Discarding the type can miss an observable difference. Losing a large radical during projection can also invalidate estimates at high rank.",
+  "recheck": "The type in (17), odd endpoint in (20), projected rank and the loss exponent for pinned spaces were checked separately. A new orbit calculation recovered the square mask distance and found a strict nonzero extremizer versus all zero masks of degree one at eight rows and four columns. All 23 changed variants failed.",
+  "summaryCheck": "An independent reader summarized the near-square orders nq^−n at bounded pairing degree and nq^(−n/2) for Lagrangian frames. The catalogue gives the stronger degree-dependent form and identifies the sharp errors as worst cases.",
+  "limits": "Constants can depend on the fixed odd field. Longer matrices need extra conditions, with a counterexample at four times as many columns. The intersection transfer requires bounded graph degree and bounded labels.",
+  "search": {
+    "journals": {
+      "query": "Crossref query.bibliographic=joint rank nullspace distribution random matrices finite fields",
+      "source": "https://doi.org/10.1214/13-AOP889",
+      "comparison": "Fulman and Goldstein equations (1)–(2) and Theorem 1.1 give exact and limiting dimension laws and uniform-to-limit comparison. The new object is a pair of subspaces conditioned by quadratic constraints."
+    },
+    "terminology": {
+      "query": "arXiv: “random matrices” AND “finite field” AND “nullspace”, “symplectic” AND “orthogonal representations” AND “graph”, “finite field” AND “Gram matrix” AND “completion”, “dot products” AND “finite fields” AND “graph”.",
+      "source": "https://arxiv.org/abs/1907.02575",
+      "comparison": "Theorems 1.5–1.6 of Luh, Meehan and Nguyen give coordinate tests of a random normal to an independent-column hyperplane. Here the columns are dependent and both full kernels are compared jointly."
+    },
+    "baseline": {
+      "query": "Check competing finite-field input regimes. Koenig–Nguyen Theorems 1.4 and 1.6, Lee 2511.13070 Theorem 1.3 and Shen 2609.01413 Theorem 1.1, with independent prior-art review.",
+      "source": "https://arxiv.org/abs/2609.01413v2",
+      "comparison": "Shen obtains joint primary-partition limits down to nα−log n tending to infinity for independent balanced entries. These are strong sparse-input laws, outside the conditional pairing model."
+    },
+    "source": {
+      "query": "OpenAI Table 1 and Sections 5, 7.4. Ihringer–Metsch 1510.01697 Theorem 7.2 and Corollary 7.3. Compare the fixed-graph companion Section 7.",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf",
+      "comparison": "The Lagrangian pair formulas, dual polar spectrum, and fixed-graph relation supports are earlier inputs. Here q is fixed and the graph and ambient dimension grow, including the nondegenerate transition T=2D."
+    }
+  }
+}

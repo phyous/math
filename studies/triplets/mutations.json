@@ -1,0 +1,322 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "overclaim the asymptotic exponent",
+        "edits": [
+          [
+            "check.py",
+            "TARGET = F(\".254\")",
+            "TARGET = F(\".255\")"
+          ]
+        ],
+        "guard": "target exponential comparison",
+        "target": "headline"
+      },
+      {
+        "name": "underreport the central shifted energy",
+        "edits": [
+          [
+            "check.py",
+            "410437,",
+            "410436,"
+          ]
+        ],
+        "guard": "trial energy above quoted interval",
+        "target": "component"
+      },
+      {
+        "name": "overreport the central shifted energy",
+        "edits": [
+          [
+            "check.py",
+            "410437,",
+            "410438,"
+          ]
+        ],
+        "guard": "trial energy below quoted interval",
+        "target": "component"
+      },
+      {
+        "name": "squeeze the trivial spatial radius",
+        "edits": [
+          [
+            "check.py",
+            "\"1.00148704\"",
+            "\"1.001486\""
+          ]
+        ],
+        "guard": "spatial exterior filter",
+        "target": "component"
+      },
+      {
+        "name": "understate the shorter partition cap",
+        "edits": [
+          [
+            "check.py",
+            "F(\"1.06746\")",
+            "F(\"1.06745\")"
+          ]
+        ],
+        "guard": "partition upper proposal",
+        "target": "component"
+      },
+      {
+        "name": "drop the reflected trial sectors",
+        "edits": [
+          [
+            "check.py",
+            "range(1 - len(lower), len(lower))",
+            "range(len(lower))"
+          ]
+        ],
+        "guard": "leading spatial power",
+        "target": "component"
+      },
+      {
+        "name": "halve the tail entry scale",
+        "edits": [
+          [
+            "check.py",
+            "SCALE = F(25,",
+            "SCALE = F(12,"
+          ]
+        ],
+        "guard": "tail invariant entry",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "windows.py",
+    "cases": [
+      {
+        "name": "understate the first finite interpolation error",
+        "edits": [
+          [
+            "windows.py",
+            "\".000436\"",
+            "\".000432\""
+          ]
+        ],
+        "guard": "window defect",
+        "target": "component"
+      },
+      {
+        "name": "overstate the first finite gap implication",
+        "edits": [
+          [
+            "windows.py",
+            "TARGET / 16",
+            "F(\".259\") / 16"
+          ]
+        ],
+        "guard": "window comparison",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "independent.py",
+    "cases": [
+      {
+        "name": "edit a marked virtual transition",
+        "edits": [
+          [
+            "defect.json",
+            "[[0, 185,",
+            "[[0, 186,"
+          ]
+        ],
+        "guard": "modular excitation norm mismatch",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  },
+  {
+    "run": "sharp.py",
+    "cases": [
+      {
+        "name": "raise the half-turn bound to 0.267",
+        "edits": [
+          [
+            "sharp.py",
+            "TARGET = F(\".266\")",
+            "TARGET = F(\".267\")"
+          ]
+        ],
+        "guard": "target exponential comparison",
+        "target": "headline"
+      },
+      {
+        "name": "lower the last finite defect",
+        "edits": [
+          [
+            "sharp.py",
+            "7.34e-32",
+            "7.33e-32"
+          ]
+        ],
+        "guard": "window defect",
+        "target": "component"
+      },
+      {
+        "name": "drop one charged sector",
+        "edits": [
+          [
+            "sharp.py",
+            "floors(\"charged\") * 4",
+            "floors(\"charged\") * 3"
+          ]
+        ],
+        "guard": "initial defects",
+        "target": "component"
+      },
+      {
+        "name": "mistake a charged momentum for an integer mode",
+        "edits": [
+          [
+            "sharp.py",
+            "n + 2 * k + charged",
+            "n + 2 * k"
+          ]
+        ],
+        "guard": "trial energy below quoted interval",
+        "target": "component"
+      },
+      {
+        "name": "drop the invariant-sector restriction",
+        "edits": [
+          [
+            "sharp.py",
+            "J = up((D + 3 * Z) / 4)",
+            "J = up((D * 99 + Z) / 100)"
+          ]
+        ],
+        "guard": "initial defects",
+        "target": "component"
+      },
+      {
+        "name": "reduce the new invariant scale",
+        "edits": [
+          [
+            "sharp.py",
+            "SCALE = F(6, 10**63)",
+            "SCALE = F(5, 10**63)"
+          ]
+        ],
+        "guard": "tail invariant entry",
+        "target": "component"
+      },
+      {
+        "name": "move one long trial endpoint",
+        "edits": [
+          [
+            "sharp.py",
+            "410438,",
+            "410439,"
+          ]
+        ],
+        "guard": "trial energy below quoted interval",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "pi_words.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "drop the negative hopping sign on the seam",
+        "edits": [
+          [
+            "pi_words.py",
+            "(-1 if t else 1)",
+            "(1 if t else 1)"
+          ]
+        ],
+        "guard": "twisted ground energy",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "finite.py",
+    "cases": [
+      {
+        "name": "tighten the shorter chain guarantee beyond the computed ratios",
+        "edits": [
+          [
+            "finite.py",
+            "RATE = F(\".320\")",
+            "RATE = F(\".324\")"
+          ]
+        ],
+        "target": "headline",
+        "guard": "finite-gap implication"
+      },
+      {
+        "name": "understate the maximum from 128 finite ratios",
+        "edits": [
+          [
+            "finite.py",
+            "F(\".0336799941\") < z < F(\".0336799942\")",
+            "F(\".0336799940\") < z < F(\".0336799941\")"
+          ]
+        ],
+        "target": "component",
+        "guard": "largest finite ratio"
+      },
+      {
+        "name": "overstate the maximum from 128 finite ratios",
+        "edits": [
+          [
+            "finite.py",
+            "F(\".0336799941\") < z < F(\".0336799942\")",
+            "F(\".0336799942\") < z < F(\".0336799943\")"
+          ]
+        ],
+        "target": "component",
+        "guard": "largest finite ratio"
+      },
+      {
+        "name": "misidentify the worst short length as 14",
+        "edits": [
+          [
+            "finite.py",
+            "ratios.index(z) == 9",
+            "ratios.index(z) == 10"
+          ]
+        ],
+        "target": "component",
+        "guard": "maximizer length"
+      },
+      {
+        "name": "move the positive signed-sector endpoint below the tested range",
+        "edits": [
+          [
+            "finite.py",
+            "LIMIT = F(\".695\")",
+            "LIMIT = F(\".691\")"
+          ]
+        ],
+        "target": "component",
+        "guard": "positive V ray"
+      },
+      {
+        "name": "double-count a self-reflected momentum",
+        "edits": [
+          [
+            "finite.py",
+            "for h in {k, n - k}:",
+            "for h in [k, n - k]:"
+          ]
+        ],
+        "target": "component",
+        "guard": "momentum reused"
+      }
+    ]
+  }
+]

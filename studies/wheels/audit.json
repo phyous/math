@@ -1,0 +1,40 @@
+{
+  "premise": "proved-here",
+  "question": "Which least even matrix dimension suffices for all signed incidence moments in the original 35-vertex construction?",
+  "sharedContext": "All readers knew the source and problem. One independently derived the lower obstruction from that information. Two others checked the upper proof including the walk comparison, without relying on the numerical search.",
+  "survivingClaim": "Twelve is the smallest even matrix size for which the full set of moment formulas in OpenAI’s 35-vertex Sidorenko construction holds. At size ten a single event contributes 2,048 times the predicted limit as the field grows.",
+  "hardStep": "Recover the cost of the closing intersection after a path of conditionally sampled subspaces. Compare positive kernels before using degree cutoffs. Combine the weighted constraints with two exceptional profile arguments.",
+  "formalScope": "StudyWheels.traceBound gives a matrix comparison given entrywise majorants. The six-way split, selection, diagonal and scalar minimization have algebraic proofs. The geometry, singular spectrum and exhaustive verification remain separate.",
+  "objection": "An exact-intersection walk can have extra harmonic components. Conditioning on the full profile could also bias intermediate subspaces. The dimension-ten count needs a strict coefficient discrepancy.",
+  "recheck": "Matched the conditioning on one tree, the trace normalization and the lower coefficient. Compared the two kernels on enumerated cycles and by exact inversion. Two programs agreed on the full integer checks and all 15 changed variants failed as intended.",
+  "summaryCheck": "Compared Theorems 1 and 2 with the independently derived obstruction and the card. The claim fixes the graph, the rank-half law and all incidence subsets. It gives the minimum working even size and a singular contribution of order at most one over q at twelve.",
+  "limits": "The 35-vertex counterexample is due to OpenAI. Our result concerns its full family of moments as the field grows. It gives no explicit field size, smallest graph or improvement to the separate residual score.",
+  "search": {
+    "journals": {
+      "query": "Crossref and OpenAlex for Sidorenko counterexample dimension, followed by a focused DataCite search on rank-layer, singular contribution, dimension or Lagrangian.",
+      "source": "https://doi.org/10.5281/zenodo.25179458",
+      "comparison": "The 17-vertex construction addresses the size of a different graph. Our threshold fixes the original graph and concerns the full family of signed moments."
+    },
+    "terminology": {
+      "query": "arXiv on Sidorenko plus rank, matrix and counterexample, recent preprints and source papers on subspace spectra, path cubes and rank-layer limits.",
+      "source": "https://arxiv.org/abs/1304.6244",
+      "comparison": "Theorem 1.2 gives the underlying subspace singular values. The conditioning, entrywise walk comparison and combined use to recover one missing face are the proposed additions."
+    },
+    "baseline": {
+      "query": "Big O references and GitHub Sidorenko template refinements and quantitative host parameters, including Erebos v1.5.0.",
+      "source": "https://github.com/erebos-labs/sidorenko-sharp-coercivity/releases/tag/v1.5.0",
+      "comparison": "Their explicit host analysis at 600 under the retained inputs answers a different quantitative question. We prove the full limiting formula without an explicit prime."
+    },
+    "source": {
+      "query": "OpenAI September 23 Table 1, Lemma 3.1, Proposition 4.7, Lemma 5.2, local estimates in sections 5 and 6 and the profile proof in section 7.",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf",
+      "comparison": "The transverse contribution already works from dimension twelve. We certify the remaining singular term there and prove the original signed moment fails in every smaller even dimension."
+    }
+  },
+  "version": 1,
+  "finding": "Twelve is the smallest even matrix size for which the full set of moment formulas in OpenAI’s 35-vertex Sidorenko construction holds. At size ten a single event contributes 2,048 times the predicted limit as the field grows.",
+  "sha256": {
+    "paper.md": "b98a0cbc2cd611e0f00d2eecb136005a1664e84fbf208bb63330a9f248572297",
+    "review.md": "9cd9ba48e6f5ae07f9b35599d6976a821fd8821bbea518f44adfdc879f326fef"
+  }
+}

@@ -101,6 +101,60 @@ uv run --python 3.12 challenge.py &&
 uv run --python 3.12 check.py --bdf
 ```
 
+### [Quantum magnetism](studies/triplets/README.md)
+
+`triplets` · We regenerated the thermal and trial data. Independent checks covered short rings and 78 large-ring residues. The replay below verifies the supplied numbers. See §§9–11 for regeneration.
+
+```sh
+python3 check.py &&
+python3 windows.py &&
+python3 sharp.py &&
+python3 finite.py &&
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 pi_words.py
+```
+
+### [Extremal graph theory](studies/wheels/README.md)
+
+`wheels` · Two verifiers check the complete certificate. Further comparisons cover 6,962 short cycles by enumeration and 8,000 six-step walks by exact spectral calculations.
+
+```sh
+python3 check.py &&
+python3 challenge.py &&
+python3 traces.py &&
+uv run --python 3.12 incidences.py
+```
+
+### [Commutative algebra and graph theory](studies/sparsity/README.md)
+
+`sparsity` · All 65,536 four-by-four support masks, connected labeled cubic graphs through eight vertices, finite solution counts and 2,932 forests challenge the results.
+
+```sh
+python3 check.py &&
+python3 branches.py &&
+python3 challenge.py
+```
+
+### [Quantum magnetism](studies/spinflux/README.md)
+
+`spinflux` · Exact arithmetic checks both input rows, three anisotropy ranges, the whole-spectrum error and the 35-bond estimate. A four-site model compares thermal derivatives against direct spin matrices.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Random matrices and finite geometry](studies/transition/README.md)
+
+`transition` · All 531,441 matrices of size four by three over three elements were tested against signed moments under 64 prescriptions. Additional checks count exact two-path distances, alternating types and geometric tails.
+
+```sh
+python3 check.py &&
+python3 frames.py &&
+python3 parity.py &&
+python3 challenge.py
+```
+
 ### [Gravitational radiation and variational analysis](studies/beams/README.md)
 
 `beams` · Integer bounds enclose the optimum for 1% coverage between 0.64614508 and 0.64614509. A separate calculation checks the two threshold formulas at 100 widths and solves the paired differential equations at ten settings.

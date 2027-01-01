@@ -2153,5 +2153,112 @@ def draw(k, p, q, elem, point, glint, path, oval):
             label(x, top - 10, y, white, 21, "middle", True)
             label(x, 282, j, white, 18)
         label(360, 314, "Allowed deletions", white, 21)
+    elif k == "triplets":
+        label(40, 36, "Energy in units of J", white, 22, "start", True)
+        for j, (title, bound, c) in enumerate(
+            [
+                ("Earlier claim", 0.1543337, q),
+                ("This bound", 0.266, p),
+                ("Numerical estimate", 0.41048, white),
+            ]
+        ):
+            y = 88 + 69 * j
+            label(212, y + 6, title, white, 18, "end")
+            end = 230 + 840 * bound
+            if j == 2:
+                path([(230, y), (end, y)], c, 2, 0.7, dash)
+            else:
+                box(230, y - 12, end - 230, 24, c, 0.9, 4)
+            glint(end, y, 5, c)
+            label(end + 12, y + 7, str(bound), c, 21, "start", True)
+        rule(266, 230, 608)
+        for v in [0, 0.1, 0.2, 0.3, 0.4]:
+            label(230 + 840 * v, 293, f"{v:g}", white, 19)
+    elif k == "wheels":
+        label(40, 38, "Exponent of field size", white, 22, "start", True)
+        rule(164, 48, 675)
+        for j, value in enumerate([8, 12, 12, 8, 0, -12]):
+            x = 106 + 100 * j
+            y = 164 - 7.3 * value
+            tint = p if value < 0 else q
+            if value:
+                box(x - 25, min(y, 164), 50, abs(y - 164), tint, 0.87, 4)
+            else:
+                glint(x, 164, 6, tint)
+            label(
+                x,
+                y + (-12 if value >= 0 else 24),
+                str(value).replace("-", "−"),
+                tint,
+                21,
+                "middle",
+                True,
+            )
+            label(x, 306, "D = " + str(2 * j + 2), white, 17)
+    elif k == "sparsity":
+        label(42, 37, "Excess dimension", white, 22, "start", True)
+        rule(245, 54, 666)
+        for j, v in enumerate([0, 0, 2, 4, 7]):
+            x = 112 + 124 * j
+            y = 245 - 24 * v
+            tint = p if j >= 2 else q
+            if v:
+                box(x - 26, y, 52, 245 - y, tint, 0.9, 5)
+            else:
+                glint(x, 245, 5, tint)
+            label(x, y - 13, v, tint, 22, "middle", True)
+            label(x, 273, j + 5, white, 20)
+        label(360, 310, "Vertices per side", white, 19)
+        label(236, 168, "First failure", q, 18, "middle", True)
+        path([(236, 179), (236, 204)], q, 1.7, 0.8)
+    elif k == "transition":
+        glint(122, 30, 6, p)
+        label(138, 37, "Shared subspace", white, 21, "start", True)
+        glint(406, 30, 6, q)
+        label(422, 37, "Zero pairing", white, 21, "start", True)
+        for d, x1, x2, y in [
+            (4, 1.027445589249, 2.313657174617, 89),
+            (8, 2.613379773348, 5.827760704343, 149),
+            (16, 6.128790258617, 13.160670181381, 209),
+        ]:
+            a, b = 666 - 39 * x2, 666 - 39 * x1
+            label(94, y + 7, f"D = {d}", white, 20, "end")
+            path([(a, y), (b, y)], white, 2, 0.7)
+            glint(a, y, 7, q)
+            glint(b, y, 7, p)
+        rule(240, 120, 666)
+        for j, tag in [
+            (14, "10⁻¹⁴"),
+            (10, "10⁻¹⁰"),
+            (6, "10⁻⁶"),
+            (2, "10⁻²"),
+            (0, "1"),
+        ]:
+            x = 666 - 39 * j
+            path([(x, 240), (x, 247)], white, 1)
+            label(x, 269, tag, white, 17)
+        label(360, 307, "Extra probability of a dependent pair", white, 21)
+    elif k == "spinflux":
+        label(40, 38, "Upper bound on total variation", white, 22, "start", True)
+        f = lambda s: 94 + 6.4 * (s - 66)
+        h = lambda s: 61 + 29 * (s * 0.074 + log(2) - 5.5)
+        for v in (3, 4, 5):
+            y = 61 + 29 * (v * log(10) - 5.5)
+            label(75, y + 6, "10⁻" + "³⁴⁵"[v - 3], white, 17, "end")
+            rule(y, 88, 658)
+        path([(f(s), h(s)) for s in (66, 150)], p, 3)
+        for s, v in [(66, "0.003784"), (100, "0.000306"), (150, "0.00000756")]:
+            glint(f(s), h(s), 6, q)
+            label(
+                f(s) + (16 if s < 140 else -15),
+                h(s) - 4,
+                v,
+                white,
+                18,
+                "start" if s < 140 else "end",
+                True,
+            )
+            label(f(s), 284, s, white, 18)
+        label(360, 314, "Sites in the shorter arc", white, 19)
     else:
         raise ValueError(k)

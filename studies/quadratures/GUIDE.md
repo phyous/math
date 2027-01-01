@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#quadratures) · [Full paper](../../docs/papers/quadratures.pdf) · [Source](../../studies/quadratures/paper.md) · [Lean](../../formal/Quadratures.lean)
 
-**36 · Quantum information · Significant · 14/20** · Research draft awaiting independent review
+**41 · Quantum information · Significant · 14/20** · Research draft awaiting independent review
 
 A small part of a wave can sit very far from the rest. It carries much of the variance while adding little entropy. Adjusting all the packets together makes the correlations exact, even before taking the limit.
 

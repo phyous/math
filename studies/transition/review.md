@@ -1,0 +1,40 @@
+# Review of the two-kernel comparison
+
+January 1, 2027. Internal mathematical review.
+
+## What is compared
+
+The statistic consists of the two actual subspaces, including their positions in the domain and the dual of the target. Total variation is taken against the finite law from independent uniform entries. The sharp orders are worst cases over masks and feasible prescriptions, or over the indicated geometric profiles. The constants may depend on a fixed odd field. The hypothesis on the longer side matters. At four times as many columns as rows, twelve zero cliques already distinguish the right kernel almost perfectly at a degree below one third of the number of rows.
+
+The research began with a separate question about fixed graphs as the field grows. A first reviewer solved a related growing-field version and later checked the fixed-field transfer and supplied the stronger relative upper tail argument. A second reviewer independently derived exponential convergence for the fixed-field two-kernel question before seeing the approach. Following comparison, that reviewer derived the short-rectangle parity argument, the longer obstruction and the improved high-rank estimate. The authors and reviewers share source context. The fixed-graph paper [3] was known to the team. These checks are internal.
+
+## Attempts to invalidate the result
+
+* The symplectic group does not act transitively on all subspaces of a given dimension. Counting ranks and proving a uniform right kernel cannot establish the two-sided claim. The proof keeps a left-space inclusion in (6), and on shorter matrices it conditions on the exact alternating type of the image. A single inversion works only because the two nullities differ by exactly $T-n$.
+* Specifying nonzero entries gives phases in (6). Replacing all phases by one gives an upper bound on the absolute sum of nonconstant terms. The denominator is separately controlled and bounded away from zero in the nontrivial upper-bound regimes. The lower-bound masks use actual zero prescriptions so that $Z\ge1$.
+* The number of pivot locations could lose a factor growing with the degree. Dense completions can be counted by all their nonzero pairs with multiplicities, and sparse completions have a cheap first row. The resulting affine count is needed again when projecting out pivot coordinates of a local kernel. A bound for untranslated coordinate spaces alone would leave a gap.
+* Projecting can destroy much more rank on an exceptional support than at a generic one. In the refined longer estimate one must include the radical of the lost space. The two optimization inequalities were independently checked by completing squares in Lean. At $\ell=T/2$ the two different formulae for the margin agree when $T=3n$.
+* The shorter-side clique formula needs an extra rank-$h-1$ term when the total number of columns is odd. The endpoint $u=-1$ has only this term. For the radical interpolation, using all consecutive integer dimensions instead of the parity grid would lose the coefficient decay.
+* In the lift argument, pinned spaces need not span a nondegenerate space. The two pieces of its radical allow the two representatives of an intersection to be adjusted separately. The density in (25) then has an exponentially large factor on some exceptional frames. Absolute total variation by itself cannot control rare events in (26) or (28). The additional proofs bound connected patterns of local defects or specify individual witnessing vectors, including the triangle identification when the outer pair is prescribed.
+
+## Direct finite checks and their limits
+
+The unrestricted matrix enumeration uses projective masks to represent both subspaces. The direct counts agree with all 379,904 containment moments and 144,064 inversion results. Over the same field, the two-path geometry gives coincidence probability $7/16$, versus $148409/558009$ with just two zero pairings and $456569/4782969$ with independent entries. The calculation also gives the distinct exact total variation distances in Section 9, using only the column-rescaling symmetry shared by the three models. Further checks include 644 sharp clique rank comparisons, parity formulas on all alternating forms through five slots, and 120 relative-tail cases. Numerical comparisons of rates here concern particular witnesses and small examples. They do not prove a uniform asymptotic upper bound.
+
+All 18 recorded false variants fail at the stated guards. The first odd-parity mutation encountered a removable $0/0$ in its invalid prediction. Cancelling the common first factor before comparison lets the false parity fail at the actual probability check. Other controls deliberately forget phases, identify left codimension with symplectic rank loss, remove the subspace inversion weight, alter exact distances in either direction, or omit one of the two terms in (28).
+
+Fourteen Lean 4.37.1 declarations have clean axiom reports. The formal checks prove the signed inversion and truncation on the recurrence, the exponent identities and some deterministic bounds, conditional on the specified algebraic quantities. They do not identify the distributions, justify the lift to Lagrangians or derive the asymptotic estimates from the counts.
+
+## Priority screen
+
+The Crossref query “joint rank nullspace distribution random matrices finite fields” led to [Fulman and Goldstein](https://doi.org/10.1214/13-AOP889), equations (1)–(2) and Theorem 1.1. For square independent uniform matrices the distance of the rank-deficiency law to its limit lies between $1/(8q^{n+1})$ and $3/q^{n+1}$. This is the right reference for the limiting weights in (4), not a statement about both kernels under conditioning. Searches of arXiv records included “random matrices” with “finite field” and “nullspace”, “finite field” with “Gram matrix” and “completion”, and “symplectic” with “orthogonal representations” and “graph”.
+
+In particular [Luh, Meehan and Nguyen](https://arxiv.org/abs/1907.02575), Theorems 1.5 and 1.6, give nontrivial normal-vector estimates for random hyperplanes, including individual coordinate probabilities and two-coordinate ratios. [Koenig and Nguyen](https://arxiv.org/abs/2101.00107), Theorems 1.4 and 1.6, cover rank laws for independent near-uniform inputs. The newer [Lee](https://arxiv.org/abs/2511.13070v2), Theorem 1.3, and [Shen](https://arxiv.org/abs/2609.01413v2), Theorem 1.1, address sparse independent entries, including limits of primary partitions. None of these inputs supplies independence of columns after prescribing pairings.
+
+The [dual polar spectrum](https://arxiv.org/abs/1510.01697), Theorem 7.2 and Corollary 7.3, and the [original model](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf), Sections 5 and 7.4, receive separate credit. In the fixed-graph companion, each relation mechanism already occurs as a possible support. The additional claims here concern a fixed field, the orders for both subspaces jointly, large graphs near a rank transition and relative tails. The literature searches cannot establish priority.
+
+## Cross-check with four columns
+
+An additional reader checked the lost-radical optimization in §3.1, the pinned edge reduction, the estimates for large local kernel patterns and the leading relative contributions of triangles. The main concern is that a symplectic change of basis need not take one subspace of a given dimension to any other. The separate [four-column test](challenge.py) keeps the radical type and actual right kernel. Its orbit counts agree with direct enumeration of all 6,561 maps at two rows and the two-path mask calculation at four rows.
+
+The test found that two specified nonzero pairings at eight rows have a larger distance than every allowed all-zero prescription of degree one. We added this example to distinguish an order lower bound from an exact choice of worst-case prescriptions. The test covers 12,288 conditional laws. A further five wrong variants stress the comparison and the enumeration.

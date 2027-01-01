@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#vortex) · [Full paper](../../docs/papers/vortex.pdf) · [Source](../../studies/vortex/paper.md) · [Lean](../../formal/Vortex.lean)
 
-**116 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
+**121 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 For a profile that repeats up to rotation, the proof gives sharp powers for ordinary and optimal sampling. It shows how rare the paths carrying most of the absolute signal are. A separate bound places a strict minimum on the average growth rate of strain.
 

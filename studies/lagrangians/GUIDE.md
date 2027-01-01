@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lagrangians) · [Full paper](../../docs/papers/lagrangians.pdf) · [Source](../../studies/lagrangians/paper.md) · [Lean](../../formal/Lagrangians.lean)
 
-**11 · Extremal graph theory and finite geometry · Significant · 14/20** · Research draft awaiting independent review
+**16 · Extremal graph theory and finite geometry · Significant · 14/20** · Research draft awaiting independent review
 
 The bound holds on 28 pairs for D ≥ 5 and on all 33 pairs for D ≥ 6. For D ≥ 39 the full weighted sum is asymptotic to 4q^(5−D). The general classification requires D ≥ T−1, where T is the sum of the prescribed dimensions.
 
@@ -14,7 +14,7 @@ Four six-edge stars set the sharp exponent 5 − D in a count used in the Sidore
 
 **Written proof · Partial check**
 
-Finite counts test stars, spectra, leading terms and ties. The sharp exponent 5 − D needs the written proof. A separate Lean submission proves the weaker 8 − D bound on 28 pairs.
+Finite counts test stars, spectra, leading terms and ties. A separate Lean submission proves the 5 − D upper bound on exact profiles supported on 28 pairs. The matching lower bound uses the written proof.
 
 ## Why it matters
 
@@ -44,7 +44,7 @@ The checks compare 4,485,600 incidence values, exact star probabilities, 107,727
 
 ## What Lean checks
 
-Local Lean checks the host data, exceptional paths, exponent bounds, conditional recursions and selected support implications. A companion Lean proof gives the restricted count at 8. The sharp 5, finite geometry and leading coefficients use written proofs.
+Local Lean checks the host data, exceptional paths, exponent bounds, conditional recursions and selected support implications. A companion Lean proof gives the restricted upper bound at 5. Optimality, all 33 pairs and the leading terms require the written proof.
 
 * [Lagrangians.lean](../../formal/Lagrangians.lean) — `hostA`, `hostB`, `pathBound`, `threeSteps`, `spectralDegree`, `edgeSaving`, `volumeSaving`, `oneVertexSaving`, `bothVertexSaving`, `monotoneSaving`, `estimateSaving`, `smallDimension`, `singleBound`, `separateNeighbors`, `doubleBound`, `chargeBound`, `restNonpositive`, `largeDimension`, `residual`, `quietTriangle`, `triangleEndpoints`, `commonPartner`, `allSlotCosts`, `discardedDefects`, `hitsMatching`, `fourVertices`, `ties`, `kernelCost`, `leadingHost`
 

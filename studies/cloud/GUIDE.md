@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cloud) · [Full paper](../../docs/papers/cloud.pdf) · [Source](../../studies/cloud/paper.md) · [Lean](../../formal/Cloud.lean)
 
-**61 · Random waves · Significant · 13/20** · Research draft awaiting independent review
+**66 · Random waves · Significant · 13/20** · Research draft awaiting independent review
 
 The older sufficient test eventually fails for every fixed positive strength. Its largest passing strength shrinks like the inverse fourth root of the logarithm. The proof estimates pressure during the first decay and bounds the remaining random stress at every scale.
 

@@ -1,0 +1,191 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "finite exponential at 66 rounded above",
+        "guard": "rounded exponential bound",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            ".00756669",
+            ".00757669"
+          ]
+        ]
+      },
+      {
+        "name": "finite exponential at 66 rounded below",
+        "guard": "rounded exponential bound",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            ".00756669",
+            ".00755669"
+          ]
+        ]
+      },
+      {
+        "name": "increase the headline rate and adjust the printed exponential",
+        "guard": "spatial input fails (7)",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "SHARP_SLOPE = F(\".074\")",
+            "SHARP_SLOPE = F(\".075\")"
+          ],
+          [
+            "check.py",
+            ".00756669",
+            ".00708341"
+          ]
+        ]
+      },
+      {
+        "name": "halve the total list coefficient and its reported error",
+        "guard": "total spectral error",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "TOTAL_COEFFICIENT = F(1)",
+            "TOTAL_COEFFICIENT = F(1,2)"
+          ],
+          [
+            "check.py",
+            ".00756669",
+            ".00378334"
+          ]
+        ]
+      },
+      {
+        "name": "inflate the admissible one-site radius",
+        "guard": "single-ion transfer (26)-(27)",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "\".00155\", \".07428\"",
+            "\".00165\", \".07428\""
+          ]
+        ]
+      },
+      {
+        "name": "increase the small-ball gap for the second input",
+        "guard": "asymptotic gap",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "\".0206\", \".069\"",
+            "\".0206\", \".072\""
+          ]
+        ]
+      },
+      {
+        "name": "improve the whole-block estimate by deleting a denominator term",
+        "guard": "whole arc (20)",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "arc = F(\".467\")",
+            "arc = F(\".464\")"
+          ]
+        ]
+      },
+      {
+        "name": "lose an endpoint charge in the spatial bound",
+        "guard": "spatial norm comparison",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "F(\".2152\"), F(\".464\")",
+            "F(\".2152\"), F(\".455\")"
+          ]
+        ]
+      },
+      {
+        "name": "round the improved decay too far",
+        "edits": [
+          [
+            "check.py",
+            "u = F(\".00757\")",
+            "u = F(\".00756\")"
+          ]
+        ],
+        "guard": "decay at 66",
+        "target": "component"
+      },
+      {
+        "name": "halve the seam allowance",
+        "edits": [
+          [
+            "check.py",
+            "err < F(\".00020\")",
+            "err < F(\".00010\")"
+          ]
+        ],
+        "guard": "sharper seam",
+        "target": "component"
+      },
+      {
+        "name": "overstate the energy improvement",
+        "edits": [
+          [
+            "check.py",
+            "2*energy/3 < F(\".935\")",
+            "2*energy/3 < F(\".934\")"
+          ]
+        ],
+        "guard": "transverse energy",
+        "target": "component"
+      },
+      {
+        "name": "guarantee the sign by the same argument over 34 bonds",
+        "edits": [
+          [
+            "check.py",
+            "ramp < F(\"34.70\") < 35",
+            "ramp < F(\"34\") < 35"
+          ]
+        ],
+        "guard": "local twist over 35 bonds",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "drop ordinary conjugation of the reflected insertion",
+        "guard": "reflected arc comparison",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "op.conj().reshape",
+            "op.reshape"
+          ]
+        ]
+      },
+      {
+        "name": "omit site zero from the inclusion-exclusion requirement",
+        "guard": "all-site insertion comparison",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "if mask == 15:\n                for z",
+            "if mask & 14 == 14:\n                for z"
+          ]
+        ]
+      }
+    ],
+    "uv": true
+  }
+]

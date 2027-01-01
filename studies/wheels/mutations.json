@@ -1,0 +1,187 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "ask the common line case to save two powers",
+        "edits": [
+          [
+            "check.py",
+            "diag == 12 * W",
+            "diag == 24 * W"
+          ]
+        ],
+        "guard": "common-line saving",
+        "target": "headline"
+      },
+      {
+        "name": "require positive slack at all point pairs",
+        "edits": [
+          [
+            "check.py",
+            "assert value >= 0, \"pair coverage\"",
+            "assert value >= 1, \"pair coverage\""
+          ]
+        ],
+        "guard": "pair coverage",
+        "target": "component"
+      },
+      {
+        "name": "claim an endpoint ratio of 4096",
+        "edits": [
+          [
+            "check.py",
+            "== 2048, \"signed endpoint discrepancy\"",
+            "== 4096, \"signed endpoint discrepancy\""
+          ]
+        ],
+        "guard": "signed endpoint discrepancy",
+        "target": "headline"
+      },
+      {
+        "name": "miss the neutral exponent at size ten",
+        "edits": [
+          [
+            "check.py",
+            "[8, 12, 12, 8, 0, -12]",
+            "[8, 12, 12, 8, -1, -12]"
+          ]
+        ],
+        "guard": "diagonal powers",
+        "target": "headline"
+      },
+      {
+        "name": "claim a thirtieth unit of strict margin",
+        "edits": [
+          [
+            "check.py",
+            "min(margins) == 29",
+            "min(margins) >= 30"
+          ]
+        ],
+        "guard": "strict margin",
+        "target": "component"
+      },
+      {
+        "name": "remove both terms for every omitted face",
+        "edits": [
+          [
+            "check.py",
+            "s += 12 * omit[j, v] * c * (D - x - y + c) - mark[v] * loss",
+            "s += 0"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "no saving for the omitted face",
+        "edits": [
+          [
+            "check.py",
+            "12 * omit[j, v] * c",
+            "0 * omit[j, v] * c"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "double the spectral penalty",
+        "edits": [
+          [
+            "check.py",
+            "- mark[v] * loss",
+            "- 2 * mark[v] * loss"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "raise the gain on a single pair of dimension two",
+        "edits": [
+          [
+            "check.py",
+            "W * g)",
+            "W * (g + int(c == 0 and h.count(2) == 1)))"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "multiply the cost of a shared pair twice",
+        "edits": [
+          [
+            "check.py",
+            "12 * edge[k] * b(x) - price",
+            "24 * edge[k] * b(x) - price"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "raise the three-point demand on the common line",
+        "edits": [
+          [
+            "check.py",
+            "W * g)",
+            "W * (g + int(common)))"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "reverse the sign of the first face payment",
+        "edits": [
+          [
+            "check.py",
+            "price = rates[k][x]",
+            "price = -rates[k][x]"
+          ]
+        ],
+        "guard": "nonnegative local margin",
+        "target": "component"
+      },
+      {
+        "name": "alter one exposure weight in the certificate",
+        "edits": [
+          [
+            "certificate.json",
+            "\"exposures\": [[3, [0, 2,",
+            "\"exposures\": [[2, [0, 2,"
+          ]
+        ],
+        "guard": "exposure weights",
+        "target": "component"
+      },
+      {
+        "name": "use one fewer independent point identification",
+        "edits": [
+          [
+            "check.py",
+            "44 * b(r) - 12 * b(2 * r)",
+            "44 * b(r) - 11 * b(2 * r)"
+          ]
+        ],
+        "guard": "diagonal powers",
+        "target": "component"
+      },
+      {
+        "name": "multiply a repeated three-incidence factor once too many",
+        "edits": [
+          [
+            "check.py",
+            "44 * b(r) - 12 * b(2 * r)",
+            "66 * b(r) - 12 * b(2 * r)"
+          ]
+        ],
+        "guard": "diagonal powers",
+        "target": "component"
+      }
+    ]
+  }
+]
