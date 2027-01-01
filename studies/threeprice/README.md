@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/threeprice.pdf) · [Review](review.md) · [Lean](../../formal/Threeprice.lean)
 
-For n integers, the worst-case time exponent for deciding whether three distinct positions sum to zero falls to 1.8145806374. The closest public claim we found was 1.814633.
+The time exponent for deterministic integer 3SUM decision falls from 1.814633 to 1.8145806374. A subsequent submission by virgito claims 1.814566046703.
 
 ## Reproduce the checks
 

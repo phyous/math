@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#threeprice) · [Full paper](../../docs/papers/threeprice.pdf) · [Source](../../studies/threeprice/paper.md) · [Lean](../../formal/Threeprice.lean)
 
-**40 · Algorithms · Significant · 15/20** · Research draft awaiting independent review
+**41 · Algorithms · Significant · 15/20** · Research draft awaiting independent review
 
 A geometric bound prices the two inputs separately after charging for their shared data. This makes room for a longer retained suffix, so the algorithm has less work to do when recovering the answer.
 
 ## What we found
 
-For n integers, the worst-case time exponent for deciding whether three distinct positions sum to zero falls to 1.8145806374. The closest public claim we found was 1.814633.
+The time exponent for deterministic integer 3SUM decision falls from 1.814633 to 1.8145806374. A subsequent submission by virgito claims 1.814566046703.
 
 [Priyam Awasthi, public scalene comparison and parameter choices](https://github.com/priyam-awasthi/3sum-scalene-1814633/tree/8ec29a7f006accc378752110369f87edff382235)
 

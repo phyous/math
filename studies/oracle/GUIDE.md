@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#oracle) · [Full paper](../../docs/papers/oracle.pdf) · [Source](../../studies/oracle/paper.md) · [Lean](../../formal/Oracle.lean)
 
-**46 · Statistical learning · Significant · 15/20** · Research draft awaiting independent review
+**47 · Statistical learning · Significant · 15/20** · Research draft awaiting independent review
 
 A single scalar equation uses the population spectrum to update the penalty. If the number of features stays a fixed fraction below sample size, even keeping the penalty on average loss fixed eventually works, uniformly over all models.
 

@@ -1,0 +1,29 @@
+## Priority and scope
+
+January 1, 2027 UTC. We checked the [deterministic](https://bigospeedrun.com/apsp) and [randomized](https://bigospeedrun.com/apsp/randomized-word-ram) tables, public board and verifier issues. The exact score for [Bebel's source](https://github.com/bigospeedrun/verifier/pull/444) exceeds 2.85320838 by less than one billionth. The table classified this result as claimed. We count it at face value and compare against 2.85320838 itself. Liu [4] claims 2.8543, including the integer case. The earlier verified 2.991351881891369 is a weaker comparison.
+
+We searched arXiv title and abstract listings through December 2026, Hexagon Math, RStation, DataCite, Crossref and public GitHub repository names and descriptions for variants of all-pairs shortest paths, APSP, sparse modular listing, shared rows and min-plus multiplication. We found no closer bound in the same deterministic integer model. Special cases of sparse graphs and different computational models were excluded. Public searches cannot exclude an unlisted or contemporaneous improvement.
+
+Credit for the machine construction and the sparse-product reduction remains with Bebel [2], Liu [4] and the earlier work identified in their sources. The rectangular, isosceles and displacement estimates are previous results [6–9]. The new work combines them at the specific six-label contraction, eliminates the prior angular search for seven prices and changes two root parameters while respecting the child schedules. This proof shares geometry with a recent 3SUM proof but does not use a 3SUM decision algorithm as a subroutine.
+
+## Challenges
+
+A separate internal attempt, given the older source and a hypothetical gain at the primary product, found the same schedule change independently. It also isolated the loss from increasing the long product axis. The actual proof charges that larger shape throughout. The script checks the precise fourth and fifth charged intervals rather than using their anchor endpoints. Changing the modulus exponent would risk violating an order constraint with margin only $1.07\cdot10^{-8}$. Changing just one of the two parameters would lose the cancellation in the column and replication rates.
+
+The geometric inequality is for a minimum over the auxiliary site. It would be invalid to assume that the displacement holds pointwise at the center used to bound the remaining radial price. The source proves a bound valid for every trial center only after the change of minimum. The table at the auxiliary leg can be an arbitrary rational functional. The proof needs no factorization of this table. A certificate with the root budget reduced by two millionths, one with an enlarged projection parameter and one with a reduced matrix multiplier all fail their intended arithmetic tests.
+
+## Reproduction
+
+We submitted the [full Lean proof](https://github.com/phyous/apsp-28508883801-lean/tree/9f4eeb0772dae14d3840a7ec983886d1714d89a6) of the bound $2.8508883801$ to [Big O Speedrun, issue 475](https://github.com/bigospeedrun/verifier/issues/475) on January 1, 2027 at 11:32 UTC. The local replay passed. External verification was pending at submission.
+
+`python3 check.py` passed the 16,384 incidence checks, seven prices, three negative tests, 28 root cost comparisons and the strict endpoint. The powers of two and logarithms for the mask estimates use one-sided rational series enclosures. The tight second moment has zero slack before the implementation allowance. The standalone Lean 4.37.1 file checks nine declarations with only standard logical axioms. It certifies the arithmetic and the common shift, without proving the full algorithm.
+
+The separate competition tree uses Lean 4.33.1. Its source and provenance are distinct from the short proof above. The pinned build passed all 1,848 source modules. An independent import ascribed the exact endpoint to the canonical statement and checked the axiom reports for 11 declarations, including the final algorithm. All reported only standard logical axioms. A separate kernel replay of the 16 geometry modules and three scheduler modules passed. An additional fresh replay of the full Submission import with the pinned leanchecker passed in 2,925.84 seconds locally. No external verification or acceptance is implied.
+
+## Independent check of the price and the machine costs
+
+A separate derivation from Bebel's schedule identified the simultaneous reduction of the two parameters before the new schedule was supplied. Reducing the product price alone would have left a visit cost at the old exponent. I checked the CAT(0) comparison, the use of the minimum before the second transfer, the unchanged quantity in the two-by-two determinant, and the exact allowance for rounding. The witness extension for a signed min-plus entry needs a floor quotient also at negative distances.
+
+The [second program](challenge.py) verifies a continuous rectangular estimate by taking the three weights proportional to $xy,xz,yz$ for coefficients $x,y,z$. Positive rational scaling clears denominators. It tests the moving quadratic form at 101 points for each price and checks its common invariant. It finds that two additional millionths cannot be saved with the displayed root transfers, even at the unrounded radical and that continuous rectangle. A separate signed decoding test covers 406,900 pairs of rows and columns through length four. There were 93,159 ties. Rounding the quotient toward zero would have failed in 245,109 cases. The seven price witnesses are shared data. The test performs no optimization and gives no lower bound for other certificates.
+
+The complete public proof was compared file by file with its replay inventory, including the unmodified benchmark statement. This review concerns the mathematical result and the local proof. The competition assesses it separately.

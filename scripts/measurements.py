@@ -1630,5 +1630,105 @@ def draw(k, p, q, elem, point, glint, path, oval):
         label(165, 75, "Upper bound", p, 21, "start", True)
         glint(133, 106, 5, q)
         label(165, 113, "Energy cycle", q, 21, "start", True)
+    elif k == "sparserows":
+        values = (
+            1.0516168,
+            4742.2404885,
+            4637.8923458,
+            4457.7107205,
+            4519.5426092,
+            3604.48574,
+            2723.679933,
+        )
+        for val in [0, 1000, 2000, 3000, 4000, 5000]:
+            xp = 122 + 0.089 * val
+            path([(xp, 14), (xp, 253)], white, 1, 0.25)
+            label(xp, 279, format(val, ","), white, 17)
+        for ix, (name, val) in enumerate(
+            zip(("Root", "F1a", "F1b", "F2a", "F2b", "F3a", "F4b"), values, strict=True)
+        ):
+            row_y = 32 + 34 * ix
+            shade = p if ix == 0 else q
+            label(92, row_y + 6, name, shade, 21, "end", True)
+            path([(122, row_y), (122 + 0.089 * val, row_y)], shade, 4)
+            glint(122 + 0.089 * val, row_y, 6, shade)
+            label(
+                679,
+                row_y + 6,
+                "1.05" if not ix else f"{val:,.1f}",
+                white,
+                20,
+                "end",
+                True,
+            )
+        label(350, 315, "Unused exponent budget · millionths", white, 19)
+    elif k == "matroid":
+        tilt = 0.397676
+        sbit = (tilt - 0.15279827) / (1 - 0.15279827)
+        lam = sbit / tilt - sbit
+
+        def ycode(x):
+            return 248 - 6.6 * x
+
+        for ytick in [0, 8, 16, 24, 32]:
+            rule(ycode(ytick), 68, 497)
+            label(54, ycode(ytick) + 6, str(ytick), white, 18, "end")
+        for i in range(6):
+            label(68 + 85 * i, 276, str(2**i), white, 19)
+        for fs, col, name in (
+            (lambda n: 1 + n, white, "All subsets in R"),
+            (lambda n: 1 + lam * n, p, "Projection"),
+            (lambda n: 1 + lam / sbit * (1 - (1 - sbit) ** n), q, "Exact cost"),
+        ):
+            path(
+                [(68 + 0.85 * i, ycode(fs(2 ** (i / 100)))) for i in range(501)], col, 3
+            )
+            for ix in range(6):
+                glint(68 + 85 * ix, ycode(fs(2**ix)), 5, col)
+            label(517, ycode(fs(32)) + 6, name, col, 20, "start", True)
+        label(282, 311, "Number of tested bits", white, 20)
+    elif k == "incidence":
+
+        def coeff(n, late):
+            d = 10 + (n + 1) ** 2
+            if late:
+                z = max(1 / 3, 1 - 2 * (5 * n - 1) / ((2 * n - 1) * n))
+                dc = (
+                    0.5
+                    + (2 * n - 1) * n * (1 - z) ** 2 / 12
+                    + (n - 1) / 8
+                    + z * (5 * n - 1) / 3
+                )
+                return 1600 * (n**4 + 2) * (dc + 1 / 120) / d**3
+            h = 2 * n + 1
+            z = max(0, 1 - 6 * h / (2 * d - 3 * h))
+            return (
+                1600
+                * (n * n + 2) ** 2
+                * ((2 * d - 3 * h) * (1 - z) ** 2 / 12 + (z + 1 / 6) * h)
+                / d**3
+            )
+
+        def xinc(n):
+            return 85 + 61 * (log2(n) - 1)
+
+        def yinc(v):
+            return 249 - 1.45 * v
+
+        for v in (0, 40, 80, 120):
+            rule(yinc(v), 85, 634)
+            label(67, yinc(v) + 6, str(v), white, 18, "end")
+        for n in [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]:
+            label(xinc(n), 275, f"{n:,}", white, 17)
+        for ref, cc, start, txt in [
+            (False, q, 109, "Theorem 1"),
+            (True, p, 385, "Refined bound"),
+        ]:
+            path([(xinc(n), yinc(coeff(n, ref))) for n in range(2, 1025)], cc, 3)
+            for n in [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]:
+                glint(xinc(n), yinc(coeff(n, ref)), 4, cc)
+            path([(start, 23), (start + 32, 23)], cc, 4)
+            label(start + 46, 30, txt, cc, 21, "start", True)
+        label(359, 310, "Rows in a square table", white, 20)
     else:
         raise ValueError(k)

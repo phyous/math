@@ -60,6 +60,7 @@ import formal.Heatmodes
 import formal.Helicity
 import formal.Horizons
 import formal.Icarotation
+import formal.Incidence
 import formal.Induced
 import formal.Induction
 import formal.Irrigation
@@ -74,6 +75,7 @@ import formal.Loss
 import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
+import formal.Matroid
 import formal.Mixing
 import formal.Mobius
 import formal.Motions
@@ -131,6 +133,7 @@ import formal.Shells
 import formal.Shrink
 import formal.Siting
 import formal.Sky
+import formal.Sparserows
 import formal.Spectra
 import formal.Spin
 import formal.Square

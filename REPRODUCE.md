@@ -364,6 +364,15 @@ python3 challenge.py
 python3 check.py
 ```
 
+### [Algorithms](studies/sparserows/README.md)
+
+`sparserows` · Rational arithmetic checks every one of 16,384 binary basis coefficients, all seven price bounds, the moment estimates and the 28 charges. Three perturbed certificates are rejected.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [General relativity](studies/crossing/README.md)
 
 `crossing` · Checks 1,288 four-axis lists, 25 exact derivative-word rank tests, 1,200 orientations, 150 constraint symmetries, 150 plane-wave coordinate changes and 316 erasure masks, including ambiguity below threshold.
@@ -464,6 +473,24 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Online selection](studies/matroid/README.md)
+
+`matroid` · Integer tests check all 65,536 four-bit families. The overload test enumerates 98,610 mask enlargements. A separate rational calculation verifies the new fraction.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Markov chains](studies/incidence/README.md)
+
+`incidence` · Exact elimination checks 4,340 inequalities on seven chains. A second computation checks all 28 coefficients in the polynomial proof and rejects two false simplifications.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Celestial mechanics](studies/duplex/README.md)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radiopair) · [Full paper](../../docs/papers/radiopair.pdf) · [Source](../../studies/radiopair/paper.md) · [Lean](../../formal/Radiopair.lean)
 
-**164 · Radio astronomy · Minor · 9/20** · Research draft awaiting independent review
+**167 · Radio astronomy · Minor · 9/20** · Research draft awaiting independent review
 
 A radio wave can take two paths through a cloud of charged gas. One path takes longer through space but less time through the gas. We found a profile where the delays cancel exactly, even as the source moves through a range of positions.
 

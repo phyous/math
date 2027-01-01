@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thaw) · [Full paper](../../docs/papers/thaw.pdf) · [Source](../../studies/thaw/paper.md) · [Lean](../../formal/Thaw.lean)
 
-**67 · Planetary climate dynamics · Significant · 14/20** · Research draft awaiting independent review
+**70 · Planetary climate dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The printed model constants give an attracting cycle with three upward crossings of 273 K. Computing two reference values directly gives a four-crossing cycle lasting 20,324.24 years. In the first model the exact test at one starting phase goes from −0.726 to +0.380 per million years as the window grows from five to 25 intervals.
 

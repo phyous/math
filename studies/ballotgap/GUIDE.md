@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballotgap) · [Full paper](../../docs/papers/ballotgap.pdf) · [Source](../../studies/ballotgap/paper.md) · [Lean](../../formal/Ballotgap.lean)
 
-**118 · Voting and optimization · Significant · 13/20** · Research draft awaiting independent review
+**121 · Voting and optimization · Significant · 13/20** · Research draft awaiting independent review
 
 A polynomial-time rule has a strict advantage for every fixed percentile above about 61.8034% and below two thirds. The improvement holds uniformly as the number of sites and voters grows.
 
