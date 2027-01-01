@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#magnon) · [Full paper](../../docs/papers/magnon.pdf) · [Source](../../studies/magnon/paper.md) · [Lean](../../formal/Magnon.lean)
 
-**01 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
+**02 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
 
 The argument covers integer spins with an antiferromagnetic first neighbor and finite-range exchanges of alternating sign if all large rings have a simple ground state and a uniform gap. A cited computer-assisted result supplies that input in the spin-one nearest-neighbor case.
 

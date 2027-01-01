@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "For directed graphs with polynomially bounded integer weights and no negative cycle, the claimed deterministic time exponent for computing all shortest distances falls from 2.8508883801 to 2.8490655.",
+  "sha256": {
+    "paper.md": "e20466d535f116f07b705360509e1157eb9198467c2b69759d630ce2aff58b70",
+    "review.md": "c780d5cf0a18cd6ea7a69e86a57550e59de7b82ccd7d5c882a7d392ca02d4e77"
+  },
+  "premise": "proved-here",
+  "question": "Can the errors in a shared-row product for polynomial-integer shortest paths be canceled without a compensating increase in tensor price?",
+  "sharedContext": "A solver received a neutral formulation and the earlier Liu, shared-row and integer 3SUM arguments. That solver independently proposed an overlapping signed approach and later reviewed the full draft. A separate reviewer checked the equations, constants and prior theorem. The summary reader had seen only Theorem 1 and its assumptions.",
+  "survivingClaim": "Theorem 1 gives the deterministic APSP and min-plus upper exponent in the stated signed machine model. The root construction and cost proof are new here. The child theorem and spectral estimates are cited inputs. The finite injection and cancellation identities do not depend on them.",
+  "hardStep": "Putting the flag suffix on the output leg must preserve the degree bound. After aggregating signs one must charge true inverse records and all surviving displacement classes, with a single moment for mixtures inside each class.",
+  "formalScope": "Proof.lean checks the injection bounding the number of neighboring rows, cancellation when all subsets fit and an integer bound on surviving displacements. The probabilistic estimates, geometry and algorithm remain written arguments.",
+  "objection": "Flagged copies could inflate degrees. Stabilizers could give multiple witnesses. Reduced residues could lose repeated inverse images. The filter cost in the cited paper is not dominated at the new parameter.",
+  "recheck": "The free-domain cover gates only receivers. The cost retains the filter term separately. The coefficient injection passed a Lean check. A different decoder recovered the same records on all six-bit permutations. Fourteen negative cases were caught, including a child width change after explicitly checking the upstream constant.",
+  "summaryCheck": "A reader identified the directed reachability and distance outputs, min-plus witnesses, absence of negative cycles and magnitude bound from the theorem alone. A second reader confirmed those statements and the fixed-program quantifier over all allowed word widths.",
+  "limits": "The gain is asymptotic. The full result depends on the cited tensor bounds and child algorithms. It has no full Lean verification or demonstrated practical speedup.",
+  "search": {
+    "journals": {
+      "query": "Crossref for all pairs shortest paths deterministic truly subcubic, sparse modular listing min plus, signed cancellation shared rows APSP, and distance product sparse rectangular matrix multiplication.",
+      "source": "https://doi.org/10.1137/1.9781611977554.ch4",
+      "comparison": "The dynamic APSP literature uses update costs, unlike the static deterministic machine bound here. No stronger exact static exponent emerged in the sampled records."
+    },
+    "terminology": {
+      "query": "Distance product, min-plus product, sparse modular listing, shared rows, deterministic APSP, signed cancellation and tensor rank across arXiv, HexagonMath, RStation and public repositories.",
+      "source": "https://hexagonmath.org/2612.01673v1",
+      "comparison": "Liu gives 2.8543 for this integer problem with witnesses and separate bounds on real inputs. Our comparison stays with polynomially bounded integers."
+    },
+    "baseline": {
+      "query": "Deterministic APSP table and board feed, verifier and site issue searches for APSP and the target exponent, exact fraction comparison and the pinned preceding algorithm.",
+      "source": "https://bigospeedrun.com/apsp",
+      "comparison": "At 20:26 UTC January 1 the leading claim was 2.8508883801. The difference in fixed exponents is 0.0018228801. Written claim https://github.com/bigospeedrun/site/issues/48 is a request for review only."
+    },
+    "source": {
+      "query": "M39 definitions and all 42 schedule entries, M70–71, M110, M116, M119 and M379 child contract. Compared Liu Appendix A and Vassilevska Williams (A.3), §§A.8 and A.15.",
+      "source": "https://github.com/phyous/apsp-28508883801-lean/tree/9f4eeb0772dae14d3840a7ec983886d1714d89a6",
+      "comparison": "The six child routines, spectral estimates and signed flag idea are earlier. The new argument puts full projected local labels in the shared product, accounts for their width, aggregates terms before correction and makes a third cut to fit the child charges."
+    }
+  }
+}

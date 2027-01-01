@@ -57,6 +57,13 @@ def render(work, d):
     )
     if k in {"shadow", "talbot"}:
         tex = tex.replace(r"\section*{References}", r"\clearpage\section*{References}")
+    if k == "flagrows":
+        # The two savings columns retain thirteen decimal places.
+        token = r"\real{0.1429}"
+        assert tex.count(token) == 7
+        for width in (157, 115, 115, 109, 109, 197, 197):
+            tex = tex.replace(token, rf"\real{{0.{width}}}", 1)
+        tex = r"\setlength{\tabcolsep}{3pt}" + "\n" + tex
     if k == "ripples":
         # Equal sevenths rounded up by Pandoc and narrow numerical columns.
         tex = (

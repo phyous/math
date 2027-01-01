@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#belt) · [Full paper](../../docs/papers/belt.pdf) · [Source](../../studies/belt/paper.md) · [Lean](../../formal/Belt.lean)
 
-**139 · Solar system gravity · Minor · 9/20** · Research draft awaiting independent review
+**141 · Solar system gravity · Minor · 9/20** · Research draft awaiting independent review
 
 A weighted combination of responses at four radii retains at least 99.98% of the best worst-case linear sensitivity in the numerical model. On the same data, applying a 16-layer fit to an inner-edge shell gives only 85.3% coverage at a published trial mass. Correcting that fit for all radii yields a limit of 4.53 × 10²¹ kg.
 

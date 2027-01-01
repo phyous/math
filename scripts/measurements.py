@@ -2554,5 +2554,80 @@ def draw(k, p, q, elem, point, glint, path, oval):
                 for xp, yp in pts:
                     glint(xp, yp, 5, col)
         label(360, 316, "Sites on the ring", white, 19)
+    elif k == "gapped":
+        vals = [
+            [0.000001600625, 1.460398e-10, 3.687702e-15],
+            [0.00001279573, 4.733674e-9, 4.373315e-13],
+            [0.00004315294, 3.641227e-8, 6.860245e-12],
+            [0.0001022076, 1.55435e-7, 4.666249e-11],
+            [0.0001994592, 4.805286e-7, 1.992304e-10],
+            [0.0003443675, 0.000001211314, 6.27883e-10],
+            [0.0005463478, 0.000002652354, 1.586391e-9],
+            [0.0008147667, 0.000005238891, 3.355524e-9],
+            [0.001158936, 0.000009564355, 6.04579e-9],
+            [0.001588106, 0.00001640968, 9.181223e-9],
+            [0.002111462, 0.00002677453, 1.095585e-8],
+            [0.002738113, 0.0000419104, 7.029184e-9],
+        ]
+        cols = [p, q, "#7ae9dd"]
+
+        def mx(i):
+            return 98 + i * 47.5
+
+        def my(d):
+            return 44 - 14.1 * log10(d)
+
+        for m in (3, 6, 9, 12, 15):
+            h = 44 + 14.1 * m
+            rule(h, 96, 629)
+            label(
+                82,
+                h + 5,
+                "10⁻" + str(m).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")),
+                white,
+                18,
+                "end",
+            )
+        for j, col in enumerate(cols):
+            x0 = 145 + 169 * j
+            path([(x0 - 42, 24), (x0 - 4, 24)], col, 3)
+            glint(x0 - 24, 24, 4, col)
+            label(x0 + 8, 31, "Order " + str((j + 1) * 2), col, 19, "start", True)
+            pts = [(mx(i), my(row[j])) for i, row in enumerate(vals)]
+            path(pts, col, 3.5)
+            for x0, y0 in pts:
+                glint(x0, y0, 4.3, col)
+        for i in [0, 2, 5, 8, 11]:
+            label(mx(i), 282, str(round((i + 1) / 60, 3)), white, 18)
+        label(362, 316, "Coupling strength", white, 19)
+    elif k == "flagrows":
+
+        def fx(n):
+            return 219 + (n - 2.849) * 72900
+
+        rows = [
+            ("Liu", 2.8543, "2.8543"),
+            ("Bebel", 2.85320838, "2.853208…"),
+            ("Shared rows", 2.8508883801, "2.8508883801"),
+            ("Signed flags", 2.8490655, "2.8490655"),
+        ]
+        for i, (name, value, fmt) in enumerate(rows):
+            j = 45 + 58 * i
+            c = q if i == 3 else p
+            label(190, j + 6, name, c, 21, "end", i == 3)
+            rule(j, 219, 656)
+            glint(fx(value), j, 7, c)
+            label(
+                fx(value) + (14 if i > 1 else -14),
+                j + 7,
+                fmt,
+                c,
+                20,
+                "start" if i > 1 else "end",
+                True,
+            )
+        for d in [0, 2, 4, 6]:
+            label(fx(2.849 + d * 0.001), 268, f"{2.849 + d * 0.001:.3f}", white, 18)
+        label(418, 307, "Time exponent", white, 20)
     else:
         raise ValueError(k)

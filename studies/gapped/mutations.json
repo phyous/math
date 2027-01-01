@@ -1,0 +1,132 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "raise quadratic coefficient",
+        "edits": [
+          [
+            "check.py",
+            "Q(-641,620)",
+            "Q(-640,620)"
+          ]
+        ],
+        "guard": "quadratic coefficient",
+        "target": "component"
+      },
+      {
+        "name": "decrease quadratic coefficient",
+        "edits": [
+          [
+            "check.py",
+            "Q(-641,620)",
+            "Q(-642,620)"
+          ]
+        ],
+        "guard": "quadratic coefficient",
+        "target": "component"
+      },
+      {
+        "name": "opposite column sign",
+        "edits": [
+          [
+            "check.py",
+            "COLUMN_SIGN = -1",
+            "COLUMN_SIGN = 1"
+          ]
+        ],
+        "guard": "vacuum column not decoupled",
+        "target": "component"
+      },
+      {
+        "name": "opposite row sign",
+        "edits": [
+          [
+            "check.py",
+            "ROW_SIGN = 1",
+            "ROW_SIGN = -1"
+          ]
+        ],
+        "guard": "vacuum row not decoupled",
+        "target": "component"
+      },
+      {
+        "name": "force real skew matrix",
+        "edits": [
+          [
+            "check.py",
+            "s[0] = [ROW_SIGN*t for t in mul(h[d],r)[0]]",
+            "s[0] = [u[0] for u in mul(r,h[d])]"
+          ]
+        ],
+        "guard": "vacuum row not decoupled",
+        "target": "component"
+      },
+      {
+        "name": "wrong perturbed inverse",
+        "edits": [
+          [
+            "check.py",
+            "a[i] = [z-a[i][j]*u",
+            "a[i] = [z-(a[i][j] if j else 0)*u"
+          ]
+        ],
+        "guard": "inverse contraction",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "source-dependent support",
+        "edits": [
+          [
+            "challenge.py",
+            "return canonical(n,mask,t)",
+            "return source"
+          ]
+        ],
+        "guard": "inconsistent creation support",
+        "target": "component"
+      },
+      {
+        "name": "omit winding promotion",
+        "edits": [
+          [
+            "challenge.py",
+            "else full",
+            "else I"
+          ]
+        ],
+        "guard": "winding support lost",
+        "target": "component"
+      },
+      {
+        "name": "admit inactive block",
+        "edits": [
+          [
+            "challenge.py",
+            "if not s & J:",
+            "if False:"
+          ]
+        ],
+        "guard": "inverse weight varied too much",
+        "target": "component"
+      },
+      {
+        "name": "omit outside pattern",
+        "edits": [
+          [
+            "challenge.py",
+            "bounds.get(s & ~J,(n+1,0))",
+            "bounds.get(next(iter(bounds),0),(n+1,0))"
+          ]
+        ],
+        "guard": "inverse weight varied too much",
+        "target": "component"
+      }
+    ]
+  }
+]

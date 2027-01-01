@@ -17,7 +17,7 @@ A specific hypothesis is needed for part of the result. The concrete examples an
 
 <a id="cusp"></a>
 
-### 147 · Phase transitions on curved surfaces
+### 149 · Phase transitions on curved surfaces
 
 **The Selberg bound and the eigenvalue ¼ correspondence**
 
@@ -30,7 +30,7 @@ The family-wide law is equivalent to excluding cusp waves at or below the spectr
 
 <a id="spin"></a>
 
-### 197 · Quantum dynamics
+### 199 · Quantum dynamics
 
 **Grothendieck’s p-curvature conjecture**
 
@@ -43,7 +43,7 @@ The statement concerns solutions of differential equations. We use its contrapos
 
 <a id="echo"></a>
 
-### 198 · Wave sensing
+### 200 · Wave sensing
 
 **The eigenvalue ¼ correspondence**
 
@@ -55,7 +55,7 @@ We need the statement relating certain waves to finite representations, includin
 
 <a id="ring"></a>
 
-### 200 · Combinatorics
+### 202 · Combinatorics
 
 **Joint Sato–Tate distribution**
 
@@ -71,7 +71,7 @@ The core result stands on its own. Additional assumptions extend the prediction 
 
 <a id="compass"></a>
 
-### 110 · Geometry and number theory
+### 111 · Geometry and number theory
 
 **Riemann hypotheses for ring class fields**
 
@@ -83,7 +83,7 @@ The density theorem, the discrepancy estimate and the existence of suitable new 
 
 <a id="bose"></a>
 
-### 112 · Statistical physics
+### 113 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -95,7 +95,7 @@ The proposed one-quarter bound, via Jacquet–Langlands transfer, excludes unusu
 
 <a id="ghost"></a>
 
-### 154 · Astronomical imaging
+### 156 · Astronomical imaging
 
 **Joint Sato–Tate distribution**
 
@@ -107,7 +107,7 @@ For a typical integer scene, the proposed law applied to a product of curves wou
 
 <a id="heading"></a>
 
-### 157 · Statistical physics
+### 159 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -119,7 +119,7 @@ The proposed bound of one quarter controls the full nonconstant spectrum once th
 
 <a id="scatter"></a>
 
-### 158 · Gas dynamics
+### 160 · Gas dynamics
 
 **Riemann hypotheses for automorphic functions**
 
@@ -131,7 +131,7 @@ Shubin’s variance theorem assumes the classical Grand Riemann hypotheses for s
 
 <a id="flight"></a>
 
-### 177 · Statistical physics
+### 179 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -144,7 +144,7 @@ The broader argument uses a spectral lower bound of one quarter for nonconstant 
 
 <a id="powder"></a>
 
-### 179 · Materials science
+### 181 · Materials science
 
 **Riemann hypotheses for two Dirichlet functions**
 
@@ -156,7 +156,7 @@ The sharp measurement ranges and the full-pattern uniqueness proof are unconditi
 
 <a id="waves"></a>
 
-### 182 · Particle physics
+### 184 · Particle physics
 
 **Riemann hypotheses for automorphic functions**
 
@@ -168,7 +168,7 @@ We use a conditional estimate of Shubin for the variation in the number of integ
 
 <a id="sky"></a>
 
-### 188 · Cosmology
+### 190 · Cosmology
 
 **Riemann hypotheses for automorphic functions**
 
@@ -180,7 +180,7 @@ The link runs through earlier work on how evenly integer points spread over a sp
 
 <a id="cell"></a>
 
-### 194 · Materials science
+### 196 · Materials science
 
 **Ramanujan bounds and Riemann hypotheses**
 
@@ -194,7 +194,7 @@ We restrict the large-scale question to prime cell sizes. The bound needs contro
 
 <a id="cavity"></a>
 
-### 199 · Quantum chaos
+### 201 · Quantum chaos
 
 **Bounds for products of waves**
 
@@ -212,7 +212,7 @@ We propose two-way links between measurable quantities and specific statements i
 
 <a id="corridors"></a>
 
-### 98 · Kinetic theory
+### 99 · Kinetic theory
 
 **The ordinary Riemann hypothesis**
 
@@ -224,7 +224,7 @@ The proposed accuracy for long free flights through a four-dimensional cubic gri
 
 <a id="visible"></a>
 
-### 123 · Mathematical diffraction
+### 125 · Mathematical diffraction
 
 **The ordinary Riemann hypothesis**
 
@@ -236,7 +236,7 @@ The detector estimate after subtracting two explicit terms holds precisely under
 
 <a id="ford"></a>
 
-### 155 · Number theory
+### 157 · Number theory
 
 **The ordinary Riemann hypothesis**
 
@@ -248,7 +248,7 @@ For a step of X divided by log X, a bound on the average squared difference in e
 
 <a id="hall"></a>
 
-### 160 · Quantum Hall physics
+### 162 · Quantum Hall physics
 
 **The ordinary Riemann hypothesis**
 
@@ -260,7 +260,7 @@ The sharp error estimate for the limiting density under a specified smooth weigh
 
 <a id="paths"></a>
 
-### 162 · Discrete geometry
+### 164 · Discrete geometry
 
 **Riemann hypotheses for Dirichlet functions**
 
@@ -272,7 +272,7 @@ The proposed equivalence compares a family of rules and all sufficiently large g
 
 <a id="cadence"></a>
 
-### 174 · Exoplanet surveys
+### 176 · Exoplanet surveys
 
 **Riemann hypotheses for even Dirichlet characters**
 
@@ -284,7 +284,7 @@ The number-theory test compares two visits every five days and then generalizes 
 
 <a id="photon"></a>
 
-### 190 · Quantum optics
+### 192 · Quantum optics
 
 **Riemann hypothesis**
 
@@ -296,7 +296,7 @@ The proposed equivalence concerns the speed of convergence of an inversion formu
 
 <a id="lattice"></a>
 
-### 196 · Mathematical crystallography
+### 198 · Mathematical crystallography
 
 **Ramanujan’s bound for Maass forms**
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sparserows) · [Full paper](../../docs/papers/sparserows.pdf) · [Source](../../studies/sparserows/paper.md) · [Lean](../../formal/Sparserows.lean)
 
-**132 · Algorithms · Minor · 9/20** · Research draft awaiting independent review
+**134 · Algorithms · Minor · 9/20** · Research draft awaiting independent review
 
 A new bound for the cost of sparse multiplication lets the algorithm lengthen one table dimension and reduce two other parameters together. This saves work on the table, the visits to its addresses and both kinds of correction.
 

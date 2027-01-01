@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#grading) · [Full paper](../../docs/papers/grading.pdf) · [Source](../../studies/grading/paper.md) · [Lean](../../formal/Grading.lean)
 
-**13 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
+**14 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
 
 The bound uses uniform inputs and assigns positive sign at zero. The exact rational coefficient 857715902903/430000000000 has a complete Lean proof. The slightly sharper expression involving π is proved in the paper.
 

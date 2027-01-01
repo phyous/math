@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#massscan) · [Full paper](../../docs/papers/massscan.pdf) · [Source](../../studies/massscan/paper.md) · [Lean](../../formal/Massscan.lean)
 
-**106 · Neutrino tomography · Significant · 13/20** · Research draft awaiting independent review
+**107 · Neutrino tomography · Significant · 13/20** · Research draft awaiting independent review
 
 Imagine listening for several echoes that overlap. The nearest change in density always contributes at the lowest remaining frequency. We use it to work out the size of that change, remove its contributions at every frequency, then move to the next layer. With three or more neutrino masses the method needs two conditions. The mass gaps from the incoming state must all differ, and one detector coefficient must not cancel to zero.
 

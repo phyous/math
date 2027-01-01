@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#coronagraph) · [Full paper](../../docs/papers/coronagraph.pdf) · [Source](../../studies/coronagraph/paper.md) · [Lean](../../formal/Coronagraph.lean)
 
-**170 · Astronomical optics · Minor · 9/20** · Research draft awaiting independent review
+**172 · Astronomical optics · Minor · 9/20** · Research draft awaiting independent review
 
 The filters must keep at least half the planet light at every angle around a circle. At a stellar radius of 0.06 diffraction units, the optimized design passes about 6 parts in a quadrillion of the starlight. Exact rejection passes about 199. A planet ten billion times fainter than the star would contribute at least 50,000 parts in the same units.
 

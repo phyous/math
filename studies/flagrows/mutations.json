@@ -1,0 +1,190 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "largest charge, one unit too small",
+        "edits": [
+          [
+            "check.py",
+            "28490654609246",
+            "28490654609245"
+          ]
+        ],
+        "guard": "reported majorant tuples1",
+        "target": "headline"
+      },
+      {
+        "name": "largest charge, one unit too large",
+        "edits": [
+          [
+            "check.py",
+            "28490654609246",
+            "28490654609247"
+          ]
+        ],
+        "guard": "reported majorant tuples1",
+        "target": "headline"
+      },
+      {
+        "name": "claimed threshold pushed inside case one",
+        "edits": [
+          [
+            "check.py",
+            "28490655, 10000000",
+            "28490654609, 10000000000"
+          ],
+          [
+            "check.py",
+            "\"2.8490655\"",
+            "\"2.8490654609\""
+          ]
+        ],
+        "guard": "correction ceiling",
+        "target": "headline"
+      },
+      {
+        "name": "replace first omitted mask by different orbit of same weight",
+        "edits": [
+          [
+            "check.py",
+            "(83, \".057",
+            "(75, \".057"
+          ]
+        ],
+        "guard": "correction ceiling",
+        "target": "headline"
+      },
+      {
+        "name": "miss the first edge transfer",
+        "edits": [
+          [
+            "check.py",
+            "edge = 1-e",
+            "edge = 1"
+          ]
+        ],
+        "guard": "sparse product ceiling",
+        "target": "headline"
+      },
+      {
+        "name": "take row bits beyond their budget",
+        "edits": [
+          [
+            "check.py",
+            ".01003268562",
+            ".01003268565"
+          ]
+        ],
+        "guard": "negative stable-bit cut",
+        "target": "component"
+      },
+      {
+        "name": "inflate the imported child column rate",
+        "edits": [
+          [
+            "check.py",
+            ".002995",
+            ".002996"
+          ]
+        ],
+        "guard": "imported child dimensions",
+        "target": "component"
+      },
+      {
+        "name": "delete the overlap at the fifth family",
+        "edits": [
+          [
+            "check.py",
+            ".204878",
+            ".20491"
+          ]
+        ],
+        "guard": "uncovered child interval",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "example.py",
+    "cases": [
+      {
+        "name": "ignore the donor phase",
+        "edits": [
+          [
+            "example.py",
+            "-phase[donor]",
+            "+phase[donor]"
+          ]
+        ],
+        "guard": "signed product after correction differs from direct congruences",
+        "target": "component"
+      },
+      {
+        "name": "deduplicate records before restoring preimages",
+        "edits": [
+          [
+            "example.py",
+            "in pointers:",
+            "in pointers[:1]:"
+          ]
+        ],
+        "guard": "signed product after correction differs from direct congruences",
+        "target": "component"
+      },
+      {
+        "name": "drop donors from earlier shift domains",
+        "edits": [
+          [
+            "example.py",
+            "mark(ans, point, k, -coeff)",
+            "mark(ans, point, k, -coeff * (donor in first))"
+          ]
+        ],
+        "guard": "signed product after correction differs from direct congruences",
+        "target": "component"
+      },
+      {
+        "name": "add the aggregate correction",
+        "edits": [
+          [
+            "example.py",
+            "mark(ans, point, k, -coeff)",
+            "mark(ans, point, k, coeff)"
+          ]
+        ],
+        "guard": "signed product after correction differs from direct congruences",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "restore every reduced record",
+        "edits": [
+          [
+            "challenge.py",
+            "if d==rhs:",
+            "if d%2==rhs%2:"
+          ]
+        ],
+        "guard": "lost or repeated record",
+        "target": "component"
+      },
+      {
+        "name": "remove the request mask from the decoder",
+        "edits": [
+          [
+            "challenge.py",
+            "or (i+j)%4==0:",
+            ":"
+          ]
+        ],
+        "guard": "lost or repeated record",
+        "target": "component"
+      }
+    ]
+  }
+]

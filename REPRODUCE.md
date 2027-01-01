@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/gapped/README.md)
+
+`gapped` · Two finite interacting examples match independent rational series through degree six. A separate program checks 290,564 choices of creation supports and 504,616 bounds on changes in interval length.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Quantum many-body physics](studies/magnon/README.md)
 
 `magnon` · Ten small rings were diagonalized. A separate exact calculation checked 13,020 Taylor coefficients for comparisons of heat operators on short open chains.
@@ -1097,6 +1106,16 @@ uv run --python 3.12 shear_stack.py
 
 ```sh
 python3 check.py
+```
+
+### [Algorithms](studies/flagrows/README.md)
+
+`flagrows` · Rational bounds cover all 39 correction endpoints and tails. Direct counts agreed at 4,608 test points. An independent check recovered 18,679 records across all 720 permutations of six bits.
+
+```sh
+python3 check.py &&
+python3 example.py &&
+python3 challenge.py paper.md
 ```
 
 ### [Signal separation](studies/icarotation/README.md)

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "When does perturbation theory at a strongly interacting spin chain have a radius independent of length, and how localized can exact ground-state transport be?",
+  "sharedContext": "Readers knew of the Li and Zou and Teufel inputs. Two recorded independent strategies with a capped enclosing length. Another suggested using the full shortest enclosing arc before the ring proof was finished.",
+  "survivingClaim": "For the finite-range reference with a simple uniform gap on all large rings, a common local-norm ball admits analytic vacuum response, exact exponentially local dressing and a relative form comparison after transport. On the line under the bulk hypotheses, perturbations preserve exponential local determination at fixed subgap energies.",
+  "hardStep": "Control the non-diagonal interacting inverse with a weight on the shortest occupied interval, keeping the available exponent through a sequence of corrections while the vacuum error falls quadratically.",
+  "objection": "A permanent loss of exponent in the perturbed inverse could invalidate iteration. Regrouping a vanishing vacuum column on different ring supports could also leave an uncancelled operator.",
+  "recheck": "The fixed exterior and the requirement of local activity bound the length oscillation by the term size. The support in Lemma 4 is a function of the pattern alone, restoring exact global cancellation. Independent readers checked these bounds and the transfer to the line.",
+  "summaryCheck": "A reader who had attempted the neutral question summarized Theorems 1 and 2 with the all-long-ring hypothesis, uniform analyticity, exact exponential transport and the separate fixed subgap boundary statement.",
+  "search": {
+    "journals": {
+      "query": "Screened analytic perturbation series for spin chains and interacting ground-state dressing. Read De Roeck and Schütz, Letters in Mathematical Physics, §§1.1–1.2 and Theorems 2.1–2.2.",
+      "source": "https://arxiv.org/abs/1512.07612",
+      "comparison": "Their exact dressing method starts at independent spins. They isolate the spatial inverse problem for interacting references after (1.2)."
+    },
+    "terminology": {
+      "query": "Cached titles and abstracts for spectral flow, quasi-adiabatic continuation, exponential locality of dressing, analytic perturbation of ground states and gap stability. Checked Gaussian flow Theorem 12 and the recent preprint catalogs.",
+      "source": "https://arxiv.org/abs/2508.15913",
+      "comparison": "Approximate transport with a Gaussian filter is prior work. The generator here is exact and depends on the reference."
+    },
+    "baseline": {
+      "query": "Read Del Vecchio et al. Theorems 3.6, 3.8 and Proposition 3.9 for the uniform analytic conclusion and Li and Zou Supplement (61)–(64) for form stability.",
+      "source": "https://arxiv.org/abs/1908.07486",
+      "comparison": "The analytic result there starts at independent on-site Hamiltonians, including unbounded examples. Here the sites are finite-dimensional and the reference can be strongly interacting."
+    },
+    "source": {
+      "query": "Compared Teufel Theorem 2.2 and (4)–(7), Proposition 3.1, Lemma 4.1, Corollary 7.1 and Li and Zou Supplement (88) and (156).",
+      "source": "https://arxiv.org/abs/2612.37712",
+      "comparison": "The real gap stability and the stretched-exponential subgap statement are prior. The new exponent-one conclusion for weak perturbations uses the exponentially local transport."
+    }
+  },
+  "finding": "In a translation-invariant spin chain with finite-range interactions and a unique uniformly gapped ground state on every large ring, the series for the energy per site and local expectations converge in a common neighborhood independent of ring length. Perturbations can vary from site to site. Local expectations retain this property on the infinite line.",
+  "limits": "The proof gives no numerical radius, does not cover degenerate ground spaces and does not assert analyticity of ordered excitation energies at crossings.",
+  "formalScope": "StudyGapped.connected_join, size_join, extension and oscillation prove the connected-cover bound in Lemma 3 for a fixed exterior pattern. The inverse estimate, convergence and ground-state results remain written proofs.",
+  "sha256": {
+    "paper.md": "8015238e1f7a15779dfa63293ac0b035c7cac275c3fe2679736b9371b12fd0a0",
+    "review.md": "1207b053c566614cdd4eb30357910293bf89bb06f872a75c2eea6fe1be96319b"
+  }
+}
