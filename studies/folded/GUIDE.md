@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#folded) · [Full paper](../../docs/papers/folded.pdf) · [Source](../../studies/folded/paper.md) · [Lean](../../formal/Folded.lean)
 
-**25 · Signal reconstruction · Significant** · Research draft awaiting independent review
+**30 · Signal reconstruction · Significant** · Research draft awaiting independent review
 
 The new rule pairs frequency measurements so that one inherited phase error cancels in each pair. Even after discarding an eighth of the readings, the inherited error on newly estimated phases is at most five sevenths of the earlier maximum before adding measurement noise.
 

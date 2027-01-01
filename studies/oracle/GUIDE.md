@@ -1,0 +1,47 @@
+# When does one more observation help ridge regression?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#oracle) · [Full paper](../../docs/papers/oracle.pdf) · [Source](../../studies/oracle/paper.md) · [Lean](../../formal/Oracle.lean)
+
+**03 · Statistical learning · Significant** · Research draft awaiting independent review
+
+A single scalar equation uses the population spectrum to update the penalty. If the number of features stays a fixed fraction below sample size, even keeping the penalty on average loss fixed eventually works, uniformly over all models.
+
+## What we found
+
+Once the number of observations exceeds the number of features by a universal constant, one more Gaussian observation always improves the best expected prediction error for a nonzero signal. The same retuning rule helps every signal direction and every noise level.
+
+[Nakkiran, Venkat, Kakade and Ma, Conjecture 1](https://arxiv.org/abs/2003.01897)
+
+## Why it matters
+
+The previous eventual guarantee could require arbitrarily many observations for poorly conditioned features or very weak signals.
+
+The universal threshold removes all signal, noise and conditioning restrictions in the eventual comparison and applies up to a constant distance from interpolation.
+
+## Connection to the release
+
+A Brascamp–Lieb variance bound for random covariance matrices makes the error estimates uniform even as the population spectrum degenerates.
+
+## Proof and calculations
+
+Insert one and two fresh observations into the same smaller sample. Compare the change in expected risk with the effect of shifting the penalty, keeping enough terms when the leading ones cancel.
+
+Checks Gaussian moments, 36 scalar failures and 396 matrix identities. Independent quadrature finds five small-sample reversals among 336 comparisons, all at a tuning coefficient of 0.98.
+
+[Read the argument](../../studies/oracle/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Checks a weighted moment inequality, positive signal and noise margins and cancellation of fourth moments over rational numbers.
+
+* [Oracle.lean](../../formal/Oracle.lean) — `weighted_square`, `weighted_complement`, `normalized_signal`, `normalized_noise`, `retuned_margin`, `fourth_cancellation`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+The proof gives no practical cutoff. Some small samples get worse with the proposed retuning. It leaves the full conjecture open near and below interpolation and concerns expected risk for Gaussian features.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

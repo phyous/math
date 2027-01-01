@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#square) · [Full paper](../../docs/papers/square.pdf) · [Source](../../studies/square/paper.md) · [Lean](../../formal/Square.lean)
 
-**51 · Scheduling · Significant** · Research draft awaiting independent review
+**56 · Scheduling · Significant** · Research draft awaiting independent review
 
 With m machines and m jobs, a rule that never leaves both ends of an available operation idle has ratio at most 2 − 1/(m − 1/160). With unrestricted jobs the sharp ratio is 2 − 1/m.
 

@@ -4,6 +4,7 @@ import formal.Altitude
 import formal.Antipodes
 import formal.Averaging
 import formal.Ballotgap
+import formal.Ballots
 import formal.Bose
 import formal.Burnin
 import formal.Cadence
@@ -20,6 +21,7 @@ import formal.Critical
 import formal.Crossbar
 import formal.Crystal
 import formal.Cusp
+import formal.Delay
 import formal.Diode
 import formal.Dispatch
 import formal.Dissipation
@@ -32,6 +34,7 @@ import formal.Flight
 import formal.Flyby
 import formal.Folded
 import formal.Ford
+import formal.Forecast
 import formal.Formation
 import formal.Geodesic
 import formal.Ghost
@@ -46,10 +49,12 @@ import formal.Lattice
 import formal.Leakage
 import formal.Lensmap
 import formal.Likelihood
+import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
 import formal.Mobius
 import formal.Neutrinos
+import formal.Oracle
 import formal.Orbitclock
 import formal.Ordercost
 import formal.Origami

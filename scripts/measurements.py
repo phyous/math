@@ -398,5 +398,146 @@ def draw(k, p, q, elem, point, glint, path, oval):
         label(
             360, 291, "Each visit lasts 1. Adjacent starts are 0.98 apart.", white, 18
         )
+    elif k == "ballots":
+        label(360, 39, "Allowed balance in seat prices", white, 23)
+        for y in [0, 1, 5, 10]:
+            level = 252 - y * 16
+            path(
+                [(69, level), (680, level)],
+                white,
+                1.8,
+                0.64 if y == 1 else 0.2,
+                dash if y == 1 else "",
+            )
+            label(54, level + 6, y, white, 17, "end")
+        for i, (seats, value) in enumerate(
+            [(2, 9 / 8), (3, 2), (5, 3), (9, 5), (15, 8), (21, 11)]
+        ):
+            x = 119 + 102 * i
+            y = 252 - 16 * value
+            box(x - 26, y, 52, 252 - y, q if i == 0 else p, 0.92, 4)
+            label(x, y - 11, str(value), white, 21, "middle", True)
+            label(x, 281, seats, white, 20)
+        label(373, 312, "Seats on the committee", white, 19)
+    elif k == "oracle":
+        for i, (text, col) in enumerate([("Signal bound", p), ("Noise bound", q)]):
+            x = 148 + 259 * i
+            box(x, 26, 26, 14, col, 0.95, 3)
+            label(x + 38, 41, text, white, 21, "start")
+        for level in (0, 0.25, 0.50):
+            y = 252 - 320 * level
+            rule(y, 82, 660)
+            label(70, y + 7, f"{level:.2f}", white, 19, "end")
+        for i, c in enumerate((0.6, 0.75, 0.9)):
+            x = 181 + 191 * i
+            for j, value in enumerate(
+                (min(2 * c - 1, 2 - 2 * c), (2 * c - 1) * (3 - 5**0.5) / 2)
+            ):
+                u = x + 45 * (2 * j - 1)
+                y = 252 - 320 * value
+                box(u - 32, y, 64, 252 - y, p if j == 0 else q, 0.91, 3)
+                label(
+                    u,
+                    y - 8,
+                    f"{value:.2f}" if j == 0 else f"{value:.3f}",
+                    white,
+                    19,
+                    "middle",
+                    True,
+                )
+            label(x, 278, f"{c:.2f}", white, 21)
+        label(371, 310, "Retuning coefficient", white, 20)
+    elif k == "forecast":
+        label(360, 40, "Chance of a third bin, lower bound", white, 23)
+        for a in (0, 5, 10, 15):
+            h = 254 - 1200 * a / 100
+            rule(h, 77, 666)
+            label(63, h + 6, f"{a}%", white, 18, "end")
+        for i, v in enumerate(
+            (
+                68 / 495,
+                134 / 969,
+                8212 / 58905,
+                116104 / 814385,
+                134864 / 929445,
+                147488 / 1005641,
+                143568064 / 973206315,
+                6845459584 / 46261908225,
+            )
+        ):
+            x = 113 + 73 * i
+            box(x - 23, 254 - 1200 * v, 46, 1200 * v, q if i in [0, 7] else p, 0.85, 4)
+            label(x, 280, 2 ** (i + 3) + 4, white, 18)
+            if i in (0, 7):
+                label(x, 246, f"{100 * v:.2f}", white, 16, "middle", True)
+        label(368, 312, "Total items", white, 19)
+    elif k == "lotterygap":
+        label(360, 39, "Revenue bounds for two goods", white, 24)
+
+        def conv(v):
+            return 60 + 600 * (v - 0.8770) / 0.0004
+
+        for i, (labelname, v, sign) in enumerate(
+            (
+                ("Deterministic example", 0.877036169553, 1),
+                ("Any deterministic auction", 0.877275457177, -1),
+                ("Randomized example", 0.877345221673, 1),
+            )
+        ):
+            y = 88 + i * 75
+            col = q if i == 2 else p
+            a = conv(v)
+            label(59, y - 5, labelname, white, 19, "start")
+            label(
+                659,
+                y - 5,
+                ("≥ " if sign == 1 else "≤ ")
+                + ("0.877036169", "0.877275458", "0.877345221")[i],
+                white,
+                19,
+                "end",
+                True,
+            )
+            path([(59, y + 14), (661, y + 14)], white, 2, 0.22)
+            end = 659 if sign == 1 else 61
+            path([(a, y + 14), (end, y + 14)], col, 6, 0.94)
+            path([(a, y + 5), (a, y + 23)], white, 3, 0.98)
+            path(
+                [(end - sign * 10, y + 7), (end, y + 14), (end - sign * 10, y + 21)],
+                col,
+                4,
+                0.94,
+            )
+        for v in (0.8770, 0.8771, 0.8772, 0.8773, 0.8774):
+            label(conv(v), 300, f"{v:.4f}", white, 18)
+    elif k == "delay":
+        rows = (
+            (0.004273904376586, 9.99765035811e-5),
+            (0.001048972266793, 1.344257249935e-5),
+            (0.0002596164935784, 2.103528676426e-6),
+            (6.44930203725e-5, 3.520307782856e-7),
+            (1.605435019521e-5, 6.059389880426e-8),
+            (4.001704127463e-6, 1.05579677169e-8),
+            (9.983518415648e-7, 1.850353879995e-9),
+        )
+
+        def height(err):
+            return 66 + (-2 - log10(err)) * 26.5
+
+        for y, name in ((2, "10⁻²"), (4, "10⁻⁴"), (6, "10⁻⁶"), (8, "10⁻⁸")):
+            h = height(10 ** (-y))
+            rule(h, 92, 648)
+            label(75, h + 6, name, white, 19, "end")
+        for j, (name, col) in enumerate((("Three readings", q), ("Four readings", p))):
+            x = 96 + j * 270
+            path([(x, 34), (x + 41, 34)], col, 4, 1)
+            label(x + 56, 41, name, white, 21, "start")
+            pts = [(96 + 91 * i, height(row[j])) for i, row in enumerate(rows)]
+            path(pts, col, 3, 0.97)
+            for x, y in pts:
+                point(x, y, 5, col)
+        for i in range(7):
+            label(96 + 91 * i, 277, f"1/{2 ** (5 + i)}", white, 18)
+        label(367, 310, "Energy step", white, 20)
     else:
         raise ValueError(k)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#updates) · [Full paper](../../docs/papers/updates.pdf) · [Source](../../studies/updates/paper.md) · [Lean](../../formal/Updates.lean)
 
-**98 · Wireless scheduling · Minor** · Research draft awaiting independent review
+**103 · Wireless scheduling · Minor** · Research draft awaiting independent review
 
 One comparison saved 54% in the average age of the reading by alternating waits. It needs a link that flips between working and failing 90% of the time. On the four persistent links we also tried, the savings ranged from almost zero to 3.25%.
 

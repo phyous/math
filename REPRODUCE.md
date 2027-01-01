@@ -24,6 +24,33 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Auction design](studies/lotterygap/README.md)
+
+`lotterygap` · Checks 576 rival cells in exact arithmetic, 840 direct menu comparisons and 2,000 polynomial coefficients. A separate replay reproduced Sun's lower bound.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
+### [Social choice theory](studies/ballots/README.md)
+
+`ballots` · Checks 14,129 elections for Pareto compatibility and 168,143 ballot multisets for the two-seat exchange, plus the finite design and two families of transfers.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Statistical learning](studies/oracle/README.md)
+
+`oracle` · Checks Gaussian moments, 36 scalar failures and 396 matrix identities. Independent quadrature finds five small-sample reversals among 336 comparisons, all at a tuning coefficient of 0.98.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Open-shop scheduling](studies/workload/README.md)
 
 `workload` · Exact checks cover 561 grid averages, 39,270 grids with gaps and a small matching experiment. A separate finite search replays 15 schedules with 12,960 operations and 150 exchanges.
@@ -46,6 +73,15 @@ python3 packets.py
 ### [Elasticity and geometric analysis](studies/eshelby/README.md)
 
 `eshelby` · Rational interval calculations enclose the optimized load boundaries at eight axial ratios. Direct volume and directional integrations agree for four boxes.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Online algorithms and stochastic packing](studies/forecast/README.md)
+
+`forecast` · Checks 109,866 sample and arrival lists, 46,638 cases with gradually released slots, 242 exact bin fillings and eight exact sampling comparisons.
 
 ```sh
 python3 check.py &&
@@ -86,6 +122,15 @@ uv run --python 3.12 challenge.py
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Strong gravitational lensing and stellar dynamics](studies/delay/README.md)
+
+`delay` · High-precision line integrals recover the Hubble ratio from a five-image model with a deliberately distorted reference. Exact rational arithmetic also checks a hidden profile exchange at 101 energies.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Interfacial thermodynamics](studies/tolman/README.md)
