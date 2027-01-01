@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spin) · [Full paper](../../docs/papers/spin.pdf) · [Source](../../studies/spin/paper/paper.tex) · [Lean](../../formal/Spin.lean)
 
-**150 · Quantum dynamics · Minor · 6/20** · Research draft awaiting independent review
+**153 · Quantum dynamics · Minor · 6/20** · Research draft awaiting independent review
 
 Imagine using two magnetic pulses to turn a single quantum spin. What’s the chance it ends up pointing up when you measure it? With both pulses pointing the same way, the fractions in the exact calculation need just two primes in their denominators, 2 and 7. Turn one pulse 90° and we found 9,587 more.
 

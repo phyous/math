@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pickup) · [Full paper](../../docs/papers/pickup.pdf) · [Source](../../studies/pickup/paper.md) · [Lean](../../formal/Pickup.lean)
 
-**140 · Electrical engineering · Minor · 9/20** · Research draft awaiting independent review
+**143 · Electrical engineering · Minor · 9/20** · Research draft awaiting independent review
 
 Pluck a guitar string, then stop it. Without any more energy coming in, a passive coil should never produce a signal that keeps getting stronger. We found that a set of equations designed to model the coil allows exactly that, even when the model includes resistance.
 

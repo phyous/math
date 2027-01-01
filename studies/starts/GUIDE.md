@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starts) · [Full paper](../../docs/papers/starts.pdf) · [Source](../../studies/starts/paper.md) · [Lean](../../formal/Starts.lean)
 
-**57 · Automata and query complexity · Significant · 14/20** · Research draft awaiting independent review
+**60 · Automata and query complexity · Significant · 14/20** · Research draft awaiting independent review
 
 With n types and at most p starting items, set b to the ceiling of n divided by p. The threshold cost scales as n b log n divided by log(1+b). Reporting every exact count along a run has the same order through p = n. At p = n², exact reports reduce the order from n log n to n.
 

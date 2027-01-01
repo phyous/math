@@ -48,6 +48,7 @@ import formal.Formation
 import formal.Fusion
 import formal.Geodesic
 import formal.Ghost
+import formal.Green
 import formal.Hall
 import formal.Heading
 import formal.Heatmodes
@@ -75,6 +76,7 @@ import formal.Orbitphase
 import formal.Ordercost
 import formal.Origami
 import formal.Pairing
+import formal.Partners
 import formal.Paths
 import formal.Pauligain
 import formal.Percentile
@@ -140,6 +142,7 @@ import formal.Tradewelfare
 import formal.Traffic
 import formal.Traps
 import formal.Triangle
+import formal.Turning
 import formal.Twist
 import formal.Unlinked
 import formal.Updates

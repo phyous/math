@@ -1187,5 +1187,97 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i in range(9):
             label(xx(i), 280, f"{1.5 + 0.25 * i:.2f}", white, 18)
         label(375, 313, "Shell radius (astronomical units)", white, 20)
+    elif k == "green":
+
+        def xx(i):
+            return 91 + 110 * i
+
+        def yy(n):
+            return 251 - 187 * n
+
+        for x, c, t in [
+            (59, q, "Sphere (+1)"),
+            (267, p, "Flat"),
+            (404, white, "Hyperbolic (−0.7)"),
+        ]:
+            box(x, 18, 16, 16, c, 0.95, 3)
+            label(x + 26, 34, t, c, 20, "start")
+        for i in range(5):
+            rule(yy(i / 4), 79, 665)
+            label(68, yy(i / 4) + 6, f"{25 * i}%", white, 18, "end")
+        for color, vals in [
+            (q, [0.162333, 0.809325, 1, 1, 1, 1]),
+            (p, [0.04987, 0.223851, 0.448929, 0.65068, 0.797383, 0.890286]),
+            (white, [0.011905, 0.051248, 0.105812, 0.165557, 0.225123, 0.282098]),
+        ]:
+            pts = [(xx(i), yy(t)) for i, t in enumerate(vals)]
+            path(pts, color, 3.2)
+            for x, y in pts:
+                glint(x, y, 5, color)
+        for i in range(6):
+            label(xx(i), 279, f"{(i + 1) / 2:g}", white, 19)
+        label(358, 312, "Reference radius", white, 20)
+    elif k == "turning":
+
+        def yy(n):
+            return 249 - (n - 4.9) * 194
+
+        def xx(z):
+            return 91 + 1650 * z
+
+        label(72, 32, "Upper bound", q, 20, "start", True)
+        label(345, 32, "Achievable lower bound", p, 20, "start", True)
+        for v in (5, 5.2, 5.4, 5.6, 5.8):
+            rule(yy(v), 78, 668)
+            label(64, yy(v) + 6, f"{v:.1f}", white, 18, "end")
+        top = 5.875185818
+        path([(xx(0), yy(top)), (xx(1 / 3), yy(top))], q, 3, 1, dash)
+        vals = [
+            (0.0001, 5.8751856),
+            (0.04, 5.86747965),
+            (0.08, 5.84195365),
+            (0.12, 5.79438692),
+            (0.16, 5.72008822),
+            (0.2, 5.61409136),
+            (0.24, 5.47150247),
+            (0.28, 5.28802884),
+            (0.32, 5.06068541),
+            (1 / 3, 4.97492991),
+        ]
+        points = [(xx(z), yy(v)) for z, v in vals]
+        path(points, p, 3.2)
+        for x, y in points:
+            glint(x, y, 4.7, p)
+        for i in range(6):
+            label(
+                xx(i / 15),
+                278,
+                ["0", "1/15", "2/15", "1/5", "4/15", "1/3"][i],
+                white,
+                19,
+            )
+        label(360, 312, "Plateau fraction", white, 20)
+    elif k == "partners":
+
+        def xx(i):
+            return 130 + 161 * i
+
+        def yy(n):
+            return 246 - 183 * n
+
+        for x, c, t in [(50, p, "Two bodies"), (254, q, "Three"), (476, white, "Four")]:
+            box(x, 18, 16, 16, c, 0.9, 3)
+            label(x + 26, 33, t, c, 20, "start")
+        for a, tag in [(0, 0), (1 / 3, "1/3"), (2 / 3, "2/3"), (1, 1)]:
+            rule(yy(a), 89, 662)
+            label(73, yy(a) + 6, tag, white, 19, "end")
+        for color, m in [(p, 3), (q, 1), (white, 0)]:
+            pts = [(xx(i), yy(m * (i + 1) / 12)) for i in range(4)]
+            path(pts, color, 3.4)
+            for x, y in pts:
+                glint(x, y, 5.5, color)
+        for i, a in enumerate(["1/12", "1/6", "1/4", "1/3"]):
+            label(xx(i), 280, a, white, 20)
+        label(370, 313, "Squeezing parameter γ", white, 20)
     else:
         raise ValueError(k)

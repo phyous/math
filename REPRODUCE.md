@@ -79,6 +79,15 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Quantum dynamics](studies/partners/README.md)
+
+`partners` · Checks exact tidal matrices, Gaussian partial transposes on six regular trajectories, 36 finite register bounds and solutions of the original bracket equations for 3, 6 and 12 unequal masses.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
 ### [Mathematical relativity](studies/kasner/README.md)
 
 `kasner` · Gaussian propagation checks the predicted gains for 36 wavefront and time combinations at four orders. A separate exact check tests the constraint correction on a torus.
@@ -274,6 +283,15 @@ python3 challenge.py
 python3 check.py
 ```
 
+### [Holographic entanglement](studies/turning/README.md)
+
+`turning` · Exact arithmetic certifies a ratio above 2.8131 and encloses the sharp constant. Direct elimination independently checks 180 coupled finite systems, including both signs of the corrected response.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Geometric optics and inverse problems](studies/crease/README.md)
 
 `crease` · Exact polynomial bounds show how a crease evades entire columns of measurements. Twenty-seven independently mapped material polygons match the captured-mass formula to relative error below one part in ten million.
@@ -281,6 +299,16 @@ python3 check.py
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Geometric analysis](studies/green/README.md)
+
+`green` · Compares 140 radius and curvature choices, perturbs a surface inside and outside one ball, and tests the sharp surface integral by two independent methods.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 warped.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Flow control](studies/fibers/README.md)
