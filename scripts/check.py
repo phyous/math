@@ -34,6 +34,12 @@ def verification():
     assert Path("Collection.lean").read_text() == "".join(
         "import " + ".".join(p.with_suffix("").parts) + "\n" for p in sources
     )
+    for paper in Path("studies").glob("*/paper.md"):
+        body = paper.read_text()
+        assert "Proof.lean" not in body, paper
+        for certificate in re.findall(r"\bformal/\w+\.lean\b", body):
+            assert certificate == f"formal/{paper.parent.name.capitalize()}.lean", paper
+            assert Path(certificate).is_file(), paper
     total = 0
     for p in sources:
         text = p.read_text()

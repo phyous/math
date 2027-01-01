@@ -95,7 +95,7 @@ Dropping the condition on triples can make the number of points quadratic even w
 
 Run `python3 check.py`. The replay constructs subdivisions in rational coordinates, traces faces, performs the cuts and re-extensions, and tests the local counts using one sample in every original cell. It tests 1,032 oriented wall sides in 60 generated arrangements. A separate five-segment case makes the further-cell term essential to the direction assignment. Two crossing stems terminate on the same wall between consecutive X vertices. The triangular cell between them has no unused direction at its corners. It does occur among the further cells in (1). Additional checks reconstruct the wave examples through seven rows and the 12-tangent example with 37 points.
 
-`Proof.lean` verifies the finite injection count, summation of the local budgets, the integer bound and the matching consequence. It assumes the geometric charging and convexity arguments. The finite tests do not settle the conjectured coefficient one, or show any loss below $2/3$ in the actual greedy ratio.
+`formal/Crossbar.lean` verifies the finite injection count, summation of the local budgets, the integer bound and the matching consequence. It assumes the geometric charging and convexity arguments. The finite tests do not settle the conjectured coefficient one, or show any loss below $2/3$ in the actual greedy ratio.
 
 ## Reference
 

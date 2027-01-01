@@ -19,6 +19,7 @@ import formal.Compass
 import formal.Corner
 import formal.Coronagraph
 import formal.Corridors
+import formal.Crease
 import formal.Crescent
 import formal.Critical
 import formal.Crossbar
@@ -64,6 +65,7 @@ import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
 import formal.Mobius
+import formal.Multisite
 import formal.Neutrinos
 import formal.Oracle
 import formal.Orbitclock
@@ -77,6 +79,7 @@ import formal.Percentile
 import formal.Phonons
 import formal.Photon
 import formal.Pickup
+import formal.Planar
 import formal.Plasma
 import formal.Polarfly
 import formal.Polyspectra

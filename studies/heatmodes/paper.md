@@ -371,7 +371,7 @@ with a geometric tail bound. A sufficiently narrow positive-width filter still b
 
 ## Checks, scope and references
 
-Run `python3 check.py` with the standard library. Along with the polynomial bounds, it tests 480 random complex scattering matrices directly from (2), grouping multiple modes in some leads. It evaluates the five-lead example and the long-chain limit. The rational certificates concern the two infima and the five-lead comparison at $\rho=1/2$. The random tests are numerical. `Proof.lean` checks the endpoint identity, noise reduction, shifted characteristic polynomial, weighted square decomposition and double-angle algebra. The matrix and limiting arguments are proved above.
+Run `python3 check.py` with the standard library. Along with the polynomial bounds, it tests 480 random complex scattering matrices directly from (2), grouping multiple modes in some leads. It evaluates the five-lead example and the long-chain limit. The rational certificates concern the two infima and the five-lead comparison at $\rho=1/2$. The random tests are numerical. `formal/Heatmodes.lean` checks the endpoint identity, noise reduction, shifted characteristic polynomial, weighted square decomposition and double-angle algebra. The matrix and limiting arguments are proved above.
 
 The finite-mode theorem identifies when the existing constant is sharp. It does not compute the exact fixed-$M$ gap for each forbidden denominator. The one-mode envelope is sharp over all finite terminal counts. Both results use stationary noninteracting fermions, elastic unitary scattering and positive net emitted heat. They concern ratios as power can tend to zero, and give no bound on useful cooling at a prescribed nonzero throughput.
 

@@ -1,0 +1,51 @@
+# Can a fluid break down at several places at once?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#multisite) · [Full paper](../../docs/papers/multisite.pdf) · [Source](../../studies/multisite/paper.md) · [Lean](../../formal/Multisite.lean)
+
+**36 · Singularity formation · Significant · 14/20** · Research draft awaiting independent review
+
+For any finite list of returning profiles, add one condition per extra site and one per additional nondecaying direction outside the changes of time, place and pose. We obtain both the required conditions and families that attain the count. A separate preparation hypothesis lets different amplitudes of one velocity select different events.
+
+## What we found
+
+If the proposed stable flow patterns exist with the stated properties, a simultaneous first singularity at two sites requires one independent condition on the initial flow. Three sites require two. The patterns can run on different clocks.
+
+[OpenAI, Robust blowup in unforced 3D Navier–Stokes V, §§1 and 7](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
+
+## Why it matters
+
+Constructing one carefully chosen flow leaves open how exceptional it is. Counting the independent conditions tells researchers which coincidences could persist when the initial velocity changes.
+
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
+
+Counts exactly how many conditions simultaneous singularities require and lets researchers vary their sites and timing independently. The result applies to a specific tracking class and relies on the proposed profiles.
+
+The result gives exact dimension and control of simultaneous singular events conditional on single-profile inputs. It leaves existence and other forms of blowup open.
+
+## Connection to OpenAI · 31 Dec 2026
+
+The single-site spectral split in OpenAI’s Paper V supplies the hypotheses. The new step is to recover independent settings at separated sites and count all initial flows in the specified tracking class.
+
+## Proof and calculations
+
+Move the coordinates with the centers, estimate interactions including pressure and solve the decaying directions forward and the other directions backward. Only one choice of time is shared by all sites.
+
+Compares two exact solutions of 45 finite transfer problems and checks 240 changes of variables. A further 216 heat-flow probes test a possible flaw in the continuity argument.
+
+[Read the argument](../../studies/multisite/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Nine statements check projection and perturbation estimates, elimination of the setting variables and the count with any number of fixed coordinates. The infinite-dimensional analysis is in the paper.
+
+* [Multisite.lean](../../formal/Multisite.lean) — `correctedReader`, `projection`, `blockEstimate`, `noKernel`, `settingRank`, `residualOnto`, `freelyMove`, `count`, `fixedCoordinates`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+Conditional on the individual profiles and spectral hypotheses. We do not establish singularities for Navier–Stokes. The count is for exponential tracking in a global rescaled norm. It does not classify all singular flows.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)

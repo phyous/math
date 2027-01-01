@@ -265,7 +265,7 @@ Absent edges are omitted. A lower bound on the right side at every state is a lo
 
 The table uses $R=5G$. The ratios tend to $4.6762\ldots$ and $2$. The fractional gain in the total score tends to zero. The change of exponent concerns the *loss* from the common ceiling. The asymptotic result assumes a growing control range. The two-bit advantage uses a fixed finite range. No comparison with optimal quantum clocks, net thermodynamic gain, or robustness to feedback latency follows here.
 
-`Proof.lean` checks the two-bit arithmetic, a uniform single-bit bound, the polynomial identity in the energy and the expanded derivative comparison for unequal rates. The stochastic arguments, optimization and continuum limit are proved above.
+`formal/Switchclock.lean` checks the two-bit arithmetic, a uniform single-bit bound, the polynomial identity in the energy and the expanded derivative comparison for unequal rates. The stochastic arguments, optimization and continuum limit are proved above.
 
 ## References
 

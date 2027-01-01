@@ -1045,5 +1045,77 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i, v in enumerate(["13.7%", "6.0%", "2.8%", "1.4%"]):
             label(122 + i * 158, 273, v, white, 20)
         label(357, 314, "Fluid excursion ceiling", white, 21)
+    elif k == "multisite":
+        for x, c, t in (
+            (47, p, "Free"),
+            (176, q, "Time + sites fixed"),
+            (422, white, "Poses also fixed"),
+        ):
+            box(x, 22, 17, 17, c, 0.86, 3)
+            label(x + 27, 38, t, c, 20, "start")
+        for n in range(1, 5):
+            x = 117 + 162 * (n - 1)
+            for dx, y, c in ((-42, n - 1, p), (0, 4 * n, q), (42, 8 * n, white)):
+                if y:
+                    box(x + dx - 14, 254 - y * 5.68, 28, y * 5.68, c, 0.83, 3)
+                label(x + dx, 244 - y * 5.68, y, c, 20, "middle", True)
+            label(x, 289, f"{n} site" + ("s" if n > 1 else ""), white, 21)
+        rule(255, 46, 678)
+    elif k == "crease":
+        data = [
+            (128, 5.8992127016612994e-05),
+            (1024, 7.498588747497558e-06),
+            (8192, 9.453972278481017e-07),
+            (65536, 1.1868872079023583e-07),
+            (524288, 1.4868522906785426e-08),
+        ]
+
+        def xx(n):
+            return 117 + log2(n / 128) * 42.7
+
+        def yy(v):
+            return 58 - 48 * log10(v * 1e4)
+
+        label(42, 31, "Hidden integrated jump / π", white, 21, "start")
+        for i, t in enumerate(["10⁻⁴", "10⁻⁵", "10⁻⁶", "10⁻⁷", "10⁻⁸"]):
+            rule(58 + 48 * i, 99, 665)
+            label(85, 65 + 48 * i, t, white, 19, "end")
+        path([(xx(n), yy(v)) for n, v in data], p, 3)
+        for n, v in data:
+            glint(xx(n), yy(v), 6.4, q)
+            label(xx(n), 282, f"{n:,}", white, 19)
+        label(380, 315, "Sampled columns, logarithmic scales", white, 19)
+    elif k == "planar":
+        from math import cos, hypot, pi, sin
+
+        def ratio(w):
+            theta = pi / 2048
+            return (
+                sum(
+                    hypot(w * cos((j + 0.5) * theta), sin((j + 0.5) * theta))
+                    for j in range(1024)
+                )
+                * theta
+                - pi * w / 4
+            )
+
+        def xx(w):
+            return 97 + 223 * w
+
+        def yy(f):
+            return 58 + 809 * (1 - f)
+
+        label(56, 30, "Leading excess relative to cylinder", white, 21, "start")
+        for y in [0.8, 0.85, 0.9, 0.95, 1.0]:
+            rule(yy(y), 88, 668)
+            label(76, yy(y) + 5, f"{y:.2f}", white, 18, "end")
+        for i in range(6):
+            w = i / 2
+            label(xx(w), 279, f"{w:g}", white, 19)
+        path([(xx(i / 80), yy(ratio(i / 80))) for i in range(201)], p, 3.3)
+        glint(xx(1), yy(pi / 4), 6.5, q)
+        path([(xx(1), yy(pi / 4) - 10), (xx(1), yy(0.87))], q, 2, 0.8, dash)
+        label(xx(1), yy(0.87) - 12, "Semicircle   0.785", q, 20, "middle", True)
+        label(375, 312, "Rim width / half the gap", white, 20)
     else:
         raise ValueError(k)

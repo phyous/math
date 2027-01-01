@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockwalk) · [Full paper](../../docs/papers/clockwalk.pdf) · [Source](../../studies/clockwalk/paper.md) · [Lean](../../formal/Clockwalk.lean)
 
-**88 · Quantum transport · Significant · 13/20** · Research draft awaiting independent review
+**91 · Quantum transport · Significant · 13/20** · Research draft awaiting independent review
 
 Imagine a particle hopping along a line. You can choose a random time to look, hoping that every position is equally likely wherever it started. But the clock adds its own random error. An earlier manuscript by Quantum4242 (27 November 2026) shows how to cancel errors that shrink as the line grows. We find how much error a carefully chosen schedule can cancel exactly on a very long line. Past that limit the odds need not look uneven. On a line of n sites, a long enough spread of times misplaces less than one part in n of the probability.
 

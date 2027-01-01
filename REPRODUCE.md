@@ -265,6 +265,15 @@ python3 challenge.py
 python3 check.py
 ```
 
+### [Geometric optics and inverse problems](studies/crease/README.md)
+
+`crease` · Exact polynomial bounds show how a crease evades entire columns of measurements. Twenty-seven independently mapped material polygons match the captured-mass formula to relative error below one part in ten million.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Flow control](studies/fibers/README.md)
 
 `fibers` · Exact identities on 383 shapes, comparison of 54 motion segments against direct integration, and a separate 55-digit calculation of the separation of two initially vertical axes.
@@ -319,6 +328,23 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Electromagnetic resonance](studies/planar/README.md)
+
+`planar` · A separate magnetic calculation allows variation across the gap. For 40 combinations of shape and volume it follows the predicted trends, with all five limiting ratios matched to within 0.002 at the smallest volume.
+
+```sh
+uv run --python 3.12 check.py
+```
+
+### [Singularity formation](studies/multisite/README.md)
+
+`multisite` · Compares two exact solutions of 45 finite transfer problems and checks 240 changes of variables. A further 216 heat-flow probes test a possible flaw in the continuity argument.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Quantum estimation](studies/pauligain/README.md)
