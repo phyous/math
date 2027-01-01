@@ -318,5 +318,261 @@
         "guard": "momentum reused"
       }
     ]
+  },
+  {
+    "run": "sector.py",
+    "cases": [
+      {
+        "name": "raise all-length sector rate",
+        "guard": "earlier window",
+        "target": "headline",
+        "edits": [
+          [
+            "sector.py",
+            "TARGET = F(\".340\")",
+            "TARGET = F(\".341\")"
+          ]
+        ]
+      },
+      {
+        "name": "overstate separation from the trial",
+        "guard": "Temple separation",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "TEMPLE = F(\".22\")",
+            "TEMPLE = F(\".23\")"
+          ]
+        ]
+      },
+      {
+        "name": "understate finite-size correction",
+        "guard": "64 density",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "1.40148413",
+            "1.40148410"
+          ]
+        ]
+      },
+      {
+        "name": "overstate cold density witness",
+        "guard": "512 density",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "1.401484037",
+            "1.401484039"
+          ]
+        ]
+      },
+      {
+        "name": "overstate the computed 256 value",
+        "guard": "calculated bound at 256",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "5.36501442e-13",
+            "5.36511442e-13"
+          ]
+        ]
+      },
+      {
+        "name": "understate the computed 256 value",
+        "guard": "calculated bound at 256",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "5.36501442e-13",
+            "5.36491442e-13"
+          ]
+        ]
+      },
+      {
+        "name": "omit purity loss on the spatial side",
+        "guard": "calculated bound at 1024",
+        "target": "component",
+        "edits": [
+          [
+            "sector.py",
+            "(1 + e) ** 4 * (1 + r) ** 2",
+            "(1 + e) ** 3 * (1 + r) ** 2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "run": "mesh.py",
+    "cases": [
+      {
+        "name": "overstate the mesh exponent",
+        "guard": "sector mesh rate",
+        "target": "headline",
+        "edits": [
+          [
+            "mesh.py",
+            "0.347",
+            "0.348"
+          ]
+        ]
+      },
+      {
+        "name": "overstate the mesh endpoint",
+        "guard": "rounded 1040-site result",
+        "target": "component",
+        "edits": [
+          [
+            "mesh.py",
+            "2.920227760e-53",
+            "2.920327760e-53"
+          ]
+        ]
+      },
+      {
+        "name": "understate the mesh endpoint",
+        "guard": "rounded 1040-site result",
+        "target": "component",
+        "edits": [
+          [
+            "mesh.py",
+            "2.920227760e-53",
+            "2.920127760e-53"
+          ]
+        ]
+      },
+      {
+        "name": "drop the spatial square",
+        "guard": "rounded 1040-site result",
+        "target": "component",
+        "edits": [
+          [
+            "mesh.py",
+            "power94(1 + e, 2 * q)",
+            "power94(1 + e, q)"
+          ]
+        ]
+      },
+      {
+        "name": "assign fourfold multiplicity",
+        "guard": "rounded 1040-site result",
+        "target": "component",
+        "edits": [
+          [
+            "mesh.py",
+            "3 * power94(R / 3, q)",
+            "4 * power94(R / 4, q)"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "run": "cold.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise the all-rotation gap to 0.393",
+        "edits": [
+          [
+            "cold.py",
+            "TARGET = F(392, 1000)",
+            "TARGET = F(393, 1000)"
+          ]
+        ],
+        "guard": "window test",
+        "target": "headline"
+      },
+      {
+        "name": "understate the first excitation by a billionth",
+        "edits": [
+          [
+            "cold.py",
+            "410299402,",
+            "410299401,"
+          ]
+        ],
+        "guard": "single-mode input",
+        "target": "headline"
+      },
+      {
+        "name": "overdraw the thermal budget at length 112",
+        "edits": [
+          [
+            "cold.py",
+            "1.00060246",
+            "1.00056000"
+          ]
+        ],
+        "guard": "initial budget",
+        "target": "component"
+      },
+      {
+        "name": "weaken the variance past the separation margin",
+        "edits": [
+          [
+            "cold.py",
+            "282356,",
+            "302356,"
+          ]
+        ],
+        "guard": "variance",
+        "target": "component"
+      },
+      {
+        "name": "drop a two-spin contribution",
+        "edits": [
+          [
+            "cold.py",
+            "sum(r for z, r in pack) == 267",
+            "sum(r for z, r in pack[:-1]) == 267"
+          ]
+        ],
+        "guard": "pair coverage",
+        "target": "component"
+      },
+      {
+        "name": "negate one squared norm in the pair space",
+        "edits": [
+          [
+            "pairdata.json",
+            "106226065676872376644",
+            "-106226065676872376644"
+          ]
+        ],
+        "guard": "independence",
+        "target": "component"
+      },
+      {
+        "name": "make the spatial interpolation too sharp",
+        "edits": [
+          [
+            "cold.py",
+            "-113854,",
+            "-114000,"
+          ]
+        ],
+        "guard": "dyadic envelope",
+        "target": "component"
+      },
+      {
+        "name": "skip the first length in the all-rotation range",
+        "edits": [
+          [
+            "ladder.json",
+            "2304,",
+            "2305,"
+          ]
+        ],
+        "guard": "interval coverage",
+        "target": "headline"
+      }
+    ]
   }
 ]

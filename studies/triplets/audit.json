@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "finding": "A computer-assisted proof gives a gap above 0.266 for every periodic spin-one antiferromagnetic Heisenberg ring with at least two sites and unit coupling. At 132 sites or more the same bound allows any spin rotation on the closing bond.",
+  "finding": "For every spin-one antiferromagnetic Heisenberg ring of at least 2,304 sites at unit coupling, the gap exceeds 0.392. The proof allows odd lengths and any rotation of the closing bond.",
   "sha256": {
-    "paper.md": "2940e833d5ad352b55d85920f5994f0f476b3aad9cd2699d8b7c90ea98f94087",
-    "review.md": "0c7c41cbb04d79d92d00e70848f1addef649613742b086a5538dcffdddcb2dd5"
+    "paper.md": "e3e42a93fbf0e1b55d6ed318734de4bf941c09f2509c5ba33f45f933c8a475cf",
+    "review.md": "ff4fe5ae1eb7f0683a880271dce8243091d1361635446823ad1093b145c5ed7a"
   },
   "premise": "proved-here",
   "question": "Can the certified lower bound on the periodic spin-one Heisenberg gap be increased on every even length from 2304 onward?",
-  "sharedContext": "Two separate readers had the earlier proofs. One considered a temporal twist and the other independently reached the thermal floor idea. The second later helped extend the result to all spin rotations.",
-  "survivingClaim": "A computer-assisted proof gives a gap above 0.266 for every periodic spin-one antiferromagnetic Heisenberg ring with at least two sites and unit coupling. At 132 sites or more the same bound allows any spin rotation on the closing bond.",
-  "hardStep": "Force weight into many distinct sectors while still allowing an unknown singlet competitor. Then prove concentration on overlapping windows uniformly for every rotation.",
+  "sharedContext": "Reviewers knew the earlier gap papers. One checked the spin projections and integer bounds, another the pressure calculation and the long contractions. Their challenges had the candidate proof in view.",
+  "survivingClaim": "For every spin-one antiferromagnetic Heisenberg ring of at least 2,304 sites at unit coupling, the gap exceeds 0.392. The proof allows odd lengths and any rotation of the closing bond.",
+  "hardStep": "Reserve pair levels in disjoint spin and momentum sectors. The variance of a trial ties a level's maximum occupation to the second level. The pressure iteration must retain enough of this gain for every seam.",
   "formalScope": "StudyTriplets.cubeCap and dominant bound cubic sums over triples and unrestricted weights. StudyTriplets.convexBudget proves the extension given two convexity hypotheses. The spectral argument, symmetry, numerical certificates and propagation need the paper.",
-  "objection": "A large triplet could absorb residual mass, and a singlet of unknown energy might lie below all trials. Both extrema have to be included.",
-  "recheck": "The thermal computation and trial contractions were replayed. A short-chain calculation checks the odd and even displacements. Modular comparisons cover 78 residues. All 24 chosen changes failed at the intended comparisons. The Hermite remainder uses a signed moment bound.",
-  "summaryCheck": "The earlier statement-only reading captured the unit-coupling gap and twists in Theorem 1. We checked the stronger statements against Theorems 7 and 8. The 0.266 gap covers every length from 2 for the ordinary ring and from 132 with rotations. Theorem 6 keeps its length threshold of 140.",
-  "limits": "The numerical estimate for the infinite chain is about 0.41048. We give a lower bound. Our short-ring calculation leaves twisted rings below 132 sites open.",
+  "objection": "Two trial spaces could count the same excitation, a singlet could be the vacuum, or a rounding error could create a spurious positive minor. Check projections and interval penalties before propagating the resulting floors.",
+  "recheck": "The direct spin comparison and determinant expansion passed. Independent calculations covered 2,097,152 boxes, all 476 steps and 990 Fourier ratios. The 44 deliberately altered inputs were rejected. Numerical challenges do not prove the earlier thermal and variance inputs.",
+  "summaryCheck": "An earlier statement-only check covered the original bound of 0.254. Theorem 11 with its own pressure proof now gives the 0.392 statement. The domain begins at 2,304 sites, including odd lengths and any proper rotation at the seam.",
+  "limits": "The best numerical estimate for the infinite chain is near 0.41048. This lower bound leaves a gap to that estimate. For ordinary rings shorter than 2,304 sites we prove a weaker bound above 0.32.",
   "search": {
     "journals": {
       "query": "Crossref, uniform periodic spin-one Haldane gap and spin-1 antiferromagnetic matrix product excitation ansatz. Followed up by DOI lookup.",
@@ -27,9 +27,9 @@
       "comparison": "Goel §1.2 and Theorem 3.1 address the uniform limiting gap. Here there is a specific stronger finite-size threshold and a uniform energy response bound."
     },
     "baseline": {
-      "query": "Big O Haldane gap refinements, exact coefficient and denominator in RESULT.json and inverse temperature in verify_beta13_refinement.py",
-      "source": "https://github.com/priyam-awasthi/haldane-gap-01543337/tree/dc681fd1bd01a0c51fee8a2404c35871949365a4",
-      "comparison": "At J=1, 0.1543337 is claimed for all integers from 24. Our proposed lower bound improves this by 0.1116663 on that entire range. The computation uses the earlier engine with new data."
+      "query": "Big O Haldane board, spin-one Haldane gap at 0.37, addendum on multiplicity and weighted pressure, and the all-length construction by Lutz.",
+      "source": "https://github.com/skudo492/spin-one-haldane-gap/tree/287420798d863638ce243ad21aa7180af0aa4bbe",
+      "comparison": "The earlier proof gives 0.37 on the entire comparison range. We use its triplet, thermal and variance inputs and increase the long-ring bound by 0.022. The short ordinary rings were better covered by that work."
     },
     "source": {
       "query": "The periodic spin-one Haldane gap, ordered histories, purity iteration and Appendix C",

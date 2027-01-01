@@ -3,7 +3,7 @@
   "finding": "For directed graphs with polynomially bounded integer weights and no negative cycle, the claimed deterministic time exponent for computing all shortest distances falls from 2.8508883801 to 2.8490655.",
   "sha256": {
     "paper.md": "e20466d535f116f07b705360509e1157eb9198467c2b69759d630ce2aff58b70",
-    "review.md": "c780d5cf0a18cd6ea7a69e86a57550e59de7b82ccd7d5c882a7d392ca02d4e77"
+    "review.md": "be9e97e688e13ff0d6ba0c40c1577a8d3e760c5e12e3f603669c5ec745a07aa7"
   },
   "premise": "proved-here",
   "question": "Can the errors in a shared-row product for polynomial-integer shortest paths be canceled without a compensating increase in tensor price?",

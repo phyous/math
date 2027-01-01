@@ -4,31 +4,31 @@
 
 **15 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
 
-Suppose a thermal measurement leaves a small amount of weight outside the lowest state. If one competitor could carry all that weight, the inferred gap might be small. Excitation trials in many momentum sectors force some weight to be spread across orthogonal states.
+The total thermal weight outside the ground state limits how large the first excited weight can be. Trial states show that many other levels must receive some weight too. Counting the states made with two disturbances consumes more of this budget. We then follow that constraint as temperature falls.
 
 ## What we found
 
-A computer-assisted proof gives a gap above 0.266 for every periodic spin-one antiferromagnetic Heisenberg ring with at least two sites and unit coupling. At 132 sites or more the same bound allows any spin rotation on the closing bond.
+For every spin-one antiferromagnetic Heisenberg ring of at least 2,304 sites at unit coupling, the gap exceeds 0.392. The proof allows odd lengths and any rotation of the closing bond.
 
 [Haldane gap comparison](https://bigospeedrun.com/other/haldane-gap)
 
 **Written proof · Exact certificate**
 
-Checks trial bounds, dyadic windows and all 128 short rows with supplied data. Independent spin calculations test small cases. Sections 9–11 describe full regeneration. Symmetry and propagation need the proof.
+Checks variational tables, pair minors, pressure steps and length windows with saved data. Sections 9–14 explain regeneration. The symmetry argument, upstream thermal estimates and infinite iteration require the cited proofs.
 
 ## Why it matters
 
-A gap limits low-energy excitations. The stronger bound applies even to odd rings and remains uniform as the twist changes.
+The gap sets the minimum energy needed to excite the system. A larger lower bound also extends the range of energies for which a distant boundary has little influence on a local measurement.
 
 **Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-Raises the claimed bound by 72.4% on the common range and closes all shorter periodic lengths. The proof also controls rotated seams, an input for studies of spin response. It concerns one model and leaves the exact gap open.
+Counting paired excitations closes about 54% of the distance from the previous 0.37 bound to the numerical estimate. The resulting energy window applies across all boundary rotations on long chains. The practical payoff is indirect.
 
 Raises a public lower bound by 64.57% on the common domain and covers every spin rotation, using a method that exploits trial excited states. This is a quantitative improvement for one model.
 
 ## Connection to the release
 
-This study builds on OpenAI’s September 2026 spin-chain proof and later four-twist estimates. The new bound uses trial states for excitations to control the thermal weight of any single competitor.
+This builds on OpenAI’s spin-chain proof, Lutz’s work on multiplicities and skudo492’s 0.37 certificate. We count pairs of excitations and use a trial’s energy variance to constrain two levels at once.
 
 [Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
@@ -36,15 +36,15 @@ This study builds on OpenAI’s September 2026 spin-chain proof and later four-t
 
 ## Proof and calculations
 
-Spin symmetry gives three equal weights for each selected sector. Reserving their minimum contributions bounds how much weight remains available to any unknown competitor. Two finite calculations then start an iteration in length and inverse temperature.
+A rotation argument gives the multiplicity of the first excitation on the even reference ring. We use variational bounds in disjoint spin and momentum sectors, then propagate a thermal estimate across sizes. The final step allows an arbitrary rotation of the closing bond.
 
-We regenerated the thermal and trial data. Independent checks covered short rings and 78 large-ring residues. The replay below verifies the supplied numbers. See §§9–11 for regeneration.
+Independent checks used explicit spin states, determinant expansions, 2,097,152 parameter boxes and a different contraction for 990 trial energies. The short replay uses saved contractions and earlier thermal estimates.
 
 [Read the argument](../../studies/triplets/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-StudyTriplets.cubeCap and dominant prove the cubic estimate. StudyTriplets.convexBudget extends the grouping argument given two convexity inequalities. The spectral proof, trial calculations and propagation remain separate.
+StudyTriplets.cubeCap and dominant bound sums of cubes. StudyTriplets.convexBudget handles a convexity step under explicit hypotheses. The spectral argument and the 0.392 certificate are outside these Lean results.
 
 * [Triplets.lean](../../formal/Triplets.lean) — `nonneg`, `singleCharge`, `tripleCharge`, `charge`, `cubeCap`, `dominant`, `weightPos`, `convexBudget`
 
@@ -52,7 +52,7 @@ StudyTriplets.cubeCap and dominant prove the cubic estimate. StudyTriplets.conve
 
 ## What remains open
 
-The numerical estimate for the infinite chain is about 0.41048. We give a lower bound. Our short-ring calculation leaves twisted rings below 132 sites open.
+The best numerical estimate for the infinite chain is near 0.41048. This lower bound leaves a gap to that estimate. For ordinary rings shorter than 2,304 sites we prove a weaker bound above 0.32.
 
 Independent review of the argument, evidence and priority is pending.
 

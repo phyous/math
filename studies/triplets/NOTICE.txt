@@ -40,3 +40,13 @@ generated the upstream engine. The new beta=10.5 data, defect tensor,
 trial bounds and proofs are described in the accompanying manuscript.
 The new material here was produced with OpenAI Codex at the direction of phyous.
 This is independent work and has no endorsement from the upstream authors.
+
+For Sections 12–14, the arithmetic and calculations are ours. We rely on
+M. Lutz's multiplicity argument and on the 0.37 proof by skudo492, including
+its thermal and variance bounds. Our off-site calculation uses the dyadic
+tensors from certificate/tensors30.json at
+https://github.com/skudo492/spin-one-haldane-gap/tree/287420798d863638ce243ad21aa7180af0aa4bbe
+as an external input. That file and the code from that repository are not
+distributed here. Our sweep.json contains our own new contractions. The
+manuscript identifies the upstream estimates used as lemmas. All source
+credits in this notice are independent of the status of the new bound.

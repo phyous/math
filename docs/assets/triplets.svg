@@ -102,17 +102,17 @@
 <circle cx="11.1" cy="253.6" r="0.5" opacity="0.7" fill="#99D2F8"/>
 <text x="40.00" y="36.00" font-size="22" fill="#fff7de" font-weight="bold" font-family="Helvetica,Arial,sans-serif" text-anchor="start">Energy in units of J</text>
 <text x="212.00" y="94.00" font-size="18" fill="#fff7de" font-weight="normal" font-family="Helvetica,Arial,sans-serif" text-anchor="end">Earlier claim</text>
-<rect x="230.00" y="76.00" width="129.64" height="24.00" rx="4" opacity="0.900" fill="#FFD591"/>
-<circle cx="359.6" cy="88" r="30" opacity="0.8" fill="url(#light)"/>
-<circle cx="359.6" cy="88" r="5" opacity="1" fill="#FFD591"/>
-<circle cx="359.6" cy="88" r="3" opacity="1" fill="#FFF7D9"/>
-<text x="371.64" y="95.00" font-size="21" fill="#FFD591" font-weight="bold" font-family="Helvetica,Arial,sans-serif" text-anchor="start">0.1543337</text>
+<rect x="230.00" y="76.00" width="310.80" height="24.00" rx="4" opacity="0.900" fill="#FFD591"/>
+<circle cx="540.8" cy="88" r="30" opacity="0.8" fill="url(#light)"/>
+<circle cx="540.8" cy="88" r="5" opacity="1" fill="#FFD591"/>
+<circle cx="540.8" cy="88" r="3" opacity="1" fill="#FFF7D9"/>
+<text x="552.80" y="95.00" font-size="21" fill="#FFD591" font-weight="bold" font-family="Helvetica,Arial,sans-serif" text-anchor="start">0.37</text>
 <text x="212.00" y="163.00" font-size="18" fill="#fff7de" font-weight="normal" font-family="Helvetica,Arial,sans-serif" text-anchor="end">This bound</text>
-<rect x="230.00" y="145.00" width="223.44" height="24.00" rx="4" opacity="0.900" fill="#99D2F8"/>
-<circle cx="453.4" cy="157" r="30" opacity="0.8" fill="url(#light)"/>
-<circle cx="453.4" cy="157" r="5" opacity="1" fill="#99D2F8"/>
-<circle cx="453.4" cy="157" r="3" opacity="1" fill="#FFF7D9"/>
-<text x="465.44" y="164.00" font-size="21" fill="#99D2F8" font-weight="bold" font-family="Helvetica,Arial,sans-serif" text-anchor="start">0.266</text>
+<rect x="230.00" y="145.00" width="329.28" height="24.00" rx="4" opacity="0.900" fill="#99D2F8"/>
+<circle cx="559.3" cy="157" r="30" opacity="0.8" fill="url(#light)"/>
+<circle cx="559.3" cy="157" r="5" opacity="1" fill="#99D2F8"/>
+<circle cx="559.3" cy="157" r="3" opacity="1" fill="#FFF7D9"/>
+<text x="571.28" y="164.00" font-size="21" fill="#99D2F8" font-weight="bold" font-family="Helvetica,Arial,sans-serif" text-anchor="start">0.392</text>
 <text x="212.00" y="232.00" font-size="18" fill="#fff7de" font-weight="normal" font-family="Helvetica,Arial,sans-serif" text-anchor="end">Numerical estimate</text>
 <polyline points="230,226 574.8,226" stroke="#fff7de" stroke-width="2" opacity="0.7" fill="none" stroke-dasharray="6 6"/>
 <circle cx="574.8" cy="226" r="30" opacity="0.8" fill="url(#light)"/>

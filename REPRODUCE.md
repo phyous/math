@@ -157,15 +157,20 @@ uv run --python 3.12 challenge.py
 
 ### [Quantum magnetism](studies/triplets/README.md)
 
-`triplets` · We regenerated the thermal and trial data. Independent checks covered short rings and 78 large-ring residues. The replay below verifies the supplied numbers. See §§9–11 for regeneration.
+`triplets` · Independent checks used explicit spin states, determinant expansions, 2,097,152 parameter boxes and a different contraction for 990 trial energies. The short replay uses saved contractions and earlier thermal estimates.
 
 ```sh
 python3 check.py &&
 python3 windows.py &&
 python3 sharp.py &&
 python3 finite.py &&
+python3 sector.py &&
+python3 mesh.py &&
+python3 determinants.py &&
+uv run --python 3.12 cold.py &&
 uv run --python 3.12 challenge.py &&
-uv run --python 3.12 pi_words.py
+uv run --python 3.12 pi_words.py &&
+uv run --python 3.12 tinywaves.py
 ```
 
 ### [Extremal graph theory](studies/wheels/README.md)

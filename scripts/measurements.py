@@ -2160,8 +2160,8 @@ def draw(k, p, q, elem, point, glint, path, oval):
         label(40, 36, "Energy in units of J", white, 22, "start", True)
         for j, (title, bound, c) in enumerate(
             [
-                ("Earlier claim", 0.1543337, q),
-                ("This bound", 0.266, p),
+                ("Earlier claim", 0.37, q),
+                ("This bound", 0.392, p),
                 ("Numerical estimate", 0.41048, white),
             ]
         ):
