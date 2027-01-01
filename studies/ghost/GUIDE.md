@@ -12,7 +12,7 @@ With a simple linear decoder, our simulated camera kept a false peak at about 1.
 
 **Conditional extension · Model simulation**
 
-The false peaks and their reduction are measured on simulated scenes. The extension to typical long masks requires a separate arithmetic hypothesis.
+The false peaks and their reduction are measured on simulated scenes. The extension to typical long masks requires a separate arithmetic hypothesis. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/bridge.pdf) · [Review](review.md) · [Lean](../../formal/Bridge.lean)
 
-For a photon that first returns on flight n, the peak mean depth grows like the square root of n. In the long-path limit its mean depth traces a semicircle. Its variance traces a parabola.
+In a uniform scattering medium, a common shortcut predicts too little reflected light overall but too much at a distant detector. For fixed positive absorption the overestimate grows exponentially with distance. We prove the return law that explains the reversal.
 
 ## Reproduce the checks
 

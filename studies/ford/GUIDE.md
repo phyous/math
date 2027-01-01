@@ -12,7 +12,7 @@ We measured how much of a line falls inside a pattern of circles. A second readi
 
 **Equivalence · Partial check**
 
-Direct sections check finite scans. The equivalence concerns a mean square of differences. It does not resolve the conjecture for the original readings.
+Direct sections check finite scans. The equivalence concerns a mean square of differences. It does not resolve the conjecture for the original readings. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

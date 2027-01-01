@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mesh) · [Full paper](../../docs/papers/mesh.pdf) · [Source](../../studies/mesh/paper.md) · [Lean](../../formal/Mesh.lean)
 
-**11 · Computational fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
+**10 · Computational fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 One sufficiently quiet record with controlled growth and errors certifies regularity. At a Type I event the velocity error in the energy norm scales as the inverse square root of the cutoff. We bound what even deliberately chosen quiet times can hide.
 
@@ -14,7 +14,7 @@ If the true flow develops a singularity with the stated growth bound, a sharp sp
 
 **Conditional extension · Partial check**
 
-The smoothness certificate has its own error estimates. Predictions for a putative singular event require extra growth control. The code tests finite convolution and time-step identities.
+The smoothness certificate has its own error estimates. Predictions for a putative singular event require extra growth control. The code tests finite convolution and time-step identities. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

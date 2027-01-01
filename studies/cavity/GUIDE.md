@@ -8,7 +8,7 @@ Yes. Where waves overlap, they can cancel. We simulated a detector on a curved s
 
 **Conditional extension · Model simulation**
 
-The detector calculation samples six chosen waves. An extension to high frequencies requires additional estimates that have not been established.
+The detector calculation samples six chosen waves. An extension to high frequencies requires additional estimates that have not been established. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

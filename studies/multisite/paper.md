@@ -63,7 +63,7 @@ For example, conditioned on two profiles with $q_1=q_2=0$, the initial data lead
 
 ### Previous work and distinction
 
-[Alpöge and Buckmaster, Theorem 1.1 and §2](https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546) transfer a recurrent profile to smooth Euclidean and periodic initial velocities using a finite-dimensional correction. [Chen Jingzhi, Theorem 1.2](https://doi.org/10.5281/zenodo.25443626) already prescribes a finite first singular set on a flat torus at diffusion-scale separation, under a profile assumption. [Goel](https://doi.org/10.5281/zenodo.25647336) treats bounded no-slip domains, and [Goel, Theorem 1.2](https://doi.org/10.5281/zenodo.25736278) treats closed Riemannian three-manifolds. Those results also address localization of the initial change. Paper V, §§7 and 16, analyzes the basin and setting map for a **single** site and can select different outcomes at different viscosities.
+[Alpöge and Buckmaster, Theorem 1.1 and §2](https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546) transfer a recurrent profile to smooth Euclidean and periodic initial velocities using a finite-dimensional correction. [Chen Jingzhi, Theorem 1.2](https://doi.org/10.5281/zenodo.25443626) already prescribes a finite first singular set on a flat torus at diffusion-scale separation, under a profile assumption. [Goel](https://doi.org/10.5281/zenodo.25647336) treats bounded no-slip domains, and [Goel, Theorem 1.2](https://doi.org/10.5281/zenodo.25736278) treats closed Riemannian three-manifolds. Those results also address localization of the initial change. Paper V, Theorems 1.5 and 7.7, already gives the **single**-site setting map. When $q=0$ its basin is open and fixing the entire setting costs $4+b$ conditions, eight for the moving classes. When $q>0$ it gives meagreness. We take no credit for these conclusions.
 
 Our question is the exact number of conditions on arbitrary nearby initial fields for simultaneous tracking at several sites. The upper bound on dimension needs control of every field satisfying (2), including those with no specified convergence exponent. The lower bound needs the common time and all individual settings to remain independent after interaction. In §8 we combine this analysis with Paper V's separate preparation theorem. We make no localization claim comparable with the bounded-domain or manifold constructions.
 
@@ -167,6 +167,8 @@ $$
 The derivative bound follows by taking differences of step $(Re^{kL})^{-1/8}$ and using a uniform second derivative bound on slightly larger coordinate boxes. It does not require a uniform estimate on a spatial moment of the pressure.
 
 ## 5. The finite set of conditions at an initial scale
+
+The local graph and uniform fitting arguments follow Paper V, Lemmas 7.5 and 7.6. Passing to multiple sites requires control of one shared free propagator in (4), movement of the centers and correction of the finite-rank projections for overlaps. Independent copies of the one-site graph would impose no synchronization.
 
 We construct a graph at fixed reference poses $p^0$ and allow both the poses and sites to move. Take $0<\gamma<\min(\alpha,1/8)$, where $\alpha$ is from (5), and let $L$ be sufficiently large depending on $\gamma$. All smallness thresholds below are taken after $L$ is fixed. Give sequences the norm
 $$
@@ -289,6 +291,8 @@ satisfies (11) and yields a solution tracking the prescribed motions. At this po
 To obtain smooth compactly supported data, approximate both $h$ and the finitely many columns of $V_0$ by such solenoidal fields in $E$. The density follows, for example, by approximating first with smooth annular Fourier cutoffs of projected Schwartz data, then cutting off their Schwartz vector potentials and taking curls. For sufficiently good approximations the finite matrix obtained by differentiating the constraint along the approximating columns is invertible. Vary the approximated datum along those columns to remove its small residual. This follows from the finite-dimensional inverse function theorem with the approximations as parameters at the exact solution. Scaling back yields the stated compact smooth $f$. Now apply §6 at a later time to get the settings submersion. All bounds used for existence are uniform over compact pose spaces after finite covers. This completes Theorem 1.
 
 ## 8. Several amplitudes of one velocity
+
+We use the prescription method of Paper V, Theorem 1.6 and Proposition 16.4, including the finite-dimensional zero argument of its §6.1. The difference is what we prescribe at **each** amplitude. A synchronized configuration replaces the source's one time, point and pose.
 
 We give a second, explicitly conditional consequence. In addition to the profile inputs assume the parametric preparation statement of **Paper V, Theorem 1.1**. In inverse viscosity $c$, a continuous $H^4_\sigma$-valued target on a compact interval $[0,C]$ times a compact metric parameter space, zero at $c=0$, can be approximated uniformly in $H^4$ by the unforced solutions at a common sufficiently small time $\delta>0$ from compact smooth data continuous in the parameter and independent of $c$. This is a strong additional input. We do not infer it from the profile assumptions.
 

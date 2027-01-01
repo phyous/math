@@ -4,17 +4,17 @@
 
 **123 · Singularity formation · Minor · 9/20** · Research draft awaiting independent review
 
-For any finite list of returning profiles, add one condition per extra site and one per additional nondecaying direction outside the changes of time, place and pose. We obtain both the required conditions and families that attain the count. A separate preparation hypothesis lets different amplitudes of one velocity select different events.
+Each additional nondecaying direction outside the changes of time, place and pose contributes a further condition. The proof constructs families attaining the count. The single-site setting map and the method for choosing events at different amplitudes come from Paper V.
 
 ## What we found
 
-If the proposed stable flow patterns exist with the stated properties, a simultaneous first singularity at two sites requires one independent condition on the initial flow. Three sites require two. The patterns can run on different clocks.
+Suppose the proposed stable flow patterns exist with the stated properties. To track them at a common first singularity time, the initial flow must meet one independent condition for each extra site. The patterns can run on different clocks.
 
 [OpenAI, Robust blowup in unforced 3D Navier–Stokes V, §§1 and 7](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf)
 
 **Conditional result · Partial check**
 
-The number of constraints depends on the proposed single-site profile and its stability properties. The tested transfer systems alone do not establish a singular flow.
+The number of constraints depends on the proposed single-site profile and its stability properties. The tested transfer systems alone do not establish a singular flow. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

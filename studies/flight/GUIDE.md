@@ -10,7 +10,7 @@ Imagine a particle moving on a curved surface and occasionally picking a new dir
 
 **Conditional extension · Model simulation**
 
-The simulation illustrates how coarse bins hide slow mixing. The bound for a wider class requires an additional spectral estimate.
+The simulation illustrates how coarse bins hide slow mixing. The bound for a wider class requires an additional spectral estimate. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

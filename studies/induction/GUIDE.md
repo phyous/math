@@ -14,7 +14,7 @@ Given a repeating fluid collapse of the specified kind, a range of magnetic diff
 
 **Conditional result · Partial check**
 
-Fourier sums test transfer identities. Actual coupled collapse requires a returning velocity profile and spectral hypotheses. The test gives no example of such a profile.
+Fourier sums test transfer identities. Actual coupled collapse requires a returning velocity profile and spectral hypotheses. The test gives no example of such a profile. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

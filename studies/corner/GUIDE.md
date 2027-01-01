@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corner) · [Full paper](../../docs/papers/corner.pdf) · [Source](../../studies/corner/paper.md) · [Lean](../../formal/Corner.lean)
 
-**01 · Numerical integration · Significant · 16/20** · Research draft awaiting independent review
+**01 · Numerical integration · Significant · 14/20** · Research draft awaiting independent review
 
 Think of checking how a model looks from every possible angle. Some carefully chosen rotations can give exactly the same average as trying them all. We worked out how far one widely studied family of samples can go. Part of the answer was known. Heo and Xu settled three dimensions in 2001. Sawa and Xu, Bajnok, and Tanino and coauthors built many of the best rules. We add the upper limits in four or more dimensions and the missing rules in dimensions 25 to 27 and 46 to 52.
 
@@ -20,7 +20,7 @@ A separating polynomial excludes degree fourteen in four coordinates. Lean rules
 
 For calculations that average over orientations, our test tells you when adding more samples of the same shapes can never fix the error. We also give exact sample recipes at each limit.
 
-**Potential impact 16/20** · Research 3/4 · Practice 2/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 2/4 · Advance 3/4 · Reach 2/4
 
 Four upper bounds and matching rules complete a classification and answer Problem 6.1 for all positive weights. This also limits rotation averages in the same family. It gives no minimum sample count.
 

@@ -8,7 +8,7 @@ We built a model where 1,024 different wave patterns all give the same reading a
 
 **Conditional extension · Exact certificate**
 
-The transform is tested on a constructed family of waves at symmetric sites. Identification with the full eigenspace requires another assumption.
+The transform is tested on a constructed family of waves at symmetric sites. Identification with the full eigenspace requires another assumption. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

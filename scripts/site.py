@@ -6,7 +6,7 @@ from hashlib import sha256
 from html import escape as e
 
 from additional import examples
-from impact import AXES, breakdown, evidence
+from impact import AXES, breakdown, evidence, status_note
 from library import (
     active_series,
     check,
@@ -183,7 +183,7 @@ def reader(i, d):
        <div class="read-intro">{eyebrow(i, d, "reader")}
         <h1 id="heading-{k}">{e(d["title"])}</h1>
         <p class="lead">{e(d["detail"])}</p>
-        <div class="scope-summary"><strong>{e(evidence(d))}</strong><p>{e(d["scopeNote"])}</p></div>
+        <div class="scope-summary"><strong>{e(evidence(d))}</strong><p>{e(d["scopeNote"])}{e(" " + status_note(d)) if status_note(d) else ""}</p></div>
         <div class="links">{pdf(k, "Read the paper", "button")}{orig}</div></div>
        <div class="diagram"><figure class="chart"><h2>{e(title)}</h2>{graph}<figcaption>{e(caption)}</figcaption></figure></div>
        <div class="read-copy">
@@ -303,13 +303,13 @@ def make():
  <dl class="criteria">
   <div><dt>Research</dt><dd>What can others study next? A 3 resolves a substantive question or enables a new line of work. A 4 removes a barrier across several lines.</dd></div>
   <div><dt>Practice</dt><dd>What changes in an experiment, design or decision? A 3 gives a usable method with a quantified benefit. A 4 needs evidence from real use.</dd></div>
-  <div><dt>Advance</dt><dd>How much does this add to the closest earlier work? A 3 changes a bound, conclusion or method materially. A 4 breaks a barrier or settles a central problem.</dd></div>
+  <div><dt>Advance</dt><dd>How much does this add to the closest earlier work? A 3 changes a bound, conclusion or method materially. A 4 requires outside confirmation of a result that settles a central problem or removes a major barrier.</dd></div>
   <div><dt>Reach</dt><dd>Where else does the result apply? We count one example as 0, a narrow class as 1, a subfield as 2, a broad field as 3 and distinct fields as 4.</dd></div>
  </dl>
  <p>We double the higher of Research and Practice, double Advance, then add Reach. A foundational theorem and a practical tool can each earn <strong>20/20</strong>.</p>
  <p><strong>Significant</strong> requires at least 13 points, a 3 or higher in Research or Practice, and at least 3 in Advance. Other findings are <strong>Minor</strong>. One question counts once.</p>
  <p>The line below each finding pairs the kind of argument with the scope of the calculation. A partial check tests one part of the argument. Open the study for the exact limits of each test and Lean proof. A conditional extension has a separate result that stands on its own. An unverified proposal or a conclusion that depends entirely on an open claim stays Minor.</p>
- <p>Scores estimate potential impact if the claims hold. They give no measure of certainty, citations or independent validation. Peer review and priority checks remain open. {xlink(url("REVIEW.md") + "#how-we-rate-impact", "Full scoring guide")}</p>
+ <p>Scores estimate potential impact if the claims hold. They do not measure certainty or citation counts. Peer review and priority checks remain open. {xlink(url("REVIEW.md") + "#how-we-rate-impact", "Full scoring guide")}</p>
  </details>
  <div class="cards">
  {"".join(card(i, d) for i, d in enumerate(records, 1))}

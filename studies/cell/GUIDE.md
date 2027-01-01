@@ -8,7 +8,7 @@ A simulation repeats one patch of a crystal. Suppose we want the copies to line 
 
 **Conditional extension · Exact certificate**
 
-Enumeration establishes coverage for the fixed size range and target distribution. The large-scale estimate depends on further arithmetic input.
+Enumeration establishes coverage for the fixed size range and target distribution. The large-scale estimate depends on further arithmetic input. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

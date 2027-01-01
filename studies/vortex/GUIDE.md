@@ -14,7 +14,7 @@ If a Navier–Stokes flow approaches a Type I singularity under the stated bound
 
 **Conditional result · Partial check**
 
-Smooth model vortices test variance formulas. The lower bound for singular flows assumes a Type I event. Sharper exponents use a proposed returning example.
+Smooth model vortices test variance formulas. The lower bound for singular flows assumes a Type I event. Sharper exponents use a proposed returning example. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

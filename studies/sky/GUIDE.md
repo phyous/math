@@ -8,7 +8,7 @@ Imagine two simulated skies. In one, space repeats like a cube in a video game. 
 
 **Conditional extension · Model simulation**
 
-The accuracy figures come from an ideal simulated pattern with direction hidden. An extension to many directions relies on additional distribution estimates.
+The accuracy figures come from an ideal simulated pattern with direction hidden. An extension to many directions relies on additional distribution estimates. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

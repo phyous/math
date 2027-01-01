@@ -14,7 +14,7 @@ Yes. With two buyers and two goods, deterministic truthful revenue is below 0.87
 
 **Conditional extension · Exact certificate**
 
-The deterministic ceiling stands alone. Separation from lotteries also uses Sun’s computer-assisted lower bound, which the replay checks separately.
+The deterministic ceiling stands alone. Separation from lotteries also uses Sun’s computer-assisted lower bound, which the replay checks separately. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

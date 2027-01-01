@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/multisite.pdf) · [Review](review.md) · [Lean](../../formal/Multisite.lean)
 
-If the proposed stable flow patterns exist with the stated properties, a simultaneous first singularity at two sites requires one independent condition on the initial flow. Three sites require two. The patterns can run on different clocks.
+Suppose the proposed stable flow patterns exist with the stated properties. To track them at a common first singularity time, the initial flow must meet one independent condition for each extra site. The patterns can run on different clocks.
 
 ## Reproduce the checks
 

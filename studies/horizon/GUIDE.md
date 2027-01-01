@@ -14,7 +14,7 @@ In the proposed collapse, a falling observer can receive signals from infinitely
 
 **Conditional result · Partial check**
 
-The time bound is a geometric comparison. Applying it to a vacuum collapse assumes the proposed spacetime. The maximal extension also changes the equations beyond the horizon.
+The time bound is a geometric comparison. Applying it to a vacuum collapse assumes the proposed spacetime. The maximal extension also changes the equations beyond the horizon. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

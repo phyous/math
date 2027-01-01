@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
-from impact import AXES, breakdown, evidence
+from impact import AXES, breakdown, evidence, status_note
 from library import active_series, check, records, repo, root, series_key, site
 
 docs = root / "docs"
@@ -116,7 +116,7 @@ if __name__ == "__main__":
     from html import escape
     markup = (docs / "index.html").read_text()
     for d in records:
-        note = escape(d["scopeNote"])
+        note = escape(d["scopeNote"] + ((" " + status_note(d)) if status_note(d) else ""))
         label = escape(evidence(d))
         assert f'<div class="scope-summary"><strong>{label}</strong><p>{note}</p></div>' in markup, d["id"]
         assert d["scopeNote"] in (root / "studies" / d["id"] / "GUIDE.md").read_text(), d["id"]

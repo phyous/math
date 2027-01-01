@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/duplex.pdf) · [Review](review.md) · [Lean](../../formal/Duplex.lean)
 
-In an idealized system of six or more gravitating bodies, the probability that two coded observations agree can be an algorithmically random number. The result keeps both energy and angular momentum fixed.
+Assuming the proposed orbit construction for six or more gravitating bodies, two coded readings can agree with algorithmically random probability even in the center-of-mass frame at fixed energy and angular momentum, or at zero energy.
 
 ## Reproduce the checks
 

@@ -3,7 +3,7 @@
 import re
 import sys
 
-from impact import breakdown, evidence
+from impact import breakdown, evidence, status_note
 from library import (
     active_series,
     check,
@@ -153,7 +153,9 @@ lake build
 python3 scripts/check.py --lean
 ```
 
-The second command checks archive hashes and selected inputs, runs each certificate afresh and inspects its axiom report. For example, `lean formal/Fixture.lean` checks the league schedules directly. The general lower bound is a written argument.
+Use `python3 scripts/mutations.py` to check whether the [published false variants](REVIEW.md#test-the-tests) fail as expected. Use `python3 scripts/quality.py` to check the rating rules and the structure of new reviews.
+
+`python3 scripts/check.py --lean` checks archive hashes and selected inputs, runs each certificate afresh and inspects its axiom report. For example, `lean formal/Fixture.lean` checks the league schedules directly. The general lower bound is a written argument.
 
 To replay one study or the full set of selected calculations, use
 
@@ -210,7 +212,7 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 **{evidence(d)}**
 
-{d["scopeNote"]}
+{d["scopeNote"]}{(" " + status_note(d)) if status_note(d) else ""}
 
 ## Why it matters
 
@@ -226,6 +228,10 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 {d["connection"]}
 """
+        if (root / "studies" / k / "mutations.json").exists():
+            lines += f"\n[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)\n"
+        if (root / "studies" / k / "audit.json").exists():
+            lines += "\n[Search record, objection and recheck](audit.json)\n"
         if "statement" in d:
             lines += f"\n**[{d['theorem']}]({d['statement']})**\n\n{d['assumption']}\n\n[Full source map](../source/APPLICATIONS.md#{k}) · [What the statement audit checks](../source/README.md)\n"
         lines += f"""

@@ -138,6 +138,14 @@ The same comparison would give no integrated bound if the angular measure put to
 
 ### The threshold integral
 
+The special value below comes from an existing resolvent formula. The [worked example for Physics Commons 90143, §3](https://github.com/DelicateNorman/pc-open-questions-20261216/blob/d02f54f985d7ecb33c681b95bd3dea9ec7242204/interface/example.md) and Yu and Qian's enclosure argument give
+$$
+ \pi(H+m^2)^{-1}(0,0)=
+ \frac{\pi}{4}\left[\frac{\Gamma(1/4+m/2)}
+ {\Gamma(3/4+m/2)}\right]^2
+$$
+for $m=\sqrt{9/4+t}$ with $t\ge0$. Both sides are real analytic for $m>0$ by the resolvent identity in the form pairing and positivity of $H$. The identity therefore continues to the threshold from above. For the underlying Ferrers values see [DLMF 14.5.1](https://dlmf.nist.gov/14.5.E1) and [14.5.2](https://dlmf.nist.gov/14.5.E2). We give a separate variational derivation to handle the limiting energy directly. The new assertion about this constant is optimality in (1).
+
 In fact
 $$
  \int\frac{t_0}{t-t_0}\,d\nu(t)

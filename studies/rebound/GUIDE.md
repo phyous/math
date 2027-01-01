@@ -14,7 +14,7 @@ In the semiclassical limit we can follow probability through isolated collisions
 
 **Conditional extension · Partial check**
 
-The code checks regularizing maps and classical orbits. The quantum propagation is a written proof. The negative examples concern planar two-body data at zero energy.
+The code checks regularizing maps and classical orbits. The quantum propagation is a written proof. The negative examples concern planar two-body data at zero energy. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

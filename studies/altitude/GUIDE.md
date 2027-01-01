@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#altitude) · [Full paper](../../docs/papers/altitude.pdf) · [Source](../../studies/altitude/paper.md) · [Lean](../../formal/Altitude.lean)
 
-**02 · Graph theory · Significant · 16/20** · Research draft awaiting independent review
+**02 · Graph theory · Significant · 14/20** · Research draft awaiting independent review
 
 The guarantee applies even after deleting vertices or edges, with average degree replacing dimension. It also holds for subgraphs of products of trees, and there is a deterministic polynomial-time search.
 
@@ -22,7 +22,7 @@ Walk enumeration tests the probability calculation in small cubes. Loop erasure 
 
 A recent counterexample ruled out the conjectured guarantee of d contacts. The new lower bound shows that a fixed fraction of d always survives.
 
-**Potential impact 16/20** · Research 3/4 · Practice 0/4 · Advance 4/4 · Reach 2/4
+**Potential impact 14/20** · Research 3/4 · Practice 0/4 · Advance 3/4 · Reach 2/4
 
 This settles the growth rate left open by a recent counterexample. The same argument works in products of forests. The earlier bound is stronger below 1,048,576 dimensions and the best constant remains unknown.
 

@@ -148,9 +148,15 @@ async function run(engine) {
           axis[0].toUpperCase() + axis.slice(1) + ' ' + d.impactProfile[axis] + '/4')),
       );
     }
+    const premise = {
+      conditional: 'This result relies on a premise we have not established. Its Advance score is capped at 2/4.',
+      proposal: 'A necessary step remains open. The proposal is capped at 2/4 for Advance.',
+      split: 'Only the result that survives without the extra hypothesis contributes to the score.',
+      equivalence: 'The score covers the reduction. It gives no credit for resolving the open statements.',
+    };
     assert.deepEqual(
       await page.locator('.reader .scope-summary p').allTextContents(),
-      studies.map((d) => d.scopeNote),
+      studies.map((d) => [d.scopeNote, premise[d.claimKind]].filter(Boolean).join(' ')),
     );
     assert.deepEqual(
       await page.locator('.reader .scope-summary strong').allTextContents(),

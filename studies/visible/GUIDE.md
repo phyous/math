@@ -12,7 +12,7 @@ Keep the grid points you can see from two neighboring spots. We prove that almos
 
 **Equivalence · Partial check**
 
-A finite intensity calculation detects the missing factor. The concentration law uses an infinite grid. The finer error estimate is equivalent to an unresolved hypothesis.
+A finite intensity calculation detects the missing factor. The concentration law uses an infinite grid. The finer error estimate is equivalent to an unresolved hypothesis. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

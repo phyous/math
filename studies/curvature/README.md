@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/curvature.pdf) · [Review](review.md) · [Lean](../../formal/Curvature.lean)
 
-For a fixed symmetric shear and a nonresonant front direction, stronger curvature smoothing strictly lowers the modeled flame speed across the entire positive range, apart from a set of weak flow strengths of exponentially small total length.
+For a fixed analytic shear with inversion symmetry and a front direction satisfying a Diophantine condition, stronger curvature smoothing strictly lowers the modeled flame speed for every positive diffusivity, apart from an exponentially small set of weak flow amplitudes.
 
 ## Reproduce the checks
 

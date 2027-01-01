@@ -96,6 +96,8 @@ Thus the upper and lower bounds compare the same observations on the apertures. 
 
 ## What the images leave free
 
+A change of source coordinates is called a source-position transformation. [Schneider and Sluse, Eq. (8) and §4](https://arxiv.org/abs/1306.4675) recognized that symmetry of the transformed lens Jacobians generally forces a scalar Jacobian for this transformation. See also [Unruh, Schneider and Sluse, §2](https://arxiv.org/abs/1606.04321). We use a precise spanning condition, allow a source translation and track the constants on separate image patches.
+
 Take any regular reference potential $\psi_0$ fitting the image correspondences, for example the true one in the comparison proof. Another solution defines a single differentiable relabeling $f$ of the reference source coordinates. At a source point put $A_i=I-D^2\psi_0(\theta_i)$. Since $Df\, A_i$ is symmetric for all images, the spanning condition makes $Df\, A$ symmetric for every symmetric $A$. Testing the two coordinate projections and then the swap matrix gives $Df=\lambda I$. On any small rectangle the first component of $f$ depends only on the first coordinate, the second only on the second. Equality of their derivatives forces a constant slope there and hence on the connected patch. Thus $f(y)=\lambda y+a$, $\lambda\ne0$, and
 
 $$
@@ -109,6 +111,8 @@ In particular the span and Laplacian conditions are invariant between such refer
 $$
  \Delta\tau'_{ij}=\lambda\Delta\tau_{0,ij}-(c_i-c_j). \tag{6}
 $$
+
+With equal offsets, the scaling and its effect on delays are the classical mass-sheet transformation of [Falco, Gorenstein and Shapiro, §IIb](https://articles.adsabs.harvard.edu/pdf/1985ApJ...289L...1F). The separate offsets survive even when the common scale is fixed.
 
 Local changes of projected potential, including their influence on delays, are established lensing freedoms [4, §§1–2, 7], [7, §6], [8, §II]. We have to estimate both the common scaling and the offsets.
 
@@ -439,6 +443,8 @@ A separate numerical check of (12) uses a noninteger power $p=7/4$ and a linear 
 With Lean 4.37.1, `lean formal/Delay.lean` from the repository root verifies the scalar relabeling from three spanning matrices, the Fermat difference, the quadratic-law stencil with residuals, elimination of the luminosity normalization and the two translated-weight identities in (15). The analytic estimates, potential construction and asymptotic optimality are proved in the text.
 
 ## Scope and relation to other reconstructions
+
+The joint inference of a potential and an orbit distribution from line profiles has a long history. In spherical systems [Dejonghe and Merritt, pp. 531–534](https://articles.adsabs.harvard.edu/pdf/1992ApJ...391..531D) discuss inversion in a given potential and the strong restrictions imposed by a nonnegative distribution. See also [Merritt, §2](https://articles.adsabs.harvard.edu/pdf/1993ApJ...413...79M). Our ambiguity requires constructing an admissible isotropic law and a compatible mass distribution for each member of a family while also matching lensing and delays.
 
 The positive result uses a specified isotropic energy law. Knowing that the orbits are isotropic is a weaker assertion, as the exact example demonstrates. It matters that spectroscopy is limited to the monitored apertures. In (16) the energy law changes everywhere while the depth is adjusted only in the selected sky regions. Additional spectra away from them can expose the difference. The construction also exploits separate potential constants for a single variable knot. Multiple knots with independent delay differences across the same patches can cancel such constants [4]. Even ideal intrinsic spectra require that templates, foreground contamination and the instrumental response be controlled before the assumed profile error applies. The theorem treats none of the errors in imaging, redshifts or delay estimation.
 

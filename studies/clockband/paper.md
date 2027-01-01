@@ -6,7 +6,7 @@ Which quantum energy spectra can accompany a given distribution of initial condi
 
 Write $h=\hbar$. In the classical Newtonian problem the diameter of a system can diverge at a finite time without a collision. The quantum evolution remains unitary. How narrowly can the energy of such a state be prepared if its initial classical distribution is specified?
 
-The starting point is [OpenAI, *Newtonian explosions and superlinear escape in the semiclassical limit*](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf), dated December 29 and released December 31, 2026. We call it the propagation paper below. Its Corollary 9.1 bounds the Fourier transform of the narrow-window spectrum by the overlap of the lifetime law with its translate. Theorem 9.4 obtains the sharp standard deviation $\pi h/L$ to leading order when lifetimes are confined to an interval of length $L$, and realizes it on one orbit.
+The starting point is [OpenAI, *Newtonian explosions and superlinear escape in the semiclassical limit*](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf), dated December 29 and released December 31, 2026. We call it the propagation paper below. Its Corollary 9.1 bounds the Fourier transform of the narrow-window spectrum by the overlap of the lifetime law with its translate. Its Theorem 9.4 already proves that finite limiting lower energy width in units of $h$ forces the finite-lifetime marginal to have a density whose square root, extended by zero, is in $H^1$ with derivative norm at most that width. It derives the sharp interval bound $\pi/L$ in these units, including one-orbit pure-state attainment. The question here is which full spectra are possible after fixing the entire initial law.
 
 Here we retain the entire initial law. The distinction matters even on a single energy shell. A smooth lifetime density can result either from spreading a state along one trajectory or from picking just one point on each of many trajectories. Only the former permits energy concentration at scale $h$ in this comparison. We prove a necessary and sufficient spectral representation, including partial loss of spectral mass, and construct pure states reaching every allowed law.
 
@@ -82,6 +82,8 @@ $$
 \tag{5}
 $$
 When finite, this is attained in the limit by pure states. The derivative in (4) acts along one classical motion. Taking a derivative after mixing the trajectories can discard information.
+
+With the translation Fisher information $I(f)=4\|(\sqrt f)'\|_2^2$, equation (4) is one quarter of the average conditional Fisher information. Mixing can lower it by the ordinary norm contraction applied to $(\sqrt{f_y(s)})_y$ in $L^2(\pi)$. This has the form of the [Braunstein–Caves information inequality](https://doi.org/10.1103/PhysRevLett.72.3439). For the limiting lower bound one could also retain the trajectory label in the positive matrix argument of Corollary 9.1 in the propagation paper and apply the difference quotients of its Theorem 9.4 in $L^2(d\pi\,ds)$. Our purpose in deriving (5) from (2) is to treat necessity and attainability within the spectral classification.
 
 The overlap estimates of the propagation paper already imply lifetime-based bounds. Our proof first constructs a positive operator for each trajectory separately. Its time diagonal is dominated by the conditional law, and its frequency diagonal contributes to the spectrum. Conversely we build pure states that reproduce both diagonals, with no choice of the prescribed energy centers left to the construction.
 
@@ -205,7 +207,7 @@ Set $u_{yj}=R(y)^{1/2}e_j$ for an orthonormal basis $(e_j)$ of the time space. T
 
 ## 5. Realizing a profile on a regular arc
 
-Time averaging propagated packets is a standard way to form narrow-energy states. See [Eswarathasan and Nonnenmacher](https://arxiv.org/abs/1507.08371), §5, and the propagation paper, proof of Theorem 9.4. Here we need to keep the specified $E_h$, allow arbitrary complex time profiles, and separate coherent superpositions giving a mixed limiting time operator. We give the local estimates.
+Time averaging propagated packets is a standard way to form narrow-energy states. See [Eswarathasan and Nonnenmacher](https://arxiv.org/abs/1507.08371), §5, and the propagation paper, proof of Theorem 9.4. Here we need to keep the specified $E_h$, allow arbitrary complex time profiles, and separate coherent superpositions giving a mixed limiting time operator. We give the local estimates. An earlier coherent-state superposition on periodic orbits appears in [Paul and Uribe, Eq. (4)](https://www.numdam.org/item/AIHPA_1993__59_4_357_0.pdf).
 
 Write $g_{h,z}$ for the normalized packet at $z=(x_0,p_0)$ with wave function
 $$
@@ -333,7 +335,7 @@ $$
 \int \sum_j\|u_{yj}'\|_2^2\,\pi(dy)
 \ \ge\ \mathcal D(\mu)^2 .
 $$
-Indeed the Euclidean norm of the vector $(u_{yj}(s))_j$ is $\sqrt{f_y(s)}$, and the norm is a contraction. The last Sobolev bound follows by taking difference quotients and using the Hilbert-valued derivative bound on the full line.
+Indeed the Euclidean norm of the vector $(u_{yj}(s))_j$ is $\sqrt{f_y(s)}$, and the norm is a contraction. The last Sobolev bound follows by taking difference quotients and using the Hilbert-valued derivative bound on the full line. This is the Hilbert-valued diamagnetic inequality. For the scalar phase and Fisher decomposition see [Hamilton, Mosna and Delle Site, Eqs. (11)–(14)](https://arxiv.org/abs/physics/0609148).
 
 When (4) is finite use the single profile $\sqrt{f_y}$ for each $y$. It is in $H^1(\mathbb R)$ and vanishes off the time interval, hence is approximable in $H^1$ by smooth functions compactly supported inside that interval. This uses the zero boundary traces, also valid at a finite endpoint of a half-line. In the finite-mixture approximation in §6 include the integrable scalar squared derivative norm among the quantities to be matched. Finite sums approximate its expectation along with the bounded test values, for example by the law of large numbers. Equation (20) and the diagonal argument then give a limiting second moment about $E_h$ equal to $\mathcal D(\mu)^2$ in scaled units. Since the variance is no larger, (5) gives equality. This proves Theorem 2.
 
@@ -413,7 +415,7 @@ All statements concern the semiclassical limit with the specified initial laws. 
 
 ## 10. Reproducible spectral bounds
 
-Run **python3 check.py** with Python 3.10 or later. The following values enclose the largest possible limiting probability in (21) when the launch law can be chosen on a sufficiently long orbit. Entries are rounded to nine decimals with absolute error below $10^{-9}$.
+Run **python3 check.py** with Python 3.10 or later. These are certified evaluations of the classical leading prolate concentration eigenvalue at $c=BL/4$. They enclose the largest possible limiting probability in (21) when the launch law can be chosen on a sufficiently long orbit. Entries are rounded to nine decimals with absolute error below $10^{-9}$.
 
 | $BL/(2\pi)$ | Probability |
 |---:|---:|

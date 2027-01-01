@@ -12,7 +12,7 @@ In an ideal gas on growing curved surfaces, we compared the busiest excited stat
 
 **Conditional extension · Partial check**
 
-Small permutations check dependence in finite systems. The limiting law uses explicit spectral and geometric conditions. Additional arithmetic input extends the range of surfaces.
+Small permutations check dependence in finite systems. The limiting law uses explicit spectral and geometric conditions. Additional arithmetic input extends the range of surfaces. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/pose.pdf) · [Review](review.md) · [Lean](../../formal/Pose.lean)
 
-Four distances always leave some robot positions or headings ambiguous. Five can work everywhere with a special design. We put tags on the robot in a circle and matching anchors in the room on an ellipse.
+For a robot moving in a plane, four fixed pairs of tags and anchors always leave some poses ambiguous. Five distances can determine position and heading everywhere. Our layout pairs tags on a circle with anchors on an ellipse.
 
 ## Reproduce the checks
 

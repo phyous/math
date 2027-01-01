@@ -5,7 +5,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from impact import CLAIMS, TESTS, assess
+from impact import CLAIMS, TESTS
+from quality import check as check_quality
 
 root = Path(__file__).resolve().parents[1]
 repo = "https://github.com/phyous/math"
@@ -191,6 +192,7 @@ def count(k):
 
 
 def check():
+    check_quality(records)
     ids = {d["id"] for d in records}
     assert ids.isdisjoint(series) and set(series).isdisjoint(groups)
     for d in records:
@@ -208,7 +210,6 @@ def check():
         assert 42 <= len(d["scopeNote"].strip()) <= 350, d["id"]
         if d["claimKind"] in {"conditional", "proposal"}:
             assert d["impactProfile"]["advance"] <= 2 and d["impact"] == "minor", d["id"]
-        assert assess(d["impactProfile"]) == (score, d["impact"]), d["id"]
         assert 40 <= len(d["impactReason"].strip()) <= 390, d["id"]
     assert set(highlights) <= {d["id"] for d in records if d["impact"] == "significant"}
     assert len(records) == len({d["illustration"] for d in records})

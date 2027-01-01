@@ -8,7 +8,7 @@ A small object circling a spinning black hole loses angular momentum to gravitat
 
 **Proposed formula · Partial check**
 
-The outside radial test assumes the disputed spin selection. Direct shooting checks the physical boundary at first order. The full identification of the spin-nine term remains open.
+The outside radial test assumes the disputed spin selection. Direct shooting checks the physical boundary at first order. The full identification of the spin-nine term remains open. A necessary step remains open. The proposal is capped at 2/4 for Advance.
 
 ## Why it matters
 

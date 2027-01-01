@@ -8,7 +8,7 @@ Two lights can give off the same average number of photons. One makes a detector
 
 **Equivalence · Examples only**
 
-Synthetic thermal mixtures test the limits of a two-frequency rule. The equivalence concerns the limiting inversion error under exact measurements.
+Synthetic thermal mixtures test the limits of a two-frequency rule. The equivalence concerns the limiting inversion error under exact measurements. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

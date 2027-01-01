@@ -1,0 +1,127 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Raised d=4 main term",
+        "edits": [
+          [
+            "check.py",
+            "6 / PI**2",
+            "D(\"6.06\") / PI**2"
+          ]
+        ],
+        "guard": "leading coefficient mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Lowered d=4 main term",
+        "edits": [
+          [
+            "check.py",
+            "6 / PI**2",
+            "D(\"5.94\") / PI**2"
+          ]
+        ],
+        "guard": "leading coefficient mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Wrong zeta multiplier in d=7",
+        "edits": [
+          [
+            "check.py",
+            "315 * Z7",
+            "312 * Z7"
+          ]
+        ],
+        "guard": "leading coefficient mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Wrong d=8 main term",
+        "edits": [
+          [
+            "check.py",
+            "2 * PI**4",
+            "D(\"2.05\") * PI**4"
+          ]
+        ],
+        "guard": "leading coefficient mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Overstated lower bound",
+        "edits": [
+          [
+            "check.py",
+            "lb = K[d]",
+            "lb = 25 * K[d]"
+          ]
+        ],
+        "guard": "scaled obstruction mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Missing third difference norm",
+        "edits": [
+          [
+            "check.py",
+            "norm = 8",
+            "norm = 1"
+          ]
+        ],
+        "guard": "difference norm mismatch",
+        "target": "component"
+      },
+      {
+        "name": "Wrong eight-square formula",
+        "edits": [
+          [
+            "check.py",
+            "a[n] == 16 * sum",
+            "a[n] == 8 * sum"
+          ]
+        ],
+        "guard": "assert a[n] == 8 * sum",
+        "target": "component"
+      },
+      {
+        "name": "Wrong dimension for the averaging factor",
+        "edits": [
+          [
+            "check.py",
+            "(1 - D(2) ** (-7)) / (7 * h)",
+            "(1 - D(2) ** (-6)) / (6 * h)"
+          ]
+        ],
+        "guard": "averaged shell mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Only one radius average",
+        "edits": [
+          [
+            "check.py",
+            "R**7 * j**2",
+            "R**7 * j"
+          ]
+        ],
+        "guard": "averaged shell mismatch",
+        "target": "headline"
+      },
+      {
+        "name": "Wrong obstruction threshold",
+        "edits": [
+          [
+            "stress.py",
+            "(d >= 7)",
+            "(d >= 6)"
+          ]
+        ],
+        "guard": "threshold direction mismatch",
+        "target": "component"
+      }
+    ]
+  }
+]

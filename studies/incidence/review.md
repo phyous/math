@@ -19,3 +19,7 @@ A second reviewer derived an estimate using the number of rows left after the pi
 An [independent calculation](challenge.py) sums the two conditional probabilities over the reverse ranks in 780 shapes. It recomputes the finite differences including the entire 4-by-7 array and tests reconstruction well beyond the interpolation grid. Three transcription errors in the printed entries were corrected against this calculation. The constant would fail for the proposed formula without the special three-column slope or without ordering the two dimensions first. At four columns the large-row limit also rules out a smaller uniform constant for that particular comparison.
 
 Only the earlier estimate is in the full Lean submission. The last section uses a written proof and exact arithmetic. These two analyses count as a single finding.
+
+## Second comparison with earlier work, January 1, 2027
+
+At $U=5d^3$, substituting into $256d^5 U^2$ gives $6400d^{11}$. Dividing by $102.4d^{11}$ gives $62.5$. This compares two upper estimates on the common domain, with the same cutoff. It gives no such factor in actual running time. The public challenge records a different comparison, and the submitted proof uses a larger coefficient. Lemma 3 rederives an inherited path estimate.

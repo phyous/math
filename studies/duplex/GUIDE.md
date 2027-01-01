@@ -4,17 +4,17 @@
 
 **118 · Celestial mechanics · Minor · 9/20** · Research draft awaiting independent review
 
-Fix either reading’s code and the other codes still carry the full raw output weights of a universal machine. Extremely large readings at either end can also coexist with a bounded opposite end.
+Prescribe either word and the remaining raw weights form a universal output law. We characterize which rules for combining the readings preserve universality on the strength of this property alone. Universality of the full pair on these levels remains open.
 
 ## What we found
 
-In an idealized system of six or more gravitating bodies, the probability that two coded observations agree can be an algorithmically random number. The result keeps both energy and angular momentum fixed.
+Assuming the proposed orbit construction for six or more gravitating bodies, two coded readings can agree with algorithmically random probability even in the center-of-mass frame at fixed energy and angular momentum, or at zero energy.
 
 [OpenAI · Newtonian gravity IV, Theorems 6.1 and 8.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026/paper.pdf)
 
 **Conditional result · Partial check**
 
-Orbits and coding examples test the readout. The realization in a gravitational system uses a proposed orbit construction with specified parameters.
+Orbits and coding examples test the readout. The realization in a gravitational system uses a proposed orbit construction with specified parameters. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

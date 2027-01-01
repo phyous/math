@@ -14,7 +14,7 @@ A particle starting high inside a narrowing cusp can take arbitrarily long to mi
 
 **Conditional extension · Partial check**
 
-The simulation tests a killed cusp process. The full manifold mixing bounds assume spectral control. The cusp calculation survives independently of the proposed general application.
+The simulation tests a killed cusp process. The full manifold mixing bounds assume spectral control. The cusp calculation survives independently of the proposed general application. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

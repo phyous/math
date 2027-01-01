@@ -17,7 +17,7 @@ $$
 $$
 The colon denotes matrix contraction. The periodic solution is understood in the viscosity sense for $d=0$ and classically for $d>0$. The speed per unit normal is $c_\delta(d)/h$.
 
-[Lyu, Xin and Yu](https://arxiv.org/abs/1703.07050v2), Theorem 1.1, proved strict decrease for a shear depending on one spatial variable in two dimensions. Their Section 2.2 studies the higher-dimensional perturbation at fixed $d$. In contrast, [Tran, Xin and Yu](https://arxiv.org/abs/2607.25185v1), Theorem 1, give a three-dimensional shear exhibiting acceleration. Their question on p. 3 is whether the weak-flow slowdown at a Diophantine direction survives the limit $d\downarrow0$ with the amplitude fixed.
+[Lyu, Xin and Yu, Theorem 1.1(2)](https://doi.org/10.1007/s00220-017-3060-1) proved strict decrease in two dimensions for nonconstant shear and a normal with nonzero component along the flow. Their §2.2 predicts slowdown for weak flows in higher dimensions at fixed diffusivity. [Xin, Yu and Ronney, Question 8](https://doi.org/10.1090/bull/1838) ask whether the derivative is always negative for nonconstant three-dimensional shear. [Tran, Xin and Yu, Theorem 1 and Remark 1](https://arxiv.org/abs/2607.25185v1) disprove this. On p. 3 they ask whether the weak-flow prediction for a Diophantine direction persists as $d\downarrow0$ with amplitude fixed.
 
 [Zhang and Cui](https://github.com/DelicateNorman/weak-shear-curvature/blob/ac6b5407c0675fc64f5af740303eaf4fdce65778/proof.md), pp. 1, 3–4 and 9–11, give a nonsymmetric weak-shear counterexample and ask the following sharper question. Suppose $f$ is a nonconstant real mean-zero trigonometric polynomial, $f(-x)=f(x)$ and $(p,1)$ is Diophantine. Must
 $$
@@ -28,7 +28,7 @@ hold for every sufficiently small $\delta>0$? They prove (2) for $d\ge\delta^m$ 
 
 We give an all-$d$ result with a measure bound on the remaining amplitudes. We also compare two arbitrary positive diffusivities at the amplitudes covered. In particular, any counterexample to (2) requires an amplitude in a very small exceptional set **and** a diffusivity below a corresponding threshold.
 
-For background on (1), [Mitake, Mooney, Tran, Xin and Yu](https://arxiv.org/abs/2303.16304v2), Lemma 3.1 and (3.4)–(3.5), give the periodic corrector and a gradient bound uniform for $0<d\le1$ after a change of spatial units. Compactness after normalization, followed by viscosity stability as $d\downarrow0$, gives an inviscid solution. Uniqueness of the constant at zero follows by doubling variables. At a maximum of $v(x)-w(y)-|x-y|^2/(2\epsilon)$ the two test gradients agree and $x-y\to0$, giving $c_v\ge c_w$ in the limit. Interchange $v,w$ for equality. Testing against a smooth periodic trial $V$ at the two extrema of $v-V$ gives
+For background on (1), [Mitake, Mooney, Tran, Xin and Yu](https://arxiv.org/abs/2303.16304v2), also in [Math. Ann. 391 (2025)](https://doi.org/10.1007/s00208-024-02983-w), Lemma 3.1 and (3.4)–(3.5), give the periodic corrector and a gradient bound uniform for $0<d\le1$ after a change of spatial units. Compactness after normalization, followed by viscosity stability as $d\downarrow0$, gives an inviscid solution. Uniqueness of the constant at zero follows by doubling variables. At a maximum of $v(x)-w(y)-|x-y|^2/(2\epsilon)$ the two test gradients agree and $x-y\to0$, giving $c_v\ge c_w$ in the limit. Interchange $v,w$ for equality. Testing against a smooth periodic trial $V$ at the two extrema of $v-V$ gives
 $$
  \min F_d[V]\le c_\delta(d)\le\max F_d[V]. \tag{3}
 $$
@@ -107,7 +107,7 @@ Use the mean of each known right-hand term to choose the next constant, then div
 $$
  \langle v_i v_{jl}\rangle=0
 $$
-for every periodic $v$, with subscripts here denoting spatial derivatives. Pair opposite Fourier modes. The remaining quadratic term uses $H''(p)=A(p)/h$, giving (5), in agreement with Zhang and Cui, p. 9. Thus by (3) for each fixed $d$,
+for every periodic $v$, with subscripts here denoting spatial derivatives. Pair opposite Fourier modes. The remaining quadratic term uses $H''(p)=A(p)/h$, giving (5) as in Zhang and Cui, p. 9, (12). Compare the earlier fixed-$d$ calculation of [Lyu, Xin and Yu, §2.2, p. 529 following (2.14)](https://www.math.uci.edu/~jxin/CMP_curv_shear_2018.pdf#page=15). For the unit normal $(p,1)/h$ and their diffusivity $d/(2\pi)$, their Fourier denominator becomes ours. Their numerator uses $|k|^2$ where the Hessian of the norm gives the projected square $\alpha_k=|k|^2-\beta_k^2$ in this shear reduction. Both coefficients predict slowdown at fixed diffusivity. Thus by (3) for each fixed $d$,
 $$
  c_\delta(d)=h+\delta^2 a(d)+O_d(\delta^3). \tag{9}
 $$

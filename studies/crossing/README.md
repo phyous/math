@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/crossing.pdf) · [Review](review.md) · [Lean](../../formal/Crossing.lean)
 
-Two suitably aligned tidal axes per observer can test for smooth passage across a null boundary. Four suffice when the direction is unknown. We find the unique arrangement of four axes with the strongest worst-case response.
+Suppose a vacuum region has a C² continuation and a C¹ null edge. Two aligned tidal records per falling observer can test for smooth passage. The test requires a tube of observers. Four fixed axes work for all edge directions.
 
 ## Reproduce the checks
 

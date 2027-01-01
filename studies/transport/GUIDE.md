@@ -14,7 +14,7 @@ Conditional on a reported stable deterministic singularity, every fixed finite s
 
 **Conditional result · Partial check**
 
-Checks of frequency shifts and shear projections do not test collapse. The probability bound requires a stable deterministic singularity and a specified strong-solution model.
+Checks of frequency shifts and shear projections do not test collapse. The probability bound requires a stable deterministic singularity and a specified strong-solution model. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

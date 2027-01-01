@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/clockband.pdf) · [Review](review.md) · [Lean](../../formal/Clockband.lean)
 
-Two ensembles can have identical explosion times, classical energy and pair separations yet completely different energy resolution. One can keep a spectral peak on the scale of Planck’s constant. The other loses all probability from every window of that width.
+For a fixed distribution of classical launches that escape in finite time at a common energy, we characterize the limiting quantum energy spectra on the scale of Planck’s constant. Pure states can realize every allowed limit.
 
 ## Reproduce the checks
 

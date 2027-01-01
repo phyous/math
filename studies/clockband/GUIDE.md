@@ -4,11 +4,11 @@
 
 **19 · Semiclassical dynamics · Significant · 14/20** · Research draft awaiting independent review
 
-An exact formula relates the narrowest energy spread to the distribution of starting points along individual trajectories. Even a small change in that distribution can multiply the cost by any factor while leaving all pair separation statistics unchanged.
+Two ensembles can share the same explosion times and pair separations while only one admits a narrow energy peak. The other loses all probability from every window of that width. The distribution of starting points along each trajectory explains the difference.
 
 ## What we found
 
-Two ensembles can have identical explosion times, classical energy and pair separations yet completely different energy resolution. One can keep a spectral peak on the scale of Planck’s constant. The other loses all probability from every window of that width.
+For a fixed distribution of classical launches that escape in finite time at a common energy, we characterize the limiting quantum energy spectra on the scale of Planck’s constant. Pure states can realize every allowed limit.
 
 [OpenAI, Newtonian explosions and superlinear escape in the semiclassical limit, §§1, 7 and 9](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf)
 
@@ -28,7 +28,7 @@ An exact spectral classification turns a lifetime uncertainty bound into sharp p
 
 ## Connection to OpenAI · 31 Dec 2026
 
-The December paper gives a bound from the distribution of explosion times. We adapt its escape argument and keep track of individual trajectories to find the exact limits for each initial distribution.
+The source gives a bound from the square root of the explosion-time density and an optimal interval example. This paper characterizes all allowed limiting energy distributions after fixing the locations on individual orbits and proves every allowed spectrum can be prepared in the pure-state limit.
 
 ## Proof and calculations
 

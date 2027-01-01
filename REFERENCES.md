@@ -2,7 +2,7 @@
 
 [Collection](README.md#table-of-contents) · [Illustrated explanations](https://phyous.github.io/math/) · [Connections to the math release](studies/source/APPLICATIONS.md)
 
-The 183 manuscripts link to **693 arXiv records**, **234 DOIs**, **18 HexagonMath preprints** and **15 papers from OpenAI’s December 31 release**. This index lets you search for a paper by title and see which studies use it. Select the number after “also in” to compare the other study. The manuscript gives the exact theorem, page or data source where applicable.
+The 183 manuscripts link to **714 arXiv records**, **243 DOIs**, **18 HexagonMath preprints** and **15 papers from OpenAI’s December 31 release**. This index lets you search for a paper by title and see which studies use it. Select the number after “also in” to compare the other study. The manuscript gives the exact theorem, page or data source where applicable.
 
 We read the links from the [individual PDFs](docs/papers), grouped versions of each arXiv or HexagonMath identifier and kept the first link for each identifier in each study. Titles come from [arXiv](https://info.arxiv.org/help/api/index.html), [Crossref](https://www.crossref.org/), [DataCite](https://datacite.org/), [HexagonMath](https://hexagonmath.org/) and [OpenAI’s release history](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026). A preprint and its journal DOI can count separately. Books, repositories and other sources without these links remain in the articles. Checking identifiers and titles leaves the scientific claims and their priority open to review.
 
@@ -84,9 +84,108 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2604.24307](https://arxiv.org/abs/2604.24307) · Explanation Systems for Approval-Based Multiwinner Voting
 - [2512.16895](https://arxiv.org/abs/2512.16895) · On the Edge of Core (Non-)Emptiness: An Automated Reasoning Approach to Approval-Based Multi-Winner Voting
 
+<a id="refs-seismic"></a>
+
+## 07 · Statistical seismology
+
+[What if an earthquake is included in its own warning sign?](https://phyous.github.io/math/#seismic) · [PDF](docs/papers/seismic.pdf) · [Guide](studies/seismic/GUIDE.md)
+
+- [2601.08356](https://arxiv.org/abs/2601.08356v3) · Large earthquakes follow highly unequal ones
+- [10.1103/x98d-gtg4](https://doi.org/10.1103/x98d-gtg4) · Large earthquakes follow highly unequal ones
+
+<a id="refs-thaw"></a>
+
+## 08 · Planetary climate dynamics
+
+[Can a climate cycle look chaotic for millions of years?](https://phyous.github.io/math/#thaw) · [PDF](docs/papers/thaw.pdf) · [Guide](studies/thaw/GUIDE.md)
+
+- [2607.12972](https://arxiv.org/abs/2607.12972v1) · When Stabilizing Feedbacks Wreak Havoc in Habitable Planets: Chaos at the Freezing Point in a Four-Feedback Climate Model
+- [2602.10369](https://arxiv.org/abs/2602.10369v1) · Not Earth-like Yet Temperate? More Generic Climate Feedback Configurations Still Allow Temperate Climates in Habitable Zone Exo-Earth Candidates
+- [2206.13873](https://arxiv.org/abs/2206.13873) · High-order Lohner-type algorithm for rigorous computation of Poincar'e maps in systems of Delay Differential Equations with several delays
+- [2607.22475](https://arxiv.org/abs/2607.22475) · On the alleged chaos in periodically forced traveling-wave reductions of fractional WBBM models: a quantitative re-examination
+- [10.3847/2041-8213/ae8a43](https://doi.org/10.3847/2041-8213/ae8a43) · When Stabilizing Feedbacks Wreak Havoc in Habitable Planets: Chaos at the Freezing Point in a Four-feedback Climate Model
+
+<a id="refs-beams"></a>
+
+## 09 · Gravitational radiation and variational analysis
+
+[How tightly can a short gravitational pulse concentrate its energy?](https://phyous.github.io/math/#beams) · [PDF](docs/papers/beams.pdf) · [Guide](studies/beams/GUIDE.md)
+
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf) · Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity · also in [111](#refs-snapshot)
+- [10.5281/zenodo.25689861](https://doi.org/10.5281/zenodo.25689861) · Law Zero II - Sharp Universal Bounds on Gravitational-Wave Memory: Exact Recoil Thresholds, BMS-Invariant Radiation Geometry, Rényi Information, Quantum Energy Flow and Numerical-Relativity Validation
+- [1411.5745](https://arxiv.org/abs/1411.5745) · Gravitational Memory, BMS Supertranslations and Soft Theorems
+
+<a id="refs-mesh"></a>
+
+## 10 · Computational fluid dynamics
+
+[Could a flow simulation miss a singularity between output times?](https://phyous.github.io/math/#mesh) · [PDF](docs/papers/mesh.pdf) · [Guide](studies/mesh/GUIDE.md)
+
+- [2612.09131](https://arxiv.org/abs/2612.09131v2) · Recent AI Constructions of Navier--Stokes Singularities Viewed in the Light of Classical Vortex Dynamics · also in [12](#refs-flux)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes IV: Stability of a self-sustaining cascade
+- [1908.04958](https://arxiv.org/abs/1908.04958) · Quantitative bounds for critically bounded solutions to the Navier-Stokes equations
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [math/0607181](https://arxiv.org/abs/math/0607181) · A Posteriori Regularity of the Three-dimensional Navier-Stokes Equations from Numerical Computations
+- [math/0701341](https://arxiv.org/abs/math/0701341) · An a posteriori condition on the numerical approximations of the Navier-Stokes equations for the existence of a strong solution
+- [2609.16157](https://arxiv.org/abs/2609.16157) · Computer-assisted global regularity across nonlinear families of three-dimensional periodic Navier-Stokes flows
+- [10.5281/zenodo.24961540](https://doi.org/10.5281/zenodo.24961540) · RESIDUAL-BASED CONDITIONAL REGULARITY, SPECTRAL CONTINUATION, AND A FINITE-HORIZON REDUCTION OF GLOBAL SMOOTHNESS FOR THREE-DIMENSIONAL PERIODIC NAVIER–STOKES EQUATIONS DONNY E. GILLSON
+- [2604.23159](https://arxiv.org/abs/2604.23159) · The Energy Based Near Singularity for Fourier Spectral 3D Navier-Stokes Equations
+- [1501.01043](https://arxiv.org/abs/1501.01043) · Frequency localized regularity criteria for the 3D Navier-Stokes equations
+- [2603.23293](https://arxiv.org/abs/2603.23293) · Orbit-Level Stretching in Cubic Fourier-Galerkin Navier-Stokes: Sharp Incidence, Spectral Decay, and a Continuation Criterion
+- [1611.04725](https://arxiv.org/abs/1611.04725) · On regularity and singularity for $L^infty(0,T;L^{3,w}(mathbb{R}^3))$ solutions to the Navier-Stokes equations
+
+<a id="refs-abcflow"></a>
+
+## 11 · Fluid dynamics
+
+[When does a localized ABC flow stay smooth?](https://phyous.github.io/math/#abcflow) · [PDF](docs/papers/abcflow.pdf) · [Guide](studies/abcflow/GUIDE.md)
+
+- [2311.01369](https://arxiv.org/pdf/2311.01369) · Localization of Beltrami fields: global smooth solutions and vortex reconnection for the Navier-Stokes equations · also in [58](#refs-cloud)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [2509.18595](https://arxiv.org/abs/2509.18595) · Arbitrary norm growth in the 3D Navier-Stokes equations · also in [13](#refs-defect)
+- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [13](#refs-defect), [58](#refs-cloud)
+- [2203.07950](https://arxiv.org/pdf/2203.07950) · On some properties of the curl operator and their consequences for the Navier-Stokes system
+- [1303.1215](https://arxiv.org/abs/1303.1215) · On the Global Regularity of a Helical-decimated Version of the 3D Navier-Stokes Equations · also in [13](#refs-defect)
+- [1505.00142](https://arxiv.org/pdf/1505.00142) · Structure of Helicity and Global Solutions of Incompressible Navier-Stokes Equation · also in [13](#refs-defect)
+
+<a id="refs-flux"></a>
+
+## 12 · Fluid dynamics
+
+[Can one separation in a flow rule out an impending singularity?](https://phyous.github.io/math/#flux) · [PDF](docs/papers/flux.pdf) · [Guide](studies/flux/GUIDE.md)
+
+- [2612.09131](https://arxiv.org/abs/2612.09131v2) · Recent AI Constructions of Navier--Stokes Singularities Viewed in the Light of Classical Vortex Dynamics · also in [10](#refs-mesh)
+- [2111.03493](https://arxiv.org/abs/2111.03493) · Self-Regularization in turbulence from the Kolmogorov 4/5-Law and Alignment
+- [1710.05569](https://arxiv.org/abs/1710.05569) · A regularity criterion for the Navier-Stokes equation involving only the middle eigenvalue of the strain tensor
+- [10.2307/1970980](https://doi.org/10.2307/1970980) · Inequalities in Fourier Analysis · also in [120](#refs-induction)
+- [1708.09787](https://arxiv.org/abs/1708.09787) · Leray's fundamental work on the Navier-Stokes equations: a modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace" · also in [113](#refs-vortex)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [1803.09695](https://arxiv.org/abs/1803.09695v1) · A sufficient condition for the Kolmogorov 4/5 law for stationary martingale solutions to the 3D Navier-Stokes equations
+- [2310.01375](https://arxiv.org/abs/2310.01375) · Scaling laws and exact results in turbulence
+- [2609.23868](https://arxiv.org/abs/2609.23868) · The Positive Defect Problem: Target and Admissibility Criteria for a Programmatic Search for Unforced Navier-Stokes Blowup
+- [2301.04489](https://arxiv.org/abs/2301.04489) · Pressure, Intermittency, Singularity
+- [1707.02372](https://arxiv.org/abs/1707.02372) · On the possible time singularities for the 3D Navier-Stokes equations
+- [1803.05569](https://arxiv.org/abs/1803.05569) · A Beale-Kato-Majda criterion with optimal frequency and temporal localization
+
+<a id="refs-defect"></a>
+
+## 13 · Fluid dynamics
+
+[How close to a curl eigenfield keeps a flow smooth?](https://phyous.github.io/math/#defect) · [PDF](docs/papers/defect.pdf) · [Guide](studies/defect/GUIDE.md)
+
+- [1711.02286](https://arxiv.org/pdf/1711.02286v1) · Global Solution for the incompressible Navier-Stokes equations] { Global Solution for the incompressible Navier-Stokes equations with a class of large data in $BMO^{-1}(mathbb{R}^3)$
+- [2509.18595](https://arxiv.org/pdf/2509.18595) · Arbitrary norm growth in the 3D Navier-Stokes equations · also in [11](#refs-abcflow)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [10.1016/j.jfa.2008.07.008](https://doi.org/10.1016/j.jfa.2008.07.008) · Ill-posedness of the Navier–Stokes equations in a critical space in 3D
+- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [11](#refs-abcflow), [58](#refs-cloud)
+- [10.1360/SCM-2019-0468](https://doi.org/10.1360/SCM-2019-0468) · Global solution for the incompressible Navier-Stokes equations with a class of large data in $~\bf{BMO^{-1}(\mathbb{R}^3)}$
+- [1505.00142](https://arxiv.org/abs/1505.00142) · Structure of Helicity and Global Solutions of Incompressible Navier-Stokes Equation · also in [11](#refs-abcflow)
+- [10.11948/20250371](https://doi.org/10.11948/20250371) · GLOBAL SOLUTION FOR THE INCOMPRESSIBLE MHD EQUATIONS WITH A CLASS OF LARGE DATA IN <inline-formula><tex-math id="M1">$ BMO^{-1}(\mathbb{R}^3) $</tex-math></inline-formula>
+- [1303.1215](https://arxiv.org/abs/1303.1215) · On the Global Regularity of a Helical-decimated Version of the 3D Navier-Stokes Equations · also in [11](#refs-abcflow)
+
 <a id="refs-disjoint"></a>
 
-## 07 · Graph pebbling
+## 14 · Graph pebbling
 
 [How much can you deliver when every move costs two for one?](https://phyous.github.io/math/#disjoint) · [PDF](docs/papers/disjoint.pdf) · [Guide](studies/disjoint/GUIDE.md)
 
@@ -102,105 +201,6 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2112.09753](https://arxiv.org/abs/2112.09753) · Pebbling in Powers of Paths
 - [HexagonMath 2612.11261](https://hexagonmath.org/2612.11261v1) · Positive Target Pebbling and Universal Large-Demand Bounds
 - [HexagonMath 2612.02445](https://hexagonmath.org/2612.02445v1) · A counterexample to Graham's pebbling conjecture
-
-<a id="refs-seismic"></a>
-
-## 08 · Statistical seismology
-
-[What if an earthquake is included in its own warning sign?](https://phyous.github.io/math/#seismic) · [PDF](docs/papers/seismic.pdf) · [Guide](studies/seismic/GUIDE.md)
-
-- [2601.08356](https://arxiv.org/abs/2601.08356v3) · Large earthquakes follow highly unequal ones
-- [10.1103/x98d-gtg4](https://doi.org/10.1103/x98d-gtg4) · Large earthquakes follow highly unequal ones
-
-<a id="refs-thaw"></a>
-
-## 09 · Planetary climate dynamics
-
-[Can a climate cycle look chaotic for millions of years?](https://phyous.github.io/math/#thaw) · [PDF](docs/papers/thaw.pdf) · [Guide](studies/thaw/GUIDE.md)
-
-- [2607.12972](https://arxiv.org/abs/2607.12972v1) · When Stabilizing Feedbacks Wreak Havoc in Habitable Planets: Chaos at the Freezing Point in a Four-Feedback Climate Model
-- [2602.10369](https://arxiv.org/abs/2602.10369v1) · Not Earth-like Yet Temperate? More Generic Climate Feedback Configurations Still Allow Temperate Climates in Habitable Zone Exo-Earth Candidates
-- [2206.13873](https://arxiv.org/abs/2206.13873) · High-order Lohner-type algorithm for rigorous computation of Poincar'e maps in systems of Delay Differential Equations with several delays
-- [2607.22475](https://arxiv.org/abs/2607.22475) · On the alleged chaos in periodically forced traveling-wave reductions of fractional WBBM models: a quantitative re-examination
-- [10.3847/2041-8213/ae8a43](https://doi.org/10.3847/2041-8213/ae8a43) · When Stabilizing Feedbacks Wreak Havoc in Habitable Planets: Chaos at the Freezing Point in a Four-feedback Climate Model
-
-<a id="refs-beams"></a>
-
-## 10 · Gravitational radiation and variational analysis
-
-[How tightly can a short gravitational pulse concentrate its energy?](https://phyous.github.io/math/#beams) · [PDF](docs/papers/beams.pdf) · [Guide](studies/beams/GUIDE.md)
-
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf) · Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity · also in [111](#refs-snapshot)
-- [10.5281/zenodo.25689861](https://doi.org/10.5281/zenodo.25689861) · Law Zero II - Sharp Universal Bounds on Gravitational-Wave Memory: Exact Recoil Thresholds, BMS-Invariant Radiation Geometry, Rényi Information, Quantum Energy Flow and Numerical-Relativity Validation
-- [1411.5745](https://arxiv.org/abs/1411.5745) · Gravitational Memory, BMS Supertranslations and Soft Theorems
-
-<a id="refs-mesh"></a>
-
-## 11 · Computational fluid dynamics
-
-[Could a flow simulation miss a singularity between output times?](https://phyous.github.io/math/#mesh) · [PDF](docs/papers/mesh.pdf) · [Guide](studies/mesh/GUIDE.md)
-
-- [2612.09131](https://arxiv.org/abs/2612.09131v2) · Recent AI Constructions of Navier--Stokes Singularities Viewed in the Light of Classical Vortex Dynamics · also in [13](#refs-flux)
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes IV: Stability of a self-sustaining cascade
-- [1908.04958](https://arxiv.org/abs/1908.04958) · Quantitative bounds for critically bounded solutions to the Navier-Stokes equations
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
-- [math/0607181](https://arxiv.org/abs/math/0607181) · A Posteriori Regularity of the Three-dimensional Navier-Stokes Equations from Numerical Computations
-- [math/0701341](https://arxiv.org/abs/math/0701341) · An a posteriori condition on the numerical approximations of the Navier-Stokes equations for the existence of a strong solution
-- [2609.16157](https://arxiv.org/abs/2609.16157) · Computer-assisted global regularity across nonlinear families of three-dimensional periodic Navier-Stokes flows
-- [10.5281/zenodo.24961540](https://doi.org/10.5281/zenodo.24961540) · RESIDUAL-BASED CONDITIONAL REGULARITY, SPECTRAL CONTINUATION, AND A FINITE-HORIZON REDUCTION OF GLOBAL SMOOTHNESS FOR THREE-DIMENSIONAL PERIODIC NAVIER–STOKES EQUATIONS DONNY E. GILLSON
-- [2604.23159](https://arxiv.org/abs/2604.23159) · The Energy Based Near Singularity for Fourier Spectral 3D Navier-Stokes Equations
-- [1501.01043](https://arxiv.org/abs/1501.01043) · Frequency localized regularity criteria for the 3D Navier-Stokes equations
-- [2603.23293](https://arxiv.org/abs/2603.23293) · Orbit-Level Stretching in Cubic Fourier-Galerkin Navier-Stokes: Sharp Incidence, Spectral Decay, and a Continuation Criterion
-- [1611.04725](https://arxiv.org/abs/1611.04725) · On regularity and singularity for $L^infty(0,T;L^{3,w}(mathbb{R}^3))$ solutions to the Navier-Stokes equations
-
-<a id="refs-abcflow"></a>
-
-## 12 · Fluid dynamics
-
-[When does a localized ABC flow stay smooth?](https://phyous.github.io/math/#abcflow) · [PDF](docs/papers/abcflow.pdf) · [Guide](studies/abcflow/GUIDE.md)
-
-- [2311.01369](https://arxiv.org/pdf/2311.01369) · Localization of Beltrami fields: global smooth solutions and vortex reconnection for the Navier-Stokes equations · also in [58](#refs-cloud)
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
-- [2509.18595](https://arxiv.org/abs/2509.18595) · Arbitrary norm growth in the 3D Navier-Stokes equations · also in [14](#refs-defect)
-- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [14](#refs-defect), [58](#refs-cloud)
-- [2203.07950](https://arxiv.org/pdf/2203.07950) · On some properties of the curl operator and their consequences for the Navier-Stokes system
-- [1303.1215](https://arxiv.org/abs/1303.1215) · On the Global Regularity of a Helical-decimated Version of the 3D Navier-Stokes Equations · also in [14](#refs-defect)
-- [1505.00142](https://arxiv.org/pdf/1505.00142) · Structure of Helicity and Global Solutions of Incompressible Navier-Stokes Equation · also in [14](#refs-defect)
-
-<a id="refs-flux"></a>
-
-## 13 · Fluid dynamics
-
-[Can one separation in a flow rule out an impending singularity?](https://phyous.github.io/math/#flux) · [PDF](docs/papers/flux.pdf) · [Guide](studies/flux/GUIDE.md)
-
-- [2612.09131](https://arxiv.org/abs/2612.09131v2) · Recent AI Constructions of Navier--Stokes Singularities Viewed in the Light of Classical Vortex Dynamics · also in [11](#refs-mesh)
-- [2111.03493](https://arxiv.org/abs/2111.03493) · Self-Regularization in turbulence from the Kolmogorov 4/5-Law and Alignment
-- [1710.05569](https://arxiv.org/abs/1710.05569) · A regularity criterion for the Navier-Stokes equation involving only the middle eigenvalue of the strain tensor
-- [10.2307/1970980](https://doi.org/10.2307/1970980) · Inequalities in Fourier Analysis · also in [120](#refs-induction)
-- [1708.09787](https://arxiv.org/abs/1708.09787) · Leray's fundamental work on the Navier-Stokes equations: a modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace" · also in [113](#refs-vortex)
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
-- [1803.09695](https://arxiv.org/abs/1803.09695v1) · A sufficient condition for the Kolmogorov 4/5 law for stationary martingale solutions to the 3D Navier-Stokes equations
-- [2310.01375](https://arxiv.org/abs/2310.01375) · Scaling laws and exact results in turbulence
-- [2609.23868](https://arxiv.org/abs/2609.23868) · The Positive Defect Problem: Target and Admissibility Criteria for a Programmatic Search for Unforced Navier-Stokes Blowup
-- [2301.04489](https://arxiv.org/abs/2301.04489) · Pressure, Intermittency, Singularity
-- [1707.02372](https://arxiv.org/abs/1707.02372) · On the possible time singularities for the 3D Navier-Stokes equations
-- [1803.05569](https://arxiv.org/abs/1803.05569) · A Beale-Kato-Majda criterion with optimal frequency and temporal localization
-
-<a id="refs-defect"></a>
-
-## 14 · Fluid dynamics
-
-[How close to a curl eigenfield keeps a flow smooth?](https://phyous.github.io/math/#defect) · [PDF](docs/papers/defect.pdf) · [Guide](studies/defect/GUIDE.md)
-
-- [1711.02286](https://arxiv.org/pdf/1711.02286v1) · Global Solution for the incompressible Navier-Stokes equations] { Global Solution for the incompressible Navier-Stokes equations with a class of large data in $BMO^{-1}(mathbb{R}^3)$
-- [2509.18595](https://arxiv.org/pdf/2509.18595) · Arbitrary norm growth in the 3D Navier-Stokes equations · also in [12](#refs-abcflow)
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
-- [10.1016/j.jfa.2008.07.008](https://doi.org/10.1016/j.jfa.2008.07.008) · Ill-posedness of the Navier–Stokes equations in a critical space in 3D
-- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [12](#refs-abcflow), [58](#refs-cloud)
-- [10.1360/SCM-2019-0468](https://doi.org/10.1360/SCM-2019-0468) · Global solution for the incompressible Navier-Stokes equations with a class of large data in $~\bf{BMO^{-1}(\mathbb{R}^3)}$
-- [1505.00142](https://arxiv.org/abs/1505.00142) · Structure of Helicity and Global Solutions of Incompressible Navier-Stokes Equation · also in [12](#refs-abcflow)
-- [10.11948/20250371](https://doi.org/10.11948/20250371) · GLOBAL SOLUTION FOR THE INCOMPRESSIBLE MHD EQUATIONS WITH A CLASS OF LARGE DATA IN <inline-formula><tex-math id="M1">$ BMO^{-1}(\mathbb{R}^3) $</tex-math></inline-formula>
-- [1303.1215](https://arxiv.org/abs/1303.1215) · On the Global Regularity of a Helical-decimated Version of the 3D Navier-Stokes Equations · also in [12](#refs-abcflow)
 
 <a id="refs-loss"></a>
 
@@ -265,7 +265,9 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/paper.pdf) · Newtonian explosions and superlinear escape in the semiclassical limit · also in [17](#refs-rebound), [62](#refs-partners), [118](#refs-duplex)
 - [1409.0048](https://arxiv.org/abs/1409.0048) · Noncollision Singularities in a Planar Four-body Problem · also in [04](#refs-widths)
+- [10.1103/PhysRevLett.72.3439](https://doi.org/10.1103/PhysRevLett.72.3439) · Statistical distance and the geometry of quantum states
 - [1507.08371](https://arxiv.org/abs/1507.08371) · Strong Scarring of Logarithmic Quasimodes
+- [physics/0609148](https://arxiv.org/abs/physics/0609148) · Classical kinetic energy, quantum fluctuation terms and kinetic-energy functionals
 - [10.1002/j.1538-7305.1961.tb03976.x](https://doi.org/10.1002/j.1538-7305.1961.tb03976.x) · Prolate Spheroidal Wave Functions, Fourier Analysis and Uncertainty - I
 
 <a id="refs-orbitphase"></a>
@@ -278,7 +280,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2609.23804](https://arxiv.org/abs/2609.23804) · Normalized Orbit Frames and Essential Spectrum
 - [2610.19545](https://arxiv.org/abs/2610.19545) · Normalized Orbit Frames and Essential Spectrum, II
 - [2511.15625](https://arxiv.org/abs/2511.15625) · Spectrum of normal operators that generate certain scalable iterative systems
+- [10.1007/BF02170999](https://doi.org/10.1007/BF02170999) · Scaling of matrices to achieve specified row and column sums
 - [1106.3847](https://arxiv.org/abs/1106.3847) · Interpolation and sampling in small Bergman spaces
+- [2406.18132](https://arxiv.org/abs/2406.18132) · Outperforming the Best 1D Low-Discrepancy Constructions with a Greedy Algorithm
+- [1710.01560](https://arxiv.org/abs/1710.01560) · Discrepancy results for the Van der Corput sequence
 - [1904.12529](https://arxiv.org/abs/1904.12529) · Random interpolating sequences in Dirichlet spaces
 
 <a id="refs-current"></a>
@@ -363,16 +368,18 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 ## 27 · Radiative transport
 
-[How deep does scattered light travel before it returns?](https://phyous.github.io/math/#bridge) · [PDF](docs/papers/bridge.pdf) · [Guide](studies/bridge/GUIDE.md)
+[When does counting light’s scattering events mislead a detector?](https://phyous.github.io/math/#bridge) · [PDF](docs/papers/bridge.pdf) · [Guide](studies/bridge/GUIDE.md)
 
 - [2603.10147](https://arxiv.org/abs/2603.10147v1) · Bridge Scaling in Conditioned Henyey-Greenstein Random Walks
 - [2606.15025](https://arxiv.org/abs/2606.15025v1) · Finite-Slab Reflectance and Transmittance for Henyey-Greenstein Scattering via a First-Passage Transfer Operator
 - [2607.00290](https://arxiv.org/abs/2607.00290v3) · Finite slab first passage statistics of Henyey Greenstein scattering
 - [2608.28940](https://arxiv.org/abs/2608.28940v1) · First-return statistics and the point-spread function of a Henyey-Greenstein random walk - a far-field stable law
 - [2601.00173](https://arxiv.org/abs/2601.00173v7) · First-Return Statistics in Henyey-Greenstein Scattering: Colored Motzkin Polynomials and the Cauchy Kernel
+- [10.1214/aop/1176996189](https://doi.org/10.1214/aop/1176996189) · An Invariance Principle for Random Walk Conditioned by a Late Return to Zero
 - [1204.6148](https://arxiv.org/abs/1204.6148) · An invariance principle for random walk bridges conditioned to stay positive
 - [1607.07757](https://arxiv.org/abs/1607.07757) · Limit theorems for Markov walks conditioned to stay positive under a spectral gap assumption
 - [1707.06129](https://arxiv.org/abs/1707.06129) · Conditioned local limit theorems for random walks defined on finite Markov chains
+- [cond-mat/9608093](https://arxiv.org/abs/cond-mat/9608093v1) · Anisotropic multiple scattering in diffusive media
 - [10.1088/1402-4896/adf80f](https://doi.org/10.1088/1402-4896/adf80f) · The discrete eigenvalues of the radiative transfer equation with Henyey-Greenstein scattering
 - [1905.07825](https://arxiv.org/abs/1905.07825v1) · Radiative transfer in half spaces of arbitrary dimension
 - [10.1214/aop/1176995155](https://doi.org/10.1214/aop/1176995155) · A Relation between Brownian Bridge and Brownian Excursion
@@ -439,6 +446,8 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2311.14646](https://arxiv.org/abs/2311.14646) · More is Better in Modern Machine Learning: when Infinite Overparameterization is Optimal and Overfitting is Obligatory
 - [10.5281/zenodo.25243797](https://doi.org/10.5281/zenodo.25243797) · When does one more observation help a well-tuned ridge regression? Two matrix inequalities fail, and the risk still falls
 - [1310.2526](https://arxiv.org/abs/1310.2526) · Brascamp-Lieb type inequalities on weighted Riemannian manifolds with boundary
+- [2210.08571](https://arxiv.org/pdf/2210.08571v3#page=6) · Dimension free ridge regression
+- [2403.08938](https://arxiv.org/pdf/2403.08938v1#page=14) · A non-asymptotic theory of Kernel Ridge Regression: deterministic equivalents, test error, and GCV estimator
 
 <a id="refs-workload"></a>
 
@@ -478,6 +487,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2112.03200](https://arxiv.org/abs/2112.03200v1) · Online Bin Packing with Known T
 - [10.1137/0222074](https://doi.org/10.1137/0222074) · On-Line Bin Packing of Items of Random Sizes, II
 - [10.1007/BF02579171](https://doi.org/10.1007/BF02579171) · The average-case analysis of some on-line algorithms for bin packing
+- [1211.2687](https://arxiv.org/pdf/1211.2687v2#page=25) · Online Stochastic Bin Packing
 - [1503.08796](https://arxiv.org/abs/1503.08796) · A Logarithmic Additive Integrality Gap for Bin Packing
 - [10.1090/S0002-9947-1988-0936807-0](https://doi.org/10.1090/S0002-9947-1988-0936807-0) · Exact bounds for the stochastic upward matching problem
 
@@ -525,8 +535,14 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 - [10.21468/SciPostPhys.20.1.014](https://doi.org/10.21468/SciPostPhys.20.1.014) · On the maximum compactness of neutron stars
 - [2612.43228](https://arxiv.org/abs/2612.43228) · Causal Limits on Neutron Star Observables
+- [1305.3510](https://arxiv.org/pdf/1305.3510) · The Nuclear Equation of State and Neutron Star Masses
+- [1512.07820](https://arxiv.org/pdf/1512.07820) · The Equation of State of Hot, Dense Matter and Neutron Stars
+- [astro-ph/9608179](https://arxiv.org/pdf/astro-ph/9608179) · Upper Limit Set by Causality on the Rotation and Mass of Uniformly Rotating Relativistic Stars
+- [astro-ph/9901118](https://arxiv.org/pdf/astro-ph/9901118) · On the minimum period of uniformly rotating meutron stars
+- [1808.02858](https://arxiv.org/pdf/1808.02858) · Tidal Deformabilities and Neutron Star Mergers
 - [10.5281/zenodo.25660854](https://doi.org/10.5281/zenodo.25660854) · Radial stability of relativistic stars with sound speed at most the speed of light: the compactness bound GM/(c²R) ≤ 0.35404… under the stability condition of the reference formulation
 - [10.5281/zenodo.24654818](https://doi.org/10.5281/zenodo.24654818) · Relativistic stars with sound speed at most the speed of light: the sharp compactness bound GM/(c²R) ≤ B* = 0.36376045…
+- [10.1103/PhysRev.172.1325](https://doi.org/10.1103/PhysRev.172.1325) · Equation of State at Supranuclear Densities and the Existence of a Third Family of Superdense Stars
 - [2410.21877](https://arxiv.org/abs/2410.21877) · Causality and perturbative-QCD constraints on first-order phase transitions in neutron stars
 - [2507.01371](https://arxiv.org/abs/2507.01371) · Self-bound hybrid stars with strong phase transitions can relieve major compact star observation tensions
 - [10.1086/147938](https://doi.org/10.1086/147938) · The Dynamical Instability of Gaseous Masses Approaching the Schwarzschild Limit in General Relativity.
@@ -720,6 +736,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [How many distances tell a robot where it is and which way it faces?](https://phyous.github.io/math/#pose) · [PDF](docs/papers/pose.pdf) · [Guide](studies/pose/GUIDE.md)
 
+- [2209.00567](https://arxiv.org/pdf/2209.00567v3#page=7) · Analysis of Indistinguishable Trajectories of a Nonholonomic Vehicle Subject to Range Measurements
 - [10.1109/TRO.2008.2006251](https://doi.org/10.1109/TRO.2008.2006251) · Robot-to-Robot Relative Pose Estimation From Range Measurements
 - [2209.06779](https://arxiv.org/abs/2209.06779) · Efficient Planar Pose Estimation via UWB Measurements
 - [1704.04677](https://arxiv.org/abs/1704.04677) · Kinematically Redundant Octahedral Motion Platform for Virtual Reality Simulations
@@ -769,10 +786,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 [Can a growing cloud of knotted vortices stay smooth?](https://phyous.github.io/math/#cloud) · [PDF](docs/papers/cloud.pdf) · [Guide](studies/cloud/GUIDE.md)
 
 - [2006.15033](https://arxiv.org/abs/2006.15033) · Beltrami fields exhibit knots and chaos almost surely
-- [2311.01369](https://arxiv.org/abs/2311.01369) · Localization of Beltrami fields: global smooth solutions and vortex reconnection for the Navier-Stokes equations · also in [12](#refs-abcflow)
+- [2311.01369](https://arxiv.org/abs/2311.01369) · Localization of Beltrami fields: global smooth solutions and vortex reconnection for the Navier-Stokes equations · also in [11](#refs-abcflow)
 - [1606.06176](https://arxiv.org/abs/1606.06176) · Vortex reconnection in the three dimensional Navier-Stokes equations
 - [math/0611044](https://arxiv.org/abs/math/0611044) · Wellposedness and stability results for the Navier-Stokes equations in ${mathbf R}^{3}$
-- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [12](#refs-abcflow), [14](#refs-defect)
+- [10.1006/aima.2000.1937](https://doi.org/10.1006/aima.2000.1937) · Well-posedness for the Navier–Stokes Equations · also in [11](#refs-abcflow), [13](#refs-defect)
 
 <a id="refs-crossing"></a>
 
@@ -781,8 +798,13 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 [How many tidal readings can tell whether spacetime continues smoothly?](https://phyous.github.io/math/#crossing) · [PDF](docs/papers/crossing.pdf) · [Guide](studies/crossing/GUIDE.md)
 
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf) · Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum · also in [109](#refs-horizon), [111](#refs-snapshot)
+- [gr-qc/0510072](https://arxiv.org/abs/gr-qc/0510072) · The Confrontation between General Relativity and Experiment
 - [1508.01810](https://arxiv.org/abs/1508.01810) · Constraints as evolutionary systems
 - [1008.4997](https://arxiv.org/abs/1008.4997) · The general theory of porcupines, perfect and imperfect
+- [10.1103/PhysRevLett.70.2367](https://doi.org/10.1103/PhysRevLett.70.2367) · Truncated icosahedral gravitational wave antenna
+- [gr-qc/9706062](https://arxiv.org/abs/gr-qc/9706062) · The TIGA technique for detecting gravitational waves with a spherical antenna
+- [gr-qc/9801027](https://arxiv.org/abs/gr-qc/9801027) · Deconvolving the information from an imperfect spherical gravitational wave antenna
+- [astro-ph/9904198](https://arxiv.org/abs/astro-ph/9904198) · Multiple mode gravitational wave detection with a spherical antenna
 - [0803.0648](https://arxiv.org/abs/0803.0648) · Space-time extensions II
 - [2301.00572](https://arxiv.org/abs/2301.00572) · Spacetime singularities and curvature blow-ups
 - [1107.0473](https://arxiv.org/abs/1107.0473) · Local extendability of Einstein vacuum manifolds
@@ -908,9 +930,11 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [When does smoothing a flame always slow it down?](https://phyous.github.io/math/#curvature) · [PDF](docs/papers/curvature.pdf) · [Guide](studies/curvature/GUIDE.md)
 
-- [1703.07050](https://arxiv.org/abs/1703.07050v2) · Curvature effect in shear flow: slowdown of turbulent flame speeds with Markstein number
+- [10.1007/s00220-017-3060-1](https://doi.org/10.1007/s00220-017-3060-1) · Curvature Effect in Shear Flow: Slowdown of Turbulent Flame Speeds with Markstein Number
+- [10.1090/bull/1838](https://doi.org/10.1090/bull/1838) · Lagrangian, game theoretic, and PDE methods for averaging G-equations in turbulent combustion: existence and beyond
 - [2607.25185](https://arxiv.org/abs/2607.25185v1) · Turbulent Flame Speed Can Increase under Curvature Smoothing
 - [2303.16304](https://arxiv.org/abs/2303.16304v2) · Bifurcation of homogenization and nonhomogenization of the curvature G-equation with shear flows
+- [10.1007/s00208-024-02983-w](https://doi.org/10.1007/s00208-024-02983-w) · Bifurcation of homogenization and nonhomogenization of the curvature G-equation with shear flows
 - [2306.13527](https://arxiv.org/abs/2306.13527v1) · Global properties of generic real-analytic nearly-integrable Hamiltonian systems
 - [2312.15649](https://arxiv.org/abs/2312.15649v4) · On the regularity of stochastic effective Hamiltonian
 
@@ -921,6 +945,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 [When does uniform strain force an inclusion to be an ellipsoid?](https://phyous.github.io/math/#eshelby) · [PDF](docs/papers/eshelby.pdf) · [Guide](studies/eshelby/GUIDE.md)
 
 - [2612.48237](https://arxiv.org/abs/2612.48237v1) · An inequality for equilibrium measures and the strong Eshelby conjecture for inclusions that do not rotate
+- [math/0609374](https://arxiv.org/pdf/math/0609374#page=5) · Solutions to the conjectures of Polya-Szego and Eshelby
+- [10.1098/rspa.2007.0219](https://doi.org/10.1098/rspa.2007.0219) · Solutions to the Eshelby conjectures
+- [0909.1969](https://arxiv.org/pdf/0909.1969v1#page=3) · Progress on the Strong Eshelby's Conjecture and Extremal Structures for the Elastic Moment Tensor
+- [2203.00365](https://arxiv.org/pdf/2203.00365v1#page=8) · A constrained proof of the strong version of the Eshelby conjecture for the three-dimensional isotropic medium
 - [10.5281/zenodo.25554554](https://doi.org/10.5281/zenodo.25554554) · A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values
 - [2610.13400](https://arxiv.org/abs/2610.13400v2) · Quantitative Eshelby stability: local and finite-shape theory through AI-assisted mechanics
 
@@ -943,6 +971,8 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [Can perfect stellar spectra fix the expansion rate from a gravitational lens?](https://phyous.github.io/math/#delay) · [PDF](docs/papers/delay.pdf) · [Guide](studies/delay/GUIDE.md)
 
+- [1306.4675](https://arxiv.org/abs/1306.4675) · Source-position transformation -- an approximate invariance in strong gravitational lensing
+- [1606.04321](https://arxiv.org/abs/1606.04321) · Ambiguities in gravitational lens models: the density field from the source position transformation
 - [2604.14145](https://arxiv.org/abs/2604.14145v4) · TDCOSMO XXV: Measuring H0 to 6.5% precision with quasar strong lensing and maximally flexible mass-sheet dynamics
 - [2602.03934](https://arxiv.org/abs/2602.03934v2) · Dynamical Systematics for Time Delay Lenses and the Impact on the Hubble Constant
 - [10.5281/zenodo.25783076](https://doi.org/10.5281/zenodo.25783076) · Even Perfect Lens Images and Velocity Dispersions Cannot Fix the Hubble Constant Without the Stellar Orbits
@@ -1426,7 +1456,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf) · Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum · also in [59](#refs-crossing), [109](#refs-horizon)
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf) · Vacuum gravitational collapse IV: Stabilization by focused gravitational waves
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf) · Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity · also in [10](#refs-beams)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf) · Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity · also in [09](#refs-beams)
 - [1505.07017](https://arxiv.org/abs/1505.07017v2) · Shadow of a naked singularity
 
 <a id="refs-transport"></a>
@@ -1436,7 +1466,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 [Can a fixed set of random currents protect every concentrated flow?](https://phyous.github.io/math/#transport) · [PDF](docs/papers/transport.pdf) · [Guide](studies/transport/GUIDE.md)
 
 - [2607.15140](https://arxiv.org/abs/2607.15140) · On the absence of blow-up in the 3D Navier-Stokes equations with transport noise · also in [117](#refs-noisy)
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
 - [2507.00787](https://arxiv.org/abs/2507.00787) · Closed Estimates of Leray Projected Transport Noise and Strong Solutions of the Stochastic Euler Equations
 - [1910.05742](https://arxiv.org/abs/1910.05742) · High mode transport noise improves vorticity blow-up control in 3D Navier-Stokes equations · also in [117](#refs-noisy)
 - [1710.08093](https://arxiv.org/abs/1710.08093) · On the Navier-Stokes equation perturbed by rough transport noise
@@ -1452,8 +1482,8 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1912.06677](https://arxiv.org/abs/1912.06677) · Stochastic Lagrangian Dynamics of Vorticity. I. General Theory
 - [2501.17958](https://arxiv.org/abs/2501.17958) · The origin of vorticity in viscous incompressible flows
 - [10.1002/cpa.20192](https://doi.org/10.1002/cpa.20192) · A stochastic Lagrangian representation of the three‐dimensional incompressible Navier‐Stokes equations
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
-- [1708.09787](https://arxiv.org/abs/1708.09787) · Leray's fundamental work on the Navier-Stokes equations: a modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace" · also in [13](#refs-flux)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [117](#refs-noisy), [120](#refs-induction), [123](#refs-multisite)
+- [1708.09787](https://arxiv.org/abs/1708.09787) · Leray's fundamental work on the Navier-Stokes equations: a modern review of "Sur le mouvement d'un liquide visqueux emplissant l'espace" · also in [12](#refs-flux)
 - [0810.2777](https://arxiv.org/abs/0810.2777) · Yet another look at Harris' ergodic theorem for Markov chains
 - [10.1017/jfm.2020.491](https://doi.org/10.1017/jfm.2020.491) · Stochastic Lagrangian dynamics of vorticity. Part 1. General theory for viscous, incompressible fluids
 - [10.1017/jfm.2025.134](https://doi.org/10.1017/jfm.2025.134) · The origin of vorticity in viscous incompressible flows
@@ -1501,7 +1531,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2607.15140](https://arxiv.org/abs/2607.15140) · On the absence of blow-up in the 3D Navier-Stokes equations with transport noise · also in [112](#refs-transport)
 - [2609.08284](https://arxiv.org/abs/2609.08284) · Global Existence and Stability of 3D Stochastic NSEs in Bounded and Unbounded Domains Driven by a Special Multiplicative Wiener Process
 - [1111.0536](https://arxiv.org/abs/1111.0536) · Uniqueness and blow-up for the noisy viscous dyadic model
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [120](#refs-induction), [123](#refs-multisite)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [120](#refs-induction), [123](#refs-multisite)
 - [1204.0529](https://arxiv.org/abs/1204.0529) · Local-in-space estimates near initial time for weak solutions of the Navier-Stokes equations and forward self-similar solutions
 - [10.1007/PL00004418](https://doi.org/10.1007/PL00004418) · The Navier-Stokes equations in the weak- $L^n$ space with time-dependent external force
 
@@ -1532,10 +1562,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [Could a collapsing flow make even a weak magnetic field blow up?](https://phyous.github.io/math/#induction) · [PDF](docs/papers/induction.pdf) · [Guide](studies/induction/GUIDE.md)
 
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [123](#refs-multisite)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [123](#refs-multisite)
 - [10.5281/zenodo.25853874](https://doi.org/10.5281/zenodo.25853874) · Formal Dependency Slicing of the Alpöge-Buckmaster Navier-Stokes Proof and the Critical 3D Magnetohydrodynamic Dichotomy in Astrophysical Fluid Interiors (PUB-P v2.2.0)
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes I: Vorticity preparation by potential flows · also in [22](#refs-reciprocal)
-- [10.2307/1970980](https://doi.org/10.2307/1970980) · Inequalities in Fourier Analysis · also in [13](#refs-flux)
+- [10.2307/1970980](https://doi.org/10.2307/1970980) · Inequalities in Fourier Analysis · also in [12](#refs-flux)
 
 <a id="refs-mixing"></a>
 
@@ -1572,7 +1602,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [Can a fluid break down at several places at once?](https://phyous.github.io/math/#multisite) · [PDF](docs/papers/multisite.pdf) · [Guide](studies/multisite/GUIDE.md)
 
-- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [11](#refs-mesh), [12](#refs-abcflow), [13](#refs-flux), [14](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction)
+- [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf) · Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities · also in [10](#refs-mesh), [11](#refs-abcflow), [12](#refs-flux), [13](#refs-defect), [112](#refs-transport), [113](#refs-vortex), [117](#refs-noisy), [120](#refs-induction)
 - [10.5281/zenodo.25443626](https://doi.org/10.5281/zenodo.25443626) · Several prescribed singular points for unforced Navier–Stokes flow on the three-torus
 - [10.5281/zenodo.25647336](https://doi.org/10.5281/zenodo.25647336) · The Alpöge-Buckmaster Profile Would Let Us Prescribe the Exact Finite Blowup Set for No-Slip Navier-Stokes Flow in Any Smooth Bounded 3D Container
 - [10.5281/zenodo.25736278](https://doi.org/10.5281/zenodo.25736278) · Alpöge–Buckmaster's Profile Would Break Unforced Navier–Stokes at Any Nonempty Finite Set on Closed Riemannian 3-Manifolds

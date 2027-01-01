@@ -4,11 +4,11 @@
 
 **116 · Markov chains · Minor · 9/20** · Research draft awaiting independent review
 
-Several mismatches can be repaired into the same table. We bound their joint cost by counting only rows still visible in each random ordering. The coefficient 102.4 is the best possible for this estimate.
+Several mismatches can be repaired into the same table. Counting only the rows still visible in each random ordering improves the coefficient by a factor of 62.5 where both estimates apply. The best bound for the walk itself remains open.
 
 ## What we found
 
-For a walk used in sampling tables with prescribed row and column totals, we bound relaxation time by 102.4 d¹¹. Here d is ten plus the product of the two side lengths each increased by one.
+For a walk on partial contingency tables, tracking the rows still available cuts a relaxation bound from 6400 d¹¹ to 102.4 d¹¹ at the same cutoff. The exponent was known. Here d is ten plus the product of the two side lengths each increased by one.
 
 [EcoDataLab, physical spectral chain and general cutoff inequalities](https://github.com/EcoDataLab/contingency-tables/blob/73c900bd702a2299ebc63c8c5db524fcbd61a863/docs/physical-spectral-chain.md)
 

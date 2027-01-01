@@ -12,7 +12,7 @@ We found an exact way to count how often paths wind around a random wire mesh jo
 
 **Conditional extension · Partial check**
 
-The winding count on a fixed mesh is exact. The continuum probability relies on the proposed reflected spectral limit. Simulation cannot supply that missing implication.
+The winding count on a fixed mesh is exact. The continuum probability relies on the proposed reflected spectral limit. Simulation cannot supply that missing implication. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

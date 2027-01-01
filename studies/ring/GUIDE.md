@@ -8,7 +8,7 @@ Walk around a circular board. Count the routes home and the routes to the opposi
 
 **Conditional extension · Data replay**
 
-The empirical frequency is a count for the chosen walk. The prediction for the limiting distribution is conditional. The parity identity alone does not give it.
+The empirical frequency is a count for the chosen walk. The prediction for the limiting distribution is conditional. The parity identity alone does not give it. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

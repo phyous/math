@@ -14,7 +14,7 @@ Yes in the proposed model, even with bounded calibration errors. Compare the inf
 
 **Conditional result · Partial check**
 
-Integration of model rays tests the inference step. The application requires the proposed collapse geometry, access to limiting path lengths and relative accuracy.
+Integration of model rays tests the inference step. The application requires the proposed collapse geometry, access to limiting path lengths and relative accuracy. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

@@ -22,3 +22,7 @@ Two AI-assisted reviews rederived the harmonic expansion, the inverse for the ci
 **What changed** · The abstract and the first section now say this and cite [Nawratil and Rasoulzadeh](https://arxiv.org/abs/1704.04677) and [Gosselin, Laliberté and Veillette](https://doi.org/10.1109/TRO.2015.2409433). We claim as new the failure of every four-reading layout, the five-reading layout that works at every pose, and the resulting fault budget. No theorem changed.
 
 **Still open** · An earlier statement of either result in the kinematics literature under other terms. We read only the abstract of Gosselin, Laliberté and Veillette. The guarantee still needs exact calibration on an unbounded floor.
+
+## Second comparison with earlier work, January 1, 2027
+
+A fourth observation can resolve a particular set of candidate poses. That statement permits exceptions depending on the candidates. The lower bound asks whether a fixed layout can avoid every such exception. The conic pairing also illustrates the difference between moving in a plane and moving a flat plate in space. The five harmonic coordinates suffice here, yet they cannot give a differential of rank six under unrestricted spatial motion. The fault budget is an application of the usual minimum-distance argument.

@@ -4,11 +4,11 @@
 
 **59 · General relativity · Significant · 13/20** · Research draft awaiting independent review
 
-The test recovers the full curvature derivative at each order from the corresponding time derivatives of the readings in a region filled with falling observers. Each missing reading costs one extra axis and each unmarked error costs two.
+At each order the test determines whether the whole curvature derivative is locally square integrable. It need not recover the tensor. Each missing reading costs one extra axis and each unmarked error costs two. The best worst-case sum of squared responses to a unit polarization for four axes is 1/9.
 
 ## What we found
 
-Two suitably aligned tidal axes per observer can test for smooth passage across a null boundary. Four suffice when the direction is unknown. We find the unique arrangement of four axes with the strongest worst-case response.
+Suppose a vacuum region has a C² continuation and a C¹ null edge. Two aligned tidal records per falling observer can test for smooth passage. The test requires a tube of observers. Four fixed axes work for all edge directions.
 
 [OpenAI, Vacuum gravitational collapse I, Proposition 2.1 and Theorem 9.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf)
 

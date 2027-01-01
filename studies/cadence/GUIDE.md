@@ -10,7 +10,7 @@ A daily schedule can pass over the same brief transit again and again. In a simu
 
 **Equivalence · Model simulation**
 
-The schedule comparison simulates a fixed planet catalogue. The number-theory equivalence concerns a separate limiting question. Changing a few systems can reverse the mean gain.
+The schedule comparison simulates a fixed planet catalogue. The number-theory equivalence concerns a separate limiting question. Changing a few systems can reverse the mean gain. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

@@ -8,7 +8,7 @@ The derivative estimate holds at every strength above an exponentially small dif
 
 ## What we found
 
-For a fixed symmetric shear and a nonresonant front direction, stronger curvature smoothing strictly lowers the modeled flame speed across the entire positive range, apart from a set of weak flow strengths of exponentially small total length.
+For a fixed analytic shear with inversion symmetry and a front direction satisfying a Diophantine condition, stronger curvature smoothing strictly lowers the modeled flame speed for every positive diffusivity, apart from an exponentially small set of weak flow amplitudes.
 
 [Zhang and Cui, Does inversion symmetry restore slowdown?, pp. 1 and 13](https://github.com/DelicateNorman/weak-shear-curvature/blob/ac6b5407c0675fc64f5af740303eaf4fdce65778/proof.md)
 
@@ -28,7 +28,7 @@ This controls arbitrarily weak curvature effects for all but a set of small symm
 
 ## Connection to the release
 
-Small divisors control the directions of flame characteristics. Complex differentiation turns estimates on speed into a strict monotonicity law.
+Earlier expansions predicted slowdown at fixed diffusivity. Small-divisor estimates and complex differentiation here control the derivative simultaneously for every positive diffusivity outside an exceptional set of weak amplitudes.
 
 ## Proof and calculations
 

@@ -8,7 +8,7 @@ Draw a path across a square grid, making each line steeper than the last. We com
 
 **Equivalence · Exact certificate**
 
-Enclosed sums certify reversals on two large grids. The infinite comparison is a separate question about these selected rules. No first crossing is identified.
+Enclosed sums certify reversals on two large grids. The infinite comparison is a separate question about these selected rules. No first crossing is identified. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

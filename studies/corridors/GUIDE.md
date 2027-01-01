@@ -12,7 +12,7 @@ Dettmann suggested in 2011 that the accuracy of a long-flight formula is tied to
 
 **Equivalence · Partial check**
 
-Counts test shell formulas. The equivalence in four dimensions and the failure from seven upward use distinct proofs. Neither determines the zeros of the zeta function.
+Two independent calculations check leading constants. The sampled shell errors and dimension threshold have negative controls. The RH equivalences and the all-shell proof from dimension seven onward are written arguments. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 
@@ -27,6 +27,8 @@ Earlier billiards work already connected escape and zeta zeros. The new distinct
 ## Connection to the release
 
 The ordinary Riemann hypothesis in the release would give the predicted accuracy in four dimensions and the averaged eight-dimensional model. Our converses and the obstruction in higher dimensions do not assume it.
+
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
 **[The ordinary Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
 

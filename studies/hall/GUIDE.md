@@ -12,7 +12,7 @@ Plotting magnetic fields against Hall labels leaves blank spots. Blomer, Risager
 
 **Equivalence · Partial check**
 
-A short label list tests the assignment and finite bounds. The arithmetic equivalence is for a specified smoothed density, leaving the underlying hypothesis open.
+A short label list tests the assignment and finite bounds. The arithmetic equivalence is for a specified smoothed density, leaving the underlying hypothesis open. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

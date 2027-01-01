@@ -14,7 +14,7 @@ For our ideal model of varying crystal spacings, two samples can have 13 identic
 
 **Conditional extension · Exact certificate**
 
-Enumerated pairs certify coincidences in the stated model. The exact separation for the selected range survives without the conditional large-scale estimate.
+Enumerated pairs certify coincidences in the stated model. The exact separation for the selected range survives without the conditional large-scale estimate. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

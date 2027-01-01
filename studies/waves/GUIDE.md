@@ -10,7 +10,7 @@ A particle in a simulated box can travel in only certain directions at a given m
 
 **Conditional extension · Exact certificate**
 
-Positive weights on a particular shell give exact low-order separation. Higher patterns can leak through. The general extension uses extra arithmetic assumptions.
+Positive weights on a particular shell give exact low-order separation. Higher patterns can leak through. The general extension uses extra arithmetic assumptions. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

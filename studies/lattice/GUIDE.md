@@ -14,7 +14,7 @@ Two crystal grids can differ in shape by about 0.025 in the natural distance, ye
 
 **Equivalence · Numerical test**
 
-Finite grid and Fourier sums check the example. The rate equivalence for the limiting variance depends on the precise arithmetic family.
+Finite grid and Fourier sums check the example. The rate equivalence for the limiting variance depends on the precise arithmetic family. The score covers the reduction. It gives no credit for resolving the open statements.
 
 ## Why it matters
 

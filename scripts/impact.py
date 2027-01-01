@@ -34,6 +34,49 @@ def evidence(d):
     return CLAIMS[d["claimKind"]] + " · " + TESTS[d["testKind"]]
 
 
+def status_note(d):
+    kind = d["claimKind"]
+    if kind == "conditional":
+        return (
+            "This result relies on a premise we have not established. "
+            "Its Advance score is capped at 2/4."
+        )
+    if kind == "proposal":
+        return (
+            "A necessary step remains open. The proposal is capped at 2/4 for Advance."
+        )
+    if kind == "split":
+        return (
+            "Only the result that survives without the extra hypothesis "
+            "contributes to the score."
+        )
+    if kind == "equivalence":
+        return "The score covers the reduction. It gives no credit for resolving the open statements."
+    return ""
+
+
+def validate_rating(record):
+    profile = record["impactProfile"]
+    if profile["advance"] == 4:
+        ref = record.get("externalConfirmation", {})
+        if not (
+            ref.get("url", "").startswith("https://")
+            and len(ref.get("scope", "")) >= 45
+        ):
+            raise ValueError(
+                (
+                    record["id"],
+                    "A 4 needs an external source and the exact result confirmed",
+                )
+            )
+    if record["claimKind"] in {"conditional", "proposal"} and profile["advance"] > 2:
+        raise ValueError(
+            (record["id"], "Open premise or proposal above the advance ceiling")
+        )
+    if assess(profile) != (record["impactRating"], record["impact"]):
+        raise ValueError((record["id"], "Inconsistent score"))
+
+
 def assess(profile):
     """Return potential impact out of 20 and the corresponding editorial tag."""
     if profile.keys() != AXES.keys() or any(
@@ -47,4 +90,6 @@ def assess(profile):
 
 
 def breakdown(d):
-    return " · ".join(f"{name} {d['impactProfile'][key]}/4" for key, name in AXES.items())
+    return " · ".join(
+        f"{name} {d['impactProfile'][key]}/4" for key, name in AXES.items()
+    )

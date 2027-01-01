@@ -28,7 +28,7 @@ The analysis separates what stellar spectroscopy can establish about a time-dela
 
 ## Connection to the release
 
-A gravitational flux identity and an integral equation relate stellar velocities to potential differences. The same integral structure allows exact cancellations when the stellar law is unknown.
+Starting from the classical mass-sheet and source-position transformations, the proof separates the stellar measurements needed to fix the global scale and the constants on individual images. A change of the tracer law gives the exact ambiguity.
 
 ## Proof and calculations
 

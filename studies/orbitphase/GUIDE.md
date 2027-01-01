@@ -28,7 +28,7 @@ A sharp criterion for a fixed evolution gives two explicit sensor designs and a 
 
 ## Connection to the release
 
-Radial moment identities connect sensor sensitivity to Seip’s interpolation theorem. Angular discrepancy and the probability of close pairs distinguish designed and random spectra.
+The proof adapts Tian’s kernel and matrix balancing methods and uses Seip’s interpolation criterion. Two classical low-discrepancy sequences attain the optimal density in the stated class.
 
 ## Proof and calculations
 

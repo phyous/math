@@ -12,7 +12,7 @@ An imperfect reading of a particle’s direction can reveal where it started. Fo
 
 **Conditional extension · Model simulation**
 
-Simulated paths test two designed angular errors. Faster general rates depend on a spectral bound. The unconditional argument covers particular surface families.
+Simulated paths test two designed angular errors. Faster general rates depend on a spectral bound. The unconditional argument covers particular surface families. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

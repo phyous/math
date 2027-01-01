@@ -12,7 +12,7 @@ We checked 75 velocity grids used to model collisions. On five, which are only t
 
 **Conditional extension · Exact certificate**
 
-Exact interval pieces certify three exceptional grid shapes. The extension to large grids uses additional number theory. The rates concern only one projected collision pattern.
+Exact interval pieces certify three exceptional grid shapes. The extension to large grids uses additional number theory. The rates concern only one projected collision pattern. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

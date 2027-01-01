@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/unlinked.pdf) · [Review](review.md) · [Lean](../../formal/Unlinked.lean)
 
-Two predictors allow at most eight coefficient vectors. With three or more, even smooth distributions can allow a continuum of answers, every one requiring all predictors. If all moments exist the list is finite, with a sharp factorial bound.
+For independent predictors of unit variance with at most one Gaussian, two predictors allow at most eight coefficient vectors. With three or more, the largest possible dimension of the solution set is the number of predictors minus two. If all moments exist, a sharp factorial bound replaces the continuum.
 
 ## Reproduce the checks
 

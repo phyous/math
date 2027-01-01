@@ -78,15 +78,6 @@ python3 check.py &&
 python3 challenge.py
 ```
 
-### [Graph pebbling](studies/disjoint/README.md)
-
-`disjoint` · Checked the potential on 1,236,664 directed edges across 16 graphs. Separate path searches replayed 1,988 moves in 26 tests at the proposed boundary.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
 ### [Statistical seismology](studies/seismic/README.md)
 
 `seismic` · Replays both alignments on 87,986 earthquakes in eight regions, simulates independent magnitudes, shuffles and recomputes the scores, and checks all 5,040 orderings of seven marks.
@@ -151,6 +142,15 @@ python3 challenge.py
 
 ```sh
 uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
+### [Graph pebbling](studies/disjoint/README.md)
+
+`disjoint` · Checked the potential on 1,236,664 directed edges across 16 graphs. Separate path searches replayed 1,988 moves in 26 tests at the proposed boundary.
+
+```sh
+python3 check.py &&
 python3 challenge.py
 ```
 

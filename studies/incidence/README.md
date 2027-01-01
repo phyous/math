@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/incidence.pdf) · [Review](review.md) · [Lean](../../formal/Incidence.lean)
 
-For a walk used in sampling tables with prescribed row and column totals, we bound relaxation time by 102.4 d¹¹. Here d is ten plus the product of the two side lengths each increased by one.
+For a walk on partial contingency tables, tracking the rows still available cuts a relaxation bound from 6400 d¹¹ to 102.4 d¹¹ at the same cutoff. The exponent was known. Here d is ten plus the product of the two side lengths each increased by one.
 
 ## Reproduce the checks
 

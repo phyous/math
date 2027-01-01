@@ -8,7 +8,7 @@ On one stable branch, compactness rises with central pressure and the largest lo
 
 ## What we found
 
-For a star of 1.4 solar masses that shares a stable sequence with a star of 2 solar masses, the sharp minimum radius is about 8.09 km. If the two stars can occupy different stable branches of the same equation of state, the limit falls to 5.84 km. In that case even a much heavier star gives no extra radius constraint.
+We prove when the classical minimum-radius curve applies. In this fluid model a star of 1.4 solar masses sharing a stable branch with a star of 2 solar masses has a minimum radius of about 8.09 km. Across branches the sharp limit falls to 5.84 km, the value without the heavier star.
 
 [Compactness · Rezzolla and Ecker](https://doi.org/10.21468/SciPostPhys.20.1.014)
 
@@ -24,7 +24,7 @@ A precise mass is easier to obtain than a precise radius. Turning one star’s m
 
 **Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-A sharp radius floor holds along one stable branch, yet a lighter stable star can be over 31% smaller across branches. This changes how a mass constraint is used for ideal spherical fluids with unconstrained density jumps.
+The proof identifies when a widely used radius limit is valid. Even smooth causal matter can violate the two-mass prescription across branches by an arbitrarily large factor as the mass fraction varies. Actual stellar matter is more constrained.
 
 The result identifies the branch information needed to turn an observed heavy star into a sharp radius constraint at every lower mass.
 

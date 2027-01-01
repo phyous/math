@@ -8,7 +8,7 @@ Each tag measures its distance to one fixed point. A circle on both sides would 
 
 ## What we found
 
-Four distances always leave some robot positions or headings ambiguous. Five can work everywhere with a special design. We put tags on the robot in a circle and matching anchors in the room on an ellipse.
+For a robot moving in a plane, four fixed pairs of tags and anchors always leave some poses ambiguous. Five distances can determine position and heading everywhere. Our layout pairs tags on a circle with anchors on an ellipse.
 
 **Written proof · Partial check**
 

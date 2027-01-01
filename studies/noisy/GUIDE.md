@@ -14,7 +14,7 @@ If the reported stable deterministic collapse exists, one generic spatial patter
 
 **Conditional result · Partial check**
 
-The Fourier test checks forcing identities. The finite-time loss conclusion depends on stability of a proposed deterministic singularity. No such singularity is verified here.
+The Fourier test checks forcing identities. The finite-time loss conclusion depends on stability of a proposed deterministic singularity. No such singularity is verified here. This result relies on a premise we have not established. Its Advance score is capped at 2/4.
 
 ## Why it matters
 

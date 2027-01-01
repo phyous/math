@@ -155,9 +155,9 @@ This is a right-endpoint sum with bounded jump sizes and weights between the fac
 
 ## 3. Balancing arbitrary prescribed exposures
 
-Here we use an extension of Tian's finite scaling and limit argument in the second paper, Lemma 2.1 and Proposition 3.1. The original proposition gives equal positive integer exposures. We include the details to justify varying real exposures and the rounding of the number of observations.
+The finite problem is classical positive matrix scaling. See [Marshall and Olkin](https://doi.org/10.1007/BF02170999) and [Rothblum and Schneider, Theorem 2(a)–(b)](https://people.math.wisc.edu/hans/paper_archive/scanned_papers/hs097.pdf#page=7). [Tian II, Lemma 2.1 and Proposition 3.1](https://arxiv.org/abs/2610.19545) uses this scaling and a limit to give equal positive integer exposures. We adapt the rounding and infinite limit to varying real exposures. We include a direct proof of the finite step.
 
-Suppose only that $F$ diverges and $0<a\le q_j\le b<\infty$. Order the radii nondecreasingly. In the first $J$ coordinates take $N_J=\lceil\sum_{j\le J}q_j\rceil$ rows and targets $q_j^{(J)}=q_j N_J/\sum_{i\le J}q_i$. Minimize
+Suppose only that $F$ diverges and $0<a\le q_j\le b<\infty$. Order the radii nondecreasingly. In the first $J$ coordinates take $N_J=\lceil\sum_{j\le J}q_j\rceil$ rows and targets $q_j^{(J)}=q_j N_J/\sum_{i\le J}q_i$. Indeed the positive matrix with entries $q_j^{(J)}/N_J$ has the required margins and the same support as the matrix with entries $(1-s_j)^n$. Minimize
 $$
 \sum_{n=0}^{N_J-1}\log\!\left(\sum_{j\le J} e^{y_j}(1-s_j)^n\right)
 -\sum_{j\le J}q_j^{(J)}y_j
@@ -183,7 +183,9 @@ m_N\asymp e^{-F_q(N)},\qquad m_{2N}\gtrsim m_N
 $$
 in either case.
 
-Consider the Hilbert space of analytic functions on the unit disk with squared norm $\sum_n m_n |a_n|^2$ for power series coefficients $a_n$. Evaluation at each interior point is bounded by (11), which gives polynomial growth of $1/m_n$. The reproducing kernel at $\lambda$ has coefficients $\bar\lambda^n/m_n$. In orthonormal monomial coordinates, multiplying that kernel by $\sqrt{w_j}$ at $\lambda_j$ gives exactly the corresponding column of the observation matrix up to a constant phase. Its squared norm is the actual exposure. Thus (1) asks precisely whether the normalized kernels form a Riesz sequence, meaning uniform two-sided squared-norm bounds for their finite linear combinations. Equivalent analytic space norms preserve this condition by the corresponding equivalence on evaluation functionals in the dual spaces.
+We use the weighted kernel formulation of [Tian I, (2.5), (2.7)–(2.9) and Theorem 2.5](https://arxiv.org/abs/2609.23804). If any eigenvalues repeat, their proportional observation columns preclude the lower bound, so we may take the atoms distinct.
+
+Consider the Hilbert space of analytic functions on the unit disk with squared norm $\sum_n m_n |a_n|^2$ for power series coefficients $a_n$. Evaluation at each interior point is bounded by (11), which gives polynomial growth of $1/m_n$. The reproducing kernel at $\lambda$ has coefficients $\bar\lambda^n/m_n$. In orthonormal monomial coordinates, multiplying that kernel by $\sqrt{w_j}$ at $\lambda_j$ gives exactly the corresponding column of the observation matrix up to a constant phase. Its squared norm is the actual exposure. The weighted kernels satisfy the Riesz inequalities with the same bounds as in (1). Their norms are uniformly above zero and bounded, so we may equivalently test the unit-norm kernels for the Riesz property, allowing the bounds to change. Equivalent analytic space norms preserve this condition by the corresponding equivalence on evaluation functionals in the dual spaces.
 
 ### Matching a radial Bergman norm
 
@@ -246,6 +248,8 @@ $$
 $$
 
 ## 5. Two deterministic phase rules
+
+The two phase lists are classical low-discrepancy sequences, the golden-ratio Kronecker sequence and the base-two van der Corput sequence. See [Clément, pp. 1–2](https://arxiv.org/abs/2406.18132) and [Spiegelhofer, p. 1](https://arxiv.org/abs/1710.01560). We spell out the grid estimates because the Poisson sums must be controlled on consecutive blocks at scales depending on the test point.
 
 We prove Theorem 2. First fix $t=t_z$ and average the sum of (4) over the angle of $z$. Write $d=1/t$. For $s_j<d$, the angular mean of (19) equals
 $$

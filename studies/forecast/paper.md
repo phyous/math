@@ -34,7 +34,7 @@ DJKS Theorem 1.3 gives $M+o(M)$ for $p=\Omega(V^{-1/20})$. Their Appendix F give
 
 ### Independent distributions and random order
 
-In the **prophet model**, sizes are independent with possibly different distributions. Before any arrival the algorithm receives one independent sample from each distribution. Those samples are advice only. Put $\bar M=\mathbb E\operatorname{OPT}(I)$.
+In the **prophet model**, sizes are independent with possibly different distributions. Before any arrival the algorithm receives one independent sample from each distribution. The number of distributions, hence the length, is known. Those samples are advice only. Put $\bar M=\mathbb E\operatorname{OPT}(I)$.
 
 **Theorem 2.** With one sample per distribution, expected regret is $O(1+\sqrt{\bar M})$. There are families with $\bar M$ arbitrarily large requiring $\Omega(\sqrt{\bar M})$ even for randomized algorithms given the distributions themselves.
 
@@ -53,6 +53,8 @@ The latter algorithm is the same for all lengths. It is evaluated at the end of 
 DJKS Theorems 1.1 and 1.4 give sublinear regret relative to the optimum. [Liu and Li, Theorems 2 and 4](https://arxiv.org/abs/2112.03200v1) already give $O(\sqrt n)$ for known-length random permutations by solving packings at geometric times. That work uses a least-fitting-slot algorithm and exchangeable random variables. We retain both ideas. The dependence on $M$ matters, for example, when $M$ grows much more slowly than $n$. In the unknown-length case [Rhee and Talagrand, 1993, abstract](https://doi.org/10.1137/0222074) give the order $\sqrt n\log^{3/4} n$ for independent identically distributed sizes with unknown distribution. Our second bound in (2) covers arbitrary fixed populations, with the optimum controlling the scale and no independence assumption on the arrivals.
 
 These horizon conventions matter in comparing lower bounds. DJKS discuss [Shor's 1986 bound](https://doi.org/10.1007/BF02579171) of order $\sqrt{n\log n}$ for uniform sizes. As emphasized by Liu and Li on pp. 1–2, the lack of a known horizon is essential there. Applying such a lower bound to known-length inputs would contradict their theorems. We do not determine the optimal logarithmic factor for unknown length.
+
+[Coffman et al., Theorem 3, pp. 96–97 and 102–105](https://www.dpmms.cam.ac.uk/~rrw1/research/BP1r.pdf#page=3) show that even for uniform sizes on $(0,u]$, $0<u<1$, online expected waste cannot be $o(\sqrt n)$ when the rule is unaware of the length. Offline expected waste is bounded there, so the same obstruction applies to regret. Their argument averages waste over prefixes of a common rule. A costly prefix need not be costly for a rule told its exact terminal length. Our prophet lower bound permits a known horizon and full knowledge of the distributions, and uses nonidentical arrivals. [Gupta and Radovanović, §5](https://arxiv.org/pdf/1211.2687v2#page=25) study independent nonidentical arrivals without a sample under a different benchmark.
 
 Throughout, constants in the bounds are absolute. The first two proofs use only one-dimensional counting estimates beyond standard packing facts. The unknown-length algorithm additionally uses the stochastic upward matching theorem of Rhee and Talagrand.
 

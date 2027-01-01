@@ -12,7 +12,7 @@ Bannai and Miezaki conjectured in 2010 that no ring of points on a flat grid pas
 
 **Conditional extension · Partial check**
 
-The density result follows from a count of the exceptional rings. Finite angular sums test the mechanism. The sharper extension needs an extra spectral input.
+The density result follows from a count of the exceptional rings. Finite angular sums test the mechanism. The sharper extension needs an extra spectral input. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

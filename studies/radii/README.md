@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/radii.pdf) · [Review](review.md) · [Lean](../../formal/Radii.lean)
 
-For a star of 1.4 solar masses that shares a stable sequence with a star of 2 solar masses, the sharp minimum radius is about 8.09 km. If the two stars can occupy different stable branches of the same equation of state, the limit falls to 5.84 km. In that case even a much heavier star gives no extra radius constraint.
+We prove when the classical minimum-radius curve applies. In this fluid model a star of 1.4 solar masses sharing a stable branch with a star of 2 solar masses has a minimum radius of about 8.09 km. Across branches the sharp limit falls to 5.84 km, the value without the heavier star.
 
 ## Reproduce the checks
 

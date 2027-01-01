@@ -34,3 +34,7 @@ $$
  8\frac{(1-c)|Sv|^2-\big(\sum_i(Sv)_i\big)^2}{|Sv|^5}.
 $$
 The calculation encloses the integrand on $512^2$ squares per face by integer square roots and directed rounding. For $(\epsilon,c,\lambda)=(1,0.91,-0.123)$ it gives an upper bound below $-0.0066$. For $(-1,-1.36,-0.268)$ the upper bound is below $-0.0036$. Thus in this example a nonellipsoidal solution of the field laws would require $-1.36<c<0.91$. These certified bounds are deliberately exterior to the optimal relaxed endpoints. The common scale of $S$ cancels.
+
+## Second comparison with earlier work, January 1, 2027
+
+Translating a contrast problem into a transformation strain problem requires tracking the isotropic contrast map. For the nondegenerate contrast in the cited theorem the eigenvalue multiplicities are preserved. The case of two equal eigenvalues here differs from both the hydrostatic and the fully distinct cases. The older ellipsoid-matching condition and the rotationally invariant case impose additional hypotheses. We credit the scalar nonnegativity argument and the cubic perturbation to their source. The improvement to examine is the explicit pair of inward shifts for general tilt.

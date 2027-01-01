@@ -8,7 +8,7 @@ A single scalar equation uses the population spectrum to update the penalty. If 
 
 ## What we found
 
-Once the number of observations exceeds the number of features by a universal constant, one more Gaussian observation always improves the best expected prediction error for a nonzero signal. The same retuning rule helps every signal direction and every noise level.
+For Gaussian features, a nonzero signal and positive noise, one more sample strictly improves the best expected ridge prediction error once the sample count exceeds the feature dimension by a universal constant. The constant is not known.
 
 [Nakkiran, Venkat, Kakade and Ma, Conjecture 1](https://arxiv.org/abs/2003.01897)
 

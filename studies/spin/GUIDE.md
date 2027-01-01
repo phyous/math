@@ -8,7 +8,7 @@ Imagine using two magnetic pulses to turn a single quantum spin. What’s the ch
 
 **Conditional extension · Partial check**
 
-Independent spin calculations check finite denominators. The prediction of infinitely many prime occurrences uses a further unproved assumption.
+Independent spin calculations check finite denominators. The prediction of infinitely many prime occurrences uses a further unproved assumption. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

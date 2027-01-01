@@ -12,7 +12,7 @@ On some curved surfaces with long, narrowing ends, a new pattern first becomes s
 
 **Conditional extension · Partial check**
 
-Selected levels support the end profiles. The general family requires a strict spectral gap. Finite reflection and profile calculations cannot establish that hypothesis.
+Selected levels support the end profiles. The general family requires a strict spectral gap. Finite reflection and profile calculations cannot establish that hypothesis. Only the result that survives without the extra hypothesis contributes to the score.
 
 ## Why it matters
 

@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/oracle.pdf) · [Review](review.md) · [Lean](../../formal/Oracle.lean)
 
-Once the number of observations exceeds the number of features by a universal constant, one more Gaussian observation always improves the best expected prediction error for a nonzero signal. The same retuning rule helps every signal direction and every noise level.
+For Gaussian features, a nonzero signal and positive noise, one more sample strictly improves the best expected ridge prediction error once the sample count exceeds the feature dimension by a universal constant. The constant is not known.
 
 ## Reproduce the checks
 
