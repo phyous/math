@@ -6,6 +6,7 @@ import formal.Averaging
 import formal.Ballotgap
 import formal.Ballots
 import formal.Bose
+import formal.Bridge
 import formal.Burnin
 import formal.Cadence
 import formal.Catalyst
@@ -20,6 +21,7 @@ import formal.Crescent
 import formal.Critical
 import formal.Crossbar
 import formal.Crystal
+import formal.Curvature
 import formal.Cusp
 import formal.Delay
 import formal.Diode
@@ -45,6 +47,7 @@ import formal.Helicity
 import formal.Horizons
 import formal.Icarotation
 import formal.Induced
+import formal.Irrigation
 import formal.Laminate
 import formal.Lattice
 import formal.Leakage
@@ -60,6 +63,7 @@ import formal.Oracle
 import formal.Orbitclock
 import formal.Ordercost
 import formal.Origami
+import formal.Pairing
 import formal.Paths
 import formal.Percentile
 import formal.Phonons

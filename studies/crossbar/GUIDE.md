@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossbar) · [Full paper](../../docs/papers/crossbar.pdf) · [Source](../../studies/crossbar/paper.md) · [Lean](../../formal/Crossbar.lean)
 
-**55 · Computational geometry · Significant** · Research draft awaiting independent review
+**59 · Computational geometry · Significant** · Research draft awaiting independent review
 
 With m existing segments, at most 2m points can remain if joining any two would create three mutually crossing segments. Known examples leave almost m points.
 

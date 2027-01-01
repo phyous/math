@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#percentile) · [Full paper](../../docs/papers/percentile.pdf) · [Source](../../studies/percentile/paper.md) · [Lean](../../formal/Percentile.lean)
 
-**89 · Voting theory · Minor** · Research draft awaiting independent review
+**93 · Voting theory · Minor** · Research draft awaiting independent review
 
 We found the exact cutoffs between unbounded cost, a factor of five and a factor of three for any fixed shortlist and any nonincreasing rank scores. With four sites and two approvals the cutoffs are two thirds and seven ninths.
 

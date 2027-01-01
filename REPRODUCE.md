@@ -24,6 +24,44 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Branched optimal transport](studies/irrigation/README.md)
+
+`irrigation` · Checks 2,999,771 distances and 1,568 signed shortcuts. A separate certificate rules out all 10,394 alternative seven-sink topologies, allowing any branch locations.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Econometric identification](studies/pairing/README.md)
+
+`pairing` · Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
+
+```sh
+uv run --python 3.12 --with numpy==2.6.0 --with scipy==1.18.1 python check.py --lp &&
+uv run --python 3.12 challenge.py
+```
+
+### [Radiative transport](studies/bridge/README.md)
+
+`bridge` · Compares three samplers with an independent calculation of return probabilities through 5,000 flights. A separate angular solver checks the exit directions and absorption constants.
+
+```sh
+c++ -O3 -std=c++17 paths.cpp -o paths &&
+python3 check.py &&
+python3 challenge.py &&
+uv run --python 3.12 transport.py
+```
+
+### [Flame propagation and homogenization](studies/curvature/README.md)
+
+`curvature` · At amplitude 10⁻⁶, a direct Fourier interval calculation bounds the speed loss at diffusivity 10⁻²⁰ between 1.54794142 and 1.54794146 times 10⁻⁵².
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Statistical identifiability](studies/unlinked/README.md)
 
 `unlinked` · Compares 62,464 finite coefficient rows, all 5,040 orders of seven geometric blocks and 288 rigorously bracketed points in a three-predictor continuum.

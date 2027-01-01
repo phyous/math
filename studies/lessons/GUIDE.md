@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lessons) · [Full paper](../../docs/papers/lessons.pdf) · [Source](../../studies/lessons/paper.md) · [Lean](../../formal/Lessons.lean)
 
-**02 · Bayesian social learning · Significant** · Research draft awaiting independent review
+**06 · Bayesian social learning · Significant** · Research draft awaiting independent review
 
 Each person can watch just O(log n) earlier decisions, with a guarantee across all ways of resolving ties. When the strongest private signals in both directions have positive probability, a fixed number of observations suffices under the stated tie rule.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#laminate) · [Full paper](../../docs/papers/laminate.pdf) · [Source](../../studies/laminate/paper.md) · [Lean](../../formal/Laminate.lean)
 
-**105 · Composite structures · Minor** · Research draft awaiting independent review
+**109 · Composite structures · Minor** · Research draft awaiting independent review
 
 Fiber layers make a panel stronger in some directions than others. The order of those layers matters, because layers near the outside do more of the work when the panel bends. We found the shortest stack in a four-angle family that preserves the balance even when stiffness varies with depth according to a cubic curve.
 

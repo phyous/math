@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cell) · [Full paper](../../docs/papers/cell.pdf) · [Source](../../studies/cell/paper/paper.tex) · [Lean](../../formal/Cell.lean)
 
-**131 · Materials science · Minor** · Research draft awaiting independent review
+**135 · Materials science · Minor** · Research draft awaiting independent review
 
 A simulation repeats one patch of a crystal. Suppose we want the copies to line up in a triangular grid without stretching the crystal by more than 1%. Of the sizes from 400 to 450 building blocks, the best single choice fits 40% of our model shapes. Five fit 92%. We checked every smaller list.
 

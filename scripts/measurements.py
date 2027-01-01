@@ -657,5 +657,115 @@ def draw(k, p, q, elem, point, glint, path, oval):
             x = 140 + 233 * i
             box(x, 270, 23, 21, p if i == 0 else q, 1, 3)
             label(x + 35, 288, word, white, 21, "start")
+    elif k == "irrigation":
+
+        def coords(x, y):
+            return (54 + x * 0.65, 282 - y * 0.65)
+
+        def snake(x, y, h, count):
+            run = [coords(x, y)]
+            step = h / 8
+            for i in range(count):
+                tip = x + (count - 1) * h if i % 2 == 0 else x
+                row = y + i * h
+                signed = step if i % 2 == 0 else -step
+                if i + 1 == count:
+                    run.append(coords(tip, row))
+                else:
+                    run.extend(
+                        [
+                            coords(tip - signed, row),
+                            coords(tip, row + step),
+                            coords(tip, row + h - step),
+                            coords(tip - signed, row + h),
+                        ]
+                    )
+            return run
+
+        u = snake(0, 0, 128, 3)
+        v = snake(504, 256, 8, 17)
+        path([u[0], v[-1]], white, 1.8, 0.62, dash)
+        path(u + [v[0]], p, 4.2)
+        path(v, p, 2.4)
+        for x, y in [u[0], v[-1]]:
+            point(x, y, 6, q)
+        label(52, 312, "Source", white, 19, "start")
+        label(56, 55, "Length along the network", white, 22, "start")
+        label(56, 91, "6.875", p, 31, "start", True)
+        label(456, 221, "Direct distance", white, 21)
+        label(456, 263, "1.444", q, 31, "middle", True)
+    elif k == "pairing":
+        horizontal(
+            [
+                ("3,963", 0.519602, "0.520"),
+                ("15,123", 0.448939, "0.449"),
+                ("59,043", 0.296778, "0.297"),
+                ("131,763", 0.178182, "0.178"),
+            ],
+            "Markets and maximum error in percentage points",
+            0.55,
+        )
+    elif k == "curvature":
+        d = (17 - 5 * 6**0.5) / 144
+        b = (2095 * 6**0.5 - 5106) / 216
+        peak = d / (2 * b)
+
+        def sx(u):
+            return 113 + 541 * u / 0.32
+
+        def sy(z):
+            return 169 - 39200 * z
+
+        def value(u):
+            return (d - b * u) * u
+
+        for y in [-0.002, -0.001, 0, 0.001, 0.002]:
+            rule(sy(y), 113, 656)
+            label(
+                98,
+                sy(y) + 6,
+                (f"{y:.3f}".replace("-", "−") if y else "0"),
+                white,
+                18,
+                "end",
+            )
+        for u in [0, 0.08, 0.16, 0.24, 0.32]:
+            label(sx(u), 277, f"{u:.2f}", white, 18)
+        label(71, 33, "Scaled speed gain", white, 20, "start")
+        label(390, 311, "Diffusivity / flow strength", white, 20)
+        path([(sx(0), sy(0)), (sx(0.32), sy(0))], white, 2, 0.75)
+        path([(sx(peak), sy(value(peak))), (sx(peak), sy(0))], p, 2, 0.75, dash)
+        path([(sx(i / 1000), sy(value(i / 1000))) for i in range(321)], p, 4)
+        for u in [peak, 2 * peak]:
+            glint(sx(u), sy(value(u)), 6, q)
+        label(sx(peak), sy(value(peak)) - 15, "Peak   0.13880", q, 20, "middle", True)
+        label(sx(2 * peak) - 12, sy(0) + 26, "Return   0.27759", q, 20, "end", True)
+    elif k == "bridge":
+        midpoints = [
+            (4, 0.4081),
+            (10, 0.5197),
+            (40, 0.6499),
+            (200, 0.7330),
+            (1000, 0.7718),
+            (5000, 0.7873),
+        ]
+
+        def sx(n):
+            return 102 + log(n / 4) / log(1250) * 542
+
+        def sy(u):
+            return 249 - (u - 0.4) * 435
+
+        label(49, 35, "Mean midpoint depth / diffusion scale", white, 21, "start")
+        for y in (0.4, 0.5, 0.6, 0.7, 0.8):
+            rule(sy(y), 90, 667)
+            label(75, sy(y) + 6, f"{y:.1f}", white, 18, "end")
+        limit = 0.7978845608
+        path([(90, sy(limit)), (667, sy(limit))], q, 2.8, 1, dash)
+        label(666, sy(limit) - 13, "Limit   0.798", q, 20, "end", True)
+        for n, t in midpoints:
+            label(sx(n), 278, f"{n:,}", white, 19)
+            glint(sx(n), sy(t), 6.4, p)
+        label(372, 314, "Flight count at return, log scale", white, 20)
     else:
         raise ValueError(k)

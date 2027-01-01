@@ -1,0 +1,47 @@
+# When does smoothing a flame always slow it down?
+
+[Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#curvature) · [Full paper](../../docs/papers/curvature.pdf) · [Source](../../studies/curvature/paper.md) · [Lean](../../formal/Curvature.lean)
+
+**04 · Flame propagation and homogenization · Significant** · Research draft awaiting independent review
+
+The derivative estimate holds at every strength above an exponentially small diffusivity and at every positive diffusivity outside the excluded set. A nonsymmetric three-wave example has exactly one positive crossing of the unsmoothed speed and a unique global maximum for every sufficiently weak amplitude.
+
+## What we found
+
+For a fixed symmetric shear and a nonresonant front direction, stronger curvature smoothing strictly lowers the modeled flame speed across the entire positive range, apart from a set of weak flow strengths of exponentially small total length.
+
+[Zhang and Cui, Does inversion symmetry restore slowdown?, pp. 1 and 13](https://github.com/DelicateNorman/weak-shear-curvature/blob/ac6b5407c0675fc64f5af740303eaf4fdce65778/proof.md)
+
+## Why it matters
+
+A three-dimensional shear can speed up a flame under smoothing. Previous predictions for symmetric weak flow left a gap at extremely small diffusivity.
+
+This controls arbitrarily weak curvature effects for all but a set of small symmetric flow strengths of exponentially small total length and settles the crossing count in an open three-wave example.
+
+## Connection to the release
+
+Small divisors control the directions of flame characteristics. Complex differentiation turns estimates on speed into a strict monotonicity law.
+
+## Proof and calculations
+
+The argument follows the inviscid transport direction under changes of amplitude. A Fourier cutoff and a convergent iteration give a change of coordinates that supports a uniform complex-diffusivity estimate.
+
+At amplitude 10⁻⁶, a direct Fourier interval calculation bounds the speed loss at diffusivity 10⁻²⁰ between 1.54794142 and 1.54794146 times 10⁻⁵².
+
+[Read the argument](../../studies/curvature/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
+
+## What Lean checks
+
+Five algebraic checks cover two Newton recursions, the complex multiplier, an excluded interval length and the residual inequality.
+
+* [Curvature.lean](../../formal/Curvature.lean) — `truncatedStep`, `fullStep`, `resolventDisk`, `excludedSpan`, `residualBound`
+
+[All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
+
+## What remains open
+
+The proof assumes an analytic shear and a Diophantine direction. It does not settle whether the exceptional set can contain an actual failure of slowdown. The asymptotic threshold is unspecified.
+
+Independent review of the argument, evidence and priority is pending.
+
+[Read the adversarial review](review.md)
