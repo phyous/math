@@ -653,6 +653,15 @@ python3 check.py
 python3 check.py
 ```
 
+### [Integer 3SUM](studies/twosided/README.md)
+
+`twosided` · Rational arithmetic bounds all 46 cases. A separate calculation checks the 736 corners of these cases and 37,162 small groups used in the cancellation rule.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Combinatorial games and graph theory](studies/locality/README.md)
 
 `locality` · Direct play agrees with the path formula on 996 small connected graphs and ten larger cycles with a pendant edge. Independent finite checks cover the 133-site strategy, every single-site deletion, and the first impossible distances at five slack values. The four-site construction passed 3,968 defensive checks.

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "In a model for pricing tensor computations, a sufficiently small initial payment change bounds the effect of a larger fee increase with a factor linear in the ratio of the steps. Applied to a recent integer 3SUM analysis, the result lowers the claimed time exponent from 1.81453948 to 1.81453865.",
+  "sha256": {
+    "paper.md": "34f37ac3ef6ccb80def41b17b0e247beddec4f315014527063a3ef2a25b0ca05",
+    "review.md": "143192c4dd5e4dc84dd765c2262aff6d4c1dfcd0dc8927a56b836f0bd2e1ddb8"
+  },
+  "premise": "proved-here",
+  "question": "Can a short initial payment response control a far longer response at a cost linear in the scale ratio, and can this improve the recent deterministic weighted integer 3SUM bound?",
+  "sharedContext": "The independent solver knew earlier 3SUM proofs. After a blind pass and review of an earlier draft, that solver received the new target inequality and derived a separate integral proof. Another reviewer checked the inverse map, pressure estimate and numerical cases. A third read the revised theorem statements after seeing their previous versions.",
+  "survivingClaim": "Theorems 2 and 3 prove a linear payment propagation bound with sharp leading constant in the small-drop regime and a concavity property of ordered width rays. Corollary 4 gives interior regularity of the full map. These use analytic hypotheses alone. The 3SUM exponent relies additionally on the source preprint.",
+  "hardStep": "Holding all other widths fixed, project the curvature comparison onto one scalar secant and prove a global concavity theorem on width rays. Return to the original fixed fees by bounding the common scaling from the measured drop.",
+  "formalScope": "The site proof checks the two algebraic case bounds. A Lean supplement checks scalar convexity, quadratic minimization and transfer under stated hypotheses. The multivariate analysis, tensor reduction and word-RAM algorithm rely on written arguments.",
+  "objection": "A selected ray might miss the full-measure set of differentiability. A competing input might take over at a tie. A larger flag cutoff could cause an extra charge to the private output.",
+  "recheck": "Approximation by generic translates gives the ray conclusion. At a tie the payments sum to at least the deficit. The new output width is priced directly. A separate implementation checked 736 corners and 37,162 groups. Nine false variants failed at their specified guards.",
+  "summaryCheck": "A statement reader identified the sharp leading constant, smallness and width-ray hypotheses and external dependence. We checked the exponent change of 0.00000083 against the polynomially bounded weighted problem and the distinct-position decision formulation.",
+  "limits": "The linear bound assumes a two-point curvature inequality and a small initial response. The 3SUM application uses the written proofs of a recent preprint for polynomially bounded integers, including signed counts at every target. The gain is asymptotic.",
+  "search": {
+    "journals": {
+      "query": "Crossref searches deterministic integer 3SUM all numbers, weighted all-target 3SUM, asymptotic tensor rank polynomial multiplication, reciprocal marginal utility, order-two matrix monotonicity and Löwner matrix functions.",
+      "source": "https://doi.org/10.1090/proc/13674",
+      "comparison": "Heinävaara Theorem 20 gives classical criteria in one dimension. The new multivariate application comes from projecting the payment Hessian comparison on width lines, then using the ratio bound for the return to fixed fees."
+    },
+    "terminology": {
+      "query": "Integer 3SUM, all-numbers 3SUM, all-target weighted counts, polynomial multiplication, asymptotic tensor rank and fee trajectories. Searched arXiv, HexagonMath, RStation and repository listings.",
+      "source": "https://hexagonmath.org/pdf/2612.05326",
+      "comparison": "Theorems B1 and B2 in v2 give 1.8158 with an extra witness guarantee and space control, stronger outputs than claimed here at a larger time exponent."
+    },
+    "baseline": {
+      "query": "Read Big O Speedrun 3SUM and its board feed, searched verifier issues by creation date, compared the listed 1.81453948 against Table A.5 and (A.41).",
+      "source": "https://bigospeedrun.com/3sum",
+      "comparison": "On 1 January 2027 at 19:08 UTC the leading written claim was 1.81453948 and the strongest listed verified result had exponent 1.814566046703. We compare with the written claim and make no claim of verification by the board."
+    },
+    "source": {
+      "query": "Read Appendix A, especially pp. 72–77, equations (A.27), (A.29), (A.31), the price (A.40) and the execution argument. Rechecked the unchanged numerical site laws with the two pinned JSON inputs.",
+      "source": "https://github.com/virgito/integer-3sum/tree/2362fd2746a82000f27634b9adcf63910d61816e",
+      "comparison": "The source supplies (A.29) and a one-ended growth estimate. At log steps 0.025 and 0.41, lower payments 0.072 and initial drop 0.000003, applying (A.31) gives a factor about 287.96. Equation (1) gives about 20.07."
+    }
+  }
+}

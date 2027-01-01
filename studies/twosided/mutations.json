@@ -1,0 +1,120 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "claim an exponent below the overhead",
+        "edits": [
+          [
+            "check.py",
+            "target = Q(\"1.81453865\")",
+            "target = Q(\"1.81453864\")"
+          ]
+        ],
+        "guard": "machine overhead",
+        "target": "headline"
+      },
+      {
+        "name": "falsify the binding ceiling upward",
+        "edits": [
+          [
+            "check.py",
+            "1814538642785",
+            "1814538642786"
+          ]
+        ],
+        "guard": "published maxima",
+        "target": "headline"
+      },
+      {
+        "name": "falsify the binding ceiling downward",
+        "edits": [
+          [
+            "check.py",
+            "1814538642785",
+            "1814538642784"
+          ]
+        ],
+        "guard": "published maxima",
+        "target": "headline"
+      },
+      {
+        "name": "raise the cutoff and output width past balance",
+        "edits": [
+          [
+            "check.py",
+            "185461350001",
+            "185461360001"
+          ],
+          [
+            "check.py",
+            "1.679439562313645",
+            "1.679439572313645"
+          ]
+        ],
+        "guard": "balance after regrouping",
+        "target": "headline"
+      },
+      {
+        "name": "claim a larger retained margin at the short test",
+        "edits": [
+          [
+            "check.py",
+            "mu = Q(\".8\")",
+            "mu = Q(\".81\")"
+          ]
+        ],
+        "guard": "short fee test",
+        "target": "component"
+      },
+      {
+        "name": "take a longer step than the retained margin permits",
+        "edits": [
+          [
+            "check.py",
+            "far_v = Q(\".84\")",
+            "far_v = Q(\".841\")"
+          ]
+        ],
+        "guard": "long fee test",
+        "target": "component"
+      },
+      {
+        "name": "remove the left endpoint in the A near cover",
+        "edits": [
+          [
+            "paths.csv",
+            "near,A,29980,30000",
+            "near,A,29981,30000"
+          ]
+        ],
+        "guard": "response partition",
+        "target": "component"
+      },
+      {
+        "name": "enlarge a static multiplier while keeping the old supporting plane",
+        "edits": [
+          [
+            "paths.csv",
+            "1047274918850019",
+            "1147274918850019"
+          ]
+        ],
+        "guard": "signed envelope",
+        "target": "component"
+      },
+      {
+        "name": "overstate the initial tie factor",
+        "edits": [
+          [
+            "check.py",
+            "gain = Q(\"1.018\")",
+            "gain = Q(\"1.020\")"
+          ]
+        ],
+        "guard": "initial tie factor",
+        "target": "component"
+      }
+    ]
+  }
+]

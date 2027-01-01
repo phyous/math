@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radial) · [Full paper](../../docs/papers/radial.pdf) · [Source](../../studies/radial/paper.md) · [Lean](../../formal/Radial.lean)
 
-**86 · Power engineering · Significant · 13/20** · Research draft awaiting independent review
+**87 · Power engineering · Significant · 13/20** · Research draft awaiting independent review
 
 Every extra line gives a grid operator more choices of where to open a switch. The goal is to waste as little power as possible while keeping a single path to every customer. A surprising distinction appears even on a network without dead ends. The difference between allowing one demand level and allowing two can matter more than how far apart those two levels are.
 

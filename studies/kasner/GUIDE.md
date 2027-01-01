@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kasner) · [Full paper](../../docs/papers/kasner.pdf) · [Source](../../studies/kasner/paper.md) · [Lean](../../formal/Kasner.lean)
 
-**78 · Mathematical relativity · Significant · 13/20** · Research draft awaiting independent review
+**79 · Mathematical relativity · Significant · 13/20** · Research draft awaiting independent review
 
 The result holds on closed Kasner universes as well as local balls, for derivative orders from six up to an explicit threshold, excluding the threshold. The application to the attracting interior proposed in December is conditional.
 

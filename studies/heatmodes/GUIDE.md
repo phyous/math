@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#heatmodes) · [Full paper](../../docs/papers/heatmodes.pdf) · [Source](../../studies/heatmodes/paper.md) · [Lean](../../formal/Heatmodes.lean)
 
-**110 · Mesoscopic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
+**111 · Mesoscopic thermodynamics · Significant · 13/20** · Research draft awaiting independent review
 
 With four or more reservoirs, approaching the earlier fixed-size bound requires a rational return fraction whose reduced denominator fits the number of channels at the measured lead. Three reservoirs admit a one-channel splitter at any intermediate return fraction.
 

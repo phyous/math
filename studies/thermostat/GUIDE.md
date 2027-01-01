@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thermostat) · [Full paper](../../docs/papers/thermostat.pdf) · [Source](../../studies/thermostat/paper.md) · [Lean](../../formal/Thermostat.lean)
 
-**137 · Climate attribution · Minor · 9/20** · Research draft awaiting independent review
+**138 · Climate attribution · Minor · 9/20** · Research draft awaiting independent review
 
 Only two pairs of gas switches interact before the threshold is applied. The final number has an interaction involving all fourteen switches. We prove how the required number of observations changes between these two kinds of output.
 

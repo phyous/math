@@ -2396,5 +2396,42 @@ def draw(k, p, q, elem, point, glint, path, oval):
             path([(a0 - 48, 30), (a0 - 13, 30)], col, 4)
             label(a0, 37, txt, col, 22, "start", True)
         label(365, 320, "Ring length", white, 18)
+    elif k == "twosided":
+        from math import expm1
+
+        a = expm1(0.025)
+
+        def old(t):
+            b = expm1(t * 0.025)
+            c = (b - a + 1 / (1 + a) - 1 / (1 + b)) / 0.072
+            r = (1 + a) / a**2
+            return r * b * b / (1 + b) / (1 - c * r * 0.000003)
+
+        def new_fee(t):
+            b = expm1(t * 0.025)
+            return b / (a - (1 + b) * 0.000003 / 0.072)
+
+        def x(t):
+            return 93 + 31.2 * (t - 1)
+
+        def y(v):
+            return 260 - 0.655 * v
+
+        for z in (0, 100, 200, 300):
+            rule(y(z), 93, x(16.4))
+            label(77, y(z) + 6, z, white, 18, "end")
+        for t in (1, 4, 8, 12, 16.4):
+            label(x(t), 286, t, white, 19)
+        assert round(old(16.4), 2) == 287.96 and round(new_fee(16.4), 2) == 20.07
+        for col, f, n, a0 in [
+            (p, old, "Earlier", 201),
+            (q, new_fee, "Inverse fees", 388),
+        ]:
+            path([(a0 - 48, 28), (a0 - 12, 28)], col, 4)
+            label(a0, 35, n, white, 20, "start", True)
+            path([(x(i / 10), y(f(i / 10))) for i in range(10, 165)], col, 4)
+            glint(x(16.4), y(f(16.4)), 5, col)
+            label(594, y(f(16.4)) + 7, f"{f(16.4):.2f}×", col, 21, "start", True)
+        label(355, 317, "Ratio of log fee increases", white, 19)
     else:
         raise ValueError(k)

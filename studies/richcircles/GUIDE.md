@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#richcircles) · [Full paper](../../docs/papers/richcircles.pdf) · [Source](../../studies/richcircles/paper.md) · [Lean](../../formal/Richcircles.lean)
 
-**124 · Discrete geometry · Minor · 9/20** · Research draft awaiting independent review
+**125 · Discrete geometry · Minor · 9/20** · Research draft awaiting independent review
 
 We also bound how many incidences can lie on circles through at least k points. For m circles and n points with m = n^(3/2), a different choice of partition size quadruples the saving compared with inserting the same constant in the earlier formula.
 

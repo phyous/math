@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#phonons) · [Full paper](../../docs/papers/phonons.pdf) · [Source](../../studies/phonons/paper.md) · [Lean](../../formal/Phonons.lean)
 
-**92 · Nonlinear lattice dynamics · Significant · 13/20** · Research draft awaiting independent review
+**93 · Nonlinear lattice dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 A simulation usually keeps just the simplest ways waves can trade energy. That can make moving energy between groups of waves mathematically impossible. We found exactly how many waves have to be allowed to interact before the list of these restrictions stops shrinking in the idealized model. The model assumes every allowed interaction really acts. If the springs have only a quartic correction, odd-numbered groups of waves do not interact. The 49-particle ring then keeps its extra laws until at least 14 waves.
 

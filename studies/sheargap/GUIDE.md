@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#sheargap) · [Full paper](../../docs/papers/sheargap.pdf) · [Source](../../studies/sheargap/paper.md) · [Lean](../../formal/Sheargap.lean)
 
-**138 · Time-delay cosmography · Minor · 9/20** · Research draft awaiting independent review
+**139 · Time-delay cosmography · Minor · 9/20** · Research draft awaiting independent review
 
 The benchmark requires at least 37.6387 angular mass units when coverage starts at 15 stellar radii and 16.8895 units when it starts at 29. In a different experiment with the reference lens fixed, the surviving ambiguity can shrink as the tenth or eleventh power of a narrow gap in coverage.
 

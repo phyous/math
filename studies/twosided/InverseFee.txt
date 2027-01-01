@@ -1,0 +1,269 @@
+/- The scalar inverse-fee theorem and its application to ordinary fee steps.
+   Developed by Philip Youssef with OpenAI Codex, 2027. Apache-2.0.
+   Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+   The pressure model, full-measure reduction, and exchange comparisons
+   are inputs. This file does not verify the 3SUM algorithm. -/
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.Analysis.Convex.Slope
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+open Set MeasureTheory Filter
+open scoped Interval
+
+/- Scalar implications of the two-point pressure comparison. The full-measure
+   good set, local absolute continuity and the Schur bound are inputs. -/
+noncomputable section
+namespace InverseFee
+
+structure Data (X : ℝ → ℝ) (S : Set ℝ) : Prop where
+  ac : ∀ ⦃a b : ℝ⦄, 0 < a → a < b → AbsolutelyContinuousOnInterval X a b
+  full : ∀ᵐ t : ℝ, 0 < t → t ∈ S
+  pos : ∀ t ∈ S, 0 < X t
+  lower : ∀ t ∈ S, X t ≤ t * deriv X t
+  sec : ∀ x ∈ S, ∀ y ∈ S, 0 < x → x < y →
+    (deriv X x * deriv X y) * (y-x)^2 ≤ (X y-X x)^2
+  inc : ∀ x ∈ S, ∀ y ∈ S, 0 < x → x < y → X x ≤ X y
+
+variable {X : ℝ → ℝ} {S : Set ℝ}
+
+lemma avoid (a : ℝ) : ∀ᵐ t : ℝ, t ≠ a := by
+  rw [ae_iff]
+  simp
+
+lemma witness (h : Data X S) (k : ℝ) {a b : ℝ} (ha : 0 < a)
+    (hab : a < b) (hh : X a - k*a < X b - k*b) :
+    ∃ t ∈ S, a < t ∧ t < b ∧ k < deriv X t := by
+  by_contra! no
+  have h₁ := h.ac ha hab
+  have ae : deriv X ≤ᵐ[volume.restrict (Icc a b)] (fun _ => k) := by
+    filter_upwards [ae_restrict_mem measurableSet_Icc, ae_restrict_of_ae h.full,
+      ae_restrict_of_ae (avoid a),
+      ae_restrict_of_ae (avoid b)] with t ht hs hta htb
+    have h₀ := lt_of_le_of_ne ht.1 (Ne.symm hta)
+    exact no t (hs (ha.trans h₀)) h₀ (lt_of_le_of_ne ht.2 htb)
+  have hi := intervalIntegral.integral_mono_ae_restrict hab.le
+    h₁.intervalIntegrable_deriv intervalIntegrable_const ae
+  rw [h₁.integral_deriv_eq_sub,intervalIntegral.integral_const, smul_eq_mul] at hi
+  linarith
+
+def Y (X : ℝ → ℝ) (k : ℝ) (x : ℝ) := X x - k*x
+
+lemma band (h : Data X S) (k : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a < b)
+    {u v : ℝ} (h₁ : Y X k a < u) (h₂ : u < v) (h₃ : v < Y X k b) :
+    ∃ t ∈ S, a < t ∧ t < b ∧ k < deriv X t ∧ u < Y X k t ∧ Y X k t < v := by
+  have hc : ContinuousOn (Y X k) (Icc a b) := by
+    have hX := (h.ac ha hab).continuousOn
+    rw [uIcc_of_le hab.le] at hX
+    exact hX.sub (continuousOn_const.mul continuousOn_id)
+  have hc₁ : IsCompact (Icc a b ∩ Y X k ⁻¹' Ici v) :=
+    isCompact_Icc.of_isClosed_subset
+      (hc.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) inter_subset_left
+  obtain ⟨r, ⟨hra,hrv⟩, hr⟩ :=
+    hc₁.exists_isMinOn ⟨b, ⟨hab.le, le_rfl⟩, h₃.le⟩ continuousOn_id
+  change v ≤ Y X k r at hrv
+  have hc₂ : IsCompact (Icc a r ∩ Y X k ⁻¹' Iic u) :=
+    isCompact_Icc.of_isClosed_subset
+      ((hc.mono (Icc_subset_Icc le_rfl hra.2)).preimage_isClosed_of_isClosed isClosed_Icc
+        isClosed_Iic) inter_subset_left
+  obtain ⟨l, ⟨hla,hlu⟩, hl⟩ :=
+    hc₂.exists_isMaxOn ⟨a, ⟨le_rfl, hra.1⟩, h₁.le⟩ continuousOn_id
+  change Y X k l ≤ u at hlu
+  have hlt : l < r := lt_of_le_of_ne hla.2 (by rintro rfl; linarith)
+  have hla' := ha.trans_le hla.1
+  obtain ⟨t,ht,h₁t,h₂t,h₃t⟩ := witness h k hla' hlt
+    (show Y X k l < Y X k r from hlu.trans_lt (h₂.trans_le hrv))
+  have hat := hla.1.trans_lt h₁t
+  have htb := h₂t.trans_le hra.2
+  refine ⟨t, ht, hat, htb, h₃t, ?_, ?_⟩
+  · by_contra! htu
+    exact h₁t.not_ge (hl (show t ∈ Icc a r ∩ Y X k ⁻¹' Iic u from ⟨⟨hat.le,h₂t.le⟩,htu⟩))
+  · by_contra! htv
+    exact h₂t.not_ge (hr (show t ∈ Icc a b ∩ Y X k ⁻¹' Ici v from ⟨⟨hat.le,htb.le⟩,htv⟩))
+
+
+lemma high (h : Data X S) (x : ℝ) (hx : x ∈ S) (hx0 : 0 < x)
+    (k : ℝ) (hk : k < deriv X x) (b : ℝ) : ∃ r ∈ S, b < r ∧ k < deriv X r := by
+  let t := max (max b x) (2*x*deriv X x / (deriv X x-k))
+  have hit : ∃ r ∈ S, t < r := by
+    by_contra! hno
+    have hone : Ioo t (t + 1) ⊆ {r | ¬(0 < r → r ∈ S)} := by
+      intro r hr hrr
+      have hxr : x < r := lt_of_le_of_lt (le_trans (le_max_right b x) (le_max_left _ _)) hr.1
+      exact hr.1.not_ge (hno r (hrr (hx0.trans hxr)))
+    have hn := measure_mono_null hone (ae_iff.mp h.full)
+    rw [Real.volume_Ioo] at hn
+    norm_num at hn
+  obtain ⟨r, hr, htr⟩ := hit
+  simp only [t,max_lt_iff] at htr
+  obtain ⟨⟨hbr,hxr⟩,hrd⟩ := htr
+  have h₁ := h.pos x hx
+  have h₂ := h.pos r hr
+  have h₃ := h.lower r hr
+  have h₄ := h.sec x hx r hr hx0 hxr
+  have h₅ := h.inc x hx r hr hx0 hxr
+  have hrp := hx0.trans hxr
+  have hdr : 0 < deriv X r := pos_of_mul_pos_right (h₂.trans_le h₃) hrp.le
+  have hdx : 0 < deriv X x := pos_of_mul_pos_right (h₁.trans_le (h.lower x hx)) hx0.le
+  have h₆ : (X r-X x)^2 ≤ (r*deriv X r)^2 :=
+    pow_le_pow_left₀ (sub_nonneg.mpr h₅) (by linarith) _
+  have h₇ : deriv X x * (r-x)^2 ≤ r^2 * deriv X r := by
+    apply le_of_mul_le_mul_right _ hdr
+    nlinarith only [h₄.trans h₆]
+  refine ⟨r,hr,hbr,?_⟩
+  apply lt_of_mul_lt_mul_left _ (sq_nonneg r)
+  have he := (div_lt_iff₀ (sub_pos.mpr hk)).mp hrd
+  nlinarith only [h₇, mul_lt_mul_of_pos_left he hrp, mul_nonneg (sq_nonneg x) hdx.le]
+
+lemma ordered (h : Data X S) (k : ℝ) (x : ℝ) (hx : x ∈ S) (y : ℝ) (hy : y ∈ S)
+    (hx0 : 0 < x) (hxy : x < y) (hkx : k < deriv X x) (hky : k < deriv X y) :
+    Y X k x ≤ Y X k y := by
+  have hm := h.inc x hx y hy hx0 hxy
+  suffices k*(y-x) ≤ X y-X x by unfold Y; linarith
+  rcases le_total k 0 with hk|hk
+  · exact le_trans (mul_nonpos_of_nonpos_of_nonneg hk (sub_nonneg.mpr hxy.le)) (sub_nonneg.mpr hm)
+  have hkk := mul_le_mul hkx.le hky.le hk (hk.trans hkx.le)
+  have hl := mul_le_mul_of_nonneg_right hkk (sq_nonneg (y-x))
+  have hs : (k*(y-x))^2 ≤ (X y-X x)^2 := by
+    rw [mul_pow,pow_two k]
+    exact hl.trans (h.sec x hx y hy hx0 hxy)
+  nlinarith only [hm,hs]
+
+theorem scalar_convex (h : Data X S) : ConvexOn ℝ (Ioi 0) X := by
+  apply convexOn_of_slope_mono_adjacent (convex_Ioi _)
+  intro a b c ha _ hab hbc
+  change 0 < a at ha
+  by_contra! hbad
+  obtain ⟨k,h₁,h₂⟩ := exists_between hbad
+  have hA : Y X k a < Y X k b := by
+    unfold Y
+    linarith only [(lt_div_iff₀ (sub_pos.mpr hab)).mp h₂]
+  have hC : Y X k c < Y X k b := by
+    unfold Y
+    linarith only [(div_lt_iff₀ (sub_pos.mpr hbc)).mp h₁]
+  obtain ⟨u,hu,hu'⟩ := exists_between (max_lt hA hC)
+  obtain ⟨v,hv,hv'⟩ := exists_between hu'
+  obtain ⟨x,hx,hax,hxb,hkx,hux,_⟩ := band h k ha hab ((le_max_left _ _).trans_lt hu) hv hv'
+  have hcx := ((le_max_right _ _).trans_lt hu).trans hux
+  obtain ⟨r,hr,hcr,hkr⟩ := high h x hx (ha.trans hax) k hkx c
+  rcases lt_or_ge (Y X k r) (Y X k x) with hlt|hle
+  · exact hlt.not_ge (ordered h k x hx r hr (ha.trans hax) ((hxb.trans hbc).trans hcr) hkx hkr)
+  obtain ⟨s,hcs,hsx⟩ := exists_between hcx
+  obtain ⟨t,hst,htx⟩ := exists_between hsx
+  obtain ⟨y,hy,hcy,_,hky,_,hyt⟩ := band h k ((ha.trans hab).trans hbc) hcr hcs hst (htx.trans_le hle)
+  exact (hyt.trans htx).not_ge (ordered h k x hx y hy (ha.trans hax) ((hxb.trans hbc).trans hcy) hkx hky)
+
+#print axioms scalar_convex
+
+/-- a and b are the inverse Hessian forms on the chosen ray direction.
+U is the (unminimized) quadratic cost of the fee difference. Nonnegativity
+along that direction multiplied by the inverse Hessian gives hform. -/
+theorem schur (q r a b U s t z : ℝ) (hq : 0 < q) (hr : 0 < r)
+    (hb : 0 < b) (hs : 0 < s) (ht : 0 < t)
+    (ha : q^2 * a * s = 1) (hg : r^2 * b * t = 1)
+    (hcomp : U ≤ z^2 * a)
+    (hform : ∀ c : ℝ, 0 ≤ U - 2*c*(1/r-1/q)+ c^2*b) :
+    s*t*(r-q)^2 ≤ z^2 := by
+  have hp : (1/r-1/q)^2 ≤ U*b := by
+    have hh := hform ((1/r-1/q)/b)
+    generalize 1/r-1/q = u at hh ⊢
+    field_simp at hh
+    nlinarith only [hh]
+  have h : (1/r-1/q)^2 ≤ z^2*a*b := hp.trans (mul_le_mul_of_nonneg_right hcomp hb.le)
+  rw [show (1/r-1/q)^2=(r-q)^2/(q^2*r^2) by field_simp; ring] at h
+  have hi := (div_le_iff₀ (by positivity : (0:ℝ)<q^2*r^2)).mp h
+  calc
+    _ ≤ s*t*(z^2*a*b*(q^2*r^2)) := mul_le_mul_of_nonneg_left hi (by positivity)
+    _ = z^2*(q^2*a*s)*(r^2*b*t) := by ring
+    _ = _ := by rw [ha,hg]; ring
+
+/-- The perspective of the scalar width at reciprocal fee. -/
+def payment (X : ℝ → ℝ) (y : ℝ) := y*X (1/y)
+
+theorem perspective {X : ℝ → ℝ} (h : ConvexOn ℝ (Ioi 0) X) :
+    ConvexOn ℝ (Ioi 0) (payment X) := by
+  apply convexOn_of_slope_mono_adjacent (convex_Ioi _)
+  intro a b c ha _ hab hbc
+  change 0 < a at ha
+  have hb := ha.trans hab
+  have hc := hb.trans hbc
+  have h₁ : 1/c < 1/b := one_div_lt_one_div_of_lt hb hbc
+  have h₂ : 1/b < 1/a := one_div_lt_one_div_of_lt ha hab
+  have hm := (convexOn_iff_slope_mono_adjacent.mp h).2
+    (show 1/c ∈ Ioi (0:ℝ) from one_div_pos.mpr hc)
+    (show 1/a ∈ Ioi (0:ℝ) from one_div_pos.mpr ha) h₁ h₂
+  have hi := (div_le_div_iff₀ (sub_pos.mpr h₁) (sub_pos.mpr h₂)).mp hm
+  have he := mul_le_mul_of_nonneg_right hi (show 0 ≤ a*b*c by positivity)
+  apply (div_le_div_iff₀ (sub_pos.mpr hab) (sub_pos.mpr hbc)).mpr
+  unfold payment
+  suffices h₀ : 0 ≤ ((X (1/a)-X (1/b))*a*(c-b)-(X (1/b)-X (1/c))*c*(b-a)) by
+    nlinarith only [h₀]
+  rw [show (X (1/a)-X (1/b))*a*(c-b)-(X (1/b)-X (1/c))*c*(b-a) =
+    ((X (1/a)-X (1/b))*(1/b-1/c))* (a*b*c) -
+    ((X (1/b)-X (1/c))*(1/a-1/b))* (a*b*c) by field_simp]
+  exact sub_nonneg.mpr he
+
+def drop (X : ℝ → ℝ) (y t : ℝ) := payment X y - payment X ((1+t)*y)
+
+theorem response {X : ℝ → ℝ} (h : ConvexOn ℝ (Ioi 0) (payment X))
+    (a t y : ℝ) (ha : 0 < a) (ht : a ≤ t) (hy : 0 < y) :
+    a*drop X y t ≤ t*drop X y a := by
+  rcases ht.eq_or_lt with hh|hh
+  · rw [hh]
+  have hp := mul_pos ha hy
+  have hn := mul_pos (sub_pos.mpr hh) hy
+  have h₁ : y < (1+a)*y := by linarith only [hp]
+  have h₂ : (1+a)*y < (1+t)*y := by nlinarith only [hn]
+  have hc := h₁.trans h₂
+  have hm := (convexOn_iff_slope_mono_adjacent.mp h).2
+    (show y ∈ Ioi (0:ℝ) from hy)
+    (show (1+t)*y ∈ Ioi (0:ℝ) from hy.trans hc) h₁ h₂
+  have hi := (div_le_div_iff₀ (sub_pos.mpr h₁) (sub_pos.mpr h₂)).mp hm
+  apply le_of_mul_le_mul_right _ hy
+  unfold drop
+  linarith only [hi]
+
+/-- The global result for ordinary fee increments assuming the two exchange
+comparisons. No restriction on the length of the second interval. -/
+theorem transfer {X : ℝ → ℝ} {S : Set ℝ} (h : Data X S)
+    (a b m y A B : ℝ) (ha : 0 < a) (hab : a ≤ b) (hy : 0 < y) (hm : 0 < m)
+    (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (lo : drop X y a ≤ A)
+    (hi : ∀ t : ℝ, b ≤ t → (1+b)*(1+drop X y t/m) ≤ 1+t → B ≤ drop X y t) :
+    (a-(1+b)*A/m)*B ≤ b*A := by
+  have hb := ha.trans_le hab
+  let K := a-(1+b)*A/m
+  by_cases hK : K ≤ 0
+  · exact (mul_nonpos_of_nonpos_of_nonneg hK hB).trans (mul_nonneg hb.le hA)
+  have hk : 0 < K := lt_of_not_ge hK
+  let t := b*a/K
+  have ht : b ≤ t := by
+    apply (le_div_iff₀ hk).mpr
+    exact mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) hb.le
+  have ht' : t*K = b*a := div_mul_cancel₀ _ hk.ne'
+  have hr := (response (perspective (scalar_convex h)) a t y ha (hab.trans ht) hy).trans
+    (mul_le_mul_of_nonneg_left lo (hb.le.trans ht))
+  have h₂ : (1+b)*(1+drop X y t/m) ≤ 1+t := by
+    have h₃ : t*(a*m-(1+b)*A) = b*a*m := by
+      rw [show a*m-(1+b)*A=K*m by unfold K; field_simp]
+      rw [← mul_assoc,ht']
+    have h₄ := mul_le_mul_of_nonneg_left hr (show 0 ≤ 1+b by positivity)
+    rw [show 1+drop X y t/m=(m+drop X y t)/m by field_simp, ← mul_div_assoc]
+    apply (div_le_iff₀ hm).mpr
+    apply le_of_mul_le_mul_left _ ha
+    linarith only [h₃,h₄]
+  have hu := (mul_le_mul_of_nonneg_left (hi t ht h₂) ha.le).trans hr
+  apply le_of_mul_le_mul_left _ ha
+  calc
+    _ = a*B*K := by unfold K; ring
+    _ ≤ t*A*K := mul_le_mul_of_nonneg_right hu hk.le
+    _ = t*K*A := by ring
+    _ = _ := by rw [ht']; ring
+
+#print axioms schur
+#print axioms perspective
+#print axioms transfer
+end InverseFee
+end
