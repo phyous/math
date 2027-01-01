@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tides) · [Full paper](../../docs/papers/tides.pdf) · [Source](../../studies/tides/paper.md) · [Lean](../../formal/Tides.lean)
 
-**84 · Planetary science · Significant · 14/20** · Research draft awaiting independent review
+**87 · Planetary science · Significant · 14/20** · Research draft awaiting independent review
 
 Two planets can have the same mass and radius and still behave differently. Put more mass close to the surface and it takes more effort to change how fast the planet spins. A nearby moon also raises a bulge. If we know the first measurement, how small could the bulge be?
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cusp) · [Full paper](../../docs/papers/cusp.pdf) · [Source](../../studies/cusp/paper.md) · [Lean](../../formal/Cusp.lean)
 
-**91 · Phase transitions on curved surfaces · Significant · 14/20** · Research draft awaiting independent review
+**94 · Phase transitions on curved surfaces · Significant · 14/20** · Research draft awaiting independent review
 
 Picture two funnels joined at the wide end. Put a rule on the surface that forces opposite points to have opposite signs. Just past the threshold for a pattern to form, almost nothing changes in the middle. A strong pattern appears far out in each funnel. Move closer to the threshold and those patches slide even farther away. Berestycki, Berestycki and Schweinsberg already found this distance in a related problem about branching particles. The energy coefficient and the choice of signs are what we add.
 

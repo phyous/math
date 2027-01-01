@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lattice) · [Full paper](../../docs/papers/lattice.pdf) · [Source](../../studies/lattice/paper.md) · [Lean](../../formal/Lattice.lean)
 
-**146 · Mathematical crystallography · Minor · 11/20** · Research draft awaiting independent review
+**149 · Mathematical crystallography · Minor · 11/20** · Research draft awaiting independent review
 
 Distances between points stay the same in a mirror. We also measure how two energy sums respond when we stretch and shear the grid. Taking the signed area between their gradients gives a number that changes sign in the mirror.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#altitude) · [Full paper](../../docs/papers/altitude.pdf) · [Source](../../studies/altitude/paper.md) · [Lean](../../formal/Altitude.lean)
 
-**28 · Graph theory · Significant · 16/20** · Research draft awaiting independent review
+**31 · Graph theory · Significant · 16/20** · Research draft awaiting independent review
 
 The guarantee applies even after deleting vertices or edges, with average degree replacing dimension. It also holds for subgraphs of products of trees, and there is a deterministic polynomial-time search.
 

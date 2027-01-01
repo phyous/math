@@ -1730,5 +1730,113 @@ def draw(k, p, q, elem, point, glint, path, oval):
             path([(start, 23), (start + 32, 23)], cc, 4)
             label(start + 46, 30, txt, cc, 21, "start", True)
         label(359, 310, "Rows in a square table", white, 20)
+    elif k == "abcflow":
+        eq = [
+            0.00255155724,
+            0.00062814865,
+            0.00015644568,
+            0.00003907471,
+            0.00000976639,
+            0.00000244145,
+            0.00000061035,
+            0.00000015259,
+        ]
+        ne = [
+            0.55368792088,
+            0.54460488342,
+            0.54239717101,
+            0.54184904180,
+            0.54171224480,
+            0.54167806022,
+            0.54166951499,
+            0.54166737874,
+        ]
+        for x, c, t in ((117, p, "Equal strengths"), (377, q, "Unequal strengths")):
+            glint(x, 24, 5, c)
+            label(x + 15, 31, t, c, 21, "start", True)
+        for i, s in enumerate(["10⁻²", "10⁻³", "10⁻⁴", "10⁻⁵", "10⁻⁶", "10⁻⁷"]):
+            y = 58 + i * 38
+            label(73, y + 6, s, white, 18, "end")
+            rule(y, 90, 664)
+        for vals, limit, col in ((eq, 0, p), (ne, 13 / 24, q)):
+            pts = [
+                (96 + 79 * i, 58 - 38 * (2 + log10(a - limit)))
+                for i, a in enumerate(vals)
+            ]
+            path(pts, col, 3)
+            for x, y in pts:
+                glint(x, y, 5, col)
+        for i in range(8):
+            label(96 + i * 79, 278, f"{10 * 2**i:,}", white, 17)
+        label(370, 312, "Carrier frequency", white, 20)
+    elif k == "transport":
+        import math
+
+        def brownian(x):
+            return 2 * sum(
+                (-1) ** j * math.erfc((2 * j + 1) / (2**0.5 * x)) for j in range(18)
+            )
+
+        def txy(x):
+            return 103 + 449 * (x - 0.25), 250 - 213 * brownian(x)
+
+        for t in range(5):
+            y = 250 - 213 * t / 4
+            rule(y, 94, 670)
+            label(80, y + 6, str(25 * t) + "%", white, 18, "end")
+        path([txy(0.25 + i / 200) for i in range(251)], p, 4)
+        for i in range(6):
+            x, y = txy((i + 1) / 4)
+            glint(x, y, 5, q)
+            label(x, 279, f"{(i + 1) / 4:g}", white, 18)
+        x, y = txy(1)
+        label(x - 10, y - 12, "62.9%", q, 22, "end", True)
+        label(379, 313, "Shear strength × launch length", white, 20)
+    elif k == "flux":
+        costs = [
+            34.128064822,
+            30.012750548,
+            28.835396709,
+            27.391767126,
+            25.663148115,
+            23.651882357,
+            21.389369851,
+            18.939636044,
+            16.395107194,
+            13.863831856,
+            11.451464955,
+            9.2441871957,
+            7.2981519487,
+            5.6375563884,
+            4.2596763479,
+            3.1433608827,
+            2.2577673363,
+            1.5694255758,
+            1.0469130258,
+            0.66298258548,
+            0.39413114587,
+            0.21823833657,
+        ]
+
+        def costpos(i):
+            return (107 if i == 0 else 195 + 23 * (i - 1), 251 - 6.02 * costs[i])
+
+        for value in range(0, 36, 7):
+            y = 251 - 6.02 * value
+            rule(y, 83, 664)
+            label(70, y + 6, value, white, 18, "end")
+        path([(151, 40), (151, 250)], white, 1.5, 0.6, dash)
+        path([costpos(i) for i in range(1, 22)], p, 3)
+        for name, i in zip(
+            ["0", "10⁻⁵", "10⁻⁴", "10⁻³", "0.01", "0.1", "1"],
+            [0, 1, 5, 9, 13, 17, 21],
+            strict=True,
+        ):
+            x, y = costpos(i)
+            glint(x, y, 6, q)
+            label(x, 280, name, white, 19)
+        label(107, 29, "34.13", q, 19, "middle", True)
+        label(656, 223, "0.218", q, 20, "end", True)
+        label(373, 314, "Delay in diffusion times", white, 20)
     else:
         raise ValueError(k)

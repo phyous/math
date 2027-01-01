@@ -169,6 +169,33 @@ uv run --python 3.12 check.py &&
 python3 challenge.py
 ```
 
+### [Fluid dynamics](studies/abcflow/README.md)
+
+`abcflow` · Exact Fourier sums check the limiting sign and magnitude for two periodic examples. Other checks cover 64 extreme tensors, 153 polarization calculations and 2,560 schedules of powers.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Stochastic fluid dynamics](studies/transport/README.md)
+
+`transport` · Exact fractions check 4,116 ordered frequency shifts and 1,026 shear projection cases. Two formulas for Brownian exit agree at 26 deformation scales.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Fluid dynamics](studies/flux/README.md)
+
+`flux` · Rational bounds certify both thresholds. Exact Fourier calculations compare differentiated energies and all six cubic contributions on 48 overlapping field pairs.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Mathematical relativity](studies/kasner/README.md)
 
 `kasner` · Gaussian propagation checks the predicted gains for 36 wavefront and time combinations at four orders. A separate exact check tests the constraint correction on a torus.

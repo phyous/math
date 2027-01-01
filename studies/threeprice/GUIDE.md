@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#threeprice) · [Full paper](../../docs/papers/threeprice.pdf) · [Source](../../studies/threeprice/paper.md) · [Lean](../../formal/Threeprice.lean)
 
-**41 · Algorithms · Significant · 15/20** · Research draft awaiting independent review
+**44 · Algorithms · Significant · 15/20** · Research draft awaiting independent review
 
 A geometric bound prices the two inputs separately after charging for their shared data. This makes room for a longer retained suffix, so the algorithm has less work to do when recovering the answer.
 
 ## What we found
 
-The time exponent for deterministic integer 3SUM decision falls from 1.814633 to 1.8145806374. A subsequent submission by virgito claims 1.814566046703.
+The time exponent for deciding whether three integers sum to zero falls from 1.814633 to 1.8145806374. A later paper builds on the method to claim 1.81453948.
 
 [Priyam Awasthi, public scalene comparison and parameter choices](https://github.com/priyam-awasthi/3sum-scalene-1814633/tree/8ec29a7f006accc378752110369f87edff382235)
 
@@ -18,7 +18,7 @@ The problem asks for just one bit, yet the fastest known guarantees depend on th
 
 **Potential impact 15/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 3/4
 
-Lowers a competitive deterministic exponent with a method for pricing shared indices in tensor algorithms. The very large fixed constants leave practical speed unresolved.
+Lowers a competitive deterministic exponent. A later 3SUM paper credits this method for retaining three separate costs and claims a further improvement. The large fixed constants leave practical speed unresolved.
 
 The result improves a contested time bound for integer 3SUM by keeping the unequal costs of two matched inputs through the final geometric estimate.
 

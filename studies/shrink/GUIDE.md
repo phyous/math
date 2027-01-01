@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shrink) · [Full paper](../../docs/papers/shrink.pdf) · [Source](../../studies/shrink/paper.md) · [Lean](../../formal/Shrink.lean)
 
-**71 · Dependence modeling · Significant · 14/20** · Research draft awaiting independent review
+**74 · Dependence modeling · Significant · 14/20** · Research draft awaiting independent review
 
 Rank here has two meanings. A person’s rank is their place in a sorted list. Matrix rank counts the independent directions behind the table. Only the second meaning determines where the guarantee changes.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#incidence) · [Full paper](../../docs/papers/incidence.pdf) · [Source](../../studies/incidence/paper.md) · [Lean](../../formal/Incidence.lean)
 
-**52 · Markov chains · Significant · 14/20** · Research draft awaiting independent review
+**55 · Markov chains · Significant · 14/20** · Research draft awaiting independent review
 
 Several mismatches can be repaired into the same table. We bound their joint cost by counting only rows still visible in each random ordering. The coefficient 102.4 is the best possible for this estimate.
 

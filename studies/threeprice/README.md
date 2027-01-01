@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/threeprice.pdf) · [Review](review.md) · [Lean](../../formal/Threeprice.lean)
 
-The time exponent for deterministic integer 3SUM decision falls from 1.814633 to 1.8145806374. A subsequent submission by virgito claims 1.814566046703.
+The time exponent for deciding whether three integers sum to zero falls from 1.814633 to 1.8145806374. A later paper builds on the method to claim 1.81453948.
 
 ## Reproduce the checks
 

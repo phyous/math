@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossing) · [Full paper](../../docs/papers/crossing.pdf) · [Source](../../studies/crossing/paper.md) · [Lean](../../formal/Crossing.lean)
 
-**40 · General relativity · Significant · 15/20** · Research draft awaiting independent review
+**43 · General relativity · Significant · 15/20** · Research draft awaiting independent review
 
 The test recovers the full curvature derivative at each order from the corresponding time derivatives of the readings in a region filled with falling observers. Each missing reading costs one extra axis and each unmarked error costs two.
 

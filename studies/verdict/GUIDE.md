@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#verdict) · [Full paper](../../docs/papers/verdict.pdf) · [Source](../../studies/verdict/paper.md) · [Lean](../../formal/Verdict.lean)
 
-**122 · Computational social choice · Significant · 13/20** · Research draft awaiting independent review
+**125 · Computational social choice · Significant · 13/20** · Research draft awaiting independent review
 
 If a contender finished at or above the average, a shortest proof can always use a single rival or the average of all rivals except one. A scan of the table decides which wins. Below the mean it is enough to reveal just over half the contender’s games as losses.
 
