@@ -1279,5 +1279,103 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i, a in enumerate(["1/12", "1/6", "1/4", "1/3"]):
             label(xx(i), 280, a, white, 20)
         label(370, 313, "Squeezing parameter γ", white, 20)
+    elif k == "loss":
+
+        def yy(v):
+            return 237 - 57 * (v - 1)
+
+        for c, x, t in [
+            (p, 58, "One bundle"),
+            (q, 266, "Cap bound"),
+            (white, 457, "Separate sales"),
+        ]:
+            box(x, 15, 17, 17, c, 1, 3)
+            label(x + 26, 31, t, c, 20, "start")
+        for y in range(1, 5):
+            rule(yy(y), 82, 652)
+            label(62, yy(y) + 6, str(y) + "×", white, 19, "end")
+        for color, vals in [
+            (q, [1.125, 1.47744261, 1.99015013, 2.59142533, 3.23816586, 3.90799270]),
+            (p, [1.125, 1.34895833, 1.62540309, 2.00558908, 2.44944762, 2.94319585]),
+            (white, [1] * 6),
+        ]:
+            pts = [(90 + i * 111, yy(v)) for i, v in enumerate(vals)]
+            path(pts, color, 3.6)
+            for x, y in pts:
+                glint(x, y, 5, color)
+        for i in range(6):
+            label(90 + i * 111, 276, str(2 ** (i + 1)), white, 20)
+        label(367, 312, "Number of items", white, 20)
+    elif k == "chords":
+        for x, c, t in [(88, p, "Density error"), (356, q, "Angular signal / 2π")]:
+            box(x, 14, 18, 18, c, 1, 3)
+            label(x + 29, 31, t, c, 20, "start")
+
+        def ylog(a):
+            return 50 - 17.1 * log10(a)
+
+        for e, s in [
+            (0, "1"),
+            (-2, "10⁻²"),
+            (-4, "10⁻⁴"),
+            (-6, "10⁻⁶"),
+            (-8, "10⁻⁸"),
+            (-10, "10⁻¹⁰"),
+            (-12, "10⁻¹²"),
+        ]:
+            rule(ylog(10**e), 96, 663)
+            label(81, ylog(10**e) + 6, s, white, 18, "end")
+        vals = [
+            0.08871219342,
+            0.06368353558,
+            0.0453567214,
+            0.03218523238,
+            0.02279807987,
+            0.01613464914,
+            0.01141384957,
+            0.008072551571,
+            0.005708771226,
+            0.004036928321,
+            0.00285461627,
+        ]
+        obs = [
+            0.0001293271512,
+            2.796411251e-5,
+            5.962024573e-6,
+            1.262213878e-6,
+            2.662839293e-7,
+            5.60780309e-8,
+            1.179935131e-8,
+            2.481602171e-9,
+            5.21807674e-10,
+            1.09708652e-10,
+            2.30646754e-11,
+        ]
+        for color, v in [(p, vals), (q, obs)]:
+            pts = [(111 + 53.5 * i, ylog(a)) for i, a in enumerate(v)]
+            path(pts, color, 3.5)
+            for x, y in pts:
+                glint(x, y, 5, color)
+        for i, t in enumerate(["2⁻⁴", "2⁻⁶", "2⁻⁸", "2⁻¹⁰", "2⁻¹²", "2⁻¹⁴"]):
+            label(111 + i * 107, 283, t, white, 20)
+        label(381, 315, "Shell scale", white, 20)
+    elif k == "widths":
+
+        def xrad(r):
+            return 102 + 36 * (r - 1)
+
+        def yrad(r):
+            return 254 - 189 / r
+
+        for s, t in [(0, "0"), (0.25, "¼"), (0.5, "½"), (0.75, "¾"), (1, "1")]:
+            rule(254 - 189 * s, 91, 660)
+            label(74, 260 - 189 * s, t, white, 19, "end")
+        label(360, 33, "Relative ceiling on symplectic width", white, 21)
+        path([(xrad(1 + i / 16), yrad(1 + i / 16)) for i in range(241)], p, 4)
+        for r, t in [(1, "1"), (2, "½"), (4, "¼"), (8, "⅛"), (16, "1/16")]:
+            glint(xrad(r), yrad(r), 6, q)
+            label(xrad(r) + 17, yrad(r) - 10, t, q, 21, "start", True)
+            label(xrad(r), 283, str(r) + "×", white, 18)
+        label(373, 315, "Target distance relative to a reference radius", white, 19)
     else:
         raise ValueError(k)

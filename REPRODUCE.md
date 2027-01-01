@@ -24,6 +24,24 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Celestial mechanics](studies/widths/README.md)
+
+`widths` · Checks 260 exact weighted metrics, 72 close-cluster gradients, 192 root-coordinate identities and 24 section Jacobians, including a crossing exactly at the eleventh binary impact.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
+### [Neutrino tomography](studies/chords/README.md)
+
+`chords` · Exact layer propagation in floating point gives powers of 0.5000 for the field distance and 2.2499 for the solid-angle signal. A separate three-state computation checks 96 phase insertions on nonsymmetric paths.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Quantum collision dynamics](studies/rebound/README.md)
 
 `rebound` · Checks 140 polynomial Laplacians, 108 exact operator products, 32 Fourier comparisons and 12 nearly radial return orbits.
@@ -59,6 +77,15 @@ python3 packets.py
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Market design](studies/loss/README.md)
+
+`loss` · Exact posterior and incentive checks on 6,504 joint outcomes, exact price calculations through 64 goods and an independent numerical inversion of the bundle distribution.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Semiclassical dynamics](studies/clockband/README.md)

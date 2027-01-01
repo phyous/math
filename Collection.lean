@@ -14,6 +14,7 @@ import formal.Canopy
 import formal.Catalyst
 import formal.Cavity
 import formal.Cell
+import formal.Chords
 import formal.Clockband
 import formal.Clockwalk
 import formal.Compass
@@ -64,6 +65,7 @@ import formal.Leakage
 import formal.Lensmap
 import formal.Lessons
 import formal.Likelihood
+import formal.Loss
 import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
@@ -152,6 +154,7 @@ import formal.Visible
 import formal.Warehouse
 import formal.Watch
 import formal.Waves
+import formal.Widths
 import formal.Workload
 import studies.kerr.formal.Certificate
 import studies.kerr.formal.Publication
