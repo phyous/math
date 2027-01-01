@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#irrigation) · [Full paper](../../docs/papers/irrigation.pdf) · [Source](../../studies/irrigation/paper.md) · [Lean](../../formal/Irrigation.lean)
 
-**07 · Branched optimal transport · Significant · 14/20** · Research draft awaiting independent review
+**08 · Branched optimal transport · Significant · 14/20** · Research draft awaiting independent review
 
 With one source in dimension d≥2, every optimal plan has a finite exponential moment of length raised to d/(d−1), with a sufficiently small coefficient. One example defeats every higher power. For mixed sources we prove a finite moment of order 1+1/α.
 

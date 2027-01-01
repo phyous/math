@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#neutrinos) · [Full paper](../../docs/papers/neutrinos.pdf) · [Source](../../studies/neutrinos/paper.md) · [Lean](../../formal/Neutrinos.lean)
 
-**175 · Neutrino astrophysics · Minor · 9/20** · Research draft awaiting independent review
+**177 · Neutrino astrophysics · Minor · 9/20** · Research draft awaiting independent review
 
 We compare the part of two directional distributions that can be made identical while matching the stored measurements. The oldest symmetric case was already solved in quantum information. For equal total counts and equal flux lengths just 0.1 radians apart, the formula beats the triangle bound only above a flux factor of 0.9535.
 

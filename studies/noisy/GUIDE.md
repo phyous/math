@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#noisy) · [Full paper](../../docs/papers/noisy.pdf) · [Source](../../studies/noisy/paper.md) · [Lean](../../formal/Noisy.lean)
 
-**131 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
+**133 · Stochastic fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The same pattern works for each positive viscosity, each initial velocity in the stated class and every positive amplitude. All lifetime moments are finite. With mild control of the low frequencies, the mean lifetime from rest is exponential in the inverse squared noise strength, up to constants in the exponent.
 

@@ -40,6 +40,7 @@ import formal.Diode
 import formal.Disjoint
 import formal.Disorder
 import formal.Dispatch
+import formal.Dispersion
 import formal.Dissipation
 import formal.Duplex
 import formal.Dustscreen
@@ -73,6 +74,7 @@ import formal.Incidence
 import formal.Induced
 import formal.Induction
 import formal.Irrigation
+import formal.Isolated
 import formal.Kasner
 import formal.Lagrangians
 import formal.Laminate

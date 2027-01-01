@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "How regular is the whole bulk energy-momentum spectrum of a uniformly gapped spin chain, and how can one distinguish isolated excitations from continua?",
+  "sharedContext": "An internal reader familiar with the ring comparison answered the neutral problem independently by energy filters and a split into finite arcs. That reader and a second reader checked the actual analytic representation and the infinite-volume escape proof.",
+  "survivingClaim": "Theorem 1 and Proposition 4 identify the essential spectrum and all smooth positive-energy local spectral matrices in a continuous representation at each momentum. Away from pair sums there are locally finitely many analytic branches.",
+  "hardStep": "A covariant correction of the leftmost active position and analytic inversion of the resulting forms give one common fiber space. Escape in the diameter then detects the essential spectrum by a marked cut and the converse separation.",
+  "objection": "The preparation may mix positions, an analytic operator could acquire a kernel at an exceptional momentum, and localization of a half-line action cannot use a prefactor proportional to its support.",
+  "recheck": "Single-site commutators on the exterior control the half-line projection. Relative form comparison transports nullity between neighboring fibers. The contour projection and diameter bounds work on either side of the essential-spectrum identity.",
+  "summaryCheck": "A reader summarized the full theorem and hypothesis from the first section before reading the proof. Another compared this to the manuscript and suggested specifying a continuous choice of fibers to avoid ambiguity on null sets.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles for essential spectrum spin chain, energy momentum spin chain analytic, HVZ spin systems, quasiparticles quantum lattice systems and mass shell lattice.",
+      "source": "https://doi.org/10.1007/s00601-004-0071-1",
+      "comparison": "Screened the title for the exact two-particle spectrum of a particular chain. The present theorem concerns all bounded energy windows and makes no particle-count assumption."
+    },
+    "terminology": {
+      "query": "ArXiv, DataCite and local AI listings under HVZ, energy momentum, Haag-Ruelle, quasiparticle, dispersion, mass shell and lattice. Two DataCite searches timed out.",
+      "source": "https://arxiv.org/abs/math-ph/0411042",
+      "comparison": "Yarotsky Theorems 4–5 obtain analytic dispersion for a separated level of a weakly perturbed independent system and corresponding scattering under further hypotheses."
+    },
+    "baseline": {
+      "query": "Read definitions of isolated regular mass shells, additivity, finite exclusions and wave operators in §§4–5, and Haegeman et al. Theorem 1.",
+      "source": "https://arxiv.org/abs/1412.2970",
+      "comparison": "Support additivity and scattering from suitable shells were already available. This establishes the essential-set equivalence at each momentum and obtains analytic branches outside it."
+    },
+    "source": {
+      "query": "Checked Li and Zou Supplement Proposition IV.1, Lemma IV.2, Theorems V.1 and VI.1, especially (28), (87), (88) and (156).",
+      "source": "https://arxiv.org/abs/2611.06528",
+      "comparison": "Their doubling, uniform locality and defect inequality are inputs. A position correction and controlled separation supply the new spectral representation and classification."
+    }
+  },
+  "finding": "Consider a translation-invariant finite-range spin chain with a unique ground state and a uniform gap on every large ring. In a continuous choice of momentum fibers, at every momentum the essential excitation energies of the infinite chain are exactly sums of two positive excitation energies with that total momentum. Elsewhere the spectrum locally follows finitely many analytic curves.",
+  "limits": "The hypothesis concerns all sufficiently large periodic rings. The theorem determines spectral sets. It allows flat bands and extra levels inside continua and gives no scattering completeness result.",
+  "formalScope": "StudyDispersion.disagreement, near and both_sides verify the cut counts, boundary loss and separation in (11)–(12). Construction of the analytic representation, support and essential-spectrum identities remain written proofs.",
+  "sha256": {
+    "paper.md": "9ec2c22fa05834209a3b1d4598233528bdc101bec8cd01caba33be4a65808a4a",
+    "review.md": "116f0ddedc2cd1ebeb35e8295df79bb924f43943f17a25d083b87b535131d4b7"
+  }
+}

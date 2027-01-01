@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "For an isolated bulk energy at fixed momentum, do periodic rings sample all levels at that momentum with their correct multiplicities and exponentially small errors?",
+  "sharedContext": "One reader familiar with both companion results received the statement alone and returned a separate proof before reading the manuscript. Another had written the companion papers and knew the Gaussian comparison and cutting strategy.",
+  "survivingClaim": "Theorem 1 gives exact multiplicity and exponential accuracy of energies and cluster spectral matrices at nearby allowed momenta. Corollary 2 identifies the separate error from sampling a curved minimum.",
+  "hardStep": "Bound the rescaled overlap of every localized product pattern uniformly. Use a seam trimmed by averaging and a cut moving with the leftmost activity to split a hypothetical extra ring state into two positive excitations.",
+  "objection": "A cluster vector can evade the chosen local observables and need not be an eigenstate. Also, infinitely summing an exponentially small reflected term for every displacement would not give a finite estimate.",
+  "recheck": "Rechecked the scaled estimate against Li and Zou (86), uniform control of the seam after fixed group actions, spectral filtering of a cluster and evaluation of the reflected term after summation at opposite momentum.",
+  "summaryCheck": "Both readers distinguished the grid momentum from the target minimum, separate levels from combined intensities, and isolation from a two-excitation threshold. The example now specifies that its uniqueness is within the two-particle fiber.",
+  "limits": "This applies near an isolated positive level outside the two-excitation sums. It gives no numerical starting length and no separate intensities for individual crossing branches.",
+  "formalScope": "StudyIsolated.quotient checks the Rayleigh quotient comparison. Three identities check the boundary equations and energy difference for the interacting example. The spectral and locality arguments are written proofs.",
+  "search": {
+    "journals": {
+      "query": "Crossref one-particle energy momentum isolated dispersion spin chain finite volume convergence, followed by reference lists and primary copies. Searched for exponential convergence of the dispersion relation.",
+      "source": "https://arxiv.org/abs/cond-mat/0104199",
+      "comparison": "Datta and Kennedy Theorem 2 and the argument following it treat one quasiparticle in a small-parameter expansion, including exponential coefficient convergence. This proof does not assume proximity to that model."
+    },
+    "terminology": {
+      "query": "ArXiv one-particle states, energy momentum, quasiparticle, spectral gap, finite size and lattice systems. DataCite finite volume dispersion relation spin gap. OpenAlex rate-limited.",
+      "source": "https://arxiv.org/abs/1305.2176",
+      "comparison": "Haegeman et al. Theorem 1 presupposes a visible isolated nondegenerate finite level. Here one proves completeness of an entire cluster seen through a finite list of probes."
+    },
+    "baseline": {
+      "query": "Compare Teufel 2612.37712 Corollary 7.1 and 2612.48330 Theorem 2.1 with the exact assumptions of our claims. Checked the two companion papers on spectral convergence and the essential spectrum.",
+      "source": "https://arxiv.org/abs/2612.48330",
+      "comparison": "The open-chain theorem tracks multiplicity of edge excitations below the bulk gap. The present theorem treats periodic rings and bulk excitations separated from pair sums at their momentum."
+    },
+    "source": {
+      "query": "Read equations (28), (86) to (88), (156) and assumptions of Theorems V.1 and VI.1 of Li and Zou, as well as the analytic fiber and joint support theorems used here.",
+      "source": "https://arxiv.org/abs/2611.06528",
+      "comparison": "The locality and defect estimates supply control of the vacuum and the number of active sites. They do not identify the multiplicity or the finite-size accuracy of an isolated band."
+    }
+  },
+  "finding": "In a finite-range translation-invariant spin chain with a unique ground state and a uniform gap on all large rings, a cluster isolated from two-excitation sums has the same number of levels on every sufficiently large ring at nearby allowed momenta. At each such momentum its energies and combined local spectral weights converge exponentially.",
+  "sha256": {
+    "paper.md": "302e787a4c37a1d81be740056bf8912e77407d09fcf1c6380b6ced93d694430c",
+    "review.md": "0b28ca84b7abb56706d4296bedf94f2e2d1ebbc6af277d4bad0cfad549a1cb9e"
+  }
+}

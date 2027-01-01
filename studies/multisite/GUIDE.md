@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#multisite) · [Full paper](../../docs/papers/multisite.pdf) · [Source](../../studies/multisite/paper.md) · [Lean](../../formal/Multisite.lean)
 
-**137 · Singularity formation · Minor · 9/20** · Research draft awaiting independent review
+**139 · Singularity formation · Minor · 9/20** · Research draft awaiting independent review
 
 Each additional nondecaying direction outside the changes of time, place and pose contributes a further condition. The proof constructs families attaining the count. The single-site setting map and the method for choosing events at different amplitudes come from Paper V.
 

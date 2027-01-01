@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shells) · [Full paper](../../docs/papers/shells.pdf) · [Source](../../studies/shells/paper.md) · [Lean](../../formal/Shells.lean)
 
-**165 · Geometry and gas simulations · Minor · 9/20** · Research draft awaiting independent review
+**167 · Geometry and gas simulations · Minor · 9/20** · Research draft awaiting independent review
 
 Pick every dot on a sphere that lands exactly on a three-dimensional grid. Treat each dot as equally likely. In a gas simulation that looks like a fair way to choose where two particles go after a collision. A test based on the fourth power of direction shows the flaw. For 506,597 starting spheres we proved it persists even if you multiply the radius by any whole number.
 

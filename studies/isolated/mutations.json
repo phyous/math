@@ -1,0 +1,132 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "drop the ring scaling",
+        "edits": [
+          [
+            "check.py",
+            "n * sum(abs(x) ** 2 for x in v)",
+            "sum(abs(x) ** 2 for x in v)"
+          ]
+        ],
+        "guard": "momentum normalization",
+        "target": "component"
+      },
+      {
+        "name": "move the cut to the edge",
+        "edits": [
+          [
+            "check.py",
+            "range(left, left + width)",
+            "range(left, left + width + 1)"
+          ]
+        ],
+        "guard": "cut window",
+        "target": "component"
+      },
+      {
+        "name": "miscount the overlap of cut windows",
+        "edits": [
+          [
+            "check.py",
+            "2 * min(r, abs(i - j))",
+            "2 * abs(i - j)"
+          ]
+        ],
+        "guard": "column commutator",
+        "target": "component"
+      },
+      {
+        "name": "reverse just one reflected probe",
+        "edits": [
+          [
+            "check.py",
+            "fourier(x, -k)",
+            "fourier(x, k)"
+          ]
+        ],
+        "guard": "reflection",
+        "target": "component"
+      },
+      {
+        "name": "replace both branches by a common band",
+        "edits": [
+          [
+            "check.py",
+            "measured(1), measured(-1)",
+            "measured(1), measured(1)"
+          ]
+        ],
+        "guard": "two branches",
+        "target": "component"
+      },
+      {
+        "name": "ignore the grid offset on an odd ring",
+        "edits": [
+          [
+            "check.py",
+            "gap - (4 - cos(pi / n))",
+            "gap - 3"
+          ]
+        ],
+        "guard": "odd ring",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "shift the limiting energy",
+        "edits": [
+          [
+            "challenge.py",
+            "LINE = F(50, 3)",
+            "LINE = F(50, 3) + F(1,10**12)"
+          ]
+        ],
+        "guard": "energy convergence",
+        "target": "component"
+      },
+      {
+        "name": "omit the end-to-end return",
+        "edits": [
+          [
+            "challenge.py",
+            "[17] + [20] * (m - 2) + [19]",
+            "[17] + [20] * (m - 2) + [20]"
+          ]
+        ],
+        "guard": "orbit matrix",
+        "target": "component"
+      },
+      {
+        "name": "claim weight one",
+        "edits": [
+          [
+            "challenge.py",
+            "WEIGHT = F(8, 9)",
+            "WEIGHT = F(1)"
+          ]
+        ],
+        "guard": "weight convergence",
+        "target": "component"
+      },
+      {
+        "name": "weaken the coefficient to one half",
+        "edits": [
+          [
+            "challenge.py",
+            "b < 22 * z",
+            "b < 11 * z"
+          ]
+        ],
+        "guard": "energy convergence",
+        "target": "component"
+      }
+    ]
+  }
+]

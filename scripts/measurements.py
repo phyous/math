@@ -2433,5 +2433,87 @@ def draw(k, p, q, elem, point, glint, path, oval):
             glint(x(16.4), y(f(16.4)), 5, col)
             label(594, y(f(16.4)) + 7, f"{f(16.4):.2f}×", col, 21, "start", True)
         label(355, 317, "Ratio of log fee increases", white, 19)
+    elif k == "dispersion":
+        from math import cos, pi
+
+        def dx(t):
+            return 78 + 1110 * (t - 0.5)
+
+        def dy(e):
+            return 259 - 62 * (e - 25)
+
+        label(365, 29, "Energy by momentum", white, 22, "middle", True)
+
+        def edge(t):
+            return 28 - 4 * cos(t * pi / 2)
+
+        def pair(t):
+            return 27 - 4 * cos(t * pi / 2) ** 2
+
+        for i in range(300):
+            t = 0.5 + i / 600
+            box(dx(t), 51, 1.87, dy(edge(t)) - 51, p, 0.18)
+        for h in range(25, 29):
+            rule(dy(h), 78, 633)
+            label(64, dy(h) + 6, h, white, 17, "end")
+        for t, s in [(0.5, "π/2"), (2 / 3, "2π/3"), (5 / 6, "5π/6"), (1, "π")]:
+            label(dx(t), 288, s, white, 20)
+        path([(dx(i / 600), dy(edge(i / 600))) for i in range(300, 601)], p, 4)
+        path([(dx(i / 600), dy(pair(i / 600))) for i in range(400, 601)], q, 4)
+        label(232, 98, "Continuum", p, 22, "middle", True)
+        label(519, 180, "Bound pair", q, 22, "middle", True)
+        path([(dx(2 / 3), dy(26) + 10), (dx(2 / 3), 263)], white, 1, 0.65, dash)
+        glint(dx(2 / 3), dy(26), 6, q)
+        label(357, 317, "Absolute momentum", white, 18)
+    elif k == "isolated":
+        from decimal import Decimal, localcontext
+
+        def ix(n):
+            return 95 + 10.45 * (n - 9)
+
+        def iy(v):
+            return 49 - 7.2 * log10(v)
+
+        for j in range(3, 28, 6):
+            rule(49 + 7.2 * j, 95, 641)
+            label(
+                82,
+                55 + 7.2 * j,
+                "10⁻" + str(j).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")),
+                white,
+                18,
+                "end",
+            )
+        for n in (9, 21, 33, 45, 57):
+            label(ix(n), 286, n, white, 18)
+        pairs = []
+        with localcontext() as prec:
+            prec.prec = 82
+            for n in range(9, 62, 2):
+                lo, hi = Decimal(0), Decimal(1) / 3
+                for _ in range(250):
+                    z = (lo + hi) / 2
+                    if 1 - 3 * z > (3 - z) * z ** (n - 1):
+                        lo = z
+                    else:
+                        hi = z
+                energy = 20 - z - 1 / z
+                weight = (1 + z ** (n - 2)) ** 2 / (
+                    (1 - z ** (2 * n - 2)) / (1 - z * z) + (n - 1) * z ** (n - 2)
+                )
+                v = Decimal(3) ** (-n)
+                a, b = Decimal(50) / 3 - energy, Decimal(8) / 9 - weight
+                assert 21 * v < a < 22 * v and 4 * n * v < b < 8 * n * v
+                pairs.append((n, a, b))
+        for j, col, name, x0 in [
+            (1, p, "Energy deficit", 169),
+            (2, q, "Intensity deficit", 424),
+        ]:
+            path([(x0 - 47, 27), (x0 - 10, 27)], col, 4)
+            label(x0, 34, name, col, 21, "start", True)
+            path([(ix(w[0]), iy(float(w[j]))) for w in pairs], col, 3.2)
+            for w in pairs[::4]:
+                glint(ix(w[0]), iy(float(w[j])), 3, col)
+        label(364, 317, "Sites on the ring", white, 19)
     else:
         raise ValueError(k)

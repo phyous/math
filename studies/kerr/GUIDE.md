@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kerr) · [Full paper](../../docs/papers/kerr.pdf) · [Source](../../studies/kerr/paper/verification.tex) · [Lean](../../studies/kerr/formal)
 
-**146 · Gravitational waves · Minor · 9/20** · Research draft awaiting independent review
+**148 · Gravitational waves · Minor · 9/20** · Research draft awaiting independent review
 
 A small object circling a spinning black hole loses angular momentum to gravitational waves. Castillo and coauthors calculated ten terms of a correction for stretched orbits. Those terms and the value for a circle leave one number undetermined. Our candidate formula predicts it under a particular rule for separating powers of spin.
 

@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/dispersion/README.md)
+
+`dispersion` · The pair example passes 1,275 exact moment comparisons. A finite-pattern challenge checks 75,660 cuts after changing coordinates by an alternating circuit.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Quantum many-body physics](studies/splice/README.md)
 
 `splice` · Direct checks cover sharp energy shifts, spin labels with a signed momentum penalty, 350,208 shifts of occupation patterns and 96 pairs of rings with specified cuts.
@@ -107,6 +116,15 @@ uv run --python 3.12 check.py &&
 uv run --python 3.12 regions.py &&
 uv run --python 3.12 challenge.py events.csv &&
 python3 exchange.py
+```
+
+### [Quantum many-body physics](studies/isolated/README.md)
+
+`isolated` · The replay checks 21,777 cut cases and 1,025 momenta in a two-band example. A separate rational calculation encloses the bound-pair energy and weight on 27 odd rings.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Analysis of Boolean functions](studies/grading/README.md)

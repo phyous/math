@@ -1,0 +1,132 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "increase pair energy",
+        "edits": [
+          [
+            "check.py",
+            "energy = 27 - a*a",
+            "energy = 28 - a*a"
+          ]
+        ],
+        "guard": "pair energy discriminant",
+        "target": "headline"
+      },
+      {
+        "name": "decrease pair energy",
+        "edits": [
+          [
+            "check.py",
+            "energy = 27 - a*a",
+            "energy = 26 - a*a"
+          ]
+        ],
+        "guard": "pair energy discriminant",
+        "target": "headline"
+      },
+      {
+        "name": "keep zero-weight edge root",
+        "edits": [
+          [
+            "check.py",
+            "present = a < 1",
+            "present = a <= 1"
+          ]
+        ],
+        "guard": "normalizable root",
+        "target": "headline"
+      },
+      {
+        "name": "reverse residue sign",
+        "edits": [
+          [
+            "check.py",
+            "weight = 1 - a*a",
+            "weight = 1 + a*a"
+          ]
+        ],
+        "guard": "adjacent-pair residue normalization",
+        "target": "headline"
+      },
+      {
+        "name": "delete first-site attraction",
+        "edits": [
+          [
+            "check.py",
+            "ATTRACTION = 1",
+            "ATTRACTION = 0"
+          ]
+        ],
+        "guard": "adjacent-pair walk moments",
+        "target": "component"
+      },
+      {
+        "name": "reverse total phase interference",
+        "edits": [
+          [
+            "check.py",
+            "y = a*a - 2",
+            "y = 2 - a*a"
+          ]
+        ],
+        "guard": "adjacent-pair walk moments",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "cut including the forbidden end",
+        "edits": [
+          [
+            "challenge.py",
+            "set(range(start, start+width))",
+            "set(range(start+1, start+width+1))"
+          ]
+        ],
+        "guard": "disagreement count",
+        "target": "component"
+      },
+      {
+        "name": "claim every seam blank",
+        "edits": [
+          [
+            "challenge.py",
+            "abs(i-t) <= 3",
+            "abs(i-t) < 0"
+          ]
+        ],
+        "guard": "blank seam commutation",
+        "target": "component"
+      },
+      {
+        "name": "split shorter diameters",
+        "edits": [
+          [
+            "challenge.py",
+            "end-start >= width:",
+            "end-start >= width-1:"
+          ]
+        ],
+        "guard": "both copies excited",
+        "target": "component"
+      },
+      {
+        "name": "undercount the seam",
+        "edits": [
+          [
+            "challenge.py",
+            "busy <= 7*count",
+            "busy <= 3*count"
+          ]
+        ],
+        "guard": "seam cost",
+        "target": "component"
+      }
+    ]
+  }
+]

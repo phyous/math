@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#scatter) · [Full paper](../../docs/papers/scatter.pdf) · [Source](../../studies/scatter/paper.md) · [Lean](../../formal/Scatter.lean)
 
-**155 · Gas dynamics · Minor · 9/20** · Research draft awaiting independent review
+**157 · Gas dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 After two particles collide, a simulation on a grid can only send them off in certain directions. We compared the fading of two patterns in their motion, one tied to stress and one more detailed. The grid mixes these patterns, so we first remove from the detailed one the parts that belong to stress or stay constant. What remains exposes the limits of a physically allowed probability rule. We found exactly which settings break the continuous limits, and proved that the effect disappears as the directions fill the sphere evenly.
 

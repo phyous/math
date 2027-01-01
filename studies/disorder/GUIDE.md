@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#disorder) · [Full paper](../../docs/papers/disorder.pdf) · [Source](../../studies/disorder/paper.md) · [Lean](../../formal/Disorder.lean)
 
-**19 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
+**21 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
 
 With ordinary periodic boundaries the guarantee starts at two sites. For traceless single-site errors alone the budget rises to 0.00004 per site. Separate bounds cover interactions on up to 13 consecutive sites.
 

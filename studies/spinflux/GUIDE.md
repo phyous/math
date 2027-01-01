@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#spinflux) · [Full paper](../../docs/papers/spinflux.pdf) · [Source](../../studies/spinflux/paper.md) · [Lean](../../formal/Spinflux.lean)
 
-**14 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
+**16 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
 
 For a shorter arc of s sites, the error is at most half of exp(−0.074s), even with a rotation on the closing bond. On the ordinary ring a twist spread over 35 bonds already has strictly negative expectation.
 
