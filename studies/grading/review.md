@@ -39,3 +39,5 @@ A Crossref title search for “average sensitivity polynomial threshold function
 ## Submission
 
 The complete [proof at the submitted revision](https://github.com/phyous/average-sensitivity-lean/tree/6d1ced92616165f32fe1ad73cf8bd9fcddb82395) accompanies [verifier issue 483](https://github.com/bigospeedrun/verifier/issues/483). The short file in this collection checks only the last scalar implications. The proof with the exact expression in $\pi$ uses the written argument. The rational endpoint is $1.994688146286\ldots$. In the full formalization, the direct Wallis deductions are $1.25d$ and $5d^2/8$. The slightly larger deductions proved in §7 of the manuscript give the same conclusion.
+
+The [final verifier receipt](https://github.com/bigospeedrun/verifier/issues/483#issuecomment-8291399178) of January 1, 2027 at 21:30 UTC confirms the rational coefficient at the submitted revision. We matched the repository, source commit and rational bound in the issue to the formal theorem. This checks the competition statement. It does not settle priority or the stronger coefficient in the written proof.

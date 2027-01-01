@@ -16,6 +16,6 @@ Exact checks cover 7,260 entry costs, 713,008 binomial steps and 19 weighted cub
 
 The optimal universal coefficient is unknown. Even majority requires a limiting coefficient of about 0.798, while this upper bound is about 1.995.
 
-StudyGrading checks three scalar steps. The separate complete Lean proof linked in §8 gives the rational coefficient for every polynomial in the competition model. It has passed local kernel replay.
+StudyGrading checks three scalar steps. Big O Speedrun verified the separate full Lean proof of the rational coefficient in its competition model. Section 8 links the receipt. The slightly sharper bound involving π uses the written proof.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.

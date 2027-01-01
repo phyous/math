@@ -4,7 +4,7 @@
 
 **18 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
 
-The bound uses uniform inputs and assigns positive sign at zero. The exact rational coefficient 857715902903/430000000000 has a complete Lean proof. The slightly sharper expression involving π is proved in the paper.
+The bound uses uniform inputs and assigns positive sign at zero. Big O Speedrun verified the coefficient 857715902903/430000000000 in Lean. The paper proves the slightly sharper expression involving π.
 
 ## What we found
 
@@ -44,7 +44,7 @@ Exact checks cover 7,260 entry costs, 713,008 binomial steps and 19 weighted cub
 
 ## What Lean checks
 
-StudyGrading checks three scalar steps. The separate complete Lean proof linked in §8 gives the rational coefficient for every polynomial in the competition model. It has passed local kernel replay.
+StudyGrading checks three scalar steps. Big O Speedrun verified the separate full Lean proof of the rational coefficient in its competition model. Section 8 links the receipt. The slightly sharper bound involving π uses the written proof.
 
 * [Grading.lean](../../formal/Grading.lean) — `combine`, `score`, `gain`
 

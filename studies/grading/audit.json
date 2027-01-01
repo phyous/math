@@ -34,7 +34,7 @@
   "version": 1,
   "finding": "For a degree d polynomial on n bits, the average number of bits that flip its sign when reversed is at most (5/√(2π) − 1/43,000) d√n. Eight closely spaced tests force a gap between two earlier estimates.",
   "sha256": {
-    "paper.md": "ccf134552f02f98f6683f24c65a9f2ffb465c4b727ae3e7540f56dc702e59cc2",
-    "review.md": "7b2a5d4a2b71200e2ea50c085a6efb48a3d6fdf4e09655311b3e3e9d6a09a447"
+    "paper.md": "cca17a458c2c0501c63b5a18ab86b74d4a2ecdab4b3625981c55e2859c4007f7",
+    "review.md": "9d91f69a2f55c313eadd7474e09bbfd0c7155cf692d620048f14193d83821c30"
   }
 }

@@ -416,7 +416,7 @@ Finally $\pi>3.14159265358$ gives $c<1.9947114021$, proving the rational bound a
 
 The [Lean 4.33.1 source](https://github.com/phyous/average-sensitivity-lean/tree/6d1ced92616165f32fe1ad73cf8bd9fcddb82395) proves the rational upper bound in the Big O Speedrun model for $1\le d\le n$. This includes the matrix estimates and the scalar argument. In §7 the formal version uses deductions of $1.25d$ and $5d^2/8$, which still cover the rounding. The theorem with $\pi$ on the left side of the final comparison uses the written proof above.
 
-The earlier [paper submission](https://github.com/bigospeedrun/site/issues/46) used a weaker test. The [Lean submission](https://github.com/bigospeedrun/verifier/issues/483) supersedes its saving. The submitted proof passed local kernel replay. The competition reports its own grading separately.
+The earlier [paper submission](https://github.com/bigospeedrun/site/issues/46) used a weaker test. The [Lean submission](https://github.com/bigospeedrun/verifier/issues/483) supersedes its saving. On January 1, 2027, [the official verifier returned Lean Verified](https://github.com/bigospeedrun/verifier/issues/483#issuecomment-8291399178) for the pinned proof of $857715902903/430000000000$ in the competition model. The result with $\pi$ in the coefficient is outside that verification.
 
 The accompanying scripts check the constants, binomial profiles and small weighted polynomial examples. The [review](https://github.com/phyous/math/blob/main/studies/grading/review.md) gives the exact commands, test scope and changes that make the tests fail.
 
