@@ -30,6 +30,8 @@ The result quantifies the exact asymptotic cost of separate pricing up to vanish
 
 Conditional probability, incentive constraints, concentration of sums and a local normal approximation turn a revenue comparison into a question about a small lower tail.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 The proof changes high item values into low reports one at a time. Truthful pricing then forces a revenue bound in terms of a rare lower quantile of what all the goods are worth. Exponential tilting evaluates that quantile.

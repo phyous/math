@@ -1,0 +1,79 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "half unit below capacity",
+        "edits": [
+          [
+            "check.py",
+            "value(truth) <= B*a",
+            "2*value(truth) <= (2*B-1)*a"
+          ]
+        ],
+        "guard": "forced prefix robustness",
+        "target": "headline"
+      },
+      {
+        "name": "tighten additive allowance",
+        "edits": [
+          [
+            "check.py",
+            "max(B*(B-b)-r,0)*V",
+            "max(B*(B-b)-r-1,0)*V"
+          ]
+        ],
+        "guard": "assert B*o <= r*a",
+        "target": "headline"
+      },
+      {
+        "name": "smaller multiplier after drain",
+        "edits": [
+          [
+            "check.py",
+            "B*o <= (2*B-1)*gain",
+            "B*o <= (2*B-2 if flush else 2*B-1)*gain"
+          ]
+        ],
+        "guard": "shifted batch envelope",
+        "target": "headline"
+      },
+      {
+        "name": "no unique largest packet",
+        "edits": [
+          [
+            "check.py",
+            "(M-2,)*(B-1)+(M-1,)",
+            "(M-2,)*B"
+          ]
+        ],
+        "guard": "assert value(plan)==M-1",
+        "target": "component"
+      },
+      {
+        "name": "no planned tie protection",
+        "edits": [
+          [
+            "check.py",
+            "buf[j] in marks, j",
+            "False, j"
+          ]
+        ],
+        "guard": "assert len(work) == b",
+        "target": "component"
+      },
+      {
+        "name": "always ignore predicted plan",
+        "edits": [
+          [
+            "check.py",
+            "tuple(p for p in work if p in forecast_plan)",
+            "work"
+          ]
+        ],
+        "guard": "assert len(work) == b",
+        "target": "component"
+      }
+    ]
+  }
+]

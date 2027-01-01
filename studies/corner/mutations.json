@@ -1,0 +1,72 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "degree nine pushes one dimension further",
+        "edits": [
+          [
+            "check.py",
+            "(52, 4):",
+            "(53, 4):"
+          ]
+        ],
+        "guard": "assert sum(w) == 1",
+        "target": "headline"
+      },
+      {
+        "name": "weaker dimension for degree eleven obstruction",
+        "edits": [
+          [
+            "check.py",
+            "(28, 5):",
+            "(27, 5):"
+          ]
+        ],
+        "guard": "assert total < 0",
+        "target": "headline"
+      },
+      {
+        "name": "falsify upper endpoint moment",
+        "edits": [
+          [
+            "check.py",
+            "479, -138, 222",
+            "480, -138, 222"
+          ]
+        ],
+        "guard": "assert total < 0",
+        "target": "component"
+      },
+      {
+        "name": "perturb the interpolation nodes",
+        "edits": [
+          [
+            "check.py",
+            "(51, F(21, 2))",
+            "(51, F(22, 2)+1)"
+          ]
+        ],
+        "guard": "assert sum(w) == 1",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "wrong tilt with correct normalization",
+        "edits": [
+          [
+            "challenge.py",
+            "audit(project(rule, big, n, k), n, k)",
+            "audit(project(rule, big, n, k-1), n, k)"
+          ]
+        ],
+        "guard": "assert sum(w * evaluate",
+        "target": "headline"
+      }
+    ]
+  }
+]

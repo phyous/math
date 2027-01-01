@@ -32,11 +32,13 @@ The result gives the exact price of deterministic trade for any finite prior in 
 
 The revenue threshold uses the vertex cover construction of Guruswami and coauthors for unit-demand pricing. A new seller financing constraint turns that pricing decision into a sharp welfare loss.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Pair the low-value and high-value sales that a family of price menus would have to miss. Two applications of Cauchy–Schwarz give the guarantee. In the hardest markets one large sale can proceed only if the other offers supply enough revenue.
 
-The exact checks cover 158 small searches, 675 graph contracts and 150 heterogeneous markets. Another 426 tests find a profitable misreport after breaking a lottery. Separate optimization software checked 168 instances.
+Checks 47,520 finite scalar markets, including 347 comparisons with independent allocation searches, and large witnesses through 1,025 types. Separate tests cover graph contracts and profitable deviations.
 
 [Read the argument](../../studies/tradewelfare/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

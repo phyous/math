@@ -32,6 +32,8 @@ A certified planetary climate cycle produces the same positive sign used to clas
 
 A return map measures attraction across the orbit. Its derivative and the separate fixed-time flow derivative answer different questions about predictability.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Intervals enclose each crossing and show that the full return pulls nearby states together. Separating a small time shift from the remaining displacement lets the calculation follow two trajectories through 25 resets.

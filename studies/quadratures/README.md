@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py quadratures` and `lean 
 uv run --python 3.12 check.py && uv run --python 3.12 challenge.py && python3 packets.py
 ```
 
-Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
+Checks 288 moment matrices, nine entropy slopes, 1,224 measurement comparisons and 54 Gaussian parameter combinations. Separate calculations test two-mode perturbations and the entropy of displaced packets.
 
 The states have finite second moments. If one measurement reads a full set of commuting variables, only a pure Gaussian can achieve the exact minimum. The matrix optimization can still be difficult.
 

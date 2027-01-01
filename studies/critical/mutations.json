@@ -1,0 +1,72 @@
+[
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "drop exponential partition cost from witness deletion",
+        "edits": [
+          [
+            "check.py",
+            "p = g / (8 * 2 ** (d + 1))",
+            "p = g / 8"
+          ]
+        ],
+        "guard": "claimed query budget contradicted by the sign cube",
+        "target": "headline"
+      },
+      {
+        "name": "replace the band probability by its square root",
+        "edits": [
+          [
+            "challenge.py",
+            "logbeta = -log(2*m) + halfexp*band_top",
+            "logbeta = (-log(2*m) + halfexp*band_top)/2"
+          ]
+        ],
+        "guard": "band probability exceeds the spherical density bound",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "halve the exponent in the projection dimension",
+        "edits": [
+          [
+            "check.py",
+            "ceil(2 * m * t2)",
+            "ceil(m * t2)"
+          ]
+        ],
+        "guard": "projected margin cannot absorb the noise",
+        "target": "headline"
+      },
+      {
+        "name": "promise halved Euclidean error with unchanged query and noise scales",
+        "edits": [
+          [
+            "check.py",
+            "target = (r - e) ** 2",
+            "target = (r/2 - e) ** 2"
+          ]
+        ],
+        "guard": "no separated witness sets at this target",
+        "target": "headline"
+      },
+      {
+        "name": "equate the fixed and adaptive leading vanishing-noise rates",
+        "edits": [
+          [
+            "check.py",
+            "fixed = -0.5 * log(1 - 2 * t * t)",
+            "fixed = -0.5 * log(1 - t * t)"
+          ]
+        ],
+        "guard": "adaptive rate comparison fails",
+        "target": "headline"
+      }
+    ]
+  }
+]

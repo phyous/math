@@ -28,3 +28,9 @@ The optional [orbit check](belt_challenge.py) uses a separate calculation at the
 To reproduce that second check after §7's full rebuild, use the same packages, verified archive and output directory. This command also **runs third-party code** from the archive.
 
     python3 belt_challenge.py --run-nominal-code GaiaDR4_AJ_analysis.zip run
+
+## False variants and limits, January 1, 2027
+
+The compact test integrates both sides of the signed strip envelopes against the volume weights in all 16 bins. It also checks the order of the five nested Gram matrices and inverts the stated ceiling to the implied Student quantile. The optional orbit check propagates 16 volume columns and four contact columns by direct forcing. The largest normalized discrepancy in the resulting 21 by 21 Gram matrices was below $1.21\times10^{-9}$. The new direct calculation gave $2.970024$ and $5.236146$ in $10^{21}$ kg for the reference and combined fits. Nine probes per model away from contact do not by themselves bound all radii. These limits depend on the calibration and do not constitute a mass detection.
+
+From the repository root, run `python3 scripts/mutations.py belt` to test the [deliberate changes](mutations.json) on disposable copies.

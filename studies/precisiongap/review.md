@@ -13,3 +13,11 @@ The replay uses finite precision for Hermitian spectra and rational or exact com
 [challenge.py](challenge.py)
 
 Multiply Pauli strings independently and verify the tensor family through three factors by counting commuting products. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## False variants and limits, January 1, 2027
+
+A second computation builds the covariance blocks by Cholesky whitening and checks agreement with spectral whitening. For dimensions 4 through 40 the observed norms divided by the square root of dimension range from 1.83 to 2.19. A structured Pauli family instead has linear norm. It tests why a bound for random probes cannot be asserted for all probes.
+
+For the pentagon, the separate check normal-orders a polynomial identity whose remaining terms are positive, and tests the matching Fisher costs on small instances. For full tomography it checks dual saturation in dimensions two through seven. These finite tests do not establish the concentration estimate needed in high dimension.
+
+From the repository root, run `python3 scripts/mutations.py precisiongap` to test the [deliberate changes](mutations.json) on disposable copies.

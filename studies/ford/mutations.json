@@ -1,0 +1,105 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "coordinated change of the two-adic mass",
+        "edits": [
+          [
+            "check.py",
+            "F(7, 8) * sum",
+            "F(3, 4) * sum"
+          ],
+          [
+            "check.py",
+            "(F(16, 9), F(14, 9), F(49))",
+            "(F(5, 3), F(4, 3), F(42))"
+          ],
+          [
+            "check.py",
+            "36 * ab**2",
+            "F(315,8) * ab**2"
+          ]
+        ],
+        "guard": "matrix from primitive numerator shells",
+        "target": "headline"
+      },
+      {
+        "name": "coordinated change of divisor weights",
+        "edits": [
+          [
+            "check.py",
+            "F(-4, 3), 0, 0, 0",
+            "F(-5, 4), 0, 0, 0"
+          ],
+          [
+            "check.py",
+            "F(-8, 3), F(32, 3), F(-40, 3), F(16, 3)",
+            "F(-21, 8), F(83, 8), F(-51, 4), F(5)"
+          ],
+          [
+            "check.py",
+            "(F(16, 9), F(14, 9), F(49))",
+            "(F(431,256), F(735,512), F(93611,2048))"
+          ],
+          [
+            "check.py",
+            "36 * ab**2",
+            "F(5763763,154350) * ab**2"
+          ]
+        ],
+        "guard": "primitive divisor weights",
+        "target": "headline"
+      },
+      {
+        "name": "matrix diagonal",
+        "edits": [
+          [
+            "check.py",
+            "F(49))",
+            "F(48))"
+          ]
+        ],
+        "guard": "assert (aa, ab, bb)",
+        "target": "headline"
+      },
+      {
+        "name": "correlation of one fifth",
+        "edits": [
+          [
+            "check.py",
+            "36 * ab**2",
+            "25 * ab**2"
+          ]
+        ],
+        "guard": "assert ab > 0",
+        "target": "headline"
+      },
+      {
+        "name": "misplaced filter zero",
+        "edits": [
+          [
+            "check.py",
+            "F(-1, 16)]",
+            "F(-1, 8)]"
+          ]
+        ],
+        "guard": "Mellin filter expansion",
+        "target": "component"
+      },
+      {
+        "name": "drop numerator coprimality",
+        "edits": [
+          [
+            "check.py",
+            "gcd(2, q) > 1",
+            "gcd(2, q) > 2"
+          ]
+        ],
+        "guard": "primitive numerator mass",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  }
+]

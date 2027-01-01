@@ -20,3 +20,13 @@ Two AI-assisted reviews checked the paper again. Both followed the two lower bou
 **What changed** · The abstract, the model section, the lower bound section and the public summary now credit them and explain why their condition, taken over all starts with distinct positions, equals the second term of (1). We claim only the simultaneous treatment of stacks, multiplicities and arbitrary starts. The theorem and its proof did not change.
 
 **Still open** · The sufficiency proof is a long written argument. Lean and the finite tests check parts of it. The answer still contains the minimum over partitions $P(\lambda)$ instead of a closed formula. We have not read the journal version of Asahiro and Yamashita. A search found no other solution of their Problem 3.
+
+## False variants and limits, January 1, 2027
+
+The independent test looks for the last blocked assignment and runs both 16-robot targets. It checks all 22 and 15 class-size partitions at the respective budgets, 110 primary executions, 18 continuations and partial activation on 1,944 selected geometric states. It recovers the two thresholds by testing the stack and rotation obstructions separately. Removing either obstruction loses a case. The executions use exact coordinates and a range of private frames. Universal termination for every fair execution still depends on the proof.
+
+From the repository root, run `python3 scripts/mutations.py formation` to test the [deliberate changes](mutations.json) on disposable copies.
+
+## Further source check, January 1, 2027
+
+The fully activated stack in Asahiro and Yamashita's scattering proof already forces copies of a program to stay together. We apply this to all partitions of the target multiplicities. The rotational condition descends from the one-program characterization and the homonym construction. The remaining issue is simultaneous sufficiency for a fixed target under partial activation. The paper's invariant reference and transfer argument address that issue.

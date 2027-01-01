@@ -34,6 +34,18 @@ def design():
     h = np.kron(np.array([[1, 1], [1, -1]]), strip)
     selected = [1, 2, 12] + list(range(3, 12)) + [15, 16]
     balanced = ((h[:, selected] + 1) // 2) @ (1 << np.arange(14))
+    # On the three gas bits, products of distinct columns contain
+    # every nonconstant Walsh character. Orthogonality therefore forces
+    # equal counts in the eight gas cells, even with repeated rows.
+    restricted = CHI[:8, [0, 1, 2, 3, 15, 16]]
+    products = {tuple(x * y) for x in restricted.T for y in restricted.T}
+    assert len(products) == 8
+    walsh = np.array(sorted(products))
+    assert np.array_equal(walsh.T @ walsh, 8 * np.eye(8))
+    candidates = [
+        n for n in range(CHI.shape[1], len(balanced) + 1) if n % len(products) == 0
+    ]
+    assert candidates == [24], "orthogonal design size"
     assert len(set(balanced)) == 24
     assert np.array_equal(CHI[balanced].T @ CHI[balanced], 24 * np.eye(17))
     assert np.linalg.matrix_rank(FEATURES[train]) == 17
@@ -137,17 +149,52 @@ def report(label, obs, extra=None, control=None, outdir=None):
     return result
 
 
+def check_probes(label, obs):
+    train, _ = design()
+    test = (1 << 14) - 1 - train
+    assert set(test).isdisjoint(train)
+    assert np.linalg.matrix_rank(FEATURES[test]) == 17
+    path = BASE / (label + "-probes.csv")
+    with path.open() as f:
+        assert f.readline().strip() == "year," + ",".join(map(str, test))
+    probe = np.loadtxt(path, delimiter=",", skiprows=1)
+    assert np.array_equal(probe[:, 0], np.arange(1750, 2101))
+    gap = peak(FEATURES[test] @ coeff(obs) - probe[:, 1:].T)
+    print(label, "maximum archived probe error in K", gap)
+    assert gap < 2e-13, "disjoint FaIR trajectories disagree"
+
+
+def check_archive(label, saved):
+    # Verify the archived run against the paper's upward-rounded values.
+    # This is a transcription check. Fresh simulations have their own tolerance.
+    upper = {
+        "ssp585": [4.45, 6.22, 6.22, 28.5],
+        "ssp245": [3.11, 3.56, 3.56, 8.00],
+        "ssp126": [2.67, 3.11, 2.67, 14.3],
+    }
+    annual, balanced, difference, shares_high = upper[label]
+    for key, limit in zip(
+        ("max_kelvin", "max_kelvin_24", "balanced_vs_17"),
+        (annual, balanced, difference),
+        strict=True,
+    ):
+        assert limit - 0.01 < 1e15 * saved[key] <= limit, "archived annual discrepancy"
+    share = max(saved[str(h)]["max_phi"] for h in THRESHOLDS)
+    increment = 0.1 if shares_high >= 10 else 0.01
+    assert shares_high - increment < 1e15 * share <= shares_high, (
+        "archived attribution discrepancy"
+    )
+
+
 def main():
     for label in ("ssp585", "ssp245", "ssp126"):
         obs = np.loadtxt(BASE / (label + ".csv"), delimiter=",", skiprows=1)
         assert np.array_equal(obs[:, 0], np.arange(1750, 2101))
         assert obs.shape == (351, 18)
+        check_probes(label, obs[:, 1:].T)
         calc = report(label, obs[:, 1:].T)
         saved = json.loads((BASE / (label + ".json")).read_text())
-        assert (
-            max(saved[key] for key in ("max_kelvin", "max_kelvin_24", "balanced_vs_17"))
-            < 1.0e-10
-        )
+        check_archive(label, saved)
         for h in map(str, THRESHOLDS):
             assert peak(np.subtract(calc[h]["shares"], saved[h]["full_phi"])) < 1.0e-7
             assert max(saved[h]["max_phi"], saved[h]["max_phi_24"]) < 1.0e-7

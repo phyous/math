@@ -32,11 +32,13 @@ Resolves the unconditional welfarism conjecture and determines the optimal loss 
 
 A minimum cut identifies voters who have spent their whole budget. That cut yields a score whose reward for the jth approved winner is one over the square root of j.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Start with the score’s favorite list of counts in a finite family. Build ballots that realize it in a committee that cannot be funded, while all fundable alternatives stay in the same family.
 
-The witness function in challenge.py checks the two-seat obstruction, including all 120 block intersections. The same file checks 168,143 ballot multisets. The other script tests the separate Pareto argument on 14,129 elections.
+Reconstructs opposing two-seat examples and checks all 153 pairs per election. Tests 14,674 competitor patterns through 22 seats and verifies 78 local maxima among 1,392 committees.
 
 [Read the argument](../../studies/ballots/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

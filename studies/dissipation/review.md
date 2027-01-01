@@ -24,3 +24,13 @@ What changed in the paper:
 - Wen's Theorem 3.1 of 26 November 2026 is credited as the closest earlier inequality for forward and backward hitting probabilities.
 
 Still open: independent expert review, the statistics of finite recordings, and priority. The conjecture is recent and someone else may have solved it at the same time.
+
+## False variants and limits, January 1, 2027
+
+The second implementation forms observed consecutive pairs from the stationary flows. It keeps zero-duration atoms separate and includes both orders for mixed pairs. A five-state example has three strictly positive contributions. Collapsing the time bins recovers a separate calculation by vertex elimination. The near-extremal examples constrain the coefficients independently. General continuous waiting times and the data-processing step require the written argument.
+
+From the repository root, run `python3 scripts/mutations.py dissipation` to test the [deliberate changes](mutations.json) on disposable copies.
+
+## Further source check, January 1, 2027
+
+Ertel and Seifert already give the sharp all-transition case. We also separate out full state observation. The contribution concerning sharpness is the limiting triangle for the mixed term. The general proof of (C10) and the nonnegative remainder allow hidden paths between recorded transitions. These are distinct from the original authors' proposed estimator and their proof in the restricted case.

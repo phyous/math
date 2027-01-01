@@ -15,3 +15,9 @@ We submitted the [full Lean proof](https://github.com/phyous/matroid-prophet-179
 ## Further controls
 
 The [independent calculation](challenge.py) gives the tested coordinates a family of all two-element residuals and tries each possible forced subset of seven labels. In 124 of 128 constraints, replacing the forced success price $s/p$ by $s$ fails. The price must be paid even if one projects the residual onto the remaining coordinates. The same program checks the overloaded parallel classes described above and recomputes the phase expression without the binomial truncation. The reciprocal is about $17969.11441684$. These tests supplement the complete Lean proof, which retains the unknown distributions and the dependence of the arrival order on the full seed.
+
+## False variants and limits, January 1, 2027
+
+Two independent calculations test false guarantees at the rational anchor and at the decimal evaluation. The comparison of reciprocal guarantees also checks the relative gain to two decimal places. Three changes target the reveal probability, the forced-coordinate cost and the overload decay exponent. The last needs larger instances than the small matroid sweep. The finite controls do not imply the theorem for arbitrary rank.
+
+From the repository root, run `python3 scripts/mutations.py matroid` to test the [deliberate changes](mutations.json) on disposable copies.

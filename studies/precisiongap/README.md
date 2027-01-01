@@ -9,7 +9,7 @@ The best single-copy measurement can cost arbitrarily more variance than a widel
 From the repository root, run `python3 scripts/replay.py precisiongap` and `lean formal/Precisiongap.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-uv run --python 3.12 check.py && python3 challenge.py
+uv run --python 3.12 check.py && python3 challenge.py && uv run --python 3.12 stress.py
 ```
 
 Constructs Pauli operators and primal and dual matrices, checks graph powers through 125 parameters, tests conditional Gaussian covariances directly and verifies 140 nonuniform-state contractions.

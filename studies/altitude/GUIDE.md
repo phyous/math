@@ -32,6 +32,8 @@ A recent counterexample ruled out a path of full dimension. The proof settles th
 
 The number of downward moves from each distance level controls a weighted sum of squared visit probabilities in both chronological directions.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 A walker takes each available edge with a small probability. Looking forward and backward from a move bounds the chance that it sits inside a loop. Controlling those chances limits how much of the walk is lost when loops are removed.

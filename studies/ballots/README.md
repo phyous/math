@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py ballots` and `lean form
 python3 check.py && python3 challenge.py
 ```
 
-The witness function in challenge.py checks the two-seat obstruction, including all 120 block intersections. The same file checks 168,143 ballot multisets. The other script tests the separate Pareto argument on 14,129 elections.
+Reconstructs opposing two-seat examples and checks all 153 pairs per election. Tests 14,674 competitor patterns through 22 seats and verifies 78 local maxima among 1,392 committees.
 
 All committees tied for top score must satisfy the guarantee. The exact factor for even sizes from four up remains open, as does the general question of combining Pareto efficiency with the budget test.
 

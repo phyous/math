@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py radii` and `lean formal
 uv run --python 3.12 check.py && uv run --python 3.12 challenge.py
 ```
 
-Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
+Interval arithmetic checks 31,997 boxes and brackets the two radius limits. Separate integrations test four two-branch examples and compare derivatives on 42 stars across six equations of state.
 
 These are mathematical limits for spherical nonrotating perfect fluids with no imposed crust or nuclear density scale. The example uses an extreme density contrast. Perturbations follow the equilibrium pressure law, with rapid conversion at any internal jumps.
 

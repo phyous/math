@@ -28,3 +28,7 @@ Starting from the question about constrained perturbations, another derivation u
 * For the new closed-slice corollary, imposing even metric and second fundamental form components eliminates the translation modes in the adjoint, without taking a quotient of spacetime. The determinant of the background second form is nonzero for each finite parameter used. This argument gives no uniform estimate as the exponents approach a flat triple.
 
 The [independent computation](challenge.py) checks 750 Fourier-mode ranks, including the constant mode, and solves 108 tests of the full first variation of the constraints for diagonal plane waves. It checks both the corrected and intentionally uncorrected data, including frequencies up to $10^8$. These are finite tests of a linear step. They neither simulate the vacuum developments nor prove the estimates on the perturbed labs.
+
+## Further source check, January 1, 2027
+
+Reversing the order of the three exponents in Luminet (2.68) gives exactly the elementary Kasner family in §8. That parameterization is classical. The issue here is growth for constrained vacuum waves and its interpretation in an observer's frame. The separate linear blueshift result on Kerr concerns a different geometry.

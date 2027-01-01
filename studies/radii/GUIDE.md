@@ -32,11 +32,13 @@ The result identifies the branch information needed to turn an observed heavy st
 
 A differential equation for the change in radius turns the two-star constraint into a local inequality. A power series with a proved tail bound covers the full two-dimensional comparison region.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 An equilibrium perturbation also solves the radial oscillation equation at zero frequency. Matching each pressure level to a second family of stars bounds the change in radius. A smooth low-density outer layer can separately support very massive, diffuse stars.
 
-Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
+Interval arithmetic checks 31,997 boxes and brackets the two radius limits. Separate integrations test four two-branch examples and compare derivatives on 42 stars across six equations of state.
 
 [Read the argument](../../studies/radii/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

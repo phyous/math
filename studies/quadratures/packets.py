@@ -74,8 +74,81 @@ def measure(s, b, r, mass, cosine, sine):
     return second, ent
 
 
+def compact_windows(density, centers, step, halfspan):
+    # Center variables first to preserve accuracy at large displacement.
+    assert min(b-a for a,b in zip(centers,centers[1:])) > 2*step*halfspan
+    def row(x):
+        d = density(x)
+        return d*step, d*step*x*x, -d*step*math.log(d) if d else 0
+    m,q,h = map(math.fsum,zip(*(row(center+j*step)
+             for center in centers for j in range(-halfspan,halfspan+1))))
+    assert abs(m-1)<1e-11
+    return q,h
+
+
+def far_pair(s):
+    _,b,r,mass = correct(s)
+    c = math.sqrt(0.5)
+    var = (b+1/(4*b))/2
+    ent = 0
+    for d in [c,-c]:
+        curvature = complex(-0.25,c*d*(b-1/(4*b))/2)/var
+        components = packets(s,r)
+        def density(x):
+            amp = sum(a*cmath.exp(curvature*(x-d*u)**2+1j*c*u*(x-d*u/2))
+                      for u,a in components)
+            return abs(amp)**2/(mass*math.sqrt(2*math.pi*var))
+        # At these s the three windows are disjoint by many widths.
+        q,h=compact_windows(density,[-r*c,0,r*c],0.004,3000)
+        assert abs(q-0.875)<1e-10
+        ent += h
+    return ent
+
+
+def square_packet(s):
+    # Vacuum plus four coherent states at a quarter-turn orbit. Fourier
+    # symmetry fixes equal variances, equal entropies and zero covariance.
+    # At s>0, overlap terms are tiny and the moments are numerical targets.
+    r = math.sqrt(0.5/s)
+    def density(x):
+        f = lambda x: math.exp(-x*x/2)
+        amp = (math.sqrt(1-s)*f(x)
+               + math.sqrt(s)/2*(f(x-r)+f(x+r)+2*math.cos(r*x)*f(x)))
+        return amp*amp/math.sqrt(math.pi)
+    q,h=compact_windows(density,[-r,0,r],0.002,5000)
+    assert abs(q-0.75)<1e-10
+    return 2*h
+
+
+def scalar_check(factor):
+    # Squeeze to equal marginal variances and rotate 45 degrees. In the
+    # eigenbasis of V=diag(d,D), the diagonal x,y of any W<=V satisfies
+    # x<=d, xy>=1/4+z². Thus y-x>=1/(4d)-d when d<=1/2. Back in the
+    # lab basis the covariance has magnitude |x-y|/2 and the product
+    # of variances is det W + (x-y)^2/4, independent of the squeeze.
+    from fractions import Fraction as F
+    n = 0
+    for d in [F(1,8),F(1,4),F(49,100),F(1,2),F(51,100),F(3,4)]:
+        for D in [max(d,1/(4*d)),max(F(3,2),1/(4*d)),F(5,1)]:
+            for squeeze in [F(1),F(4),F(1,7)]:
+                lower = 1+max(0,1/(4*d)-d)**2
+                x = min(d,F(1,2))
+                y = 1/(4*x)
+                assert x<=d and y<=D and x*y==F(1,4)
+                a,b,c = (x+y)*squeeze/2,(x+y)/(2*squeeze),(x-y)/2
+                assert a*b-c*c==F(1,4)
+                assert 4*a*b==lower
+                value = d+1/(4*d) if d<F(1,2) else F(1)
+                assert value**2==lower, "Gaussian optimum misses determinant floor"
+                if d==F(1,4) and D==F(3,2):
+                    assert F(str(factor))**2==lower, "reported factor differs from matrix minimum"
+                n += 1
+    print("exact scalar matrix minima",n)
+
+
 if __name__ == "__main__":
-    optimum = math.log(1.25 * math.pi * math.e)
+    reported = 1.25
+    optimum = math.log(reported * math.pi * math.e)
     previous = math.inf
     for s in [0.02, 0.01, 0.005, 0.002, 0.001]:
         initial, b, r, mass = correct(s)
@@ -97,3 +170,19 @@ if __name__ == "__main__":
         assert 0 < gap < previous
         previous = gap
     assert previous < 0.02
+
+    for s in (1e-4,1e-6,1e-8,1e-10):
+        excess = far_pair(s)-optimum
+        print(f's={s:.0e} diagonal excess {excess:.11g}')
+        assert 0<excess<previous, "claimed lower bound exceeded by a pure packet"
+        previous = excess
+    assert previous<6e-9, "rare packets approach a different floor"
+    high = 1.0
+    last=math.inf
+    for s in [0.0005,0.0001,0.00002]:
+        excess=square_packet(s)-math.log(high*math.pi*math.e)
+        print(f's={s:.0e} square excess {excess:.11g}')
+        assert 0<excess<last, "zero-correction branch exceeds a physical packet"
+        last=excess
+    assert last<0.0004
+    scalar_check(reported)

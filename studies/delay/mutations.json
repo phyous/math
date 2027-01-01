@@ -1,0 +1,98 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "use only three velocities and leave the unknown trace uncancelled",
+        "edits": [
+          [
+            "check.py",
+            "stencil = [11, -27, 21, -5]",
+            "stencil = [6, -12, 6, 0]"
+          ]
+        ],
+        "guard": "stencil loses trace cancellation or normalization",
+        "target": "component"
+      },
+      {
+        "name": "double the physical quadrupole without updating its sky projection",
+        "edits": [
+          [
+            "check.py",
+            "- a * (x * x - y * y) * (1 + r)",
+            "- 2 * a * (x * x - y * y) * (1 + r)"
+          ]
+        ],
+        "guard": "failed recovery on the eight calibrated rays",
+        "target": "component"
+      },
+      {
+        "name": "replace the sharp exponent by 0.52",
+        "edits": [
+          [
+            "check.py",
+            "rate = D(5)/9",
+            "rate = D(\"0.52\")"
+          ]
+        ],
+        "guard": "far-slab response contradicts stated exponent",
+        "target": "headline"
+      },
+      {
+        "name": "replace the sharp exponent by 0.60",
+        "edits": [
+          [
+            "check.py",
+            "rate = D(5)/9",
+            "rate = D(\"0.60\")"
+          ]
+        ],
+        "guard": "far-slab response contradicts stated exponent",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "hidden.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "omit the hidden depth response while changing the energy law",
+        "edits": [
+          [
+            "hidden.py",
+            "ray_effect = eps*signal",
+            "ray_effect = eps*0"
+          ]
+        ],
+        "guard": "nonzero spectral shift in a five-image aperture",
+        "target": "headline"
+      },
+      {
+        "name": "claim fixed delays with a doubled Hubble shift",
+        "edits": [
+          [
+            "hidden.py",
+            "Hnew = H*(1+eps)",
+            "Hnew = H*(1+2*eps)"
+          ]
+        ],
+        "guard": "relative delays in seconds differ",
+        "target": "headline"
+      },
+      {
+        "name": "replace a constant delay step by a transverse gradient",
+        "edits": [
+          [
+            "hidden.py",
+            "return value+slope*z+Q[i,j]*z*z",
+            "return value+slope*z+(Q[i,j]+ds)*z*z"
+          ]
+        ],
+        "guard": "translated column primitive",
+        "target": "component"
+      }
+    ]
+  }
+]

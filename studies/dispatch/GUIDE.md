@@ -28,11 +28,13 @@ The extension answers the LPT question and reduces the overhead bound from 61.81
 
 Independent of the math release. We round job lengths using the last late job in a chosen size range.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 We single out a late parcel of intermediate size. Rounding the other trip lengths around that point lets us compare the work the dispatcher assigned with what any schedule could fit before the deadline.
 
-We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
+Checks every tie choice on 41,496 inputs, then tests larger examples with ratios approaching 1.5 and verifies the rounding bounds on a rational grid.
 
 [Read the argument](../../studies/dispatch/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

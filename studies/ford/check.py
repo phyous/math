@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy==2.6.0"]
+# ///
 """Ford disks. Direct chords, independent divisor averages and the frequency sum."""
 
 from fractions import Fraction as F
@@ -8,7 +12,53 @@ D = [1, F(-4, 3), 0, 0, 0]
 G = [0, F(-8, 3), F(32, 3), F(-40, 3), F(16, 3)]
 
 
+def primitive_matrix():
+    # Work at the prime 2 before reducing the dilation frequencies. The
+    # squarefree divisor may use a single 2 or none, with opposite signs.
+    filt = [F(1, 16)]
+    for root in (1, 2, 4):
+        old = filt
+        filt = [F(0)] * (len(old) + 1)
+        for j, c in enumerate(old):
+            filt[j] += root * c
+            filt[j + 1] -= c
+    assert filt == U, "Mellin filter expansion"
+
+    def amplitude(q, coefficients):
+        return sum(
+            sign * F(q * q, d * d) * c
+            for j, c in enumerate(coefficients)
+            for d, sign in ((1, 1), (2, -1))
+            if (2**j * d) % q == 0
+        ) / (1 - F(1, 4))
+
+    # For a pure power of two denominator q, split the numerator into
+    # its odd part and a power 2^k. Each shell has relative mass 2^(-3k).
+    # If only k=0 survives, its share is the reciprocal of the full sum.
+    def mass(q):
+        ratio = F(1, 2**3)
+        return 1 - ratio if gcd(2, q) > 1 else F(1)
+
+    acc = [F()] * 3
+    for v in range(7):
+        q = 2**v
+        a, b = amplitude(q, [1]), amplitude(q, filt)
+        assert a == (D[v] if v < len(D) else 0) and b == (G[v] if v < len(G) else 0), (
+            "primitive divisor weights"
+        )
+        for i, w in enumerate((a * a, a * b, b * b)):
+            acc[i] += mass(q) * w / q
+    # Also compute the proportion by direct summation over raw numerators.
+    n = 2**15
+    share = fsum(1 / k**3 for k in range(1, n + 1) if gcd(k, 16) == 1) / fsum(
+        1 / k**3 for k in range(1, n + 1)
+    )
+    assert abs(share - float(mass(16))) < 1 / n**2, "primitive numerator mass"
+    return tuple(acc)
+
+
 def local():
+    primitive = primitive_matrix()
     for v in range(12):
         # Coefficient from a dilation, after reducing its rational frequency.
         got = sum(
@@ -20,6 +70,7 @@ def local():
         return a[0] * b[0] + F(7, 8) * sum(F(a[i] * b[i], 2**i) for i in range(1, 5))
 
     aa, ab, bb = bracket(D, D), bracket(D, G), bracket(G, G)
+    assert (aa, ab, bb) == primitive, "matrix from primitive numerator shells"
     assert (aa, ab, bb) == (F(16, 9), F(14, 9), F(49))
     assert ab > 0 and 36 * ab**2 == aa * bb
     print("local matrix", str(aa), str(ab), str(bb), "limiting correlation 1/6")

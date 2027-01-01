@@ -58,6 +58,10 @@ def read_suite(folder):
         if not group["run"].endswith(".py") or not group["cases"]:
             raise ValueError(group["run"])
         local(folder, group["run"])
+        if group.get("engine") is not None:
+            if group["engine"] != "scores.cpp" or folder.name != "seismic":
+                raise ValueError("Unsupported build")
+            local(folder, group["engine"])
         if type(group.get("uv", False)) is not bool:
             raise ValueError("uv must be boolean")
         for case in group["cases"]:
@@ -94,6 +98,23 @@ def run(folder, group, edits=()):
         if edits:
             for filename, text in changes(folder, edits).items():
                 (dest / filename).write_bytes(text.encode())
+        if group.get("engine") == "scores.cpp":
+            subprocess.run(
+                [
+                    "c++",
+                    "-std=c++17",
+                    "-O3",
+                    "-fPIC",
+                    "-shared",
+                    "scores.cpp",
+                    "-o",
+                    "scores.so",
+                ],
+                cwd=dest,
+                check=True,
+                capture_output=True,
+                timeout=120,
+            )
         exe = (
             ["uv", "run", "--python", "3.12"]
             if group.get("uv")

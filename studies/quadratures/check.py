@@ -135,9 +135,16 @@ def support():
         assert min(eig((np.eye(6) + 1j * j) / 2 + extra)) > -1e-12
         # Neglecting the multiplier can fail even at a displaced vacuum.
         assert d[-1] > 1e-5 and e[:, -1] @ (t - t0) @ e[:, -1] > 1e-5
-        for _ in range(50):
+        for i in range(51):
             phi = normal(6)
             v = normal((6, n))
+            if i==50:
+                # Equality direction of H-T. Choose constant score so the
+                # conditional Cauchy bound also attains equality.
+                phi[:] = 0
+                phi[0] = 1
+                v[:] = 0
+                v[0] = e[:n,-1] + 1j*e[n:,-1]
             mu = phi.conj() @ v
             upper = 0
             for b, u, w in rows:
@@ -146,7 +153,9 @@ def support():
                 upper += w * (first + second)
             real = np.column_stack([v.real, v.imag])
             rhs = 2 * np.sum((real @ h) * real)
-            assert upper <= rhs + 1e-9
+            assert upper <= rhs + 1e-9, "matrix penalty fails for the conditional slope"
+            if i==50:
+                assert abs(upper-rhs)<1e-9 and upper>0
             tests += 1
     print("Rotated readout comparisons", tests)
 

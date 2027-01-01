@@ -30,11 +30,13 @@ One measured probability controls geometric volume deficits on a whole interval 
 
 Recent work on positively curved spaces bounds total volume from an average gradient error. The argument here uses one level of a screened signal to control local volumes in flat or negatively curved reference geometries.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Convert the signal to a distance in a reference space and bound its gradient. A flux calculation then compares the distribution of that distance with the reference distribution.
 
-Compares 140 radius and curvature choices, perturbs a surface inside and outside one ball, and tests the sharp surface integral by two independent methods.
+Checks 140 radius and curvature choices, surface perturbations and the sharp integral estimate. A nonradial example tests the differential identity at 36 points and the volume comparison at 24 scales and periods.
 
 [Read the argument](../../studies/green/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

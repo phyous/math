@@ -1,0 +1,79 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "lower the reported four-shell limit by five percent",
+        "edits": [
+          [
+            "check.py",
+            "ceiling=max(0.,(score+1.64486*sigma)/den)",
+            "ceiling=max(0.,(score+1.64486*sigma)/den)*(0.95 if k else 1.)"
+          ]
+        ],
+        "guard": "reported limit fails Student quantile inversion",
+        "target": "headline"
+      },
+      {
+        "name": "raise the reported four-shell limit by five percent",
+        "edits": [
+          [
+            "check.py",
+            "ceiling=max(0.,(score+1.64486*sigma)/den)",
+            "ceiling=max(0.,(score+1.64486*sigma)/den)*(1.05 if k else 1.)"
+          ]
+        ],
+        "guard": "reported limit fails Student quantile inversion",
+        "target": "headline"
+      },
+      {
+        "name": "replace all shell profiles by a flat unit response retaining contact values",
+        "edits": [
+          [
+            "check.py",
+            "    unit=data['unit_kg']/1.e21",
+            "    for row in rows:\n        for i in range(5):\n            row[2+4*i]=SCALE if row[0]==32768 else 0\n            row[4+4*i]=0\n    unit=data['unit_kg']/1.e21"
+          ]
+        ],
+        "guard": "volume column inconsistent with thin-shell strip envelopes",
+        "target": "headline"
+      },
+      {
+        "name": "change data-shell correlations symmetrically to bias nominal score",
+        "edits": [
+          [
+            "check.py",
+            "    nested(data['models'])",
+            "    g=data['models']['main']['gram']\n    for i in range(17,21):\n        g[i][0]=g[0][i]=g[0][i]+.5\n    nested(data['models'])"
+          ]
+        ],
+        "guard": "nested model projection violates Gram order",
+        "target": "component"
+      },
+      {
+        "name": "hide a one-percent response dip off the contact grid",
+        "edits": [
+          [
+            "check.py",
+            "    knots=data['knots']",
+            "    j=next(i for i,r in enumerate(rows) if r[0]==14761)\n    rows[j][2]-=SCALE//100\n    rows[j][4]-=SCALE//100\n    rows[j-1][2]+=SCALE//100\n    knots=data['knots']"
+          ]
+        ],
+        "guard": "one partition value refutes the claimed shell floor",
+        "target": "headline"
+      },
+      {
+        "name": "claim full unit response despite subunit probes",
+        "edits": [
+          [
+            "check.py",
+            "COMMON=9998/10000",
+            "COMMON=1.0"
+          ]
+        ],
+        "guard": "one partition value refutes the claimed shell floor",
+        "target": "headline"
+      }
+    ]
+  }
+]

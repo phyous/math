@@ -30,6 +30,8 @@ The best certificate depends on how results are recorded. This count is specific
 
 Hall’s marriage theorem describes when every undisclosed game can be assigned without forcing a rival ahead. A counting inequality then reduces exponentially many potential groups to a linear list.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 The cut criterion reduces a loss to a group score. Accounting exactly for the results that both hurt the loser and help this group rules out the need to search intermediate group sizes.

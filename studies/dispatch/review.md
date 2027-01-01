@@ -24,3 +24,9 @@ Two AI-assisted reviews checked the paper again. One rederived every constant an
 ## Prior work recheck, 1 January 2027
 
 Sorting by range places the drone problem within Li and Liu's inclusive eligibility model. Their trial algorithm and Leung and Ng's earlier priority rule differ from the LPT schedule. The paper now gives a hand-checkable failure of each trial implication at the optimum. Neither failure affects the charge argument for LPT. The extension of Kovács's constant is a narrower contribution than a new approximation factor for the whole machine problem.
+
+## False variants and limits, January 1, 2027
+
+The earlier three-machine sweep never exceeded $4/3$. A new exact replay realizes ratios approaching $3/2$ with common eligibility, catching the false replacements $4/3$ and $1.49$. Separate rational tests exercise the heavy rounding boundaries and the regular part of the overcharge comparison. The chain is a check inspired by the classical lower-bound examples. It gives neither a new lower bound nor a global optimality certificate. In particular the numerical test does not reach 1.54.
+
+From the repository root, run `python3 scripts/mutations.py dispatch` to test the [deliberate changes](mutations.json) on disposable copies.

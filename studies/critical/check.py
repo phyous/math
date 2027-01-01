@@ -75,19 +75,24 @@ def subsets(mask):
         x = (x - 1) & mask
 
 
-def game(P, r, t2, cnt):
-    m = 2
-    assert all(norm(x) <= 1 for x in P) and 0 < t2 <= F(1, 2)
-    n = len(P)
+def parameters(m, r, t2):
     d = max(1, ceil(2 * m * t2))
     g = r**4 / (32 * m * m)
     e = g / 128
     p = g / (8 * 2 ** (d + 1))
+    return d, g, e, p
+
+
+def game(P, r, t2, cnt):
+    m = 2
+    assert all(norm(x) <= 1 for x in P) and 0 < t2 <= F(1, 2)
+    n = len(P)
+    d, g, e, p = parameters(m, r, t2)
     target = (r - e) ** 2
     sep = 2 * r * r * d / m + g
     # Rational upper bound for the square of twice the inflated noise.
     noise2 = 4 * t2 * r * r + 8 * e + 4 * e * e
-    assert sep > noise2
+    assert sep > noise2, "projected margin cannot absorb the noise"
     dist = [[norm(sub(x, y)) for y in P] for x in P]
     far = [sum(1 << j for j, z in enumerate(row) if z >= sep) for row in dist]
     data = {}
@@ -133,7 +138,7 @@ def game(P, r, t2, cnt):
                     mass[x] = sum(W[i] for i in indices(x))
             best = max(best, (min(mass[a], mass[b]), a, b))
         z, a, b = best
-        assert z >= p and not (a & b)
+        assert z >= p and not (a & b), "no separated witness sets at this target"
         for side in (a, b):
             killed = sum(bool(x & side) for x in alive)
             assert killed >= mass[side] * len(alive)
@@ -191,7 +196,7 @@ def main():
         fixed = -0.5 * log(1 - 2 * t * t)
         lower = -0.5 * log(1 - t * t)
         upper = min(2 * t * t * log(2), fixed - lower)
-        assert lower <= upper < fixed
+        assert lower <= upper < fixed, "adaptive rate comparison fails"
         print(t, fixed, upper, lower)
     print("critical upper and lower", log(2), log(2) / 2)
 

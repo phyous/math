@@ -1,0 +1,79 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "stronger guarantee at anchor",
+        "edits": [
+          [
+            "check.py",
+            "assert F('17969.11447')<inv<F('17969.11449')<17970<20669",
+            "assert inv < 17000"
+          ]
+        ],
+        "guard": "assert inv < 17000",
+        "target": "headline"
+      },
+      {
+        "name": "stronger decimal guarantee",
+        "edits": [
+          [
+            "check.py",
+            "17969<1/ratio<17970",
+            "1/ratio<17960"
+          ]
+        ],
+        "guard": "assert 1/ratio<17960",
+        "target": "headline"
+      },
+      {
+        "name": "absolute percentage point claim",
+        "edits": [
+          [
+            "check.py",
+            "100 * (F(1,17970)/F(1,20669) - 1)",
+            "100 * (F(1,17970) - F(1,20669))"
+          ]
+        ],
+        "guard": "relative gain rounds",
+        "target": "headline"
+      },
+      {
+        "name": "reveal probability one third",
+        "edits": [
+          [
+            "check.py",
+            "projected = 3**n * sum(sizes)",
+            "projected = sum(m * 2**h.bit_count() * 4**(n-h.bit_count()) for h,m in enumerate(sizes))"
+          ]
+        ],
+        "guard": "assert direct <= projected",
+        "target": "component"
+      },
+      {
+        "name": "omit forced coordinate cost",
+        "edits": [
+          [
+            "check.py",
+            "revealed*(s/p)**e",
+            "revealed*s**e"
+          ]
+        ],
+        "guard": "assert actual<=bound",
+        "target": "component"
+      },
+      {
+        "name": "stronger decay exponent",
+        "edits": [
+          [
+            "check.py",
+            "new<=r2*q**(k-1)*excess",
+            "new<=r2*q**k*excess"
+          ]
+        ],
+        "guard": "assert 0<=alpha*loss",
+        "target": "component"
+      }
+    ]
+  }
+]

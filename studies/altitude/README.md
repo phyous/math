@@ -9,7 +9,7 @@ If the edges of a cube of dimension d are used once each, in any order, we can a
 From the repository root, run `python3 scripts/replay.py altitude` and `lean formal/Altitude.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py && uv run --python 3.12 challenge.py
+python3 check.py && uv run --python 3.12 challenge.py && python3 stress.py
 ```
 
 Compares the two-pass formula with 32,185 walk outcomes across 93 edge orders, including 2,311 outcomes with loops. Checks the deterministic search on two cubes.

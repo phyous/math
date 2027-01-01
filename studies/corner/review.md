@@ -27,3 +27,9 @@ Two AI-assisted reviews checked this draft and an adjudication combined them. Bo
 The paper now gives three explicit sums of nonnegative terms for the obstruction in four coordinates. The result `StudyCorner.obstruction` excludes a finite positive solution to the displayed ten moment equations with arbitrary nonnegative real ratios. The reduction to those equations uses the written symmetry and integration arguments. In the other dimensions Lean checks finite integer certificates. It does not formalize the passage from subdivision to a continuum or the projection argument.
 
 A second [reconstruction](challenge.py) uses power sums and groups repeated coordinate indices by set partitions. It shares only the list of nodes with [the original calculation](check.py). It tests all projected moments and the exact normalization in 74 cases and rejects a deliberately incorrect tilt that still has total mass one.
+
+## False variants and limits, January 1, 2027
+
+We changed two endpoint dimensions, one obstruction coefficient and an interpolation node. A separate change uses the wrong radial power in projection while preserving total mass. Positivity, the sign of the obstructing moment and the higher projected moments detect the errors. These finite checks do not establish the projection theorem for arbitrary dimensions.
+
+From the repository root, run `python3 scripts/mutations.py corner` to test the [deliberate changes](mutations.json) on disposable copies.

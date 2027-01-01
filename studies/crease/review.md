@@ -29,3 +29,7 @@ I checked the sequential and transport arguments after reading the manuscript.
 * The transport uses the Jacobian of $(p,v)\mapsto(p,\Phi_v)$ on the region where the initial potential and its convex envelope differ. Uniqueness of the partial inverse and the assumption excluding other competing slopes matter here. The boundary formula on the old disk in (30) has positive sign, so it cannot cancel the mass gained in the new strip. The conclusion does not automatically transfer to other rules for transporting matter on intersecting shocks.
 
 [Independent checks](challenge.py) use exact dyadic arithmetic to follow three ten-query sequences including probes at the current center. They also test 240 combinations of diameter scale, smoothness, noise and budget for circular hidden regions, comparing the tip integral in (27) with integrated elementary bounds. These exercises test the scheduling arguments. They do not solve the consistency problem for arbitrary incoming values.
+
+## Further source check, January 1, 2027
+
+We checked the profile and onset law against the source's equations. These geometric ingredients precede the sampling argument. We have also delimited the adhesion application using Liu and Pego's example of merging singularities. The decision and estimation bounds concern an isolated patch and the specified observation model.

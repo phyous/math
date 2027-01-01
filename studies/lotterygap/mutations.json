@@ -1,0 +1,80 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "Counterfeit a smaller exact dual total",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "279416584397",
+            "279415000000"
+          ]
+        ],
+        "guard": "assert u==Fr(279415000000,318504960000)"
+      },
+      {
+        "name": "Counterfeit a larger exact dual total",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "279416584397",
+            "279430000000"
+          ]
+        ],
+        "guard": "assert u==Fr(279430000000,318504960000)"
+      },
+      {
+        "name": "Claim a revenue gap of at least 0.00006977",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "assert floor-u>Fr(6976,10**8)",
+            "assert floor-u>Fr(6977,10**8)"
+          ]
+        ],
+        "guard": "assert floor-u>Fr(6977,10**8)"
+      },
+      {
+        "name": "Omit the premium family from the continuum scan",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "[Scan(size,t) for t in (False,True)]",
+            "[Scan(size,False)]"
+          ]
+        ],
+        "guard": "unrestricted ticket revenue exceeds the production scan"
+      },
+      {
+        "name": "Omit the discount family from the continuum scan",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "[Scan(size,t) for t in (False,True)]",
+            "[Scan(size,True)]"
+          ]
+        ],
+        "guard": "unrestricted ticket revenue exceeds the production scan"
+      },
+      {
+        "name": "Allow a negative capacity price",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "assert upper.size==166176",
+            "upper=upper.copy()\n    upper[77]=-500\n    assert upper.size==166176"
+          ]
+        ],
+        "guard": "assert upper.size==166176 and int(upper.min())==0 and int(upper.max())==41354"
+      }
+    ]
+  }
+]

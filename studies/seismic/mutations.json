@@ -1,0 +1,127 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "reverse every permutation tail",
+        "edits": [
+          [
+            "check.py",
+            "samples >= target[None, :] - 1e-12",
+            "samples <= target[None, :] + 1e-12"
+          ]
+        ],
+        "guard": "upper permutation rank",
+        "target": "headline"
+      },
+      {
+        "name": "omit ties",
+        "edits": [
+          [
+            "check.py",
+            "samples >= target[None, :] - 1e-12",
+            "samples > target[None, :] + 1e-12"
+          ]
+        ],
+        "guard": "upper permutation rank",
+        "target": "headline"
+      },
+      {
+        "name": "change the Indonesian tail",
+        "edits": [
+          [
+            "check.py",
+            "Indonesia=0.0054",
+            "Indonesia=0.054"
+          ]
+        ],
+        "guard": "regional AUC tail",
+        "target": "headline"
+      },
+      {
+        "name": "change the pooled AUC",
+        "edits": [
+          [
+            "check.py",
+            "0.529248",
+            "0.549248"
+          ]
+        ],
+        "guard": "abs(base[:, 2].mean() - 0.549248)",
+        "target": "headline"
+      },
+      {
+        "name": "include present score",
+        "edits": [
+          [
+            "check.py",
+            "np.roll(x, 1)",
+            "np.roll(x, 0)"
+          ]
+        ],
+        "guard": "abs(manual[0] - before",
+        "target": "headline"
+      },
+      {
+        "name": "reverse leakage contrast",
+        "edits": [
+          [
+            "check.py",
+            "a[:, 8].mean() > a[:, 2].mean()",
+            "a[:, 2].mean() > a[:, 8].mean()"
+          ]
+        ],
+        "guard": "assert a[:, 2].mean()",
+        "target": "headline"
+      },
+      {
+        "name": "displace the latitude limit",
+        "edits": [
+          [
+            "catalog.py",
+            "30.145",
+            "31.145"
+          ]
+        ],
+        "guard": "latitude outside query",
+        "target": "component"
+      }
+    ],
+    "uv": true, "engine": "scores.cpp"
+  },
+  {
+    "run": "regions.py",
+    "cases": [
+      {
+        "name": "inflate the second sample tail",
+        "edits": [
+          [
+            "regions.py",
+            "\"global\": 0.3665",
+            "\"global\": 0.4665"
+          ]
+        ],
+        "guard": "supplementary AUC tail",
+        "target": "headline"
+      }
+    ],
+    "uv": true, "engine": "scores.cpp"
+  },
+  {
+    "run": "exchange.py",
+    "cases": [
+      {
+        "name": "same cycle extra reset",
+        "edits": [
+          [
+            "exchange.py",
+            "F(outsiders, r + outsiders)",
+            "F(outsiders, r + outsiders + 1)"
+          ]
+        ],
+        "guard": "assert F(count, total)",
+        "target": "headline"
+      }
+    ]
+  }
+]

@@ -9,7 +9,7 @@ We give an exact test for any target with at least two sites. For 16 robots, put
 From the repository root, run `python3 scripts/replay.py formation` and `lean formal/Formation.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py
+python3 check.py && python3 stress.py
 ```
 
 We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.

@@ -39,7 +39,8 @@ python3 challenge.py
 
 ```sh
 python3 check.py &&
-uv run --python 3.12 challenge.py
+uv run --python 3.12 challenge.py &&
+python3 stress.py
 ```
 
 ### [Symplectic geometry](studies/motions/README.md)
@@ -71,7 +72,7 @@ python3 challenge.py
 
 ### [Social choice theory](studies/ballots/README.md)
 
-`ballots` · The witness function in challenge.py checks the two-seat obstruction, including all 120 block intersections. The same file checks 168,143 ballot multisets. The other script tests the separate Pareto argument on 14,129 elections.
+`ballots` · Reconstructs opposing two-seat examples and checks all 153 pairs per election. Tests 14,674 competitor patterns through 22 seats and verifies 78 local maxima among 1,392 committees.
 
 ```sh
 python3 check.py &&
@@ -183,12 +184,13 @@ uv run --python 3.12 challenge.py
 
 ### [Geometric analysis](studies/green/README.md)
 
-`green` · Compares 140 radius and curvature choices, perturbs a surface inside and outside one ball, and tests the sharp surface integral by two independent methods.
+`green` · Checks 140 radius and curvature choices, surface perturbations and the sharp integral estimate. A nonradial example tests the differential identity at 36 points and the volume comparison at 24 scales and periods.
 
 ```sh
 python3 check.py &&
 uv run --python 3.12 warped.py &&
-uv run --python 3.12 challenge.py
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 cylinder.py
 ```
 
 ### [Semiclassical dynamics](studies/clockband/README.md)
@@ -327,12 +329,13 @@ uv run --python 3.12 challenge.py
 
 ```sh
 python3 check.py &&
-python3 challenge.py
+python3 challenge.py &&
+python3 stress.py
 ```
 
 ### [Quantum information](studies/quadratures/README.md)
 
-`quadratures` · Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
+`quadratures` · Checks 288 moment matrices, nine entropy slopes, 1,224 measurement comparisons and 54 Gaussian parameter combinations. Separate calculations test two-mode perturbations and the entropy of displaced packets.
 
 ```sh
 uv run --python 3.12 check.py &&
@@ -351,7 +354,7 @@ python3 challenge.py
 
 ### [Quantum tomography](studies/tomo/README.md)
 
-`tomo` · Checks 56 simulated prefix trees and 408 compressed blocks, builds exact harmonic bases through ten sites, verifies 363 weighted Pauli identities and brackets the exponent constants with rational bounds.
+`tomo` · Tests 70 simulated prefix trees and 510 compressed blocks, 405 adaptive two-copy trees, harmonic bases through ten sites and finite group counts through 68,800 sites. Rational bounds bracket the exponent constants.
 
 ```sh
 uv run --python 3.12 check.py &&
@@ -379,7 +382,7 @@ uv run --python 3.12 volume.py
 
 ### [Relativistic stellar structure](studies/radii/README.md)
 
-`radii` · Interval arithmetic certifies the comparison on 31,997 boxes and brackets the two radius limits. Separate numerical integration checks the variation equations and four two-branch examples.
+`radii` · Interval arithmetic checks 31,997 boxes and brackets the two radius limits. Separate integrations test four two-branch examples and compare derivatives on 42 stars across six equations of state.
 
 ```sh
 uv run --python 3.12 check.py &&
@@ -388,7 +391,7 @@ uv run --python 3.12 challenge.py
 
 ### [Information theory](studies/critical/README.md)
 
-`critical` · Constructs complete noisy decision trees for 109 finite input sets with rational arithmetic. Separately checks tilted distributions and 432 small convex regions of possible weighted averages.
+`critical` · Constructs sign trees on 109 finite sets, checks tilts and 432 small trimmed regions, and tests sign-cube obstructions in dimensions 512, 1,024 and 2,048.
 
 ```sh
 python3 check.py &&
@@ -406,7 +409,7 @@ python3 check.py
 
 ### [Mechanism design](studies/tradewelfare/README.md)
 
-`tradewelfare` · The exact checks cover 158 small searches, 675 graph contracts and 150 heterogeneous markets. Another 426 tests find a profitable misreport after breaking a lottery. Separate optimization software checked 168 instances.
+`tradewelfare` · Checks 47,520 finite scalar markets, including 347 comparisons with independent allocation searches, and large witnesses through 1,025 types. Separate tests cover graph contracts and profitable deviations.
 
 ```sh
 python3 check.py &&
@@ -419,7 +422,8 @@ uv run --python 3.12 challenge.py
 
 ```sh
 uv run --python 3.12 check.py &&
-python3 challenge.py
+python3 challenge.py &&
+uv run --python 3.12 stress.py
 ```
 
 ### [Dependence modeling](studies/shrink/README.md)
@@ -658,7 +662,8 @@ python3 challenge.py
 
 ```sh
 uv run --python 3.12 check.py &&
-uv run --python 3.12 challenge.py
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 hidden.py
 ```
 
 ### [Markov chain mixing](studies/burnin/README.md)
@@ -697,7 +702,8 @@ python3 uniform.py
 `formation` · We checked 125,409 pairs of partitions through 16 robots, 7,160 symmetric allocations, 2,526 partial reference patterns and 256 ways of moving a group on a line.
 
 ```sh
-python3 check.py
+python3 check.py &&
+python3 stress.py
 ```
 
 ### [Quantum mechanics](studies/virial/README.md)
@@ -1159,7 +1165,7 @@ python3 challenge.py
 
 ### [Delivery scheduling](studies/dispatch/README.md)
 
-`dispatch` · We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
+`dispatch` · Checks every tie choice on 41,496 inputs, then tests larger examples with ratios approaching 1.5 and verifies the rounding bounds on a rational grid.
 
 ```sh
 python3 check.py

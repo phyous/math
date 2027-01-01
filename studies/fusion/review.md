@@ -37,3 +37,7 @@ Run `uv run --python 3.12 challenge.py`. This explicitly expands all Fock triple
 ### Additional priority pass
 
 Searched arXiv by qudit and qutrit fusion, high-dimensional entanglement swapping, minimal ancillas and linear optics. Checked recent AI listings by 2612.43102 and related exact phrases, including RStation and HexagonMath. The additional [Baghdasaryan, Joarder and Steinlechner, pp. 1–2](https://arxiv.org/abs/2509.02817v3) high-dimensional swapping setup emphasizes outputs of the original dimension and two-dimensional byproducts. [Yamazaki, p. 1](https://arxiv.org/abs/2610.03408v1) develops the two-dimensional target. [Tanji, Shimizu and Takeoka, p. 1](https://arxiv.org/abs/2507.04322v3) use photon-number basis qutrits. [Zangi et al., p. 1](https://arxiv.org/abs/2508.00634) study generalized Bell measurement and entanglement measures. No matching asymptotic or qutrit ceiling in this pass. Checked the scope of the question against the original December paper. The cited OpenProblemHunter records primarily concern $D=d$, for which the new manuscript correctly declines the general asymptotic problem in $d$. I did not independently repeat that repository comparison.
+
+## Further source check, January 1, 2027
+
+The two one-half constants apply to different experiments. The earlier rank limit gives a necessary particle count. It does not bound the sum of the probabilities of the rank-three successes after filtering in the circuit here. The claim to assess is the three-level ceiling and how its limiting behavior changes when filtering is forbidden.

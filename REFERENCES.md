@@ -2,7 +2,7 @@
 
 [Collection](README.md#table-of-contents) · [Illustrated explanations](https://phyous.github.io/math/) · [Connections to the math release](studies/source/APPLICATIONS.md)
 
-The 183 manuscripts link to **714 arXiv records**, **243 DOIs**, **18 HexagonMath preprints** and **15 papers from OpenAI’s December 31 release**. This index lets you search for a paper by title and see which studies use it. Select the number after “also in” to compare the other study. The manuscript gives the exact theorem, page or data source where applicable.
+The 183 manuscripts link to **726 arXiv records**, **246 DOIs**, **18 HexagonMath preprints** and **15 papers from OpenAI’s December 31 release**. This index lets you search for a paper by title and see which studies use it. Select the number after “also in” to compare the other study. The manuscript gives the exact theorem, page or data source where applicable.
 
 We read the links from the [individual PDFs](docs/papers), grouped versions of each arXiv or HexagonMath identifier and kept the first link for each identifier in each study. Titles come from [arXiv](https://info.arxiv.org/help/api/index.html), [Crossref](https://www.crossref.org/), [DataCite](https://datacite.org/), [HexagonMath](https://hexagonmath.org/) and [OpenAI’s release history](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026). A preprint and its journal DOI can count separately. Books, repositories and other sources without these links remain in the articles. Checking identifiers and titles leaves the scientific claims and their priority open to review.
 
@@ -319,6 +319,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 [How many yes-or-no tests measure quantum fidelity?](https://phyous.github.io/math/#pauligain) · [PDF](docs/papers/pauligain.pdf) · [Guide](studies/pauligain/GUIDE.md)
 
 - [2611.27724](https://arxiv.org/abs/2611.27724v1) · Beyond the Stabilizer Norm: Physicality and Resource Allocation in Pauli-Limited Quantum Certification
+- [2312.11631](https://arxiv.org/abs/2312.11631) · Pauli Spectrum and Non-stabilizerness of Typical Quantum Many-Body States
 - [10.1103/qd1c-1fk9](https://doi.org/10.1103/qd1c-1fk9) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
 - [2409.04189](https://arxiv.org/abs/2409.04189v1) · Optimal Fidelity Estimation from Binary Measurements for Discrete and Continuous Variable Systems
 - [10.1103/PhysRevLett.106.230501](https://doi.org/10.1103/PhysRevLett.106.230501) · Direct Fidelity Estimation from Few Pauli Measurements
@@ -426,6 +427,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 - [2407.10893](https://arxiv.org/abs/2407.10893v1) · Linear-optical fusion boosted by high-dimensional entanglement
 - [2612.43102](https://arxiv.org/abs/2612.43102v1) · Limits on Linear-Optical Qudit Fusion with Minimal Ancillas
+- [quant-ph/0108108](https://arxiv.org/abs/quant-ph/0108108) · Generalized measurements by linear elements
 - [10.1103/PhysRevLett.83.1046](https://doi.org/10.1103/PhysRevLett.83.1046) · Entanglement of Pure States for a Single Copy
 - [2505.16816](https://arxiv.org/abs/2505.16816v2) · Fusion for High-Dimensional Linear Optical Quantum Computing with Improved Success Probability
 - [2606.24591](https://arxiv.org/abs/2606.24591v2) · Auxiliary Schmidt Rank as a Resource for Photonic Bell Measurements
@@ -497,6 +499,10 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 
 [How many copies reveal a low-rank quantum state?](https://phyous.github.io/math/#tomo) · [PDF](docs/papers/tomo.pdf) · [Guide](studies/tomo/GUIDE.md)
 
+- [1809.11162](https://arxiv.org/abs/1809.11162) · Fast state tomography with optimal error bounds
+- [2502.18170](https://arxiv.org/abs/2502.18170) · Pauli measurements are not optimal for single-copy tomography
+- [1205.2300](https://arxiv.org/abs/1205.2300) · Quantum Tomography via Compressed Sensing: Error Bounds, Sample Complexity, and Efficient Estimators
+- [2207.14438](https://arxiv.org/abs/2207.14438) · Lower Bounds for Learning Quantum States with Single-Copy Measurements
 - [2609.10514](https://arxiv.org/abs/2609.10514v2) · Optimal Low-Rank Quantum State Tomography with Bounded-Sample Joint Measurements
 - [2601.04444](https://arxiv.org/abs/2601.04444v2) · Nearly Time-Optimal Pure State Tomography with Pauli Measurements
 - [quant-ph/0212057](https://arxiv.org/abs/quant-ph/0212057) · Maximal p-norms of entanglement breaking channels
@@ -559,6 +565,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1112.5737](https://arxiv.org/abs/1112.5737) · An extension of a theorem by Yao & Yao
 - [10.1214/aos/1069362382](https://doi.org/10.1214/aos/1069362382) · Zonoid trimming for multivariate distributions
 - [2510.23213](https://arxiv.org/abs/2510.23213) · Noisy nonlinear information and entropy numbers · also in [50](#refs-antipodes)
+- [2602.02066](https://arxiv.org/abs/2602.02066) · Approximation of Functions: Optimal Sampling and Complexity
 
 <a id="refs-dissipation"></a>
 
@@ -873,6 +880,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2609.21794](https://arxiv.org/abs/2609.21794v1) · Shape optimisation of the first solenoidal Maxwell eigenvalue
 - [2510.01846](https://arxiv.org/abs/2510.01846) · A note on the Maxwell's eigenvalues on thin sets
 - [10.5281/zenodo.25743096](https://doi.org/10.5281/zenodo.25743096) · Dimension reduction of the first solenoidal Maxwell eigenvalue under general planar convex collapse
+- [2609.13710](https://arxiv.org/abs/2609.13710v1) · A quadratic comparison of Neumann eigenvalues on thin convex domains in arbitrary dimenstion
 - [1311.2186](https://arxiv.org/abs/1311.2186) · On Maxwell's and Poincare's Constants
 - [1809.01509](https://arxiv.org/abs/1809.01509) · Maxwell eigenmodes in product domains
 
@@ -885,6 +893,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [OpenAI · 31 Dec 2026](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf) · Vacuum gravitational collapse VI: Black hole formation and the concealment of vacuum singularities
 - [cond-mat/9912110](https://arxiv.org/abs/cond-mat/9912110) · Singularities and the distribution of density in the Burgers/adhesion model
 - [1009.1974](https://arxiv.org/abs/1009.1974) · Density fields and halo mass functions in the Geometrical Adhesion toy Model
+- [2511.09800](https://arxiv.org/abs/2511.09800) · Analysis of the adhesion model and the reconstruction problem in cosmology
 - [2303.15512](https://arxiv.org/abs/2303.15512) · Creases, corners and caustics: properties of non-smooth structures on black hole horizons
 - [2407.07962](https://arxiv.org/abs/2407.07962) · Evolution of creases on the event horizon of a black hole merger
 - [2512.22048](https://arxiv.org/abs/2512.22048) · Classification and stability of black hole event horizon births: a contact geometry approach
@@ -892,6 +901,8 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [2606.04190](https://arxiv.org/abs/2606.04190) · Sampling and reconstruction of convex functions
 - [1107.5859](https://arxiv.org/abs/1107.5859) · Minimax lower bound for kink location estimators in a nonparametric regression model with long-range dependence
 - [2203.00349](https://arxiv.org/abs/2203.00349) · Minimax Risk in Estimating Kink Threshold and Testing Continuity
+- [10.1016/0885-064X(85)90011-1](https://doi.org/10.1016/0885-064X%2885%2990011-1) · Optimal solution of nonlinear equations
+- [10.1090/S0025-5718-1995-1312098-3](https://doi.org/10.1090/S0025-5718-1995-1312098-3) · Average-case optimality of a hybrid secant-bisection method
 
 <a id="refs-kasner"></a>
 
@@ -904,9 +915,11 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [1806.08617](https://arxiv.org/abs/1806.08617v1) · Geometrical optics for scalar, electromagnetic and gravitational waves in curved spacetime
 - [10.1002/cpa.3160170104](https://doi.org/10.1002/cpa.3160170104) · Estimates near the boundary for solutions of elliptic partial differential equations satisfying general boundary conditions II
 - [10.1007/BF00251584](https://doi.org/10.1007/BF00251584) · Well-posed quasi-linear second-order hyperbolic systems with applications to nonlinear elastodynamics and general relativity
+- [2609.25112](https://arxiv.org/abs/2609.25112) · A Primer on Spacetime Singularities II: Spatially Homogeneous Cosmologies
 - [10.1063/1.522572](https://doi.org/10.1063/1.522572) · Spacetime symmetries and linearization stability of the Einstein equations. I
 - [10.1063/1.522814](https://doi.org/10.1063/1.522814) · Space–time symmetries and linearization stability of the Einstein equations. II
 - [2609.20809](https://arxiv.org/abs/2609.20809v1) · The linear instability of Kasner spacetimes
+- [2201.12295](https://arxiv.org/abs/2201.12295v2) · Instability of the Kerr Cauchy horizon under linearised gravitational perturbations
 - [2206.13062](https://arxiv.org/abs/2206.13062v2) · High-frequency solutions to the constraint equations
 - [2206.12318](https://arxiv.org/abs/2206.12318v4) · Geometric optics approximation for the Einstein vacuum equations
 - [0807.1335](https://arxiv.org/abs/0807.1335v1) · Gravity Waves Signatures from Anisotropic pre-Inflation
@@ -1037,6 +1050,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1007/978-3-031-63021-7_36](https://doi.org/10.1007/978-3-031-63021-7_36) · The Minimum Algorithm Size of k-Grouping by Silent Oblivious Robots
 - [1105.5817](https://arxiv.org/abs/1105.5817) · Robot Networks with Homonyms: The Case of Patterns Formation
 - [10.1007/978-3-642-24550-3_9](https://doi.org/10.1007/978-3-642-24550-3_9) · Robot Networks with Homonyms: The Case of Patterns Formation
+- [10.1016/j.tcs.2010.01.037](https://doi.org/10.1016/j.tcs.2010.01.037) · Characterizing geometric patterns formable by oblivious anonymous mobile robots
 
 <a id="refs-virial"></a>
 
@@ -1656,6 +1670,7 @@ We read the links from the [individual PDFs](docs/papers), grouped versions of e
 - [10.1016/j.ijpe.2011.04.024](https://doi.org/10.1016/j.ijpe.2011.04.024) · Scheduling with processing set restrictions: PTAS results for several variants
 - [10.1016/j.ejor.2017.01.013](https://doi.org/10.1016/j.ejor.2017.01.013) · Fast approximation algorithms for uniform machine scheduling with processing set restrictions
 - [10.3934/mbe.2022450](https://doi.org/10.3934/mbe.2022450) · Scheduling uniform machines with restricted assignment
+- [2203.02724](https://arxiv.org/abs/2203.02724v1) · Worst-Case Analysis of LPT Scheduling on Small Number of Non-Identical Processors
 
 <a id="refs-rainflow"></a>
 

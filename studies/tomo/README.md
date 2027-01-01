@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py tomo` and `lean formal/
 uv run --python 3.12 check.py && uv run --python 3.12 challenge.py
 ```
 
-Checks 56 simulated prefix trees and 408 compressed blocks, builds exact harmonic bases through ten sites, verifies 363 weighted Pauli identities and brackets the exponent constants with rational bounds.
+Tests 70 simulated prefix trees and 510 compressed blocks, 405 adaptive two-copy trees, harmonic bases through ten sites and finite group counts through 68,800 sites. Rational bounds bracket the exponent constants.
 
 Each copy is measured in local Pauli bases with the full outcome retained. The exact intermediate exponents, the value of adapting later settings and the practical speed of reconstruction remain open.
 

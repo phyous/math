@@ -1,0 +1,12 @@
+[{"run":"stress.py","cases":[
+ {"name":"require a path as long as the average degree","edits":[["check.py","20*C*(moves - 2*marks)","1*C*(moves - 2*marks)"]],"guard":"universal path rate contradicted by Q4 order","target":"headline"},
+ {"name":"give the Q4 upper formula coefficient one half","edits":[["stress.py","UPPER_RATE=F(3,4)","UPPER_RATE=F(1,2)"]],"guard":"upper formula contradicted by universal Q4 path","target":"headline"},
+ {"name":"ask the same proof to give one eighteenth","edits":[["check.py","20*C*(moves - 2*marks)","18*C*(moves - 2*marks)"]],"guard":"proposed path rate exceeds the coupled proof certificate","target":"component"},
+ {"name":"tighten the far peak to one four hundredth","edits":[["check.py","100*C*C*W2","400*C*C*W2"]],"guard":"far-peak claim fails on the coupled proof relaxation","target":"component"},
+ {"name":"lower the energy budget to four seventeenths","edits":[["check.py","17*C*E <= 10*D","17*C*E <= 4*D"]],"guard":"energy claim fails on the coupled proof relaxation","target":"component"},
+ {"name":"halve the directional loss allowance","edits":[["check.py","20*C*max(a,b)","40*C*max(a,b)"]],"guard":"directional loss exceeds the proposed allowance","target":"component"},
+ {"name":"increase move probability to one twelfth at C=1","edits":[["check.py","den = 16*C","den = 12*C"]],"guard":"walk probability misses the radial energy condition","target":"component"},
+ {"name":"allow one extra downward neighbor","edits":[["check.py","down[v] <= C*r","down[v] <= C*r+1"]],"guard":"one extra downward neighbor admitted","target":"component"},
+ {"name":"drop the starting-vertex charge after a move","edits":[["stress.py","go.den+go.score-2*go.extra[u]","go.den+go.score"]],"guard":"different conditional scores by start","target":"component"},
+ {"name":"erase the obstruction by ordering Q4 by vertex","edits":[["check.py","return sorted(cube(4), key=rank)","return cube(4)"]],"guard":"wrong longest path on a Cartesian factor","target":"component"}
+]}]

@@ -9,10 +9,10 @@ One tail probability for a diffusing particle stopped at a random time bounds ho
 From the repository root, run `python3 scripts/replay.py green` and `lean formal/Green.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py && uv run --python 3.12 warped.py && uv run --python 3.12 challenge.py
+python3 check.py && uv run --python 3.12 warped.py && uv run --python 3.12 challenge.py && uv run --python 3.12 cylinder.py
 ```
 
-Compares 140 radius and curvature choices, perturbs a surface inside and outside one ball, and tests the sharp surface integral by two independent methods.
+Checks 140 radius and curvature choices, surface perturbations and the sharp integral estimate. A nonradial example tests the differential identity at 36 points and the volume comparison at 24 scales and periods.
 
 The estimates assume a complete smooth space with a known lower curvature bound, an ideal point source and a known stopping rate. The probability is a population quantity. One particle alone cannot estimate it.
 

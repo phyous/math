@@ -1,4 +1,5 @@
 """Finite checks for welfare with limited subsidies. Only the standard library."""
+from decimal import Decimal as D, localcontext
 from functools import lru_cache
 from fractions import Fraction as Q
 from itertools import combinations, product
@@ -142,11 +143,17 @@ def splits():
 
 
 
+def sampling(b):
+    # b = log(2+log R), shared by the finite and asymptotic tests.
+    one = b**0
+    return min(one/2, b**(-one/2))
+
+
 def interval():
     """Numerically check strict and weak score thresholds on both sides of a tie."""
     count = 0
     for R in (1, 2, 11, 100, 10**20, 10**100):
-        p = min(.5, log(2+log(R))**(-.5))
+        p = sampling(log(2+log(R)))
         lo, hi = 1., 1e6
         for _ in range(90):
             beta = (lo+hi)/2
@@ -165,7 +172,124 @@ def interval():
     return count
 
 
+def price_ratio(z):
+    """Return A(exp(z)) without forming exp(z). Decimal equation (3)."""
+    b = (2+z).ln()
+    p = sampling(b)
+    # y = beta*b/(z*p). This root check works far beyond float range.
+    def balance(y):
+        beta = y*z*p/b
+        r = beta.ln()
+        return (beta*(r-1)+1)*(1-p) - p*(z+r)
+    lo, hi = D("0.01"), D(10)
+    assert balance(lo) < 0 < balance(hi), "coefficient bracket for the price window"
+    for _ in range(80):
+        mid = (lo+hi)/2
+        if balance(mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    return hi*z/b
+
+
+def g_from_log(y):
+    """Input log(1+x)."""
+    return 1 + y/(2+y).ln()
+
+
+def upper(n_log, r_log, R_log, cap_constant):
+    U = g_from_log((1+n_log).ln())
+    V = g_from_log(r_log)  # log(1+r) - log r < 1/r
+    t = min(D(1)/4, (U/V).sqrt()+1/V.sqrt().sqrt())
+    high = price_ratio(R_log)/(1-2*t)
+    low = cap_constant*U/t
+    return (max(high, low)+4*(1+1/t)/t)/(1-t), V
+
+
+def lower_terms(q, r_log):
+    # Leading terms of (5),(7),(8),(10), omitting the source's o(1).
+    # Each row has its own fixed q,epsilon,J,nu. The clock input
+    # is not known uniformly when these parameters vary.
+    a = epsilon = nu = 1/q
+    J = q*(q+1)
+    eta = max(epsilon, (1+epsilon)/(J*a))
+    C0 = 2*J*(1+epsilon)/(epsilon*(1-a))
+    Rq = (a.exp()-1+a*a)/(a*(1-a))
+    # Omitting floor changes L by < 1, negligible at these scales.
+    L = (1-nu)*r_log/r_log.ln()
+    m_log = 3*L.ln()+L*(L.ln()+5*q.ln())
+    # log of C0*L*theta*(1+Lambda), which must be small even
+    # after accounting for large fixed q and many positive tiers.
+    penalty_log = (C0*(L-1)).ln()+m_log-r_log
+    assert penalty_log < -10*q.ln(), "projection did not suppress the transfer term"
+    return L/((1+epsilon)*(1+eta)*Rq+q**-10)
+
+
+def rates():
+    """Finite diagnostics, not an effective threshold or a proof of a limit.
+
+    n=2^(2^k), 1+Lambda=n^alpha. At these scales log(1+r) and log r
+    agree to the displayed precision, as do log R and log r + log 8
+    for alpha>0. The logarithm of n is retained, not rounded to infinity.
+    Compare the two constructions with the claimed leading term. Varying
+    the unspecified fixed constant C tests its effect on (4).
+    """
+    with localcontext() as ctx:
+        ctx.prec = 65
+        ctx.Emax = 999999999
+        ctx.Emin = -ctx.Emax
+        leading = D(1)
+        count = 0
+        for j in (128, 512, 2048, 8192):
+            q = D(j)
+            n_log = D(2)**(12*j*j)*D(2).ln()
+            norm = n_log/n_log.ln()
+            smallest, largest = D(2), D(0)
+            for alpha in map(D, ("0", ".25", ".5", ".75", ".9375")):
+                r_log = n_log-alpha*n_log
+                R_log = r_log+D(8 if alpha else 1).ln()
+                target = leading*(1-alpha)
+                low = lower_terms(q, r_log)/norm
+                for C in (1, 10**4):
+                    factor, V = upper(n_log, r_log, R_log, C)
+                    high = factor/norm
+                    assert abs(V/norm/(1-alpha)-1) < 1/q, "funding exponent and the reported leading term disagree"
+                    assert high/target < 1+5/q, "price or sample schedule loses the leading constant"
+                    assert low/target > 1-10/q, "clock reduction fails to approach the claimed coefficient"
+                    assert low <= high, "reversed leading terms at test scale"
+                    smallest = min(smallest, low/target)
+                    largest = max(largest, high/target)
+                    count += 1
+            print("fixed q", j, "normalized leading expressions", f"{smallest:.7f}", f"{largest:.7f}")
+        return count
+
+
+def balance():
+    """Test the omitted bidder reduction for every three-person down-set.
+
+    Maximal sets suffice. For each profile remove each bidder independently
+    of its report. Pay that bidder all receipts of an illustrative feasible
+    clipped-price allocation. The fund identity is independent of allocation.
+    """
+    count = 0
+    for blocks in antichains():
+        for profile in product((0, 1, 4), repeat=3):
+            kept = 0
+            for omitted in range(3):
+                masks = [b & ~(1 << omitted) for b in blocks]
+                kept += welfare(profile, masks)
+                served = max(masks, key=lambda b: sum(v for i,v in enumerate(profile) if b >> i & 1))
+                pays = [min(v, 2) if served >> i & 1 else 0 for i,v in enumerate(profile)]
+                pays[omitted] = -sum(pays)
+                assert sum(pays) == 0, "exact redistribution on every seed"
+                count += 1
+            assert kept >= 2*welfare(profile, blocks), "uniform removal retains the claimed optimum share"
+    return count
+
+
 if __name__ == "__main__":
+    print("rate comparisons", rates())
+    print("removal and balance checks", balance())
     discrete()
     print("family/subset pairs", projection())
     print("split checks by case", splits())

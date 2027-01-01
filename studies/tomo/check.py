@@ -77,6 +77,8 @@ def rates():
     assert norm_gap(l, n, False) > 0 and norm_gap(u, n, True) < 0
     qlo, qhi = F(l, 1 << n), F(u, 1 << n)
     slope = 3-2/qhi
+    location=F("2.5714758642")
+    assert location-F("0.0000000001")<3-2/qlo<=slope<location+F("0.0000000001"), "dyadic root contradicts exponent"
     assert slope < F("2.571476")
     assert 1+slope/2 < F("2.285738")
     assert 1+(slope-2)*F(3, 4) < F("1.429")
@@ -95,6 +97,8 @@ def rates():
         num = f-(term[1-i]-2)*(hi if i == 0 else lo)
         gains.append(num/(1-(lo if i == 0 else hi)))
     assert F(".00777052812") < gains[0] <= gains[1] < F(".00777052814")
+    for value,tail in feedback():
+        assert -1e-9<=float(gains[0])-value<tail+1e-9, "adaptive exponent contradicts finite group counts"
     assert logarithm(F(3, 2))[0]+F(3, 4)*term[0] > F(5, 2)
     print("Certified root bracket", float(qlo), float(qhi), "gain", float(gains[0]))
     for alpha in (.25, .5, .75, .9):
@@ -113,7 +117,10 @@ def rates():
         u2 = 2*alpha+max(log2(97*7/4)/5, alpha+log2(7/4))
         up = min(u1, u2)
         tightened = min(up, 1+float(slope)*alpha)
-        assert new > old or tightened < up
+        if alpha<=.5:
+            assert tightened<up
+        else:
+            assert new>old
         print(f"alpha {alpha:.2f}, lower {old:.6f} to {new:.6f}, upper {up:.6f} to {tightened:.6f}")
 
 
@@ -194,20 +201,173 @@ def nuclear(a):
     return np.abs(np.linalg.eigvalsh(a)).sum()
 
 
+def feedback():
+    """Four qubits, L=3, m=s=h=1, K=J=3. Enumerate transcript laws."""
+    from math import comb
+    rng=np.random.default_rng(2611)
+    p=(np.eye(2),np.array([[0,1],[1,0]]),
+       np.array([[0,-1j],[1j,0]]),np.diag([1,-1]))
+    def tensor(a):
+        w=np.eye(1)
+        for b in a:
+            w=np.kron(w,b)
+        return w
+    axes=[np.linalg.eigh(q)[1] for q in p[1:]]
+    local=np.linalg.eigh(sum(p[1:])/sqrt(3))[1]
+    pairs=list(combinations(range(3),2))
+    v=[]
+    for flip in (0,1):
+        v.append(np.column_stack([tensor([local[:,flip^int(k==j),None]
+                                          for k in range(3)]).ravel()
+                                  for j in range(3)]))
+    v=np.hstack(v)
+    assert np.max(abs(v.conj().T@v-np.eye(6)))<1e-12
+    embed=np.kron(v,np.eye(2))
+    coeff=[]
+    weights=[]
+    for a,b in pairs:
+        w=np.zeros((3,3))
+        w[a,b]=1/sqrt(2)
+        w[b,a]=-1/sqrt(2)
+        for j,op in enumerate(p):
+            amp2=(1 if j==0 else 3)/10
+            weights.append(amp2/3)
+            coeff.append(sqrt(amp2)*np.kron(w,op))
+    weights=np.array(weights)
+    assert abs(weights.sum()-1)<1e-14
+    R,d,B,delta=6,16,3,.2
+    bases=list(product(range(3),repeat=4))
+    basis=np.array([tensor([axes[k] for k in indices]) for indices in bases])
+
+    # Low-rank background at this size only. The rotated parity
+    # observable has diagonals +/-1/9 in every allowed basis.
+    parity=tensor([sum(p[1:])/sqrt(3)]*4)
+    omega=(np.eye(d)+parity)/d
+    assert np.linalg.matrix_rank(omega)==8
+    diag=(basis.conj().transpose(0,2,1)@omega@basis).diagonal(axis1=1,axis2=2)
+    assert np.min(diag.real)>1/(2*d)
+
+    def state(sign):
+        G=sum(x*y for x,y in zip(coeff,sign))
+        assert np.linalg.norm(G,ord=2)<B
+        Q=np.eye(2*R,dtype=complex)
+        Q[:R,R:]=delta*G
+        Q[R:,:R]=delta*G.conj().T
+        rho=omega/2+embed@Q@embed.conj().T/(4*R)
+        assert abs(rho.trace()-1)<1e-12 and min(np.linalg.eigvalsh(rho))>-1e-12
+        assert np.linalg.matrix_rank(rho)==14
+        laws=(basis.conj().transpose(0,2,1)@rho@basis).diagonal(axis1=1,axis2=2).real
+        assert laws.min()>=1/(4*d) and np.max(abs(laws.sum(axis=1)-1))<1e-12
+        return rho,laws
+
+    unit=4*delta**2/9*(2/3)**3*3/10
+    worst=0
+    for repeat in range(5):
+        signs=rng.choice([-1,1],12)
+        rho,src=state(signs)
+        # The setting at step two depends on both first setting and outcome.
+        policy=rng.integers(0,len(bases),src.shape)
+        transcript=src[:,:,None]*src[policy]
+        accum=0
+        for i,w in enumerate(weights):
+            changed=signs.copy()
+            changed[i]*=-1
+            alt,dst=state(changed)
+            assert nuclear(rho-alt)/2>=delta*w/(2*B)
+            for k,axes_k in enumerate(bases):
+                if i%4 and i%4!=axes_k[-1]+1:
+                    assert np.max(abs(src[k]-dst[k]))<1e-13
+            kl=np.sum(src*np.log(src/dst),axis=1)
+            assert max(kl)<=unit*10*(3*w)+1e-12
+            alt_law=dst[:,:,None]*dst[policy]
+            full=(transcript*np.log(transcript/alt_law)).sum(axis=(1,2))
+            chain=kl+(src*kl[policy]).sum(axis=1)
+            assert max(abs(full-chain))<1e-12, "adaptive chain rule uses source histories"
+            accum+=w*full
+        assert max(accum)<=2*unit+1e-12
+        worst=max(worst,max(accum)/(2*unit))
+    print("adaptive trees",len(bases)*5,"largest weighted KL / budget",worst)
+
+    # Extract coherence costs from the Born diagonals of one unmatched
+    # site and one antisymmetric pair. Independent tensor powers multiply.
+    local_logs=[]
+    for j,k in product(range(3),repeat=2):
+        u=axes[j].conj().T@local
+        z=axes[k].conj().T@local
+        off=np.sum(abs(u[:,0]*u[:,1].conj())**2)
+        diag=np.outer(abs(u[:,0])**2,abs(z[:,1])**2)
+        diag-=np.outer(abs(u[:,1])**2,abs(z[:,0])**2)
+        pair=np.sum(abs(diag)**2)/2
+        match=[i for i,P in enumerate(p)
+               if np.linalg.norm((axes[j].conj().T@P@axes[j]).diagonal())>.5]
+        cost=sum((3*weights[i])**2 for i in match)
+        local_logs.append((log2(off),log2(pair),log2(cost)))
+    assert np.max(np.ptp(local_logs,axis=0))<1e-12
+    # Count groups directly by E and C, with Catalan dimension per group.
+    # Here m=L. Finite rank entropy lies below the limiting beta by a
+    # binomial type prefactor. Compare (12) on that scale to the gain
+    # in (2) extrapolated at alpha=(1+beta)/2.
+    beta=float(entropy(F(1,40))[0])
+    alpha=(1+beta)/2
+    gains=[]
+    for L in (1720,17200,68800):
+        h,s=L//43,L//40
+        K=comb(L,s)
+        J=comb(L,2*h)*comb(L-2*h,s-h)*(comb(2*h,h)//(h+1))
+        assert J*(h+1)==K*comb(s,h)*comb(L-s,h)
+        a,b,c=local_logs[-1]
+        signal=L+(L-2*h)*a+h*b+L*c
+        exponent=(log2(K*J)-signal)/(2*L)
+        gain=(exponent-log2(1.5)-alpha*log2(20/3))/(1-alpha)
+        # Four binomial factors lose at most log2(L+1) each, plus
+        # the dimension divisor h+1. No fitted convergence law.
+        tolerance=(4*log2(L+1)+log2(h+1))/(L*(1-beta))
+        gains.append((gain,tolerance))
+    print("finite coherence gains",*[v[0] for v in gains])
+    return gains
+
+
+def closest_density(Y):
+    # Clip negative eigenvalues and normalize the rest. The positive
+    # discrepancy is one-sided, so this attains the trace-norm distance
+    # to states after pinching into the measurement eigenbasis.
+    vals,vecs=np.linalg.eigh(Y)
+    clipped=np.maximum(0,vals)
+    optimum=np.maximum(0,-vals).sum()+abs(clipped.sum()-1)
+    if clipped.sum()==0:
+        clipped[:]=1
+    sigma=(vecs*(clipped/clipped.sum()))@vecs.conj().T
+    assert abs(nuclear(sigma-Y)-optimum)<1e-9
+    return sigma
+
+
 def protocol():
+    eps=.125
+    full=[]
     rng = np.random.default_rng(545208)
     data = {n: experiment(n) for n in range(1, 5)}
     blocks = dropped = checked = wrong = 0
     for n in range(1, 5):
         d = 2**n
         for rank in sorted({1, 2, min(d, 3), d}):
-            for case in ("generic", "empty", "sparse", "generic2"):
+            for case in ("generic", "empty", "sparse", "generic2", "budget"):
                 w = rng.normal(size=(d, rank))+1j*rng.normal(size=(d, rank))
                 if case == "empty":
                     w[d//2:] = 0
                 rho = w@w.conj().T
                 rho /= rho.trace()
                 sample = 3 if case == "sparse" else 769
+                if case=="budget":
+                    # Use multinomial counts for all b independent copies.
+                    # q=4 gives nu^4=149/8 and rank exponent 5/2.
+                    # Exact integer ceiling at target epsilon=1/8.
+                    factor=F(256*(n+1),1)/F(eps)**2
+                    fourth=factor**8*(2*rank)**10*F(149,8)**n
+                    sample=isqrt(isqrt(fourth.numerator//fourth.denominator))
+                    sample+=int(sample**4<fourth)
+                    assert (sample-1)**4<fourth<=sample**4
+                    eta=1/factor
+                    assert eta+2*sqrt(2*(n-1)*eta)<eps/3
                 stored = []
                 # First generate all measurement records, with no learned inputs.
                 for k in range(n):
@@ -223,6 +383,7 @@ def protocol():
                     prob = np.array(pa)
                     assert abs(prob.sum()-1) < 1e-11
                     draw = rng.multinomial(sample, prob.ravel()).reshape(prob.shape)
+                    assert draw.sum()==sample
                     stored.append((prob, draw))
 
                 nodes = [np.eye(1)]*d
@@ -230,6 +391,9 @@ def protocol():
                 for k in reversed(range(n)):
                     q = 2**(n-k)
                     _, shadows = data[n-k]
+                    if case=="budget":
+                        lhs=2**(4*k)*(2*rank)**10*F(149,8)**(n-k)
+                        assert lhs<=sample**4*eta**8, "sample allocation misses the depth budget"
                     prob, draw = stored[k]
                     nxt = []
                     for x in range(2**k):
@@ -247,7 +411,7 @@ def protocol():
                             assert np.linalg.norm(mean/prob[x].sum()-p@a@p) > 1e-13
                             wrong += 1
                         moment = prob[x]@np.sum(abs(choices)**2, axis=(1, 2))
-                        for power in (1, 2, 4.6671816893, 10):
+                        for power in (1, 2, 4, 4.6671816893, 10):
                             nu = (2*1.5**power + (1+sqrt(.5))**power
                                   + (1-sqrt(.5))**power)**(1/power)
                             bound = prob[x].sum()*(round(p.trace().real)**(2-2/power))*nu**(n-k)
@@ -259,7 +423,7 @@ def protocol():
                             keep = basis@basis.conj().T
                             assert np.linalg.norm(p@keep-keep) < 1e-8
                             loss = np.trace((p-keep)@a).real
-                            assert -1e-9 <= loss <= 2*nuclear(y-mean)+1e-9
+                            assert -1e-9 <= loss <= nuclear(y-mean)+1e-9
                             cumulative_loss += loss
                             dropped += int(draw[x].sum() == 0)
                             nxt.append(keep)
@@ -268,7 +432,16 @@ def protocol():
                             assert abs(cumulative_loss-tail) < 1e-8
                             assert nuclear(rho-mean) <= 2*sqrt(max(tail, 0))+1e-8
                             checked += 1
+                            if case=="budget":
+                                fitted=closest_density(y)
+                                loss=nuclear(fitted-rho)/2
+                                assert loss<=nuclear(y-mean)+2*sqrt(max(tail,0))+1e-8
+                                assert loss<=eps
+                                full.append((loss,n*sample))
                     nodes = nxt
+    assert len(full)==14
+    print("sufficient-size trees",len(full),"maximum distance",max(x for x,b in full),
+          "maximum copy count",max(b for x,b in full))
     assert dropped and wrong
     print("Prefix trees", checked, "blocks", blocks, "unobserved prefixes", dropped,
           "conditional-normalization failures", wrong)

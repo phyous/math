@@ -1,0 +1,79 @@
+[
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "Add an unnecessary result only for even fields of at least twelve teams",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "L = D + 1 - save",
+            "L = D + 1 - save + int(m >= 12 and m % 2 == 0)"
+          ]
+        ],
+        "guard": "all budgets disagree on minimum cardinality"
+      },
+      {
+        "name": "Overstate the contribution of an omitted rival by one",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "b = n - (m - 2)",
+            "b = n + 1 - (m - 2)"
+          ]
+        ],
+        "guard": "assert result"
+      },
+      {
+        "name": "Charge the most expensive available results first",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "key=lambda e: price[e[0]][e[1]]",
+            "key=lambda e: -price[e[0]][e[1]]"
+          ]
+        ],
+        "guard": "all budgets disagree on signed price"
+      },
+      {
+        "name": "Substitute a 300-result coalition at multiplicity 100",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "assert optimum[0] == 301",
+            "assert optimum[0] == 300"
+          ]
+        ],
+        "guard": "cyclic coalition benchmark changed"
+      },
+      {
+        "name": "Inflate the single-rival optimum at multiplicity 100",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "assert single[0] == 401",
+            "assert single[0] == 402"
+          ]
+        ],
+        "guard": "single-rival benchmark changed"
+      },
+      {
+        "name": "Require the target to win outright in the completion test",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "best = n * (m - 1) - sum",
+            "best = n * (m - 1) - 1 - sum"
+          ]
+        ],
+        "guard": "completion oracle found a redundant unit"
+      }
+    ]
+  }
+]

@@ -14,7 +14,7 @@ We give an exact test for any target with at least two sites. For 16 robots, put
 
 **Written proof · Partial check**
 
-Partition and allocation tests support the exact rule. The proof needs complete snapshots, common handedness and rigid moves under a fair activation schedule.
+Independent obstruction searches and executions of the 16-robot examples test the two thresholds. General termination assumes complete snapshots, shared handedness and rigid moves under a fair schedule.
 
 ## Why it matters
 
@@ -29,6 +29,8 @@ The test settles how many distinct programs a swarm needs to form a given patter
 ## Connection to the release
 
 Independent of the math release. We combine partitions of the robot count with rotations of the target.
+
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
 ## Proof and calculations
 

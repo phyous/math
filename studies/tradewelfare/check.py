@@ -340,5 +340,157 @@ def main():
     print("Values", [row[1] for row in v], "cost",M,"efficiency",
           Fraction(fb(v,M,1,1,[1,1])-U,fb(v,M,1,1,[1,1])))
 
+
+
+def scalar_cuts(X, w, M, a, b):
+    """Exact scalar optimum with interim participation, descending values.
+
+    A nonincreasing allocation probability P_i/(a+b) admits maximal buyer
+    payments by setting the bottom utility to zero and binding adjacent
+    downward deviations. Sum these payments by parts. This avoids the
+    general longest-path test. Seller IC and IR require L >= H for the
+    low/high sale weights and total receipts at least (a+b)*M*H.
+    Constant seller receipts suffice, since buyers' maximal payments
+    can be spread evenly over columns. These transfers need only be
+    interim rational. At a=b, move each half-sale to the cheap column.
+    """
+    n = len(X)
+    assert n == len(w) and all(X[j] > X[j+1] for j in range(n-1))
+    weight, gross, virtual = [0], [0], [0]
+    for i, x in enumerate(X):
+        term = w[i]*x - weight[-1]*(X[i-1]-x)
+        virtual.append(virtual[-1]+term)
+        weight.append(weight[-1]+w[i])
+        gross.append(gross[-1]+w[i]*x)
+    P = max(a,b)
+    Q = min(a,b)
+    split_low_first = a < b
+    best = 0
+    for f in range(n+1):
+        # First f types always trade. The two following intervals are
+        # one-column trades in descending order of service probability.
+        # Their endpoints i and j may coincide. At equality of a and b
+        # use only the second interval, consisting of cheap sales.
+        for i in (range(f,n+1) if a != b else [f]):
+            revenue = Q*virtual[f] + (P-Q)*virtual[i]
+            value = Q*gross[f] + (P-Q)*gross[i]
+            for j in range(i,n+1):
+                first = weight[i]
+                second = weight[f] + weight[j] - first
+                L,H = (first,second) if split_low_first else (second,first)
+                if L >= H and revenue + Q*virtual[j] >= (a+b)*M*H:
+                    best = max(best, value + Q*gross[j] - a*M*H)
+    return best
+
+
+def scalar_search():
+    # Every three-type market from this box, including all type orders
+    # of a nonuniform prior and cases without a profitable high-cost sale.
+    from itertools import permutations
+    count = 0
+    validation = 0
+    closest = (1, 1)
+    for a,b in ((1,1),(1,7),(11,2)):
+        threshold = beta([1,2,3], a, b)
+        for w in permutations([1,2,3]):
+            for x in combinations(range(12), 3):
+                X = x[::-1]
+                for M in range(1,13):
+                    first = sum(t*(b*y+a*max(0,y-M)) for t,y in zip(w,X))
+                    best = scalar_cuts(X,w,M,a,b)
+                    assert best >= first*threshold, "finite scalar box violates the guarantee"
+                    if count % 137 == 0:
+                        exact,_ = optimize([[0,y] for y in X], M,a,b,w)
+                        assert exact == best, "scalar threshold enumeration differs from IC search"
+                        validation += 1
+                    if closest[0]*first > best*closest[1]:
+                        closest = (best,first)
+                    count += 1
+    print("Scalar box",count,"worst",Fraction(*closest),"cross-checks",validation)
+
+
+def alpha_limit(a, b):
+    p = Fraction(a, a+b)
+    return (1+p)/(1+2*p)
+
+
+def large_priors():
+    # Dyadic prefixes avoid rounding in the equal-revenue menus.
+    # The deterministic optimum is calculated by scalar_cuts.
+    for n,a,b in ((33,1,229),(65,13,17),(129,10000019,1),(1025,1,1)):
+        w = [1]+[1 << i for i in range(n-1)]
+        B = a << (n+64)
+        U = B*(n-1)//2
+        M = B+U+1
+        high = M+(b*U)//a
+        X = [high]+[B >> i for i in range(1,n)]
+        opt = scalar_cuts(X,w,M,a,b)
+        first = sum(t*(b*y + a*max(0,y-M)) for t,y in zip(w,X))
+        assert opt == first-b*U
+        exact = Fraction(opt,first)
+        claimed = beta(w[::-1],a,b)
+        assert claimed <= exact, "declared beta exceeds the scalar optimum"
+        # Compare also to a feasible lottery. On these instances the
+        # trade probability is B/(B+1), and the lottery loses b*U/(B+1).
+        relative = opt / (first-Fraction(b*U, B+1))
+        assert exact <= relative
+        assert relative-claimed <= Fraction(2,B), "finite formula misses the sharp endpoint"
+        # Here D=(n-1)/2. The finite-to-limit distance is positive and
+        # less than 2/(9*(n-1)) since C>=3.
+        assert 0 < exact-alpha_limit(a,b) < Fraction(2,9*(n-1)), "limit outside dyadic bracket"
+        if n == 1025:
+            assert Fraction(3,4) < exact < Fraction(75013,100000)
+        if n == 129:
+            assert Fraction(2,3) < exact < Fraction(669,1000)
+        print("Scalar types", n, "seller prior", Fraction(a,a+b), "ratio", float(exact))
+    for a,b in ((1,10**8),(1,1),(10**8,1)):
+        # Extreme priors and a long variant list with favorite ties.
+        rng = Random(71+a+b)
+        v = [[0]+[rng.randrange(10**8) for _ in range(60)] for _ in range(16)]
+        for i in range(0,16,2):
+            v[i][1:3] = [10**8]*2
+        menus(v,99990000,a,b,[1 << i for i in range(16)])
+
+
+def rounded_graphs():
+    # Independently price every vertex at one or two. An edge buys iff
+    # at least one endpoint costs one. Enumerate revenue, then compare
+    # to the minimum cover and check the rounded construction at its
+    # threshold. This is a finite gadget test only.
+    for n,edges in ((13,[(i,(i+1)%13) for i in range(13)]),
+                    (12,[(i,j) for i in range(6) for j in range(6,12)])):
+        cover = covers(n,edges)
+        revenue = max(sum(p)+sum(min(p[i],p[j])<=1 for i,j in edges)
+                      for p in product((1,2),repeat=n))
+        A = 2*n+len(edges)
+        assert revenue == A-len(cover), "vertex price revenue differs from cover loss"
+        s = n+len(edges)+1
+        r = s
+        B = 2*A*(r+1)**2
+        y = [B//j for j in range(2,r+2)]
+        assert y[-1]*(r+1) == B and len(set(y)) == r
+        U = sum(y)
+        R = revenue
+        w = [1]*(s+r)
+        for a,b in ((3,1),(1,17)):
+            M = B+U+R
+            v = [[0,x]+[0]*n for x in [a*M+b*U]+[a*z for z in y]]
+            v += [[0,0]+[2*a*int(i==j) for i in range(n)] for j in range(n)]
+            v += [[0,0]+[a*int(i in e) for i in range(n)] for e in edges]
+            first = fb(v, a*M, a,b,w)
+            for method in (None,cover):
+                rows = contract(n,edges,r,M,U,y[-1],method)
+                rows = [tuple((opts,a*price) for opts,price in row) for row in rows]
+                assert assess(v, a*M, a,b,rows) == (first,0)
+            gap = Fraction(first-b*a*U,first)-beta(w,a,b)
+            harmonic = sum(Fraction(1,j) for j in range(2,r+2))
+            limit = Fraction(s,r+1)+Fraction(r,B)+Fraction(R+A,B)*harmonic
+            assert 0 <= gap <= limit
+    print("Rounded graph profiles passed", 2)
+
+
 if __name__ == "__main__":
+    large_priors()
+    scalar_search()
+    rounded_graphs()
     main()

@@ -57,6 +57,8 @@ The two theorems concern different orders of quantification. For a fixed trap, a
 
 The energy-only level $K=r$ already permits high momentum moments to diverge by mixing excited states [Keren, p. 6](https://arxiv.org/pdf/2608.07047v3#page=6). That observation covers $k\ge2$ there, outside the proposed range. [Keren and Zhou, Proposition 9](https://arxiv.org/pdf/2610.03362v4#page=13) exploit freedom in the top pure momentum block. [Zhou and Keren, §IV.C](https://arxiv.org/pdf/2610.07775v1#page=24) use the Robinson sextic to construct nonrepresentable position moments in the highest retained degree, addressing the second, positional question. Changing just the highest moments cannot change the kinetic energy at issue here.
 
+[Keren, Proposition 1](https://arxiv.org/abs/2608.07047v3) gives bounds through fourth momentum order at level three in the two-variable quartic setting. The same paper credits Ye Zhou with the objection that led to the revised degree range. We address that revised range. Failure of a sum-of-squares lower certificate at the energy-only level motivates the example below. The obstruction we need is persistence for the mean kinetic energy through the additional eigenstate constraints.
+
 [Zhou and Keren, Lemma III.1 and Theorem III.2](https://arxiv.org/pdf/2610.07775v1#page=10) establish bounds and convergence under sum-of-squares hypotheses on the potential, its derivatives and its growth. They ask on p. 32 about weakening these hypotheses. Theorem 2 removes the unweighted certificates when the leading form is positive definite. Their hypotheses can also handle some anisotropic cases outside ours. The stationarity convention in their Eq. (II.2) allows additional generators of arbitrarily high degree whose reduced commutators fit the truncation. The negative result here uses precisely (1). The positive result allows such strengthening.
 
 ## A small example where the potential masks the kinetic energy
@@ -91,7 +93,7 @@ The second is possible even though $U$ is everywhere positive off zero. These fu
 
 ### A sextic and its real preimages
 
-Use the Robinson form [Zhou and Keren, Eqs. (IV.13)–(IV.14)](https://arxiv.org/pdf/2610.07775v1#page=24),
+Use R. M. Robinson's sextic (1973), in the normalization of [Zhou and Keren, Eqs. (IV.13)–(IV.14)](https://arxiv.org/pdf/2610.07775v1#page=24),
 $$
  F(X)=\sum_i X_i^6-\sum_{i\ne j} X_i^4X_j^2+3X_1^2X_2^2X_3^2.
 $$
@@ -179,7 +181,7 @@ To see these assertions, the first derivatives in $S$ and ordinary product in $D
 
 ## The lower endpoint
 
-For a feasible table write $P_0=L(T),Q_0=L(R)$. Without assuming any symmetries, the kernel pair $O=u$, $P=-n$ gives $c(P_0-Q_0)=nE$. Positivity and the canonical commutators imply $P_0 Q_0\ge9/4$ by Cauchy–Schwarz on the vectors of three generators, since $\operatorname{Im}\sum_i L(q_i p_i)=3/2$. This gives the proposed endpoint.
+For a feasible table write $P_0=L(T),Q_0=L(R)$. Without assuming any symmetries, the kernel pair $O=u$, $P=-n$ gives $c(P_0-Q_0)=nE$. The usual three-dimensional uncertainty bound follows immediately. Positivity and the canonical commutators imply $P_0 Q_0\ge9/4$ by Cauchy–Schwarz on the vectors of three generators, since $\operatorname{Im}\sum_i L(q_i p_i)=3/2$. This gives the proposed endpoint.
 
 Equality cannot occur. Suppose it did and put $\lambda=3/(2Q_0)>0$. Then $\sum_i L((p_i-i\lambda q_i)^\dagger(p_i-i\lambda q_i))=0$. Each summand vanishes, so $L(B(p_i-i\lambda q_i))=0$ for all operators $B$ of degree at most $K$. For a real symmetric-order symbol $B$, taking the two parts of this operator identity gives the commuting-symbol recursions
 $$
@@ -294,7 +296,7 @@ $$
 $$
 for a constant $M$, since $|\mu|!/\mu!\le d^{|\mu|}$ and likewise for $\nu$. This supplies directly the bound used in their Eq. (III.18).
 
-Here are the remaining steps to clarify the domain issue for unbounded operators. In the cyclic representation with vector $\Omega$, normal order $p^\nu q^{2\mu}p^\nu$ to bound $\|q^\mu p^\nu\Omega\|^2$. Relative to $M^{2|\mu|+2|\nu|+1}(2\mu)!(2\nu)!$ each absolute term with contraction $\gamma$ costs at most $M^{-2|\gamma|}/\gamma!$, using $\binom{\nu}{\gamma}(2\nu-\gamma)!/(2\nu)!\le1/\gamma!$. The sum is bounded uniformly. Taking square roots gives a bound of the same factorial type with enlarged constants. Applying a single generator $j$ times to any fixed polynomial vector costs at most an exponential times $j!$ times a fixed polynomial in $j$, by commuting past the fixed powers. Thus these vectors are common analytic vectors on an invariant dense domain. The Lie algebra integrability theorem and Stone–von Neumann theorem with multiplicity used at Eqs. (III.20)–(III.22) of the same source identify this representation with Schrödinger operators tensored with an identity. Since the full relations give $L((H-E)^2)=0$, each multiplicity component of $\Omega$ solves the energy equation distributionally. Essential self-adjointness puts it in the eigenspace. Tracing out the multiplicity gives the stated density operator.
+Here are the remaining steps to clarify the domain issue for unbounded operators. In the cyclic representation with vector $\Omega$, normal order $p^\nu q^{2\mu}p^\nu$ to bound $\|q^\mu p^\nu\Omega\|^2$. Relative to $M^{2|\mu|+2|\nu|+1}(2\mu)!(2\nu)!$ each absolute term with contraction $\gamma$ costs at most $M^{-2|\gamma|}/\gamma!$, using $\binom{\nu}{\gamma}(2\nu-\gamma)!/(2\nu)!\le1/\gamma!$. The sum is bounded uniformly. Taking square roots gives a bound of the same factorial type with enlarged constants. Applying a single generator $j$ times to any fixed polynomial vector costs at most an exponential times $j!$ times a fixed polynomial in $j$, by commuting past the fixed powers. Thus these vectors are common analytic vectors on an invariant dense domain. The Lie algebra integrability theorem for analytic vectors (Nelson, 1959) and Stone–von Neumann theorem with multiplicity used at Eqs. (III.20)–(III.22) of the same source identify this representation with Schrödinger operators tensored with an identity. Since the full relations give $L((H-E)^2)=0$, each multiplicity component of $\Omega$ solves the energy equation distributionally. Essential self-adjointness puts it in the eigenspace. Tracing out the multiplicity gives the stated density operator.
 
 This also gives uniform convergence of any fixed finite moment projection to the physical set at a fixed eigenvalue, since all physical tables are feasible and a sequence staying a positive distance away would contradict subsequence convergence. A sequence in a compact spectral gap would give an eigenvalue in that gap. This completes Theorem 2.
 
@@ -322,4 +324,6 @@ These are exact statements about a relaxation. The large kinetic energies are sp
 - D. Keren, [Stationarity is not enough](https://arxiv.org/abs/2608.07047v3), Eqs. (4)–(5), Conjecture 1 and Proposition 1.
 - D. Keren and Y. Zhou, [Strict non-tightness of the level-3 quantum bootstrap for a coupled three-dimensional double well, at an excited eigenstate](https://arxiv.org/abs/2610.03362v4), Proposition 9.
 - Y. Zhou and D. Keren, [Convergence Without Finite Exactness in the Eigenstate Quantum Bootstrap](https://arxiv.org/abs/2610.07775v1), Lemma III.1, Theorem III.2 and §IV.C.
+- R. M. Robinson, *Some definite polynomials which are not sums of squares of real polynomials*, Selected Questions of Algebra and Logic, Nauka, Novosibirsk (1973), 264–282. Cited via Zhou and Keren, ref. 37.
+- E. Nelson, *Analytic vectors*, Annals of Mathematics **70** (1959), 572–615. See also Zhou and Keren, ref. 34.
 - B. Reznick, [Uniform denominators in Hilbert's seventeenth problem](https://doi.org/10.1007/BF02572604), Math. Z. 220, 75–97 (1995).

@@ -116,4 +116,14 @@ A second review compared 36 more papers with earlier work and proposed 243 chang
 
 For example, the [stellar radius curve](studies/radii/paper.md) was tabulated long ago. The claim now foregrounds its proof on one stable branch and the failure of an additional radius constraint across branches. The [regression paper](studies/unlinked/paper.md) uses a distribution from 1953. Its upper bounds concern whole sets of possible predictors. The [packing study](studies/forecast/paper.md) explains why a prior lower bound for rules unaware of the length cannot be applied to a policy that knows it. Seven previous scores of 4 in Advance fell to 3 under the external confirmation rule.
 
+### What the revised checks caught
+
+On January 1, we ran 200 deliberately false variants across those same 30 studies. Each unmodified program passed. Each changed copy failed at the intended assertion. Of these cases, 121 concern a reported quantity or witness and 79 concern a supporting step. The set includes new challenges chosen while repairing the checks. It cannot be compared as a success rate against the earlier 243 changes. It also tells us little about errors that the authors of these tests did not anticipate.
+
+- The [scheduling scan](studies/dispatch/review.md) had accepted a false factor of 4/3. A 64-machine test approaches 1.5. It still leaves a gap to the published lower bound.
+- The [Ford-circle calculation](studies/ford/review.md) used a local matrix and a correlation that could both be changed consistently. A separate count of primitive numerators now catches the coordinated change.
+- The [earthquake replay](studies/seismic/review.md) previously printed permutation probabilities without testing their direction. It now checks tail ranks and the reported probabilities. Fresh downloads also reproduced the archived extracts.
+- The [climate attribution check](studies/thermostat/review.md) now uses additional model trajectories to detect an altered temperature even if all the saved contributions change with it.
+- A proposed change to the [tomography bound](studies/tomo/paper.md) was correct by trace duality. We added the sharper proof and excluded it from the counts.
+
 For objections, please identify the study, precise claim and a counterexample or earlier reference when available. Each study includes a link to the evidence. The project accepts [issue reports](https://github.com/phyous/math/issues).

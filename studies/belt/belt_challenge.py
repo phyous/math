@@ -12,8 +12,9 @@ and CODES through the archive. See the paper for credits and limitations.
 The script reads the existing nominal fits in series/ and compact summary
 in derived/. It uses a private temporary extraction of the audited sources,
 reads the original observations from the archive and writes no extra files
-to the rebuild directory. It tests the four shell contacts directly. No
-conclusion about shells between contacts follows from this script alone.
+to the rebuild directory. It independently integrates four contacts,
+all 16 volume columns and nine thin probes away from the contacts. The
+continuous bound still relies on the signed-strip argument in the paper.
 """
 
 from hashlib import sha256
@@ -59,23 +60,30 @@ def inputs(archive, where):
 
 
 knots = np.array([1.5, 2.400390625, 2.6279296875, 3.5])
+probe_id = np.array([1, 4096, 8192, 14761, 16384, 18432, 22528, 28672, 32767])
+probes = 1.5 + probe_id / 16384
+edges = np.linspace(1.5, 3.5, 17)
+edge3 = edges**3
+# First seven states as in the original replay. Additional columns below
+# integrate direct forcing. They bypass the archive's large-array templates.
+NC = 7 + len(probes) + 16
 UNIT = 1.0e-9
 MAS = 180 / np.pi * 3600000
 
 
 @njit(cache=False, nogil=True)
 def integrate(t0, state, dates, number, pstep, pm, am, ids, p, a):
-    # Output nominal phase point and 6 direct, inhomogeneous sensitivities.
-    Z = np.zeros((len(dates), 6, 7))
-    stage = np.empty((6, 7))
-    F = np.zeros((12, 6, 7))
+    # Output nominal phase point and direct, inhomogeneous sensitivities.
+    Z = np.zeros((len(dates), 6, NC))
+    stage = np.empty((6, NC))
+    F = np.zeros((12, 6, NC))
     pl = np.empty((12, 3))
     ast = np.empty((len(am), 3))
     H = np.empty((3, 3))
     ix = np.searchsorted(dates, t0)
     refinements = 0
     for sign in (-1, 1):
-        y = np.zeros((6, 7))
+        y = np.zeros((6, NC))
         y[:, 0] = state
         t = t0
         for i in range(
@@ -92,14 +100,14 @@ def integrate(t0, state, dates, number, pstep, pm, am, ids, p, a):
                             c = h * D[j, h0]
                             if c != 0.0:
                                 for k in range(6):
-                                    for l in range(7):
+                                    for l in range(NC):
                                         stage[k, l] += c * F[h0, k, l]
-                        # All six linear responses start at zero. The public RHS
+                        # All linear responses start at zero. The public RHS
                         # provides gravity and the homogeneous tidal term only.
                         rhs(
                             t + h * T[j],
-                            stage,
-                            F[j],
+                            stage[:, :7],
+                            F[j, :, :7],
                             pm,
                             am,
                             ids,
@@ -112,6 +120,16 @@ def integrate(t0, state, dates, number, pstep, pm, am, ids, p, a):
                             0.0,
                             0,
                         )
+                        # Keep the nominal force and its 3 x 3 tidal matrix.
+                        # Propagate the extra sensitivities with the same H.
+                        for col in range(7, NC):
+                            for h0 in range(3):
+                                F[j, h0, col] = stage[h0 + 3, col]
+                                F[j, h0 + 3, col] = (
+                                    H[h0, 0] * stage[0, col]
+                                    + H[h0, 1] * stage[1, col]
+                                    + H[h0, 2] * stage[2, col]
+                                )
                         x = stage[0, 0] - pl[0, 0]
                         v = stage[1, 0] - pl[0, 1]
                         z = stage[2, 0] - pl[0, 2]
@@ -126,19 +144,37 @@ def integrate(t0, state, dates, number, pstep, pm, am, ids, p, a):
                                     F[j, m + 3, k + 1] += g
                             F[j, m + 3, 5] += g * max(0.0, vol - 1.5**3)
                             F[j, m + 3, 6] += g * max(0.0, vol - 3.5**3)
+                            for k in range(len(probes)):
+                                if r >= probes[k]:
+                                    F[j, m + 3, 7 + k] += g
+                            for k in range(16):
+                                if vol > edge3[k]:
+                                    part = min(1.0, (vol - edge3[k]) /
+                                               (edge3[k + 1] - edge3[k]))
+                                    F[j, m + 3, NC - 16 + k] += g * part
                     # Bisect steps crossing a discontinuity until ≤ 0.01 second.
                     near = False
                     for k in range(4):
                         if low <= knots[k] <= high:
                             near = True
-                    if not near or abs(h) < 0.01 / 86400.0:
+                    for threshold in probes:
+                        if low <= threshold <= high:
+                            near = True
+                    # Volume forcing is continuous with a kink at each edge.
+                    # For those crossings alone a one-second step suffices here.
+                    kink = False
+                    for threshold in edges:
+                        if low <= threshold <= high:
+                            kink = True
+                    if ((not near or abs(h) < 0.01 / 86400.0)
+                            and (not kink or abs(h) < 1.0 / 86400.0)):
                         break
                     refinements += 1
                     h *= 0.5
                 for j in range(12):
                     if B[j] != 0.0:
                         for k in range(6):
-                            for m in range(7):
+                            for m in range(NC):
                                 y[k, m] += h * B[j] * F[j, k, m]
                 t += h
             Z[i] = y
@@ -176,11 +212,11 @@ def design(Z, O, S, odot, ra, dc, cov, geo):
         * np.einsum("ti,tij->tj", p, d)[:, None, :]
         / (C + np.sum(p * ve, axis=1))[:, None, None]
     )
-    direct = ((Q @ d) * MAS * UNIT / (lag * C)[:, :, None]).reshape(-1, 6)
+    direct = ((Q @ d) * MAS * UNIT / (lag * C)[:, :, None]).reshape(-1, NC - 1)
     # Central numerical differential of the actual direction, including the
     # quadratic acceleration terms dropped in the first-variation convention.
     dth = 1.0e-7
-    K = np.empty_like(d)
+    K = np.empty_like(d[:, :, :6])
     for j in range(6):
         dx = Z[:, :3, 1 + j] * dth
         dv = Z[:, 3:, 1 + j] * dth
@@ -201,7 +237,7 @@ def design(Z, O, S, odot, ra, dc, cov, geo):
         pm = sky(X - dt * V + 0.5 * dt**2 * A, V - dt * A, O - dt * vel, S)[0]
         rate = np.sum(axis * (pp - pm), axis=1) * MAS / 4
         speeds.append((wm * rate[:, None] / 1000).ravel())
-    return np.column_stack([direct, finite, *speeds])
+    return np.column_stack([direct[:, :6], finite, *speeds, direct[:, 6:]])
 
 
 def parallax_rate(t, geo):
@@ -310,7 +346,7 @@ def time_groups(archive, obs):
     return 11 * bins + np.searchsorted(brk, p, side="right")
 
 
-def compare(archive, path, tables, record, extra=False):
+def compare(archive, path, tables, record, strips, extra=False):
     from scipy.linalg import qr, cho_factor, cho_solve
 
     obs = pd.read_csv("transits.csv")
@@ -322,7 +358,7 @@ def compare(archive, path, tables, record, extra=False):
     n = 15 + 4 * int(extra) + 3 * (np.max(week) + 1)
     ng = 15 + 4 * int(extra)
     H = np.zeros((n, n))
-    rhs = np.zeros((n, 123))
+    rhs = np.zeros((n, 123 + NC - 7))
     nlocal = 0
     records = []
     for first in range(0, len(sample), 50):
@@ -359,7 +395,8 @@ def compare(archive, path, tables, record, extra=False):
             for k in range(3):
                 G[np.arange(len(X)), ng + k + 3 * np.repeat(inv, 2)] = X[:, 20 + k]
             G -= U @ (U.T @ G)
-            A = np.zeros((len(X), 123))
+            A = np.zeros((len(X), 123 + NC - 7))
+            A[:, 123:] = D0[:, 14:]
             A[:, 0] = X[:, 23]
             for offset in [1, 7]:
                 A[:, offset : offset + 6] = D0[:, offset - 1 : offset + 5]
@@ -444,6 +481,36 @@ def compare(archive, path, tables, record, extra=False):
                 b,
             )
             assert normerr < 1.0e-6 and scoreerr < 1.0e-5
+            # Additional columns never enter the nominal nonlinear fit. Test
+            # all released volume and shell cross-moments and refit the scale
+            # using the independently propagated linear responses.
+            bins = np.arange(len(gram) - 16, len(gram))
+            keep = np.r_[0, bins, K]
+            cross = gram[np.ix_(keep, nuisance)]
+            big = gram[np.ix_(keep, keep)] - cross @ np.linalg.solve(N, cross.T)
+            pub = np.array(record["models"][name]["gram"])
+            err = np.max(abs(big - pub) / np.sqrt(np.outer(pub.diagonal(), pub.diagonal())))
+            df = nu - len(nuisance) - 20
+            assert df == record["models"][name]["nu"]
+            var = (big[0, 0] - big[0, 1:] @ np.linalg.solve(big[1:, 1:], big[1:, 0])) / df
+            std = wnorm * np.sqrt(var)
+            upper = (score + 1.64486 * std) * record["unit_kg"] / (0.9998e21)
+            # Rational strip suffix sums have one-sided rounding error. Add
+            # a numerical tolerance for the two orbit integrators.
+            challenge = w @ gram[:, 123 : 123 + len(probes)]
+            response = strips[name + "_atoms"].iloc[::-1].cumsum()
+            diff = challenge - response.loc[probe_id].to_numpy() / 1.e10
+            print(name, "all-column Gram discrepancy", err,
+                  "off-contact discrepancies", diff, "standard error", std,
+                  "upper in 1e21 kg", upper, flush=True)
+            assert err < 1.e-5, "independent volume and shell Gram"
+            assert min(diff) >= -1.e-5 and max(diff) <= len(strips) / 1.e10 + 1.e-5, (
+                "independent off-contact shell integration"
+            )
+            if name == "main":
+                assert abs(upper - 2.970024) < 0.0005, "independent reference mass limit"
+            if name == "combined":
+                assert 5.235 < upper < 5.245, "independent combined mass limit"
             assert abs(np.sqrt(sum(sol)) - wnorm) < 1.0e-6
             if label == "Earth":
                 assert timing < 1.0e-7
@@ -491,6 +558,7 @@ def challenge():
     path = root / "series"
     record = json.loads((root / "derived" / "gravity.json").read_text())
     coverage(record)
+    strips = pd.read_csv(root / "derived" / "strips.csv").set_index("index")
     cwd = Path.cwd()
     with TemporaryDirectory() as d:
         where = Path(d)
@@ -504,7 +572,7 @@ def challenge():
 
             tables = run(path)
             for extra in (False, True):
-                compare(archive, path, tables, record, extra)
+                compare(archive, path, tables, record, strips, extra)
         finally:
             sys.path.pop(0)
             os.chdir(cwd)

@@ -14,7 +14,7 @@ Even if bidders can pay one another, a self-financing rule can lose a factor of 
 
 **Written proof · Partial check**
 
-Finite auctions check the local payment and projection rules. Uniform welfare bounds use the mechanism argument and the cited results on obviously strategyproof auctions.
+Scaled calculations test the leading coefficient. Small auctions test compensation and redistribution. Uniform welfare bounds still use the proof and an earlier asymptotic result.
 
 ## Why it matters
 
@@ -29,6 +29,8 @@ This quantifies the outside funding needed to obtain the welfare gains associate
 ## Connection to the release
 
 Dominant strategies tie the price of one loss to another. A random projection preserves a hard family of feasible groups while increasing the cost of learning through compensation.
+
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
 ## Proof and calculations
 

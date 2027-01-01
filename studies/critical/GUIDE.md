@@ -30,11 +30,13 @@ At the noise threshold, adaptation changes the growth of the required number of 
 
 The analysis combines Yao–Yao partitions with a distribution on enclosing-ball witnesses and a bound for zonoid trimmed regions. It uses Wang’s fixed-query theorem for the comparison.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Weight small sets that cannot share an estimate. A geometric partition or an argument using averages finds two large groups far enough apart that a single sign must rule one out. Repeat until a common estimate fits.
 
-Constructs complete noisy decision trees for 109 finite input sets with rational arithmetic. Separately checks tilted distributions and 432 small convex regions of possible weighted averages.
+Constructs sign trees on 109 finite sets, checks tilts and 432 small trimmed regions, and tests sign-cube obstructions in dimensions 512, 1,024 and 2,048.
 
 [Read the argument](../../studies/critical/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

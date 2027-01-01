@@ -1,0 +1,116 @@
+[
+  {
+    "run": "stress.py",
+    "cases": [
+      {
+        "name": "report linear norm d/2 on the largest shared instance",
+        "edits": [
+          [
+            "check.py",
+            "b=max(abs(eigvalsh(B)))",
+            "b=max(abs(eigvalsh(B))) if d<24 else d/2"
+          ]
+        ],
+        "guard": "reported partial transpose norm disagrees with direct block spectrum",
+        "target": "component"
+      },
+      {
+        "name": "replace a large Gaussian tuple by an orthonormal Pauli tuple with linear norm",
+        "edits": [
+          [
+            "stress.py",
+            "p=tuple_at(d,rng)",
+            "p=tuple_at(d,rng) if d!=32 else signed_sample(d)"
+          ]
+        ],
+        "guard": "finite square-root envelope failed",
+        "target": "component"
+      },
+      {
+        "name": "drop Gaussian d-inverse covariance scaling",
+        "edits": [
+          [
+            "stress.py",
+            "covariance_variance=F(-1)",
+            "covariance_variance=F(0)"
+          ]
+        ],
+        "guard": "correlated Gaussian term loses the square-root estimate",
+        "target": "component"
+      },
+      {
+        "name": "raise the guaranteed growth exponent to two thirds",
+        "edits": [
+          [
+            "stress.py",
+            "CERTIFIED_POWER=F(1,2)",
+            "CERTIFIED_POWER=F(2,3)"
+          ]
+        ],
+        "guard": "incorrect certified asymptotic gap",
+        "target": "component"
+      },
+      {
+        "name": "replace square root five by 1.37 in reported relaxation costs",
+        "edits": [
+          [
+            "check.py",
+            "round(n*s**m,8)",
+            "round(n*1.37**m,8)"
+          ]
+        ],
+        "guard": "reported relaxation cost disagrees with matched graph certificates",
+        "target": "headline"
+      },
+      {
+        "name": "divide reported measurement costs by powers of three",
+        "edits": [
+          [
+            "check.py",
+            "n*n/2**m",
+            "n*n/3**m"
+          ]
+        ],
+        "guard": "reported measurement cost disagrees with exact Fisher optimum",
+        "target": "headline"
+      },
+      {
+        "name": "lower the positivity correction from four to three",
+        "edits": [
+          [
+            "stress.py",
+            "(4,times(U[h[0]]",
+            "(3,times(U[h[0]]"
+          ]
+        ],
+        "guard": "pentagon operator uncertainty identity failed",
+        "target": "component"
+      },
+      {
+        "name": "decrease the numerator from d plus two to d plus one",
+        "edits": [
+          [
+            "stress.py",
+            "return (d+2)*(1+lam)",
+            "return (d+1)*(1+lam)"
+          ]
+        ],
+        "guard": "dimension factor misses complete tomography equality",
+        "target": "headline"
+      },
+      {
+        "name": "extend the center coefficient using the same contraction alone",
+        "edits": [
+          [
+            "stress.py",
+            "return (d+2)*(1+lam)/(1+2*lam)",
+            "return d+1"
+          ]
+        ],
+        "guard": "dimension factor does not close the contraction budget",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  }
+]

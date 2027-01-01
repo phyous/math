@@ -33,6 +33,53 @@ fvec = np.ctypeslib.ndpointer(dtype=np.float64, ndim=1, flags="C_CONTIGUOUS")
 ENGINE.argtypes = [ct.c_int] * 3 + [ivec] + [fvec] * 4
 
 
+def audit_extracts():
+    """Check every frozen row against the geography and dates in its query."""
+    from catalog import BOXES, EXTRA, STARTS, query
+
+    for filename, manifest, boxes in (
+        ("events.csv", "sources.json", BOXES),
+        ("regions.csv", "region-sources.json", EXTRA),
+    ):
+        sources = json.loads((HERE / manifest).read_text())
+        with (HERE / filename).open() as handle:
+            rows = list(csv.DictReader(handle))
+        assert {row["region"] for row in rows} == set(boxes)
+        expected = {}
+        for region, box in boxes.items():
+            south, north, west, east = map(float, box)
+            regional = [row for row in rows if row["region"] == region]
+            for row in regional:
+                assert south <= float(row["latitude"]) <= north, (
+                    "latitude outside query"
+                )
+                assert west <= float(row["longitude"]) <= east, (
+                    "longitude outside query"
+                )
+                assert float(row["mag"]) >= 4.5, "magnitude below query"
+                assert STARTS[0] <= row["time"] < STARTS[-1]
+            for start, end in itertools.pairwise(STARTS):
+                count = sum(start <= row["time"] < end for row in regional)
+                expected[region, query(box, start, end)] = count
+        assert len(sources) == len(expected) == 24
+        actual = {(s["region"], s["url"]): s["received"] for s in sources}
+        assert actual == expected, "query date and count alignment"
+
+
+def upper(samples, target):
+    # Count equality in the upper tail. Independently locate the cut by
+    # searching each sorted column, including the Monte Carlo correction.
+    draws = len(samples)
+    p = (1 + np.sum(samples >= target[None, :] - 1e-12, axis=0)) / (draws + 1)
+    assert np.isfinite(samples).all() and np.isfinite(target).all(), (
+        "undefined test statistic"
+    )
+    for col, ref, value in zip(samples.T, target, p, strict=True):
+        below = np.searchsorted(np.sort(col), ref - 1e-12, side="left")
+        assert abs(value - (1 - below / (draws + 1))) < 1e-12, "upper permutation rank"
+    return p
+
+
 def catalog():
     assert hashlib.sha256(PATH.read_bytes()).hexdigest() == DIGEST
     with PATH.open() as f:
@@ -306,7 +353,16 @@ def controls(reg, m, year, obs, reps=4999):
         print(key, "mean", np.round(a.mean(axis=0), 5))
         print(key, "q025", np.round(np.quantile(a, 0.025, axis=0), 5))
         print(key, "q975", np.round(np.quantile(a, 0.975, axis=0), 5))
-        p = (1 + np.sum(a >= base[None, :] - 1e-12, axis=0)) / (draws + 1)
+        p = upper(a, base)
+        if key == "all":
+            expected = dict(
+                Japan=0.3544, Indonesia=0.0054, SEAsia=0.3950, NAmerica=0.6138
+            )
+            assert abs(p[2] - expected[reg]) < 1e-10, "regional AUC tail"
+        elif reg == "Indonesia" and key != "scores":
+            assert (
+                abs(p[2] - {"decade": 0.002, "age": 0.002, "500": 0.001}[key]) < 1e-10
+            ), "blocked AUC tail"
         print(key, "upper", np.round(p, 5))
         assert np.all((a[:, [0, 6]] <= 20) & (a[:, [0, 6]] >= 0))
         assert np.all(np.abs(a[:, [2, 3, 4, 5, 8, 9, 10, 11]] - 0.5) <= 0.50001)
@@ -351,6 +407,7 @@ def synthetic():
 
 
 def main():
+    audit_extracts()
     sanity()
     results = {}
     for row in catalog():
@@ -370,7 +427,18 @@ def main():
     print("Mean across regions", np.round(base.mean(axis=0), 6))
     for name in results["Japan"][1]:
         joint = np.mean(np.stack([r[1][name] for r in results.values()]), axis=0)
+        tails = upper(joint, base.mean(axis=0))
+        if name in ("all", "500", "decade"):
+            assert (
+                abs(tails[2] - {"all": 0.0608, "500": 0.045, "decade": 0.018}[name])
+                < 1e-10
+            ), "pooled AUC tail"
+        if name == "scores":
+            assert abs(tails[6] - 0.001) < 1e-10, "fixed score tail"
         if name == "all":
+            assert abs(tails[0] - 0.6128) + abs(tails[6] - 0.8440) < 1e-10, (
+                "joint hit tails"
+            )
             assert (
                 65 < 4 * joint[:, 0].mean() < 68 and 78 < 4 * joint[:, 6].mean() <= 80
             )
@@ -382,8 +450,7 @@ def main():
             np.round(joint.mean(axis=0), 6),
             "upper",
             np.round(
-                (1 + (joint >= base.mean(axis=0)[None, :] - 1e-12).sum(axis=0))
-                / (len(joint) + 1),
+                tails,
                 6,
             ),
         )

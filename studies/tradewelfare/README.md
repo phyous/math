@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py tradewelfare` and `lean
 python3 check.py && uv run --python 3.12 challenge.py
 ```
 
-The exact checks cover 158 small searches, 675 graph contracts and 150 heterogeneous markets. Another 426 tests find a profitable misreport after breaking a lottery. Separate optimization software checked 168 instances.
+Checks 47,520 finite scalar markets, including 347 comparisons with independent allocation searches, and large witnesses through 1,025 types. Separate tests cover graph contracts and profitable deviations.
 
 The costs are common across products, and the buyer and seller have independent private types with known probabilities. The fraction measures gains compared with no sale. It is a worst-case bound.
 

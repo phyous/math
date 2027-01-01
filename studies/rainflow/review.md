@@ -23,3 +23,9 @@ The Preisach staircase and the fill and empty rules have earlier sources. We sep
 [challenge.py](challenge.py)
 
 Independently eliminate distinguishable pairs from finite automata for five tolerances through seven bits. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## False variants and limits, January 1, 2027
+
+A second exact dynamic program optimizes over all predecessors at each endpoint. It avoids the original early cutoff and chord test. It independently reproduces the three integer counts, including the 176-bit result for the stated surrogate at 4,096 levels. Both 175 and 177 fail this comparison. Separate geometric packings and feasible partitions at powers as large as $2^{1024}$ test the scale of the logarithm. The exact approximate-memory requirement for every increment remains open.
+
+From the repository root, run `python3 scripts/mutations.py rainflow` to test the [deliberate changes](mutations.json) on disposable copies.

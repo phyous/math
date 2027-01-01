@@ -19,3 +19,7 @@ The modular Lean certificates use two parity blocks. The other two odd blocks fo
 [challenge.py](challenge.py)
 
 Check the low-degree Weyl products and the strict low block using rational arithmetic. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## Further source check, January 1, 2027
+
+We checked the revised conjecture, the two-variable quartic bound and the earlier top-block examples. The Robinson form, the uncertainty inequality and the analytic-vector reconstruction are prior tools. The new negative result turns on changing a low moment while preserving additional eigenstate rows. The positive result replaces the specified sum-of-squares hypotheses under positive-definite leading growth. It need not cover anisotropic potentials whose leading form vanishes in some directions.

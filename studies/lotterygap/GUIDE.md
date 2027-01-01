@@ -30,6 +30,8 @@ This proves an unconditional strict advantage for lotteries in the continuous tw
 
 Cubic Bernstein coefficients give a rigorous upper bound throughout each simplex of prices. The ordered scan reduces it to a sequence of two-dimensional maximizations.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Assign each scarce good a price at every pair of reports, then maximize each buyer's payment after these charges over all menus. A polynomial bound includes every intermediate price between grid points.

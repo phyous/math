@@ -19,3 +19,9 @@ Two resolutions gave identical signs on 336 comparisons with maximum relative di
 ## Second comparison with earlier work, January 1, 2027
 
 A deterministic risk equivalent can improve at every step while an approximation error still exceeds that improvement. The new claim needs the difference of the actual finite-sample risks. Earlier exact thresholds include families with dimension growing linearly under parameter restrictions. The distinction here is uniformity with a constant additive gap and no uniform bound on the spectrum or relative penalty. Noise has positive variance. For zero signal the optimal zero predictor leaves no strict gain. We do not count the effective regularization equation as new.
+
+## False variants and limits, January 1, 2027
+
+The revised two-dimensional experiment checks the signs of individual risk changes. With the chosen small sample sizes it sees 331 decreases and five increases. A second experiment sends one coordinate penalty to infinity and reduces the bias comparison to a one-dimensional chi-square integral. Two quadrature orders check the coefficient on both sides of the proposed retuning range. The effective-dimension equation independently checks the fixed point. A change to a different penalty convention is not by itself a disproof of monotonicity. These tests give neither a uniform cutoff nor control of all covariance matrices.
+
+From the repository root, run `python3 scripts/mutations.py oracle` to test the [deliberate changes](mutations.json) on disposable copies.

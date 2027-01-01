@@ -20,4 +20,14 @@ A second adversarial check used the witness mixture and a separate shell argumen
 
 [challenge.py](challenge.py)
 
-Compare paired tilts and the support inequality on finite clouds. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+Test the sign-cube obstruction in dimensions 512, 1,024 and 2,048 and evaluate the shrinking-noise band estimate. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## False variants and limits, January 1, 2027
+
+The previous alternative check repeated a calculation. Its replacement tests an obstruction on the normalized sign cube with exact rational calculations in dimensions 512, 1024 and 2048. It also evaluates the shrinking-noise directional-band estimate in logarithms. These calculations check constants and a proposed change to the deletion cost. The asymptotic and measure-partition arguments remain on paper.
+
+From the repository root, run `python3 scripts/mutations.py critical` to test the [deliberate changes](mutations.json) on disposable copies.
+
+## Further source check, January 1, 2027
+
+Noiseless real answers already permit logarithmically many adaptive measurements by Krieg, Novak and Ullrich. In that setting a measurement can encode many choices at once. The scope of the claimed gain is the noisy regime near the critical radius, with the upper bound still valid when replies are reduced to signs.

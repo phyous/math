@@ -5,6 +5,60 @@ from itertools import combinations_with_replacement, permutations, product
 from math import lcm
 
 
+def guarantee(a, b):
+    assert a >= b > 0 and 3 * (a - b) ** 2 <= b * b, "LPT approximation guarantee"
+
+
+def chain():
+    # Witness with m+1 jobs. An explicit unit-time schedule fills all machines.
+    for m in (3, 6, 12, 24, 64):
+        speeds = [Fraction(2)] + [2 - Fraction(2, 3) ** k for k in range(m - 1, 0, -1)]
+        jobs = speeds[1:] + [Fraction(1), Fraction(1)]
+        assert sum(jobs) == sum(speeds) and jobs == sorted(jobs, reverse=True)
+        assert jobs[:-2] == speeds[1:] and sum(jobs[-2:]) == speeds[0]
+        loads = [Fraction()] * m
+        for j, x in enumerate(jobs):
+            finish = [(w + x) / v for w, v in zip(loads, speeds)]
+            best = min(finish)
+            if j < m:
+                assert finish.index(best) == j and finish.count(best) == 1
+            loads[finish.index(best)] += x
+        ratio = max(w / v for w, v in zip(loads, speeds))
+        guarantee(ratio, 1)
+        assert ratio == Fraction(3, 2) - Fraction(2, 3) ** (m - 1) / 2, "chain ratio"
+    print("Largest chain ratio", float(ratio), "machines", m)
+
+
+def charges():
+    # Rational grid on either side of each threshold. Use square comparisons
+    # for positive radicals. Test (4) and the regular branch of (8).
+    F = Fraction
+    for j in range(137, 151):
+        z = F(j, 100)
+        d = F(3, 2) - z
+        for i in range(j, 800):
+            x = F(i, 100)
+            n = int(x)
+            if x < 2:
+                w = F(3, 2) if x < z + F(1, 2) else F(2)
+            else:
+                w = n + F((x - n + 1) ** 2 >= 3, 2)
+            assert w - d <= x, "maximum overcharge"
+            assert (2 * x - w) ** 2 <= 3 * w * w, "maximum length per charge"
+        for q, e in product(range(1, 19), range(3)):
+            if q + e < 3:
+                continue
+            k = F(3 * q + e - 1, 2)
+            b = q * z + F(e, 2)
+            # aB - h(K-1) - z - 1 = u + v sqrt(3).
+            u = b - (k - 1) / 2 - z - 1
+            v = b / 3 - (k - 1) / 2
+            assert (u >= 0 and (v >= 0 or u * u >= 3 * v * v)) or (
+                u < 0 and v >= 0 and 3 * v * v >= u * u
+            ), "regular charge comparison"
+    print("Charge grid passed")
+
+
 def compare(sizes, speeds, active):
     """Machine i becomes eligible at job active[i] and stays eligible."""
     ticks = lcm(*speeds)
@@ -31,7 +85,7 @@ def compare(sizes, speeds, active):
     assert lpt <= opt
     a, b = max(map(max, lpt)), min(map(max, opt))
     # (a/b - 1) <= 1/sqrt(3), with a >= b > 0
-    assert a >= b > 0 and 3 * (a - b) ** 2 <= b * b
+    guarantee(a, b)
     return Fraction(a, b), len(lpt) > 1, min(map(max, lpt)) < a
 
 
@@ -114,5 +168,7 @@ def controls():
 
 
 if __name__ == "__main__":
+    chain()
+    charges()
     scan()
     controls()

@@ -1,0 +1,8 @@
+[{"run":"stress.py","cases":[
+ {"name":"lower the asymptotic coefficient to 1.99","edits":[["stress.py","COEFFICIENT = F(2)","COEFFICIENT = F(199,100)"]],"guard":"claimed leading coefficient undercut by a forced grid","target":"headline"},
+ {"name":"raise the alleged sharp coefficient to 2.01","edits":[["stress.py","COEFFICIENT = F(2)","COEFFICIENT = F(201,100)"]],"guard":"leading coefficient disagrees with limiting color capacity","target":"headline"},
+ {"name":"remove correction for multiple slot centers in a cell","edits":[["stress.py","weight=6//multiplicity","weight=6"]],"guard":"lattice-weight color overload","target":"component"},
+ {"name":"replay the boundary job with adjacent starts","edits":[["stress.py","        pos+=2","        pos+=1"]],"guard":"boundary job overlap","target":"component"},
+ {"name":"omit the conditional survival correction","edits":[["stress.py","survive=(1-proposal)/no_hit","survive=(1-proposal)"]],"guard":"vertex survival mismatch","target":"component"},
+ {"name":"dilute the third test by one packet factor","edits":[["stress.py","F(len(P & Q),len(Q))","F(len(P & Q),len(Q)**2)"]],"guard":"lost the third weighted loss test","target":"component"}
+]}]

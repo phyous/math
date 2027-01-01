@@ -86,6 +86,46 @@ def strip_bound(rows,col,knots,probes):
         assert -2.e-8<=v-p<=len(rows)/SCALE+2.e-8
     return floor/SCALE,min(values.values())/SCALE,max(values.values())/SCALE,values
 
+def nested(models):
+    # Removing additional nuisance columns lowers every squared projected
+    # norm. Check the full Gram difference, including the data column.
+    # The sampled 21-column differences here have strictly positive pivots.
+    for parent,child in (('main','timing'),('main','extra'),
+                         ('timing','combined'),('extra','combined')):
+        P,C=models[parent]['gram'],models[child]['gram']
+        A=[[p-c for p,c in zip(r,s)] for r,s in zip(P,C)]
+        for k in range(21):
+            pivot=A[k][k]
+            assert pivot>0., 'nested model projection violates Gram order'
+            for i in range(k+1,21):
+                z=A[i][k]/pivot
+                for j in range(k+1,21):
+                    A[i][j]-=z*A[k][j]
+
+
+def volume_check(rows,col,values,G,b,norm):
+    # (5) averages a thin response uniformly in radius cubed. Integrate
+    # BOTH strip envelopes (6) in that variable and compare each of the
+    # 16 forward bin responses. Radii are (index+24576)/16384.
+    # Each rounded T has absolute error below one integer unit.
+    lo=[0]*16
+    hi=[0]*16
+    widths=[0]*16
+    for j,(left,right) in enumerate(zip(rows,rows[1:])):
+        x,y=left[0],right[0]
+        k=x//2048
+        assert y<=(k+1)*2048
+        w=(y+24576)**3-(x+24576)**3
+        widths[k]+=w
+        lo[k]+=w*(values[y]+left[col+2])
+        hi[k]+=w*(values[x]-left[col+2]+len(rows)-j)
+    for k,volume in enumerate(widths):
+        val=norm**2*fsum(w*G[i][k+1] for i,w in b.items())
+        assert lo[k]/(SCALE*volume)-2.e-7<=val<=hi[k]/(SCALE*volume)+2.e-7, (
+            'volume column inconsistent with thin-shell strip envelopes'
+        )
+
+
 def model(name,item,rows,index,unit,knots):
     G=item['gram']
     nu=item['nu']
@@ -101,13 +141,20 @@ def model(name,item,rows,index,unit,knots):
         score,norm,b,probes=nearest(G,ix)
         floor,vmin,vmax,vals=strip_bound(rows,1+4*index+k,knots,probes)
         if k:
-            assert floor>=COMMON and vmin<=1.
+            assert vmin+len(rows)/SCALE+2.e-7>=COMMON, 'one partition value refutes the claimed shell floor'
+            assert floor>=COMMON and vmin<=1., 'thin-shell response below promised floor'
             den=COMMON
         else:
             assert .734<floor<.744 and vmin<.745
             den=int(floor*10000)/10000
+        volume_check(rows,1+4*index+k,vals,G,b,norm)
         sigma=s*norm
         ceiling=max(0.,(score+1.64486*sigma)/den)
+        # Invert the mass formula independently. For these ten data
+        # fits the maximum with zero is inactive. Check both the nominal
+        # coverage and the stated precision of the rounded-up cutoff.
+        cdf=student_cdf((den*ceiling-score)/sigma,nu)
+        assert .95<cdf<.950001, 'reported limit fails Student quantile inversion'
         cl=item['diagnostics'][k]
         tw=sqrt(cl['object']**2+cl['week']**2-cl['intersection']**2)
         assert abs(tw-cl['two_way'])<1.e-10
@@ -148,6 +195,7 @@ def main():
     unit=data['unit_kg']/1.e21
     assert 1.98840<unit<1.98842
     knots=data['knots']
+    nested(data['models'])
     out={n:model(n,data['models'][n],rows,k,unit,knots) for k,n in enumerate(names)}
     base,atoms=out['main']
     assert 2.96<atoms['upper']<2.98
@@ -159,6 +207,14 @@ def main():
     for i in range(2):
         for field in ('sigma','upper','score','floor'):
             assert abs(out['half'][i][field]-out['main'][i][field])<.001
+    # Independent integrations on the same nominal sample. Agreement
+    # is a numerical sensitivity test and does not certify the envelopes.
+    for i in range(2):
+        coarse=out['main'][i]['values']
+        fine=out['half'][i]['values']
+        assert max(abs(coarse[j]-fine[j]) for j in coarse)<2.e-6*SCALE, (
+            'half-step thin-shell response differs at a partition radius'
+        )
     print('Base worst signed timing sensitivity per ms',round(atoms['motion'],6))
     x=4.43/unit
     z=NormalDist().inv_cdf(.95)

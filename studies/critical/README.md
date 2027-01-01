@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py critical` and `lean for
 python3 check.py && uv run --python 3.12 supports.py && uv run --python 3.12 challenge.py
 ```
 
-Constructs complete noisy decision trees for 109 finite input sets with rational arithmetic. Separately checks tilted distributions and 432 small convex regions of possible weighted averages.
+Constructs sign trees on 109 finite sets, checks tilts and 432 small trimmed regions, and tests sign-cube obstructions in dimensions 512, 1,024 and 2,048.
 
 The queries may use arbitrary functions with a fixed sensitivity limit. Noise is bounded on every reading. The proof counts readings and can require an impractical amount of computation. It leaves the exact rate open at fixed positive noise.
 

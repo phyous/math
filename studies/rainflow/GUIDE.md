@@ -30,6 +30,8 @@ A lower bound for all deterministic monitors separates the memory needed for ind
 
 Independent of the proposed math release. We use hysteresis, state counting and dynamic programming.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Two load histories cannot share a memory state if the same later readings require conflicting answers. We count a large family of such histories. Grouping nearby cycle sizes gives a matching leading growth rate.

@@ -1,0 +1,68 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "Shift the table period up by five microyears",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "\"15202.880052\", \"20324.244188\"",
+            "\"15202.880057\", \"20324.244188\""
+          ]
+        ],
+        "guard": "assert abs(elapsed - B((\"15202.880057\", \"20324.244188\")[mix])) < B(1) / 10**6"
+      },
+      {
+        "name": "Lower the twenty-five-reset estimate by 0.001 per Myr",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "else \"0.380013\"",
+            "else \"0.379013\""
+          ]
+        ],
+        "guard": "assert abs(rate_est - target) < B(1) / 10000"
+      },
+      {
+        "name": "Claim a primitive cycle with four table-convention crossings",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "len(seeds) == (3, 4)[mix]",
+            "len(seeds) == (4, 4)[mix]"
+          ]
+        ],
+        "guard": "primitive return crossing count changed"
+      },
+      {
+        "name": "Mistake the annual heat conversion for a 365-day year",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "seconds=31557600",
+            "seconds=31536000"
+          ]
+        ],
+        "guard": "dimensional source rates disagree"
+      },
+      {
+        "name": "Use a fourfold larger derivative for the same return map",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "    for i in range(2):\n        bound = sum(A[i, j]",
+            "    A = 4*A\n    for i in range(2):\n        bound = sum(A[i, j]"
+          ]
+        ],
+        "guard": "return derivative fails the contraction test"
+      }
+    ]
+  }
+]

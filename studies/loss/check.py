@@ -31,7 +31,19 @@ def demand_law(m):
     H = sum(Q(1, j) for j in range(1, m + 1))
     largest = sum(Q(denominator - (D - D // j) ** m, denominator) for j in range(1, m + 1))
     cap = H - (largest - 1) / m
+    # Compute the cap again by conditioning on the *exact* maximum.
+    # Here total - max + 1 is the integer payoff for the cap of one.
+    cdf = 0
+    removed = 0
+    for j, weight in enumerate(counts, start=1):
+        previous = cdf
+        cdf += weight
+        removed += (j-1) * (cdf**m - previous**m)
+    total = sum(i*f for i,f in enumerate(mass))
+    assert cap == Q(total - removed, m*denominator), "cap versus exact maximum"
     assert bundle <= cap <= H
+    if m == 64:
+        assert price == 224 and Q(29431,10000) < bundle < Q(29433,10000), "finite bundle price"
     print(f"m={m:2d}  best price {price}/{m}  BREV {float(bundle):.8f}"
           f"  optimized caps {float(cap):.8f}  harmonic {float(H):.8f}")
 
@@ -124,6 +136,7 @@ def coupling():
     choices = [{x: menu_value(x, m) for x in points} for m in menus]
     pairs = groups = mixed = negative = positive = 0
     max_density = 0
+    tightest = Q()
     for y, row in joint.items():
         output = sum(row.values())
         ref = P[y] / Qmass
@@ -174,7 +187,11 @@ def coupling():
                         top = max((x[j] for j in J if j != i), default=0)
                         harmonic = sum((Q(1,k) for k in range(d+1, top+1)), Q())
                         bound += weight * (6 - ay[i]) * r[i] / qs[i] * (2 + harmonic)
-                assert residual <= bound
+                assert residual <= bound, "coupling payment bound"
+                if bound > 0:
+                    tightest = max(tightest, residual/bound)
+    assert tightest == Q(13,27), "measured slack of finite coupling"
+    print("maximum residual over its bound", float(tightest))
     assert mixed > 0 and negative > 0 and positive > 0 and max_density > 1
     print("outputs, pairs, groups, nonsingleton groups, negative slopes, positive charges:",
           len(joint), pairs, groups, mixed, negative, positive)

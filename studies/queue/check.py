@@ -238,6 +238,7 @@ def witness(B, M):
     assert value(truth)==B*M-(2*B-1)+1
     a,b = run(B,actual,plan,False)
     assert b==0 and M-1<=a<=M-1+B
+    assert value(truth) <= B*a, "forced prefix robustness"
     assert B*a-value(truth)<=B*B+B-1
     print('forced start, B',B,'OPT / earned',value(truth),'/',a)
     phase.cache_clear()
@@ -319,6 +320,8 @@ def early_batch(B, unit=10**6):
         # Independent oracle after the forced opening, even allowing foresight.
         ceiling, _ = optimum(B,actual[B-1:]+z,nominal[B-1:2*B-2])
         assert ceiling == B*unit
+        assert B*o <= (2*B-1)*gain, "shifted batch envelope"
+        assert B*o > (2*B-1)*gain - unit, "near-sharp shifted batch"
     optimum.cache_clear()
     phase.cache_clear()
     print('slot shift',B,'OPT / earned',o,'/',gain,'target',Fr(2*B-1,B))

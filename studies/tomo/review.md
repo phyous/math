@@ -15,3 +15,15 @@ An internal blind attempt found the same largest one-site eigenvalue and a weake
 A separate review started with the measurement model and reached the same single-site spectral maximum. Its [second calculation](challenge.py) builds amplitudes for the two product directions and contracts the coherences in all 3,240 settings for four test sizes. It recovers the squared diagonal norm in (7) without using the incidence Gram formula. It also checks 84 moment bounds using one, two and three qubits with every possible input rank at those sizes. These are finite numerical checks.
 
 A further reading compared the rank restriction and the half trace-norm convention in the problem with the norm in Theorem 1.1 of Nayak and Zhou, which only changes a constant in the lower bound. In the upper calculation each batch is independent of the projections learned below it. At the root the density-matrix projection pays the comparison error only once in half trace distance. For the lower bound both matrix variance sums are exactly identities. The sign-to-Gaussian step controls the proportion of admissible arrays before weighting directed neighbor edges. The bound on these edges does not require all single sign flips to remain admissible. At square-root rank the two numerical calculations give an upper exponent of 2.2857379321. The comparison is of asymptotic bounds, with no claim of this exponent being optimal.
+
+## Further source check, January 1, 2027
+
+We checked separately the unrestricted-rank estimate of Acharya et al., the rank-sensitive projected least-squares result of Guță et al., and the more recent bounds at the same rank. At half the rank exponent the strongest of the two December comparisons beats the older projected least-squares bound. At full rank, using $q=1$ recovers the base-ten upper exponent. The straight line through $q_*$ alone would have missed that comparison. The paper makes no claim of improving the full-rank endpoint.
+
+## False variants and limits, January 1, 2027
+
+The replay now enumerates five sources and 81 initial settings with outcome-dependent second settings. It compares each source with all twelve flipped neighbors, using the source distribution over histories. A separate calculation gets the diagonal costs from Pauli eigenvectors and the multiplicities from group sizes and Catalan dimensions. Its final finite gain is about 0.00715219 at $L=68{,}800$, approaching the proposed 0.00777053. At $q=4$ and $\varepsilon=1/8$ the upper protocol also samples 14 trees via multinomial counts at the sufficient ceilings.
+
+All seven false variants target specific steps, including a coordinated change of both the gain and the old bracket. A proposed eighth change to the projection estimate is valid by trace duality. We included that sharper estimate in the proof and excluded it from the count. The simulations do not establish uniform bounds for all adaptive decoders or optimality of these parameters.
+
+From the repository root, run `python3 scripts/mutations.py tomo` to test the [deliberate changes](mutations.json) on disposable copies.

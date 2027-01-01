@@ -28,9 +28,9 @@ For a site of size $n-s$ and $s\ge1$ singletons, the answer is $\lceil(n+s)/2\rc
 
 ## Two necessary conditions
 
-Start all robots at one position with identical coordinate axes and units and activate everybody every round. Robots with the same program cannot separate. Their class sizes can be any positive $m$-part partition. This proves $m\ge P(\lambda)$.
+Use the stacked start of Asahiro and Yamashita [1, Theorem 1, proof (I)]. Start all robots at one position with identical coordinate axes and units and activate everybody every round. Robots with the same program cannot separate. Their class sizes can be any positive $m$-part partition. This proves $m\ge P(\lambda)$.
 
-The second condition uses the argument of Bouzid and Lamani [3, Lemma 16], applied here to targets that may have stacks. Let $d\mid n$, $d\ge2$, with $m\le n/d$. Put $n/d$ robots at each vertex of a regular $d$-gon, using opposite points for $d=2$. Repeat the same program assignment around the polygon, rotating each corresponding private frame along with its vertex. Full activation preserves this rotation forever, including through collisions. Thus $d\mid k_G$. This gives the second bound.
+The one-program symmetry criterion of Yamashita and Suzuki [4], stated with its gathering exception in [1, Theorem 5], already relates feasibility to divisibility of rotational orders. For the many-program obstruction, the second condition uses the argument of Bouzid and Lamani [3, Lemma 16], applied here to targets that may have stacks. Let $d\mid n$, $d\ge2$, with $m\le n/d$. Put $n/d$ robots at each vertex of a regular $d$-gon, using opposite points for $d=2$. Repeat the same program assignment around the polygon, rotating each corresponding private frame along with its vertex. Full activation preserves this rotation forever, including through collisions. Thus $d\mid k_G$. This gives the second bound.
 
 ## What can be assigned in a symmetric configuration?
 
@@ -131,3 +131,4 @@ These experiments test lemmas. They do not simulate every fair execution. Lean c
 1. Y. Asahiro and M. Yamashita, [Minimum algorithm sizes for the gathering and related problems of autonomous mobile robots](https://arxiv.org/abs/2304.02212v4), especially §§2–5 and §8, Problem 3. [Journal version](https://doi.org/10.1016/j.tcs.2025.115397), *Theoretical Computer Science*, 2025. Section and question numbering follow the preprint.
 2. P. Flocchini, D. Pattanayak, N. Santoro and M. Yamashita, [The Minimum Algorithm Size of k-Grouping by Silent Oblivious Robots](https://doi.org/10.1007/978-3-031-63021-7_36), 2024. See the publisher abstract for the distinct grouping objective.
 3. Z. Bouzid and A. Lamani, [Robot Networks with Homonyms: The Case of Patterns Formation](https://arxiv.org/abs/1105.5817), 2011, especially Lemmas 16 and 17, Theorems 7 and 8 and §7. [Conference version](https://doi.org/10.1007/978-3-642-24550-3_9), *Stabilization, Safety, and Security of Distributed Systems* (2011), 92–107. Numbering follows the preprint.
+4. M. Yamashita and I. Suzuki, [Characterizing geometric patterns formable by oblivious anonymous mobile robots](https://doi.org/10.1016/j.tcs.2010.01.037), *Theoretical Computer Science* **411** (2010), 2433–2453. We use the statement in [1].

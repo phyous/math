@@ -9,7 +9,7 @@ For a lens with five images, one unknown parameter in the distribution of stella
 From the repository root, run `python3 scripts/replay.py delay` and `lean formal/Delay.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-uv run --python 3.12 check.py && uv run --python 3.12 challenge.py
+uv run --python 3.12 check.py && uv run --python 3.12 challenge.py && uv run --python 3.12 hidden.py
 ```
 
 High-precision line integrals recover the Hubble ratio from a five-image model with a deliberately distorted reference. Exact rational arithmetic also checks a hidden profile exchange at 101 energies.

@@ -1,59 +1,85 @@
-# /// script
-# requires-python = ">=3.12"
-# dependencies = ["numpy==2.6.0"]
-# ///
-"""Direct finite tests for opposite tilts and paired support inequality."""
+"""Independent high-dimensional obstacles to an overoptimistic query bound.
 
-from itertools import product
-import numpy as np
+The constants used in the games and in this check come from the same
+parameters() in check.py. supports.py retains the separate geometric tests.
+"""
+from fractions import Fraction as F
+from math import ceil, log, log1p, sqrt
+from check import parameters
 
-rng = np.random.default_rng(3177)
-tests = 0
-for d in (2, 3, 4, 7):
-    for nr in (2, 4, 7, 12):
-        for _ in range(36):
-            x = rng.normal(size=(nr, d))
-            x *= rng.uniform(0.2, 1, size=(nr, 1)) / np.linalg.norm(x, axis=1, keepdims=True)
-            mu = rng.lognormal(0, 1, size=nr)
-            mu /= sum(mu)
-            a = mu @ x
-            X = x - a
-            S = (X.T * mu) @ X
-            R = np.trace(S)
-            u = np.linalg.eigh(S)[1][:, -1]
-            plus = mu * (1 + X @ u / 2)
-            minus = mu * (1 - X @ u / 2)
-            dist = ((x[:, None] - x[None]) ** 2).sum(2)
-            assert abs(plus @ dist @ minus - 2 * R - 0.5 * np.linalg.norm(S @ u) ** 2) < 1e-12
-            r = R**0.5
-            e = r**4 / (4096 * d * d)
-            g = 128 * e
-            assert 2 * r * r + g > (2**0.5 * r + 2 * e) ** 2
-            Y = plus @ dist >= 2 * r * r + 2 * g
-            assert minus @ Y >= g / 4
-            # Exact vertices of K_p via enumerating every sum where all
-            # but one mass are either zero or at cap.
-            p = rng.uniform(0.02, 0.98)
-            if nr > 7:
-                continue
-            z = []
-            for i in range(nr):
-                for signs in product([0, 1], repeat=nr - 1):
-                    cap = np.insert(np.array(signs, dtype=float), i, 0) * mu
-                    cap[i] = p - cap.sum()
-                    if 0 <= cap[i] <= mu[i]:
-                        z.append(cap @ x / p)
-            z = np.array(z)
-            D = np.linalg.norm(z[:, None] - z[None, :], axis=-1).max() / 2
-            # Any symmetric discrete law in place of uniform W suffices here.
-            W = np.linalg.qr(rng.normal(size=(d, d)))[0]
-            W = np.r_[W, -W]
-            s = rng.uniform(0.01, 0.99)
-            bias = mu * np.linalg.norm(X, axis=1)
-            bias /= bias.sum()
-            xi = X / np.linalg.norm(X, axis=1, keepdims=True)
-            V = s * xi[:, None, :] + (1 - s * s) ** 0.5 * W
-            val = (V @ z.T).max(axis=2).mean(axis=1)
-            assert val @ bias <= D * (1 + s * s) ** 0.5 + 1e-12
-            tests += 1
-print(tests, "asymmetric trimmed-centroid supports verified")
+
+def cube(m):
+    # On the 2^m sign vectors divided by sqrt(m), squared Euclidean
+    # distance is 4 times Hamming distance divided by m.
+    assert m % 8 == 0
+    r = 1 - F(1, 2*m)
+    d, g, eta, p = parameters(m, r, F(1, 2))
+    assert d == m and 0 < p < 1
+    # For a query, let A and B be points strictly forced to opposite
+    # replies (allowing either convention on a tie). Their distances
+    # are at least 2*delta. Rounding up gives at least m/2 differing bits.
+    assert ceil(m*r*r/2) == m//2
+    assert 2*r*r <= 2*r*r*d/m + g
+    # Let f be Hamming distance to A on the uniform cube (empty A is
+    # trivial). Its coordinate oscillations are <=1. One of A and B
+    # lies in a tail at distance >= m/4 from E f. The Doob increments
+    # for independent signs are opposite numbers of magnitude <=1/2.
+    # Their conditional exponential moments for either sign are at most
+    # cosh(1/2) <= exp(1/8). Thus min(P(A),P(B)) <= exp(-m/8).
+    assert 1 + 1 + F(1, 2) + F(1, 6) + F(1, 24) > F(8, 3)
+    upper = F(3, 8) ** (m//8)
+    # The uniform law has variance one, so the separation lemma applies.
+    # Also an adversary always deletes the smaller forced set. More than
+    # half the original cube contains an antipodal pair (radius >=1).
+    # Thus even an adaptive sign tree requires >= 1/(2*upper) queries.
+    lower = ceil(1/(2*upper))
+    # A rational UPPER estimate of the paper's sufficient query budget.
+    # |G| <= (1+2/eta)^m. Bound log(1+|G|) with integer bit lengths.
+    lognet = 1 + m * ceil(1+2/eta).bit_length()
+    budget = 1 + ceil((m+1)*lognet/p)
+    assert budget >= lower, "claimed query budget contradicted by the sign cube"
+    assert p <= upper, "two forced heavy sets impossible on the sign cube"
+    print("cube dimension",m,"necessary sign queries >=",lower,
+          "sufficient bound bit length",budget.bit_length())
+
+
+def band(log2m):
+    # Evaluate the actual directional-band construction in logarithms.
+    # m=2^k, t=m^(-1/8), so mt^2/log(m) grows. The printed comparison
+    # is finite. It does not certify the proof for a continuum of ratios.
+    m = 2.0**log2m
+    r = 0.75
+    t = m**(-1/8)
+    eta = r**4 / (4096*m*m)
+    D = t*r + 2*eta
+    s = (1+1/sqrt(log(m)))*t/sqrt(1-t*t)
+    L = s*(r-eta) - D*sqrt(1+s*s)
+    assert 0 < s and s+1/m <= 0.5
+    # On this band, ||U_b-U_s|| <= 2/m. The support and the
+    # data projection each incur that distance once.
+    assert L/2 > 2*sqrt(2/m)+4/m
+    # Factor out the 1/m correction so it cannot be lost next to s.
+    halfexp = (m-3)/2
+    band_top = log1p(-s*s)+log1p(-(2*s/m+1/(m*m))/(1-s*s))
+    logbeta = -log(2*m) + halfexp*band_top
+    # Normalizing constant <= m by integrating on [-1/m,1/m].
+    # The band has length 1/m and density largest at its left end.
+    assert logbeta <= halfexp*log1p(-s*s), "band probability exceeds the spherical density bound"
+    logp = 2*log(r-eta) + log(L/32) + logbeta + log(eta/3)
+    lognet = log(2) + m*log1p(2/eta)
+    logbudget = log(3.0) + log(m+1) + log(lognet) - logp
+    # Leading spherical-cap costs at t and sqrt(2)t.
+    basic = -0.5*log1p(-t*t)/(t*t)
+    fixed = -0.5*log1p(-2*t*t)/(t*t)
+    ratio = logbudget/(m*t*t)
+    assert basic < ratio < fixed, "finite band upper rate failed"
+    print("log2 dimension",log2m,"scaled finite band budget",ratio,
+          "leading fixed and lower rates",fixed,basic)
+    return ratio
+
+
+if __name__ == "__main__":
+    for m in (512, 1024, 2048):
+        cube(m)
+    values = [band(k) for k in (32, 64, 128, 256)]
+    assert all(a > b for a,b in zip(values,values[1:])) and values[-1] < 0.58

@@ -13,3 +13,9 @@ The program and four Lean inequalities do not certify the entire algorithm. In p
 [challenge.py](challenge.py)
 
 Compare certificate costs with exhaustive completions on small tournaments. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## False variants and limits, January 1, 2027
+
+On eight small tables the added optimizer enumerates rival subsets and possible counts of losses, with both positive and negative prices. Separate checks solve residual feasibility with up to 24 teams and game multiplicities as high as $10^{80}$. These experiments include changes confined to even fields past the sizes of the old tests. They leave the proof for arbitrary tournaments and prices to the paper.
+
+From the repository root, run `python3 scripts/mutations.py verdict` to test the [deliberate changes](mutations.json) on disposable copies.

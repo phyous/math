@@ -223,6 +223,46 @@ def clauses_check():
                 )
 
 
+def tightness():
+    # The unique optimum has phase difference 4. Only the upper endpoint
+    # of the first interval realizes it, the other interval is slack.
+    arcs = [(0,1,0,4,1),(1,0,1,6,2)]
+    assert brute(2,7,arcs) == 10
+    assert cover_solve(2,7,arcs,2) == 10, "upper-tight cover arc"
+    assert tree_solve(7,arcs,[-1,0]) == 10, "upper-tight chain arc"
+
+    # Test the minimal subtree counts by pruning leaves in every
+    # increasing rooted tree through seven vertices and every vertex cover.
+    cases = 0
+    sharp = set()
+    for n in range(2,8):
+        for parent in product(*(range(i) for i in range(1,n))):
+            edges = list(enumerate(parent,1))
+            for bits in range(1,2**n):
+                cover = {i for i in range(n) if bits >> i & 1}
+                if any(u not in cover and v not in cover for u,v in edges):
+                    continue
+                active = set(range(n))
+                while True:
+                    degree = dict.fromkeys(active,0)
+                    for u,v in edges:
+                        if u in active and v in active:
+                            degree[u] += 1
+                            degree[v] += 1
+                    prune = {u for u in active - cover if degree[u] == 1}
+                    if not prune:
+                        break
+                    active -= prune
+                k = len(cover)
+                size = sum(degree.values())//2
+                assert len(active-cover) <= k-1 and size <= 2*k-2, "cover subtree budget"
+                if size == 2*k-2:
+                    sharp.add(k)
+                cases += 1
+    assert sharp == {1,2,3,4}
+    print(cases,"pruned trees and covers, sharp at", sorted(sharp))
+
+
 def huge():
     n, T = 102, 10**15 + 37
     arcs = [(0, j, 100 + j, 101 + j, j) for j in range(2, n)]
@@ -232,6 +272,7 @@ def huge():
 
 
 if __name__ == "__main__":
+    tightness()
     graph_checks()
     clauses_check()
     huge()

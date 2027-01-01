@@ -1,0 +1,91 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "increase the state-state coefficient in the weighted sum",
+        "edits": [
+          [
+            "check.py",
+            "1.0*ss",
+            "1.01*ss"
+          ]
+        ],
+        "guard": "weighted observed-pair sum exceeds entropy production",
+        "target": "headline"
+      },
+      {
+        "name": "increase the mixed coefficient in the weighted sum",
+        "edits": [
+          [
+            "check.py",
+            "0.5*mixed",
+            "0.5001*mixed"
+          ]
+        ],
+        "guard": "weighted observed-pair sum exceeds entropy production",
+        "target": "headline"
+      },
+      {
+        "name": "increase the jump-jump coefficient in the weighted sum",
+        "edits": [
+          [
+            "check.py",
+            "0.5*tt",
+            "0.5001*tt"
+          ]
+        ],
+        "guard": "weighted observed-pair sum exceeds entropy production",
+        "target": "headline"
+      },
+      {
+        "name": "report the direction-blind triangle factor as 1.99",
+        "edits": [
+          [
+            "check.py",
+            "claimed = 2.0*sigma",
+            "claimed = 1.99*sigma"
+          ]
+        ],
+        "guard": "wrong direction-blind jump divergence",
+        "target": "component"
+      },
+      {
+        "name": "report the direction-blind triangle factor as 2.01",
+        "edits": [
+          [
+            "check.py",
+            "claimed = 2.0*sigma",
+            "claimed = 2.01*sigma"
+          ]
+        ],
+        "guard": "wrong direction-blind jump divergence",
+        "target": "component"
+      },
+      {
+        "name": "perturb the forward hidden-state committor",
+        "edits": [
+          [
+            "check.py",
+            "b = committor(h)",
+            "b = [v*F(99,100) for v in committor(h)]"
+          ]
+        ],
+        "guard": "committor quadratic remainder",
+        "target": "component"
+      },
+      {
+        "name": "lose zero-duration jump-to-state atoms",
+        "edits": [
+          [
+            "check.py",
+            "atom[src,event(j)] += f[i][j]",
+            "atom[src,event(j)] += F(0)"
+          ]
+        ],
+        "guard": "outgoing pair rate lost",
+        "target": "component"
+      }
+    ]
+  }
+]

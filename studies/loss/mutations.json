@@ -1,0 +1,109 @@
+[
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "Raised constant",
+        "edits": [
+          [
+            "challenge.py",
+            "T = L - log(z) - np.euler_gamma",
+            "T = L - log(z) - np.euler_gamma + 1.0"
+          ]
+        ],
+        "guard": "real transform versus claimed leading expression",
+        "target": "headline"
+      },
+      {
+        "name": "Lowered constant",
+        "edits": [
+          [
+            "challenge.py",
+            "T = L - log(z) - np.euler_gamma",
+            "T = L - log(z) - np.euler_gamma - 1.0"
+          ]
+        ],
+        "guard": "real transform versus claimed leading expression",
+        "target": "headline"
+      },
+      {
+        "name": "Dropped Euler constant",
+        "edits": [
+          [
+            "challenge.py",
+            "T = L - log(z) - np.euler_gamma",
+            "T = L - log(z)"
+          ]
+        ],
+        "guard": "real transform versus claimed leading expression",
+        "target": "headline"
+      },
+      {
+        "name": "Double instead of triple logarithm",
+        "edits": [
+          [
+            "challenge.py",
+            "T = L - log(z) - np.euler_gamma",
+            "T = L - log(L) - np.euler_gamma"
+          ]
+        ],
+        "guard": "real transform versus claimed leading expression",
+        "target": "headline"
+      },
+      {
+        "name": "Dropped both corrections",
+        "edits": [
+          [
+            "challenge.py",
+            "T = L - log(z) - np.euler_gamma",
+            "T = L"
+          ]
+        ],
+        "guard": "real transform versus claimed leading expression",
+        "target": "headline"
+      },
+      {
+        "name": "Reverse the second correction",
+        "edits": [
+          [
+            "challenge.py",
+            "fine = T -",
+            "fine = T +"
+          ]
+        ],
+        "guard": "refined correction range",
+        "target": "headline"
+      }
+    ],
+    "uv": true
+  },
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Wrong optimized expression",
+        "edits": [
+          [
+            "check.py",
+            "cap = H - (largest - 1) / m",
+            "cap = H - 2 * (largest - 1) / m"
+          ]
+        ],
+        "guard": "cap versus exact maximum",
+        "target": "component"
+      },
+      {
+        "name": "Alter finite coupling cost",
+        "edits": [
+          [
+            "check.py",
+            "(2 + harmonic)",
+            "(1 + harmonic)"
+          ]
+        ],
+        "guard": "measured slack of finite coupling",
+        "target": "component"
+      }
+    ]
+  }
+]

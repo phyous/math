@@ -22,3 +22,13 @@ A separate argument using a fair coin at the first split recovered the common wi
 The offer simulation was tested against complete histories with compensated losers. Run `python3 challenge.py`. Three bidders face up to two descending offers for one seat. A bidder may take free service immediately or wait. A bidder who waits and remains unserved is paid the last rejected amount, so either choice is permissible at equality. There are six possible second-round orders, four tie conventions and two dilution probabilities. In each case the code enumerates the original three-bidder values and all proxy draws twice, starting with actual answers in one calculation and virtual answers in the other. The joint probability tables of simulated values, final answers at resolution and retained winner values match exactly on 12,256 outcomes across 48 cases. The clock loses some welfare in all 48 cases. This checks the distributional identity in §4.2, which does not require the actual and virtual welfare to coincide.
 
 We also checked that revealing all positive labels does not reveal the remaining tiers. The projection is an upper bound for clock welfare, while a random restriction of an optimal set gives the lower bound for the first best. A bound on the full population times the binomial tail would fail for some choices of funding. The proof uses the second moment of the positive count. These arguments leave the two input preprints as dependencies.
+
+## Further source check, January 1, 2027
+
+We distinguish no payments to bidders, zero net deficit and a positive deficit allowance. The leading lower coefficient for the first case already appears in the earlier theorem and corollary. The split argument controls transfers in the larger classes. The upper bound reuses the earlier window construction and changes its parameters.
+
+## False variants and limits, January 1, 2027
+
+An asymptotic law can pass at small sizes with the wrong sample fraction. The new tests solve the clock equation on logarithmic scales across five powers and two cap choices. At the largest scale the normalized leading expressions run from 0.9993289 to 1.0000424. The lower expression omits the source's unspecified vanishing error, so this does not give a finite guarantee. The price example separately checks the role of compensating the bidder. Removing compensation breaks its incentive comparison. Another 1,458 small cases test the exact redistribution identity. A different vanishing sample fraction that still satisfies the asymptotic hypotheses is not counted as a falsification.
+
+From the repository root, run `python3 scripts/mutations.py subsidy` to test the [deliberate changes](mutations.json) on disposable copies.

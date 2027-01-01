@@ -1,0 +1,91 @@
+[
+  {
+    "run": "packets.py",
+    "cases": [
+      {
+        "name": "raise the delta=1/4 entropy factor to 1.26",
+        "edits": [
+          [
+            "packets.py",
+            "reported = 1.25",
+            "reported = 1.26"
+          ]
+        ],
+        "guard": "claimed lower bound exceeded by a pure packet",
+        "target": "headline"
+      },
+      {
+        "name": "lower the delta=1/4 entropy factor by one millionth",
+        "edits": [
+          [
+            "packets.py",
+            "reported = 1.25",
+            "reported = 1.249999"
+          ]
+        ],
+        "guard": "rare packets approach a different floor",
+        "target": "headline"
+      },
+      {
+        "name": "impose excess entropy above the threshold",
+        "edits": [
+          [
+            "packets.py",
+            "high = 1.0",
+            "high = 1.01"
+          ]
+        ],
+        "guard": "zero-correction branch exceeds a physical packet",
+        "target": "headline"
+      },
+      {
+        "name": "shift the onset of the flat branch below one half",
+        "edits": [
+          [
+            "packets.py",
+            "if d<F(1,2) else F(1)",
+            "if d<F(49,100) else F(1)"
+          ]
+        ],
+        "guard": "Gaussian optimum misses determinant floor",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "discount the matrix multiplier by ten percent",
+        "edits": [
+          [
+            "check.py",
+            "rhs = 2 * np.sum((real @ h) * real)",
+            "rhs = 1.8 * np.sum((real @ h) * real)"
+          ]
+        ],
+        "guard": "matrix penalty fails for the conditional slope",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "overstate the constrained two-mode matrix minimum",
+        "edits": [
+          [
+            "challenge.py",
+            ">= det(I / 2 + beta) - 1e-9",
+            ">= 1.02*det(I / 2 + beta) - 1e-9"
+          ]
+        ],
+        "guard": "assert det(w + beta) >= bound - 1e-9 >= 1.02*det(I / 2 + beta) - 1e-9",
+        "target": "headline"
+      }
+    ]
+  }
+]

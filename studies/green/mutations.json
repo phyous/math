@@ -1,0 +1,86 @@
+[
+  {
+    "run": "challenge.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "claim that the surface equality constant is 8.008 pi",
+        "edits": [
+          [
+            "challenge.py",
+            "z + a0**3 / end**2",
+            "1.001*(z + a0**3 / end**2)"
+          ]
+        ],
+        "guard": "assert abs(h - 1) < 5e-8",
+        "target": "headline"
+      },
+      {
+        "name": "claim that the surface equality constant is 7.992 pi",
+        "edits": [
+          [
+            "challenge.py",
+            "z + a0**3 / end**2",
+            ".999*(z + a0**3 / end**2)"
+          ]
+        ],
+        "guard": "assert abs(h - 1) < 5e-8",
+        "target": "headline"
+      },
+      {
+        "name": "extend the surface bound beyond the curvature threshold",
+        "edits": [
+          [
+            "challenge.py",
+            "(1.0, 0.99, 0.8,",
+            "(1.2, 0.99, 0.8,"
+          ]
+        ],
+        "guard": "assert h > n + 1e-5",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "cylinder.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "halve the universal linear volume estimate",
+        "edits": [
+          [
+            "cylinder.py",
+            "rhs=delta*(V0+F0/level)",
+            "rhs=.5*delta*(V0+F0/level)"
+          ]
+        ],
+        "guard": "cylinder lost more volume than the proposed bound",
+        "target": "headline"
+      },
+      {
+        "name": "drop the derivative of B from the Bochner potential",
+        "edits": [
+          [
+            "cylinder.py",
+            "P=2/(1+b)+1/(1+b)**2",
+            "P=2/(1+b)"
+          ]
+        ],
+        "guard": "nonradial Bochner balance fails",
+        "target": "component"
+      },
+      {
+        "name": "move the flat three-dimensional constant",
+        "edits": [
+          [
+            "cylinder.py",
+            "claimed=log(3)/(8*pi*sqrt(Lambda))",
+            "claimed=log(3.01)/(8*pi*sqrt(Lambda))"
+          ]
+        ],
+        "guard": "flat three-dimensional integral",
+        "target": "component"
+      }
+    ]
+  }
+]

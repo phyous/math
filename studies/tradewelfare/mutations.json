@@ -1,0 +1,67 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Overstate beta by a trillionth only with at least 100 buyer types",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "return 1-D/(1+(3+Fraction(b,a))*D)",
+            "return 1-D/(1+(3+Fraction(b,a))*D)+Fraction(int(len(w)>=100),10**12)"
+          ]
+        ],
+        "guard": "declared beta exceeds the scalar optimum"
+      },
+      {
+        "name": "Undercut the exact endpoint by a trillionth",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "return 1-D/(1+(3+Fraction(b,a))*D)",
+            "return 1-D/(1+(3+Fraction(b,a))*D)-Fraction(1,10**12)"
+          ]
+        ],
+        "guard": "finite formula misses the sharp endpoint"
+      },
+      {
+        "name": "Count the first buyer in the concentration tail",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "D = Fraction(-1)",
+            "D = Fraction(0)"
+          ]
+        ],
+        "guard": "finite formula misses the sharp endpoint"
+      },
+      {
+        "name": "Replace the seller-prior limit with a constant three quarters",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "return (1+p)/(1+2*p)",
+            "return Fraction(3,4)"
+          ]
+        ],
+        "guard": "limit outside dyadic bracket"
+      },
+      {
+        "name": "Assign vertex value one in the independent graph revenue test",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "max(sum(p)+sum(min(p[i],p[j])<=1",
+            "max(len(p)+sum(min(p[i],p[j])<=1"
+          ]
+        ],
+        "guard": "vertex price revenue differs from cover loss"
+      }
+    ]
+  }
+]

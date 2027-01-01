@@ -30,6 +30,8 @@ A conjectured rule lets researchers combine partial readings of irreversibility 
 
 Independent. We used time reversal, hitting probabilities and an exact entropy decomposition.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 We compute how likely a recorded visit is to come before and after each hidden jump. An exact identity writes the difference between the hidden entropy and the contribution from visit pairs as two nonnegative quantities. Examples show that none of the three weights can be raised universally.

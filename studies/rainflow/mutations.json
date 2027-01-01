@@ -1,0 +1,125 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Overstate the surrogate optimum as 177 bits",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "(41, 176)",
+            "(41, 177)"
+          ]
+        ],
+        "guard": "reported surrogate optimum"
+      },
+      {
+        "name": "Understate the surrogate optimum as 175 bits",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "(41, 176)",
+            "(41, 175)"
+          ]
+        ],
+        "guard": "reported surrogate optimum"
+      },
+      {
+        "name": "Ban long chords above level 20 even when feasible",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "if not passes(a, b, q):",
+            "if not passes(a, b, q) or (a>20 and b-a>5):"
+          ]
+        ],
+        "guard": "global state minimum from all predecessor constraints"
+      },
+      {
+        "name": "Use log rho rather than twice log rho in surrogate growth",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "L**2/(2*log(rho))",
+            "L**2/log(rho)"
+          ]
+        ],
+        "guard": "accumulated-damage log state coefficient"
+      }
+    ]
+  },
+  {
+    "run": "packing.py",
+    "cases": [
+      {
+        "name": "Increase the reported 4096-level packing bound by one bit",
+        "target": "headline",
+        "edits": [
+          [
+            "packing.py",
+            "(4095, 920, 608)",
+            "(4095, 921, 608)"
+          ]
+        ],
+        "guard": "reported forced-state bit count"
+      },
+      {
+        "name": "Weaken only the large-index separation test",
+        "target": "component",
+        "edits": [
+          [
+            "packing.py",
+            "lo * (2 * v + 1) > hi * (2 * p + 1)",
+            "lo * (2 * v + 1) > hi * (2 * p + 1) - (100 if v>50 else 0)"
+          ]
+        ],
+        "guard": "distinct packing recurrences disagree"
+      },
+      {
+        "name": "Halve the leading log state count for individual updates",
+        "target": "headline",
+        "edits": [
+          [
+            "packing.py",
+            "log(M)**2/(2*log(hi/lo))",
+            "log(M)**2/(4*log(hi/lo))"
+          ]
+        ],
+        "guard": "per-increment log state coefficient"
+      }
+    ]
+  },
+  {
+    "run": "rain_increments.py",
+    "cases": [
+      {
+        "name": "Reduce the reported positive increment error by one percentage point",
+        "target": "headline",
+        "edits": [
+          [
+            "rain_increments.py",
+            "(3355,6709,1103)",
+            "(3355,6709,1003)"
+          ]
+        ],
+        "guard": "error rounded to a basis point"
+      },
+      {
+        "name": "Understate the fixed-law per-update requirement by one bit",
+        "target": "component",
+        "edits": [
+          [
+            "rain_increments.py",
+            "(1172,787)",
+            "(1171,787)"
+          ]
+        ],
+        "guard": "fixed per-increment state table"
+      }
+    ]
+  }
+]

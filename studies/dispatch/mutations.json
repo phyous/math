@@ -1,0 +1,79 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "replace the bound with four thirds",
+        "edits": [
+          [
+            "check.py",
+            "3 * (a - b) ** 2 <= b * b",
+            "9 * (a - b) ** 2 <= b * b"
+          ]
+        ],
+        "guard": "LPT approximation guarantee",
+        "target": "headline"
+      },
+      {
+        "name": "replace the bound with 1.49",
+        "edits": [
+          [
+            "check.py",
+            "3 * (a - b) ** 2 <= b * b",
+            "10000 * (a - b) ** 2 <= 2401 * b * b"
+          ]
+        ],
+        "guard": "LPT approximation guarantee",
+        "target": "headline"
+      },
+      {
+        "name": "reverse the greedy inequality",
+        "edits": [
+          [
+            "check.py",
+            "3 * (a - b) ** 2 <= b * b",
+            "3 * (a - b) ** 2 >= b * b"
+          ]
+        ],
+        "guard": "LPT approximation guarantee",
+        "target": "headline"
+      },
+      {
+        "name": "overcharge a heavy item",
+        "edits": [
+          [
+            "check.py",
+            "x < z + F(1, 2)",
+            "x < z + F(2, 5)"
+          ]
+        ],
+        "guard": "maximum overcharge",
+        "target": "component"
+      },
+      {
+        "name": "delay the upper half step",
+        "edits": [
+          [
+            "check.py",
+            "(x - n + 1) ** 2 >= 3",
+            "(x - n + 1) ** 2 >= 4"
+          ]
+        ],
+        "guard": "maximum length per charge",
+        "target": "component"
+      },
+      {
+        "name": "change critical job allowance",
+        "edits": [
+          [
+            "check.py",
+            "u = b - (k - 1) / 2 - z - 1",
+            "u = b - (k - 1) / 2 - z - F(101,100)"
+          ]
+        ],
+        "guard": "regular charge comparison",
+        "target": "component"
+      }
+    ]
+  }
+]

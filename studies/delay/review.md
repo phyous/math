@@ -32,3 +32,9 @@ I checked the density and derivative margins in (13), the two axis-root signs an
 ## Second comparison with earlier work, January 1, 2027
 
 The scale freedom, the source relabeling argument and the effects of local offsets have antecedents. Recovering an orbit distribution at a specified potential also does not by itself exhibit two different potentials with identical observations. The relevant test is whether each member of the family admits the required tracer law and mass distribution while preserving the images, delays and measured profiles together. The recovery result at eight positions additionally uses exact image matching, calibration, isotropy and population up to escape. It leaves unmonitored regions and the phase-space consistency of the other gravitating matter open.
+
+## False variants and limits, January 1, 2027
+
+A five-branch experiment calculates the two exchanged terms of the stellar profiles separately. It tests 60 cancellations, including off-center rays, and checks equal delays under the corresponding distance rescaling. It does not estimate the width of a physically allowed interval. The calibrated reconstruction additionally checks the stencil moments and compares the quadratic-law exponent with direct far-slab quadrature.
+
+From the repository root, run `python3 scripts/mutations.py delay` to test the [deliberate changes](mutations.json) on disposable copies.

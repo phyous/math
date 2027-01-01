@@ -32,3 +32,9 @@ A separate AI review checked upward links as well as downward ones. The file `li
 ## Priority correction, 1 January 2027
 
 The older version cited a 2025 paper for a fact already used in the paper posing the question. We checked Lindner and Reisch's proof of Lemma 2.8, item 2, and the spanning-tree characterization in the 2008 ATMOS paper. Both point to Nachtigall (1998). We have not examined the thesis directly. The question concerns the length of the search under a structural restriction, and the tight-tree fact alone does not control that length. The manuscript now compares the explicit-domain and nonperiodic constraint problems as well. Polynomial time for fixed cover size permits an exponent depending on that size, and the exponent lower bounds require sparse ETH.
+
+## False variants and limits, January 1, 2027
+
+A two-event schedule with period seven forces the first arc to its upper bound at the unique optimal phase difference, with the reverse constraint slack. This catches the lower-endpoint-only search that had passed all 480 instance comparisons. On 31,215 increasing trees and vertex covers through seven vertices we prune non-cover leaves and check both size bounds on the remaining subtree. The edge bound is sharp for cover sizes one through four. Further changes shorten the permitted links or path, restrict leaf choices or reverse the optimization in the recurrence. This does not measure an asymptotic running time or prove optimality of the algorithm.
+
+From the repository root, run `python3 scripts/mutations.py timetable` to test the [deliberate changes](mutations.json) on disposable copies.

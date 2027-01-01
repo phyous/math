@@ -58,6 +58,14 @@ def experiment(k, n, cut):
     fine = T - (0.5 * log(z) + 1 - 0.5 * log(2 * pi)) / z
     price = x * (1 - f)
     assert abs(prob - 1) < 0.22 and abs(dens - 1) < 0.03
+    # An independent way to isolate the constant from the real transform.
+    # At s=z, -log E[e^(-s S)]/s - 1 = T + O(s L^2/m).
+    # Use the exact one-good transform on the real axis with log1p.
+    scalar = -m * np.log1p(np.expm1(-z/m) - (z/m) * exp1(z/m)) / z - 1
+    tol = 2*z*L*L/m + 2e-11
+    assert abs(scalar-T) < tol, "real transform versus claimed leading expression"
+    assert 0.13 < T-price < 0.17, "leading correction range"
+    assert -0.08 < fine-price < -0.009, "refined correction range"
     assert abs(price - fine) < abs(price - T)
     return np.array([station, x, price, T - price, fine - price, prob, dens])
 

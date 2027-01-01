@@ -30,6 +30,8 @@ The universal threshold removes all signal, noise and conditioning restrictions 
 
 A Brascamp–Lieb variance bound for random covariance matrices makes the error estimates uniform even as the population spectrum degenerates.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Insert one and two fresh observations into the same smaller sample. Compare the change in expected risk with the effect of shifting the penalty, keeping enough terms when the leading ones cancel.

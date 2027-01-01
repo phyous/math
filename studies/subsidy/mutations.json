@@ -1,0 +1,108 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Inflate the sharp power-law coefficient by one percent",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "leading = D(1)",
+            "leading = D(\"1.01\")"
+          ]
+        ],
+        "guard": "clock reduction fails to approach"
+      },
+      {
+        "name": "Deflate the sharp power-law coefficient by one percent",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "leading = D(1)",
+            "leading = D(\"0.99\")"
+          ]
+        ],
+        "guard": "sample schedule loses"
+      },
+      {
+        "name": "Claim the funding exponent 1/(1+alpha)",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "target = leading*(1-alpha)",
+            "target = leading/(1+alpha)"
+          ]
+        ],
+        "guard": "clock reduction fails to approach"
+      },
+      {
+        "name": "Keep the learning sample at one percent indefinitely",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "return min(one/2, b**(-one/2))",
+            "return one/100"
+          ]
+        ],
+        "guard": "sample schedule loses"
+      },
+      {
+        "name": "Keep the mixture weight at one eighth indefinitely",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "(U/V).sqrt()+1/V.sqrt().sqrt()",
+            "D(1)/8"
+          ]
+        ],
+        "guard": "sample schedule loses"
+      },
+      {
+        "name": "Double the tree depth at each fixed slack",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "L = (1-nu)*r_log",
+            "L = 2*(1-nu)*r_log"
+          ]
+        ],
+        "guard": "projection did not suppress"
+      },
+      {
+        "name": "Give the omitted bidder only half of receipts",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "pays[omitted] = -sum(pays)",
+            "pays[omitted] = -Q(sum(pays), 2)"
+          ]
+        ],
+        "guard": "exact redistribution on every seed"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "Remove compensation from the proxy guarantee",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "(1 + loss) * actual + C * theta * transfers",
+            "(1 + loss) * actual"
+          ]
+        ],
+        "guard": "compensation needed"
+      }
+    ]
+  }
+]

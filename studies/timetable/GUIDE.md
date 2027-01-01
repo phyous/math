@@ -30,6 +30,8 @@ Short paths in a classical tight tree make optimization polynomial for each fixe
 
 Independent. We use graph decompositions, linear programming geometry and a counting reduction.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 An optimal lifted timetable has a tree of activities at their bounds. Short paths in that tree suffice to enumerate the key times. A separate reduction gives conditional limits on how much the search exponent can improve. The wider tree-depth version is now written out with its correctness argument, and it agrees with two independent programs.

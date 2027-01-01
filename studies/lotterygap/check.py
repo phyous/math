@@ -121,6 +121,47 @@ def prefixes(price,m):
     return np.pad(expanded.cumsum(1),((0,0),(1,0)))
 
 
+def active_scans(size):
+    return [Scan(size,t) for t in (False,True)]
+
+
+def row_bound(scans,px,py):
+    return max(scan.maximum(px,py) for scan in scans)
+
+
+def unrestricted_tickets():
+    """All triples of posted prices on a small grid, with options removable.
+
+    There is no ordering or bundle restriction in this oracle. A price 13/6
+    removes that option. The outside option pays zero. Quarter-square
+    centroids suffice because every indifference line is on the grid or
+    a grid diagonal. Evaluate the same scanner used in the full proof.
+    """
+    m,f=6,18
+    P=np.array(list(product(range(2*m+2),repeat=3)),dtype=I)
+    V=np.array([(6*i+h,6*j+k) for i,j in product(range(m),repeat=2)
+                for h,k in ((1,3),(3,1),(3,5),(5,3))],dtype=I)
+    values=np.column_stack([V,V.sum(1)])
+    utilities=values-6*P[:,None,:]
+    tickets=np.column_stack([np.zeros(len(P),dtype=I),P])
+    q=(utilities.argmax(axis=-1)+1)*(utilities.max(axis=-1)>0)
+    pay=D*np.take_along_axis(tickets,q,axis=1).sum(1)
+    first=((q&1)!=0).reshape(-1,m*m,4).sum(2)
+    second=((q&2)!=0).reshape(-1,m*m,4).sum(2)
+    scans=active_scans(f)
+    i,j=np.indices((m,m))
+    for weight in (0,D):
+        X=weight*((2*i<m)|(i<j))
+        Y=X.T
+        direct=pay-m*(first@X.ravel()+second@Y.ravel())
+        # Common units 1/(24 D f^3). Each of the four pieces has area
+        # 1/(4 m^2), and direct prices are in units of 1/(D m).
+        benchmark=6*(f//m)**3*int(direct.max())
+        bound=row_bound(scans,prefixes(X,f),prefixes(Y.T,f))
+        assert bound>=benchmark, "unrestricted ticket revenue exceeds the production scan"
+    print("Unrestricted posted-price comparisons",2*len(P))
+
+
 def certify():
     b=N*N
     upper=np.frombuffer(lzma.decompress(base64.b64decode(CAP)),dtype="<i4")
@@ -133,12 +174,12 @@ def certify():
     y=x[swap][:,swap]
     assert int((np.maximum(x,D)+np.maximum(y,D)).max())==77208
     charges=int(x.sum()+y.sum())
-    scans=[Scan(M,t) for t in (False,True)]
+    scans=active_scans(M)
     total=0
     for row in range(b):
         px=prefixes(x[row].reshape(N,N),M)
         py=prefixes(y[row].reshape(N,N).T,M)
-        total+=max(scan.maximum(px,py) for scan in scans)
+        total+=row_bound(scans,px,py)
     u=Fr(charges,D*b*b)+Fr(2*total,24*D*M**3*b)
     print("Integer totals and upper bound",charges,total,u,float(u))
     assert charges==1000410080 and total==950627491460928
@@ -1082,6 +1123,7 @@ Wg==
 """
 
 if __name__=="__main__":
+    unrestricted_tickets()
     polynomial_tests()
     point_tests()
     certify()

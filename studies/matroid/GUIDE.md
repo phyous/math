@@ -30,6 +30,8 @@ The guarantee improves for every finite matroid in the single-sample benchmark w
 
 The calculation combines an elementary comparison of probability distributions with matroid rank, relative entropy and a count of distinct subsets.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 The proof compares two binary experiments, counts the surviving patterns, treats tiny groups separately and bounds an expectation by increasing an auxiliary sampling probability.

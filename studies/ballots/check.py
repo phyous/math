@@ -130,6 +130,10 @@ def examine(sets):
 
 
 if __name__ == "__main__":
+    # Include the headline as well as the separate Pareto checks below.
+    from pathlib import Path
+    from runpy import run_path
+    run_path(str(Path(__file__).with_name("challenge.py")))["headline"]()
     for sets in combinations_with_replacement(range(1, 16), 5):
         examine(sets)
     assert counts["profiles"] == 11628

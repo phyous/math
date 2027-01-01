@@ -84,6 +84,8 @@ The bit length and construction time are $\operatorname{poly}(n,s)2^{O(n/s)}$, s
 
 Python independently compares both algorithms with full period-grid enumeration on 480 small connected instances, including 30 infeasible cases. It tests every nonempty list for periods two through eight and 119 packed Boolean examples, 19 unsatisfiable. A 102-event instance with period $10^{15}+37$ reaches all 200 lower bounds without enumerating that period. The large-period case checks arithmetic and search behavior on a constructed instance. Lean checks the modular gap encoding, recognition of a sorted list by the gap tests, and the exact total of the sharp per-link budget $2^{d-j}$ used by the programs.
 
+An additional two-event regression uses period seven and oppositely oriented arcs with duration windows $[0,4]$ and $[1,6]$, of weights one and two. The unique optimal phase difference is four, requiring the first upper endpoint. Pruning non-cover leaves in 31,215 tree and cover pairs also checks the subtree size bounds through seven vertices.
+
 These are structural complexity guarantees. Neither algorithm is expected to outperform mature optimization software on an arbitrary railway network. Feasibility here concerns the specified activity graph. Crew schedules, routing choices and uncertainty would require additional modeling.
 
 ## References

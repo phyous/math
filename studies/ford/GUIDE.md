@@ -28,6 +28,8 @@ A correlation of one sixth comes from the measurement rule. The proof works only
 
 The one-sixth limit needs no new assumption. For much wider spacing, a bound on the average squared change in either reading is equivalent to the ordinary Riemann hypothesis, a case covered by the release. Romero and an rStation paper gave related tests in late 2026.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 **[The ordinary Riemann hypothesis](https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Challenge.lean#L37634-L37637)**
 
 For a step of X divided by log X, a bound on the average squared difference in either observable is equivalent to the ordinary Riemann hypothesis. The one-sixth correlation in a shorter range and the lower bounds use no zero conjecture.

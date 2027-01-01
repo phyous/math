@@ -28,6 +28,44 @@ def put(t, i, v):
     return t[:i] + (v,) + t[i + 1 :]
 
 
+def charge(welfare, actual, transfers, theta):
+    loss = max(epsilon, (1 + epsilon) / (J * a))
+    C = 2 * J * (1 + epsilon) / (epsilon * (1 - a))
+    assert welfare <= (1 + loss) * actual + C * theta * transfers, "compensation needed at a possible-winner split"
+    return (1 + loss) * actual
+
+
+def paid_option(theta):
+    """OSP gate for which dropping compensation from the bound fails.
+
+    Bidder A may take free service or defer. On deferring, an excluded
+    bidder reports a value. If that report is at least 1, give A free
+    service. Otherwise pay A one unit and serve nobody. Hence types
+    >=1 take service, lower types defer. The reporter has zero utility.
+    The cheapest possible winner has type 0. The simulated final offer
+    is 1/M, so the proxy and the actual type agree only on positivity.
+    """
+    mass = (1 - theta,) + (theta * (1 - rho) / J,) * 2 + (theta * rho / J,) * 2
+    virtual = actual = receipts = F(0)
+    total = F(0)
+    for i, j, k in product(support, repeat=3):
+        if bool(i) != bool(k):
+            continue
+        # i = virtual first type, j = excluded report, k = actual first type
+        weight = mass[i]*mass[j]*mass[k]/(theta if i else 1-theta)
+        total += weight
+        if V[i] >= 1 or V[j] >= 1:
+            virtual += weight*V[i]
+            if k:
+                actual += weight*V[k]
+        else:
+            receipts += weight
+    assert total == 1 and receipts == (1-theta*rho)**2
+    without = charge(virtual, actual, receipts, theta)
+    assert virtual > 100*without, "gate must test an active compensation term"
+    return virtual/without
+
+
 def compare(sequence, theta):
     mass = (1 - theta,) + (theta * (1 - rho) / J,) * 2 + (theta * rho / J,) * 2
 
@@ -124,13 +162,12 @@ def compare(sequence, theta):
         if kept >= 0:
             actual += V[kept] * prob
     assert all(marginal[x] == prod(mass[j] for j in x) for x in profiles)
-    loss = max(epsilon, (1 + epsilon) / (J * a))
-    C = 2 * J * (1 + epsilon) / (epsilon * (1 - a))
-    assert welfare <= (1 + loss) * actual + C * theta * transfers
+    charge(welfare, actual, transfers, theta)
     return len(one), int(welfare > actual), int(welfare < actual)
 
 
 if __name__ == "__main__":
+    print("Gate without payment, ratio", *(float(paid_option(t)) for t in (F(1, 2), F(1, 100))))
     cases = []
     for perm, strict, theta in product(
         permutations(range(n)), product((False, True), repeat=2), (F(1, 2), F(1, 100))

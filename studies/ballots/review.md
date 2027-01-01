@@ -13,3 +13,11 @@
 * The Pareto argument must cover replacing both winners. If the union cannot be exhausted, equation (5) controls losing voters outside it and the separate bound on money inside it is essential. The check program gives an explicit disjoint improvement exercising this branch. It also verifies row budgets, elected prices, approval incidence, losing balances and terminal Pareto efficiency on each test.
 
 [The constructive replay](check.py) produced 14,134 payment witnesses for 14,129 elections. [The separate exchange replay](challenge.py) reproduced both scores of 20 at the two-seat boundary, all 120 pairwise block intersections and all 36,567 strict exchange improvements among 168,143 three-candidate tests. The two scripts test different parts of the paper. Both ran without external data. These are AI-assisted internal checks. No claim of external peer review, exact even-size optimum above two or complete Pareto compatibility follows.
+
+## False variants and limits, January 1, 2027
+
+A search over intersection and union sizes through union 64 reconstructs the translation block $\{0,1,2,4,8,15\}$. For all 153 pairs per election, joint budgets for losing supporters constrain payments, forcing opposing choices below $9/8$. Actual payments and a double root check the endpoint. Separate tests compare reciprocal-root weights with approval and harmonic weights through 64 seats, enumerate 14,674 competitor patterns through 22 seats and test odd-size residuals through 63 seats. On 72 small profiles exact radical comparisons give 78 local maxima among 1,392 committees.
+
+The seven changes disturb the pair factor by one millionth in either direction, the even and odd endpoints, the weights, Pareto payments and a block label. The experiments use the flow characterization. They cannot prove the limiting claims or establish the existence of arbitrary block designs.
+
+From the repository root, run `python3 scripts/mutations.py ballots` to test the [deliberate changes](mutations.json) on disposable copies.

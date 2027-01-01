@@ -12,7 +12,7 @@ From the repository root, run `python3 scripts/replay.py dispatch` and `lean for
 python3 check.py
 ```
 
-We checked all tie choices on 41,496 inputs. A two-parcel example breaks the guarantee when a drone that can fly the first trip is barred from the second.
+Checks every tie choice on 41,496 inputs, then tests larger examples with ratios approaching 1.5 and verifies the rounding bounds on a rational grid.
 
 This extends Kovács’s LPT bound to expanding eligibility. It leaves the best factor open. We also give counterexamples to the trial-success assertions for two other algorithms, which use different rules.
 

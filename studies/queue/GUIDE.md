@@ -30,6 +30,8 @@ The switch can test when to stop trusting a forecast. We give matching loss boun
 
 Independent of the December math release. A computation on marginal values identifies the point when no continuation can justify the predicted packet set.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Two futures with identical first arrivals force the same costly decision. The matching policy tests whether any future could still make the predicted set optimal. It keeps valuable alternatives available until the test succeeds. After the first failure it permanently keeps the most valuable packets that fit and serves them in order. The ordinary guarantee for that last step with a final drain is due to Kesselman and coauthors. Our lower bound with a small error moves an entire group of packets earlier, when the switch still has cheap packets at the front.

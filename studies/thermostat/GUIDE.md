@@ -14,7 +14,7 @@ Seventeen annual temperature histories suffice to recover all fourteen attributi
 
 **Written proof · Data replay**
 
-A fresh run covered 49,152 controls. The offline replay uses 17 archived histories per scenario and stored control summaries. The lower bound assumes access only through simulator queries.
+A fresh simulation covered 49,152 controls. The offline replay checks 17 fitted trajectories against 17 disjoint archived probes per scenario. The lower bound assumes access only through simulator queries.
 
 ## Why it matters
 
@@ -29,6 +29,8 @@ An exact reconstruction cuts a published climate attribution benchmark to 17 tra
 ## Connection to the release
 
 A graph records which gas pairs interact. Removing a leaf at a time shows why, at a particular response pattern, an unmeasured direction would change at least one factor’s share.
+
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
 ## Proof and calculations
 

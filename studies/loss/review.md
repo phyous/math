@@ -19,3 +19,11 @@ Before reading the proposed proof I recovered the triple logarithm and Euler’s
 The cap comparison uses the worst case over product distributions after optimizing the displayed item cap formula. It makes no claim about what other uses of incentive constraints can prove. I checked the older equal-revenue assertion against the specified arXiv version on page 40. The correction concerns the additive estimate in the remark there.
 
 For the separate bundle expansion, a second review checked the moving-frequency cutoff, the sign when undoing the change of law and the exclusion of prices outside the working interval. The [numerical inversion](challenge.py) uses the finite-size transform. At $10^6$ goods the two revenue estimates miss the stationary value by about 0.137 and 0.078 in absolute value. At $10^{300}$ the errors are about 0.146 and 0.010. The first error can grow for a long time even though it vanishes asymptotically. The finite computations alone settle neither global optimality nor the menu bound.
+
+## False variants and limits, January 1, 2027
+
+The old comparison asked only whether the refined estimate came closer. Even dropping Euler's constant could preserve that ordering. At $s=\log\log m$ the revised check uses the real one-good Laplace transform to isolate the leading term. The two-sided tolerance on this finite grid is $2s(\log m)^2/m+2\cdot10^{-11}$. In the contour calculation the leading estimate exceeds the stationary revenue by between 0.13 and 0.17, and the refined estimate falls short by between 0.009 and 0.08. These are measurements on eight examples. They do not certify a global optimum.
+
+The cap calculation separately sums over the exact maximum. The largest ratio of a nonzero residual to its bound in the five-good example is $13/27$. Changing the coupling constant can leave the bound true on these examples. One variant checks the reported slack for that reason. The comparison against all truthful mechanisms still depends on the proof.
+
+From the repository root, run `python3 scripts/mutations.py loss` to test the [deliberate changes](mutations.json) on disposable copies.

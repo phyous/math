@@ -4,10 +4,11 @@
 # ///
 """Fresh FaIR calculations on unmodified local RCMIP v5.1.0 files.
 
-uv run --python 3.12 simulate.py DIRECTORY OUTPUT [--all] [--balanced]
+uv run --python 3.12 simulate.py DIRECTORY OUTPUT [--all] [--balanced] [--probes]
 No downloading. DIRECTORY contains the two CSV files identified below.
 Use an empty OUTPUT. Default runs only 17 trajectories for each scenario.
 With --all, also run every coalition from scratch including controls.
+With --probes, also save fresh responses at the complements of the training masks.
 """
 
 import argparse
@@ -17,9 +18,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from check import design, report, save17
 from fair import FAIR
 from fair.fair import DEFAULT_SPECIES_CONFIG_FILE
+
+from check import design, report, save17
 
 HASH = {
     "radiative-forcing": "15ef911f0ea9854847dcd819df300cedac5fd001c6e740f2c5fdb32761ddec8b",
@@ -151,6 +153,7 @@ def main():
     p.add_argument("output", type=Path)
     p.add_argument("--all", action="store_true")
     p.add_argument("--balanced", action="store_true")
+    p.add_argument("--probes", action="store_true")
     p.add_argument("--batch", type=int, default=384)
     args = p.parse_args()
     args.output.mkdir(exist_ok=False, parents=True)
@@ -170,6 +173,17 @@ def main():
             train, balanced = design()
             obs = integrate(cfg, inputs, train)
             save17(args.output, scenario, obs)
+            if args.probes:
+                masks = (1 << 14) - 1 - train
+                probes = integrate(cfg, inputs, masks)
+                np.savetxt(
+                    args.output / (scenario + "-probes.csv"),
+                    np.column_stack([np.arange(1750, 2101), probes.T]),
+                    fmt=["%d"] + ["%.17g"] * 17,
+                    delimiter=",",
+                    header="year," + ",".join(map(str, masks)),
+                    comments="",
+                )
             extra = integrate(cfg, inputs, balanced) if args.balanced else None
             control = None
             if args.all:

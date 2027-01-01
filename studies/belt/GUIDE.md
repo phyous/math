@@ -30,6 +30,8 @@ This real-data test extends a finite-layer limit to every nonnegative radial mas
 
 Orbital variations and cubic bounds turn each trial statistic into a response over all radii. Convex optimization finds a nearly optimal test and spherical probability gives an error guarantee.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 A time integral describes each shell's effect. Bounds on the signed weight of every partially crossed interval cover all shell locations. An independent probability argument allows the true profile to lie outside the fitted columns.

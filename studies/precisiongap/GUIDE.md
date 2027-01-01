@@ -32,6 +32,8 @@ A frequently used relaxation can underestimate the cost of real single-copy meas
 
 Das and coauthors distinguished the relaxed cost from what can actually be achieved. A later unrefereed question asked whether the gap could grow without bound. We build explicit examples where it does.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Control of a partially transposed matrix gives matching upper and lower certificates for the relaxation. The Fisher information of a real measurement is more constrained. In an exact second construction the two costs reduce to different graph quantities.

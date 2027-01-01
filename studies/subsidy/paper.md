@@ -26,6 +26,8 @@ Consider the extensive-form model of [Li](https://doi.org/10.1257/aer.20160425),
 
 [Afshinmehr et al., Theorems 7.1 and 8.1 and Appendix A](https://arxiv.org/abs/2612.15114v1) give order $\log n/\log\log n$ for ascending clock auctions, extending their lower bound to OSP under IR when the mechanism never pays bidders. A clock can increase a price and keep the bidder available on acceptance. Rejection permanently removes the bidder. [Zhang, Theorems 1 and 2](https://arxiv.org/abs/2612.30975v1) obtains the much smaller order $\log\log n/\log\log\log n$ for OSP with unrestricted transfers, using offers of decreasing compensation for remaining unserved. Rejection of service can now preserve later options. The difference between these results makes the source of the compensation consequential. For example, allowing a bidder to be paid still leaves open whether the other bidders can finance the improvement.
 
+For the class forbidding payments to bidders, Theorem 8.1 and Corollary A.9 of Afshinmehr et al. already give the lower bound with **every** leading coefficient $\gamma<1$ for arbitrarily large $n$. We do not claim that endpoint constant as new. A zero budget for *net* transfers here still permits payments financed by other bidders. The argument must control such transfers even at $\Lambda=0$ and must track their effect as the permitted deficit grows. On the upper side we optimize the sampling probability in the earlier window construction.
+
 ### Theorem 1
 
 For every $n$ and $\Lambda\ge0$, put

@@ -30,11 +30,13 @@ Two complementary methods narrow the possible copy-complexity exponents througho
 
 The upper bound uses King's theorem on channels that measure and prepare states. The lower bound uses incidence sums on equal-size subsets and a Gaussian operator norm estimate of Bandeira, Boedihardjo and van Handel.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Estimate the subspace carrying most of the state's mass by combining outcomes along a binary tree. For the lower bound, combine many matrix entries so their measurement signals largely cancel in every allowed basis.
 
-Checks 56 simulated prefix trees and 408 compressed blocks, builds exact harmonic bases through ten sites, verifies 363 weighted Pauli identities and brackets the exponent constants with rational bounds.
+Tests 70 simulated prefix trees and 510 compressed blocks, 405 adaptive two-copy trees, harmonic bases through ten sites and finite group counts through 68,800 sites. Rational bounds bracket the exponent constants.
 
 [Read the argument](../../studies/tomo/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 

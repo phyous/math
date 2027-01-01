@@ -21,3 +21,11 @@ The [independent computation](challenge.py) integrates in enthalpy with the surf
 ## Second comparison with earlier work, January 1, 2027
 
 The first-column numbers evaluate an old prescription. In particular the two dimensionless ratios in Lattimer and Prakash (2016), Eq. (12), are unaffected by the common normalization factor $\sqrt{4\pi}$. The 8.09 km figure is an evaluation at a mass ratio of 0.7. It receives no novelty credit. The old third-family examples likewise establish that disconnected branches are possible. What requires the proof here is extremality along a stable interval and exact loss of the extra constraint, even with smooth causal matter, across intervals. The displayed kilometer values differ by about 28% of the larger value. This is separate from the large ratio of compactnesses for different stars in the example.
+
+## False variants and limits, January 1, 2027
+
+The additional [radial calculation](interfaces.py) integrates the zero-frequency pulsation equation across moving density jumps and compares both surface derivatives with centered equilibrium differences. A separate enthalpy calculation supplies the comparison slope at matched compactness. On 42 stars with six equations of state, the flux stays positive on the sampled meshes. The smallest slope gap is about $1.96\times10^{-5}$ and the maximum absolute derivative discrepancy is about $1.19\times10^{-7}$. The onset convention uses the lower-pressure trace. A larger density jump reverses the terminal response just above onset. A control with $d\rho/dp=0.8$ exceeds the envelope.
+
+The seven changes cover both sides of an enclosure, the endpoint, the series recurrence, rapid conversion, the slope comparison and the allowed density slope. The radial experiment cannot certify stability throughout a branch. The separate ball calculation certifies the finite example only.
+
+From the repository root, run `python3 scripts/mutations.py radii` to test the [deliberate changes](mutations.json) on disposable copies.

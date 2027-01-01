@@ -298,7 +298,7 @@ This response is bounded for each $n$ by the wave estimates, (2) and the ordinar
 
 ### An unconditional vacuum family
 
-For an integer $u\ge2$ set
+Take the classical Lifshitz–Khalatnikov parameterization, with the axes permuted. See [Luminet, Eq. (2.68) and Fig. 3](https://arxiv.org/abs/2609.25112). We use the integer subfamily $u\ge2$ and set
 $$
  Q=u^2+u+1,\qquad
  (p_1,p_2,p_3)=Q^{-1}(u(u+1),u+1,-u).
@@ -350,7 +350,7 @@ Conditional on those model claims, the instability of the physical scalar at int
 
 ### Earlier work and the distinction in limits
 
-[Sbierski, Theorem 2.44](https://arxiv.org/abs/1311.2477v2) relates the energy of a scalar wave to that of a chosen null geodesic over arbitrarily long fixed times. [Dolan, §3.3](https://arxiv.org/abs/1806.08617v1) gives the gravitational transport law. [Touati, Theorem 2.1](https://arxiv.org/abs/2206.13062v2) and [Theorem 2.2 of the evolution paper](https://arxiv.org/abs/2206.12318v4) construct much larger oscillatory data and exact vacuum waves with nontrivial backreaction. Here all low-order fields stay close to a vacuum background. This permits an elementary two-norm correction and a direct comparison with the leading packet.
+[Sbierski, Theorem 2.44](https://arxiv.org/abs/1311.2477v2) relates the energy of a scalar wave to that of a chosen null geodesic over arbitrarily long fixed times. For a gravitational blueshift instability in a different setting, [Sbierski](https://arxiv.org/abs/2201.12295v2) analyzes linearized perturbations at the Kerr Cauchy horizon. [Dolan, §3.3](https://arxiv.org/abs/1806.08617v1) gives the gravitational transport law. [Touati, Theorem 2.1](https://arxiv.org/abs/2206.13062v2) and [Theorem 2.2 of the evolution paper](https://arxiv.org/abs/2206.12318v4) construct much larger oscillatory data and exact vacuum waves with nontrivial backreaction. Here all low-order fields stay close to a vacuum background. This permits an elementary two-norm correction and a direct comparison with the leading packet.
 
 Instability of Kasner metrics is a longstanding subject. [Gümrükçüoğlu, Kofman and Peloso](https://arxiv.org/abs/0807.1335v1) discuss amplification of long gravitational waves. [Li, §1](https://arxiv.org/abs/2401.08437v1) studies singular scattering for scalar waves and the linearized Einstein–scalar system in specified Kasner regimes. [Petersen, Theorem 1.8](https://arxiv.org/abs/2609.20809v1) characterizes nondecaying modes for a fixed smooth linearized vacuum solution near a Kasner observer. Our control problem varies the initial data with the observation scale, uses exact nonlinear vacuum solutions and detects growth of a scalar in the high-frequency limit even while low derivatives converge. In particular, subtracting a fixed finite-rank linear response cannot eliminate it.
 

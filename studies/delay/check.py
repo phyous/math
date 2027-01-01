@@ -157,7 +157,13 @@ def recover(x, y, taus):
         return c, factor
 
     print("s, fitted C, H/H0, abs error, abs error with plain D1")
-    errors = []
+    errors, simple = [], []
+    stencil = [11, -27, 21, -5]
+    # Constants and affine terms disappear in a second difference.
+    # The quadratic fixes the normalization. The quartic is the unknown
+    # second moment of the effective truncation level in equation (9).
+    moments = [sum(c*j**r for j,c in enumerate(stencil,1)) for r in (0,1,2,4)]
+    assert moments == [0, 0, 12, 0], "stencil loses trace cancellation or normalization"
     cache = {}
     for s in [D(1) / 2**j for j in range(5, 12)]:
         Z = []
@@ -169,14 +175,18 @@ def recover(x, y, taus):
                 if (j, t) not in cache:
                     cache[j, t] = C * profile(X, Y, t)
                 G.append(cache[j, t])
-            Z.append(-mp.fdot(G, [11, -27, 21, -5]) / (36 * s * s))
+            Z.append(-mp.fdot(G, stencil) / (36 * s * s))
             base.append(-mp.fdot(G, [1, -2, 1, 0]) / (6 * s * s))
         c, v = estimate(Z)
         _, v0 = estimate(base)
         err = abs(v - 1)
         print(*(mp.nstr(z, 13) for z in (s, c, v, err, abs(v0 - 1))), flush=True)
         errors.append(err)
-    assert errors[-1] < D("1e-6") and errors[-1] < errors[0] / 1000
+        simple.append(abs(v0 - 1))
+    assert errors[-1] < D("3e-9") and errors[-1] < errors[0] / 10000, (
+        "failed recovery on the eight calibrated rays"
+    )
+    assert errors[-1] < simple[-1] / 300, "no gain from trace cancellation"
 
 
 def shifted_slabs(x):
@@ -184,7 +194,7 @@ def shifted_slabs(x):
     # maximizes at t=0 here. Integrate the difference without cancellation.
     Rvals = [64, 256, 1024, 4096, 16384]
     print("R, column shift, profile shift, rescaled profile shift")
-    shifts = []
+    shifts, pairs = [], []
 
     def h(w):
         return (w - 1) ** 6 * (2 - w) ** 6 / mp.beta(7, 7)
@@ -204,10 +214,19 @@ def shifted_slabs(x):
         assert D(1) / R + 4 * R ** D("-3.5") < D(2) / R  # h≤4, cutoff at b=2/R
         scaled = flux * R ** D("4.5")
         shifts.append(scaled)
+        pairs.append((col, flux))
         print(R, *(mp.nstr(z, 11) for z in (col, flux, scaled)))
     lim = 3 * mp.quadgl(lambda w: h(w) / w**2, [1, 2])
     assert abs(shifts[-1] - lim) < D(".006") and shifts[-1] > shifts[0]
     print("scaled limit", mp.nstr(lim, 11))
+    # For p=2, delta=1/2, compare the claimed exponent against the
+    # log slope of actual integrated column and line changes.
+    rate = D(5)/9
+    col0, flux0 = pairs[-2]
+    col1, flux1 = pairs[-1]
+    slope = mp.log(col1/col0)/mp.log(flux1/flux0)
+    assert abs(slope-rate) < D("0.001"), "far-slab response contradicts stated exponent"
+    print("last measured column versus profile log slope",mp.nstr(slope,12))
 
 
 def exact_shape():

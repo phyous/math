@@ -14,7 +14,7 @@ In a nonpreemptive open shop, each job visits every machine in any order. If the
 
 **Written proof · Partial check**
 
-Grid and matching tests exercise pieces of the scheduling argument. The asymptotic upper bound relies on the probabilistic proof. Sevastyanov supplied the lower bound.
+Constructed schedules test operation times and reserve exchanges down to a load ratio of 2.02734375. The upper bound for arbitrary shops uses a probabilistic proof. The lower obstruction is Sevastyanov’s.
 
 ## Why it matters
 
@@ -29,6 +29,8 @@ The proof identifies the leading constant in Woeginger’s sufficient-load quest
 ## Connection to the release
 
 A weighted matching assigns operations to positions and job cells. Extra weighted counts control how changes at one machine affect the options left at another.
+
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
 ## Proof and calculations
 

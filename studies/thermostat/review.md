@@ -13,3 +13,11 @@
 We reran the full control experiment on 1 January 2027 using the two checksum-verified inputs, FaIR 2.3.0, all coalitions and the balanced design. All three sets of series and all three control summaries matched the archived files byte for byte. The largest annual differences by scenario were 4.44, 3.11 and 2.66 in units of ten to the minus fifteen kelvin. These are floating-point observations on this setup. The default replay uses the archived controls. It cannot reconfirm the simulator-level errors by itself.
 
 The paper now compares the fractional factorial work of Zhou, Mee, Hamers and Zheng. The full-order coefficient is real in the decimal reconstruction and small relative to the total. The lower bound concerns queries to a simulator, with no guarantee for a user who already knows its equations and drivers.
+
+## False variants and limits, January 1, 2027
+
+A new run of all 49,152 simulator controls reproduced the three original input tables and three summary files byte for byte. We separately ran the 51 complement masks now supplied. The old offline replay accepted a changed SSP1–2.6 singleton at 2080 when the derived shares and ablations were altered with it. The new offline check rejects that change against the independently simulated complement masks. Both sets would still share a modeling error.
+
+The saved discrepancies are checked against the upward-rounded numbers in the paper. This tests the transcription of that run. The separate, looser tolerances for fresh simulations accommodate hardware and summation differences. For the 24-run claim the test constructs the eight gas characters as products of design columns and checks the Walsh matrix exactly. Equal counts and full rank together exclude every smaller design.
+
+From the repository root, run `python3 scripts/mutations.py thermostat` to test the [deliberate changes](mutations.json) on disposable copies.

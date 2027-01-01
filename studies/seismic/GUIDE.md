@@ -32,6 +32,8 @@ Shows how near-perfect coverage of extreme events can arise without time informa
 
 Lorenz curves describe concentrated energy release. A symmetry of the event lists between resets gives an exact baseline for a common test of rank discrimination.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Add the current event to an ordered energy list. Then exchange whole stretches of earlier events to find the average ranking score under random ordering.

@@ -15,3 +15,11 @@ The return derivative must correct for the moving time of impact. In contrast, a
 Two separate calculations integrated the original system before the reviewers read the proof. The [companion computation](challenge.py) integrates in log pressure with a separately derived variational system, using two ordinary differential equation solvers. The dominant return traces agree to at least five decimal places with the enclosures. A 365-day year retains the three- and four-crossing cycles numerically, with shifts in both periods. These floating-point tests are separate from the rigorous calculation.
 
 A reviewer repeated the interval computation at higher Taylor order with smaller steps and extra checks of the trial frames. The 19,916 and 23,856 accepted steps gave the same periods and sign conclusions. The audit led to two revisions. The grid margins are now tested against the nominal radii, avoiding even the small outward enlargement of a ball radius by the arithmetic library. The exact ideal test is distinguished from all roundoff in the comparison, including the first displacement. That rounded displacement lies outside the certified cone. Trying a wider cone did not pass the margin test. The numerical discrepancy cannot be assigned solely to adaptive stepping.
+
+## False variants and limits, January 1, 2027
+
+For both normalizations, four direct evaluations of the printed physical equations in SI and annual units check the coordinate and time conversions. The interval calculation now compares the number of crossings to the distinct section boxes and requires both the derivative ceiling and the actual row bounds to imply contraction. It first checks that the full autonomous first column in each moving frame contains the unit vector used in its simplification.
+
+The five changes perturb the period by five microyears, lower the later estimate by 0.001, change the crossing count, alter the year length or quadruple the derivative. A separate change that merely weakens the contraction ceiling is excluded. This replay cannot recover any missing conventions or initial conditions from the original authors' simulations.
+
+From the repository root, run `python3 scripts/mutations.py thaw` to test the [deliberate changes](mutations.json) on disposable copies.

@@ -95,6 +95,8 @@ $$
  \int_{v_-}^{v_+}\frac{dv}{W(v)}\lesssim 1.
  \tag{8}
 $$
+The square-root jump profile (8) and the linear onset of $J$ have direct antecedents in *Vacuum gravitational collapse VI*, Lemma 19.20, Eq. (19.23) and Proposition 19.21. We give uniform versions for the generating class used in the sampling problem.
+
 We call the two boundary points at $v_\pm$ the tips. At each boundary point the distance to the closer tip is comparable to $W$. In fact $p_0(v)$ is uniformly Lipschitz. Close to a tip the horizontal displacement of order $W$ dominates its drift of order $|v-v_\pm|$, and farther from both tips the vertical distance alone suffices.
 
 The crease is the graph of $\sigma$. By differentiating the equality of the two minimum values,
@@ -342,7 +344,7 @@ $$
  \Phi(p,v)=\min_y\{U(p,y)+vy\}
  \tag{31}
 $$
-interior for $|v|\le1$ with the bounds of §2. Require that every slope $x$ for which $U(q)-x\cdot q$ has multiple minimizers on the patch lies in the observation window. Thus no unobserved shock competes for the same material. The mass is only for this isolated patch.
+interior for $|v|\le1$ with the bounds of §2. Require that every slope $x$ for which $U(q)-x\cdot q$ has multiple minimizers on the patch lies in the observation window. Thus no unobserved shock competes for the same material. The mass is only for this isolated patch. The distinction between geometrical adhesion and transport by a sticky flow matters here. [Liu and Pego, §6](https://arxiv.org/abs/2511.09800) give a planar example where two incoming singular filaments merge and the singular masses from transport and convexification differ. Corollary 3 concerns the stated geometrical prescription. It gives no recovery guarantee for transported mass in that example.
 
 We have $f(s,v)=-H_{\rm E}(-s,-v)$, so (2) is exactly the observation problem, with a known quadratic correction and time factor if measuring $\psi$. At the unique inner minimizing $y$,
 $$
@@ -429,5 +431,7 @@ From the repository root run `lean formal/Crease.lean` with Lean 4.37.1. The six
 The geometry of creases on black hole horizons is well established. [Gadioux and Reall, §§2–3](https://arxiv.org/abs/2303.15512), [Gadioux, Hennigar and Reall, §§2–3](https://arxiv.org/abs/2407.07962) and [Meneses-Rojas, Theorems 3.1–3.2](https://arxiv.org/abs/2512.22048) treat the structure of crossover and caustic sets. Our data are samples of the minimizing value on a different surface, with the last-cut connection specifically due to *Vacuum gravitational collapse VI*. The area identification for geometrical adhesion is an application of its usual convex hull construction.
 
 Nonuniqueness of earlier potentials under Hamilton–Jacobi evolution is also known. For instance [Esteve and Zuazua, Theorem 2.3](https://arxiv.org/abs/2003.06914) characterize earlier profiles that produce the same final data. We target a quantity shared by compatible exact profiles, then ask how much it varies under **incomplete** observations. [Bonito et al., Theorem 2.2](https://arxiv.org/abs/2606.04190) study sampling rates for convex functions themselves. [Wishart, Theorem 1](https://arxiv.org/abs/1107.5859) and [Hidalgo et al., Propositions 1–2](https://arxiv.org/abs/2203.00349) give statistical results for locating kinks. The oracle, singularity and estimand here differ. In particular there is no fixed jump-size assumption at the tips.
+
+The advantage of choosing queries adaptively and the occurrence of doubly logarithmic costs have precedents in zero finding. See [Sikorski (1985)](https://doi.org/10.1016/0885-064X(85)90011-1) and the average-case analysis of [Novak, Ritter and Woźniakowski (1995)](https://doi.org/10.1090/S0025-5718-1995-1312098-3). Here the oracle gives noisy values of a minimum and the decision concerns an integrated derivative jump.
 
 The new claims are the sharp deterministic rates for this smooth generating class, including the different sequential costs of detecting birth and estimating an extended crease. The procedure exploits a known transverse coordinate, controlled curvature in momentum space and the absence of other competing branches. Multiple unresolved creases, pixel averages, uncertain coordinates, finite-time estimates of the last cut, random noise and the computational cost of model selection could change the conclusions.

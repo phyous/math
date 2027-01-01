@@ -30,6 +30,8 @@ The analysis separates what stellar spectroscopy can establish about a time-dela
 
 Starting from the classical mass-sheet and source-position transformations, the proof separates the stellar measurements needed to fix the global scale and the constants on individual images. A change of the tracer law gives the exact ambiguity.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 Use three angular combinations that remove the unwanted harmonic terms of the projected gravitational potential. An exact correction removes the leading contribution from the outer halo. In a separate construction, changing the depths of potential levels compensates for a change in the stellar energy law.

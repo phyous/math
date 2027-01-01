@@ -19,3 +19,11 @@ Reversing the averaging transition requires uniform position, which holds before
 [challenge.py](challenge.py)
 
 Use a matrix recurrence for vertex avoidance to compute loop marks on families of larger subgraphs. Compare with the claimed bound, including reversed schedules. This check targets a possible failure in the argument. It cannot certify priority or replace review of the proof.
+
+## False variants and limits, January 1, 2027
+
+An independent recurrence works backwards through the remaining edges. It counts future visits and cancellations at each possible earlier vertex. For small cubes it agrees with the forward computation even on the scores of both possible choices. A separate fourth-dimensional check tests lower and upper witnesses. Longer examples include a path in dimension 257.
+
+A rational feasible point for the scalar estimates (6)–(8) gives a score lower bound $34291/640000$, strictly below $1/18$. It rules out obtaining that stronger rate from those scalar inequalities alone. It is not a graph counterexample to the stronger rate. Six bipartite examples test why the level hypothesis is needed.
+
+From the repository root, run `python3 scripts/mutations.py altitude` to test the [deliberate changes](mutations.json) on disposable copies.

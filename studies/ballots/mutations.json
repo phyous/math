@@ -1,0 +1,96 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Pretend pair committees satisfy the sharper 1.124999 factor",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "PAIR_FACTOR = Fraction(9, 8)",
+            "PAIR_FACTOR = Fraction(1124999, 1000000)"
+          ]
+        ],
+        "guard": "pair bound below necessary residual factor"
+      },
+      {
+        "name": "Overstate the exact pair optimum by a millionth",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "PAIR_FACTOR = Fraction(9, 8)",
+            "PAIR_FACTOR = Fraction(1125001, 1000000)"
+          ]
+        ],
+        "guard": "claimed exact pair value differs from the obstruction"
+      },
+      {
+        "name": "Round the even Thiele squared factor down to the square of the lower integer",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "return (k+1)**2 // 4",
+            "return ((k+1)//2)**2"
+          ]
+        ],
+        "guard": "Thiele square endpoint mismatch"
+      },
+      {
+        "name": "Inflate the odd lower endpoint by one only at 63 seats",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "return (k+1)//2",
+            "return (k+1)//2 + int(k==63)"
+          ]
+        ],
+        "guard": "odd-seat residual certificate failed"
+      },
+      {
+        "name": "Use ordinary approval weights in place of reciprocal square roots",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "W = [Fraction(1, j) for j in range(1, k+1)]",
+            "W = [Fraction(1)]*k"
+          ]
+        ],
+        "guard": "Thiele square endpoint mismatch"
+      },
+      {
+        "name": "Tighten the separate Pareto charges to 90 percent of a seat",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "assert sum(1 - total[i] for i in bits(S[c])) <= p",
+            "assert sum(1 - total[i] for i in bits(S[c])) <= 9*p/10"
+          ]
+        ],
+        "guard": "assert sum(1 - total[i] for i in bits(S[c])) <= 9*p/10"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "Corrupt one support label of the published block family",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "S = {3, 7, 11, 12, 13, 14}",
+            "S = {3, 7, 11, 12, 13, 15}"
+          ]
+        ],
+        "guard": "assert len(d & e) == 2 and len(d | e) == 10"
+      }
+    ]
+  }
+]

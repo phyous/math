@@ -53,7 +53,9 @@ The gain in (2) is small in the exponent. It increases the required number of co
 
 ### What changes relative to earlier bounds?
 
-For the upper comparison we use two December results on exactly this model. Zhang and Cui [2, Theorem 1] bound the exponent by
+For a published baseline in this model, [Guță, Kahn, Kueng and Tropp, Theorem 1 and the Pauli basis variance estimate](https://arxiv.org/abs/1809.11162), give an upper exponent $\log_2(3)+2\alpha$. This comes from $3^N$ times the square of the rank, up to logarithms at fixed accuracy. It gives about $2.585$ at $\alpha=1/2$. [Acharya, Dharmavarapu, Liu and Yu, Theorems 1.1–1.2](https://arxiv.org/abs/2502.18170), give an adaptive lower bound with base $9.118$ for unrestricted rank and a rank-independent upper bound with base $10$. The latter can beat the simple $q_*$ specialization at large rank. The full minimum in Theorem 1 includes $q=1$, giving $\alpha+\log_2 5\le\log_2 10$. For compressed tomography with individual Pauli observables see [Flammia, Gross, Liu and Eisert, Theorems 1–2](https://arxiv.org/abs/1205.2300). Keeping just one product of the reported signs simulates a single such query.
+
+For the sharper upper comparison we use two December results on exactly this model. Zhang and Cui [2, Theorem 1] bound the exponent by
 $$
  U_1(\alpha)=\inf_{q\ge1}\left[(2-1/q)\alpha+
                    \log_2(3^q+2^q)/q\right].
@@ -73,7 +75,7 @@ $$
  L_1(\alpha)=1+2\alpha,\qquad
  L_2(\alpha)=\log_2(3/2)+\alpha\log_2(20/3).
 $$
-The first follows from Nayak and Zhou [1, Theorem 1.1] with one copy at a time, allowing arbitrary measurements on that copy. The second comes from the hidden coherence construction for adaptive Pauli tomography and its strengthening by Qian and Yu [4]. It already exceeds $L_1$ at $\alpha=3/4$ and has larger slope. Thus (2) strictly improves the larger lower bound throughout $3/4\le\alpha<1$. Together the two theorems shrink the comparison interval at **every** fixed $0<\alpha<1$.
+For nonadaptive single-copy measurements, [Lowe and Nayak, Theorem 4.11](https://arxiv.org/abs/2207.14438) already give the first bound. Its adaptive version follows from Nayak and Zhou [1, Theorem 1.1] with one copy at a time, allowing arbitrary measurements on that copy. The second comes from the hidden coherence construction for adaptive Pauli tomography and its strengthening by Qian and Yu [4]. It already exceeds $L_1$ at $\alpha=3/4$ and has larger slope. Thus (2) strictly improves the larger lower bound throughout $3/4\le\alpha<1$. Together the two theorems shrink the comparison interval at **every** fixed $0<\alpha<1$.
 
 The proof of (1) borrows the prefix tree from pure-state tomography [5, §2.1] and the idea of estimating after learning a support from [3]. The new features are a rank-sensitive bound on the full covariance of a vectorized shadow, using [6, Theorem 1], and an additive accounting of discarded mass across the tree. For (2) we use the sign weights, block perturbations and adaptive neighbor comparison of [4]. The change is to carry many orthogonal perturbations on the qubits used to hide the signal. A single coherence between two product vectors would give the earlier exponential rate.
 
@@ -145,16 +147,16 @@ $$
 $$
 We used $\nu_q\ge2$. This bound holds unconditionally as well. It does not require independence between distinct prefixes of the same depth.
 
-**Choosing the projections.** At depths $1\le k<N$ choose $Q_x$ to maximize $\operatorname{tr}(Q_xY_x)$ among subprojections of $P_x$ of rank at most $r$. This just keeps up to $r$ leading positive eigenvalues. The support projector of $B_x$ is an admissible competitor. Comparing the two objectives and paying $\|Y_x-B_x\|_1$ for each change of matrix gives
+**Choosing the projections.** At depths $1\le k<N$ choose $Q_x$ to maximize $\operatorname{tr}(Q_xY_x)$ among subprojections of $P_x$ of rank at most $r$. This just keeps up to $r$ leading positive eigenvalues. Write $Q_*$ for the support projector of $B_x$. It is an admissible competitor. Since $\operatorname{tr}((Q_*-Q_x)Y_x)\le0$ and $-I\preceq Q_*-Q_x\preceq I$, trace duality gives
 $$
  \operatorname{tr}(P_x A_x)-\operatorname{tr}(Q_x A_x)
  =\operatorname{tr} B_x-\operatorname{tr}(Q_xB_x)
- \le 2\|Y_x-B_x\|_1 .
+ \le \operatorname{tr}((Q_*-Q_x)(B_x-Y_x))\le \|Y_x-B_x\|_1 .
 $$
 But $\operatorname{tr}(P_x A_x)$ is the sum of $\operatorname{tr}(Q_y A_y)$ over its two children. The leaves retain total mass one. Telescoping and using (4), we get
 $$
  \mathbb E\,\operatorname{tr}((I-P_\varnothing)\rho)
-       \le 2(N-1)\eta .                                            \tag{5}
+       \le (N-1)\eta \le 2(N-1)\eta .                                            \tag{5}
 $$
 The additivity in (5) is for discarded probability mass. In particular there is no repeated square root of a child's approximation error.
 
@@ -316,7 +318,7 @@ equal to (2). This completes the proof.
 
 Both improvements concern copies used for worst-case, approximate recovery in trace distance. The model allows random choices of complete bases but excludes entangled measurements, arbitrary qubit axes and protocols with quantum memory between copies. Reading a single parity of the outcome can discard information needed by the algorithm. Counting only the number of distinct settings is a different problem. The proof does not bound computation time by the copy count or optimize the accuracy dependence. The constants $t,u$ were chosen to give a positive explicit gain. They need not be optimal.
 
-The Python replay computes rigorous brackets on $q_*$ by dyadic powers and checks the entropy comparisons by rational logarithm bounds. It constructs independent signed bases from noncrossing matchings, tests the Gram eigenvalue and projection diagonal through $h=5$, and enumerates (10) through five qubits. A separate numerical check enumerates the Born probabilities of small prefix trees and replays the mass and variance estimates on their realized compressed blocks, including zero-probability and unobserved prefixes. The short batches test the identities. They are far below the sufficient sample counts in the theorem.
+The Python replay computes rigorous brackets on $q_*$ by dyadic powers and checks the entropy comparisons by rational logarithm bounds. It constructs independent signed bases from noncrossing matchings, tests the Gram eigenvalue and projection diagonal through $h=5$, and enumerates (10) through five qubits. A separate numerical check enumerates the Born probabilities of small prefix trees and replays the mass and variance estimates on their realized compressed blocks, including zero-probability and unobserved prefixes. Alongside 56 short batches the replay simulates 14 trees at the sufficient batch ceilings using multinomial counts. It also checks 405 adaptive two-copy trees against the entropy estimates and evaluates finite group counts through $L=68{,}800$. These checks do not estimate worst-case success probabilities.
 
 The Lean proofs cover the incidence cancellation for integer coefficients and arbitrary lists of membership tests, the arithmetic of mass loss on binary trees, and the weighted count of matching Pauli strings. The incidence constraints have integer coefficients and hence a basis over the rationals before orthonormalization. The spectral estimates, statistical reductions and limiting claims are on paper.
 

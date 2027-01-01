@@ -12,7 +12,7 @@ from datetime import datetime
 
 import numpy as np
 
-from check import DIGEST, HERE, PATH, auc, coverage, engine, features, top
+from check import upper, DIGEST, HERE, PATH, auc, coverage, engine, features, top
 
 SECOND = "1db8b1f93f33fea8e1a40174caa1b99f3ab36fa263f40a0a5f85e9618575afe9"
 
@@ -150,7 +150,7 @@ def run(reps=1999):
                 r,
                 label,
                 a.mean(axis=0).round(5),
-                ((1 + (a >= stat - 1e-12).sum(axis=0)) / (reps + 1)).round(6),
+                upper(a, stat).round(6),
             )
             results.append(a)
         batches.append(results)
@@ -169,12 +169,19 @@ def run(reps=1999):
         ["global", "500", "decade"], np.moveaxis(np.stack(batches), 1, 0), strict=True
     ):
         stats = group_stats(trial)
+        tails = upper(stats, target)
+        assert (
+            abs(tails[0] - {"global": 0.3665, "decade": 0.6525, "500": 0.6945}[name])
+            < 1e-10
+        ), "supplementary AUC tail"
+        if name == "global":
+            assert abs(tails[4] - 0.8710) < 1e-10, "supplementary region count"
         print(
             name,
             "mean",
             stats.mean(axis=0).round(6),
             "upper",
-            ((1 + (stats >= target - 1e-12).sum(axis=0)) / (reps + 1)).round(6),
+            tails.round(6),
         )
         print(name, "intervals", np.quantile(stats, [0.025, 0.975], axis=0).round(6))
 

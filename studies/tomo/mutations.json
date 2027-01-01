@@ -1,0 +1,97 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise the rank exponent root location",
+        "edits": [
+          [
+            "check.py",
+            "location=F(\"2.5714758642\")",
+            "location=F(\"2.57149\")"
+          ]
+        ],
+        "guard": "dyadic root contradicts exponent",
+        "target": "headline"
+      },
+      {
+        "name": "lower the rank exponent root location",
+        "edits": [
+          [
+            "check.py",
+            "location=F(\"2.5714758642\")",
+            "location=F(\"2.57147\")"
+          ]
+        ],
+        "guard": "dyadic root contradicts exponent",
+        "target": "headline"
+      },
+      {
+        "name": "discount coherence cost and replace the old gain interval",
+        "edits": [
+          [
+            "check.py",
+            "-v*logarithm(3)[1-i]",
+            "-v*logarithm(F(5,2))[1-i]"
+          ],
+          [
+            "check.py",
+            "F(\".00777052812\") < gains[0] <= gains[1] < F(\".00777052814\")",
+            "F(\".01512862\") < gains[0] <= gains[1] < F(\".01512864\")"
+          ]
+        ],
+        "guard": "adaptive exponent contradicts finite group counts",
+        "target": "headline"
+      },
+      {
+        "name": "weight feedback by the flipped history instead of the source history",
+        "edits": [
+          [
+            "check.py",
+            "chain=kl+(src*kl[policy])",
+            "chain=kl+(dst*kl[policy])"
+          ]
+        ],
+        "guard": "adaptive chain rule uses source histories",
+        "target": "component"
+      },
+      {
+        "name": "omit the rank cost from the sufficient sample allocation",
+        "edits": [
+          [
+            "check.py",
+            "fourth=factor**8*(2*rank)**10*F(149,8)**n",
+            "fourth=factor**8*F(149,8)**n"
+          ]
+        ],
+        "guard": "sample allocation misses the depth budget",
+        "target": "component"
+      },
+      {
+        "name": "cut the rank cost of the compressed shadow moment",
+        "edits": [
+          [
+            "check.py",
+            "round(p.trace().real)**(2-2/power)",
+            "round(p.trace().real)**(1.5-2/power)"
+          ]
+        ],
+        "guard": "assert moment <= bound + 1e-9",
+        "target": "component"
+      },
+      {
+        "name": "sharpen the square-root projection error factor to one",
+        "edits": [
+          [
+            "check.py",
+            "assert nuclear(rho-mean) <= 2*sqrt(max(tail, 0))+1e-8",
+            "assert nuclear(rho-mean) <= sqrt(max(tail, 0))+1e-8"
+          ]
+        ],
+        "guard": "assert nuclear(rho-mean) <= sqrt(max(tail, 0))+1e-8",
+        "target": "component"
+      }
+    ]
+  }
+]

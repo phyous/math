@@ -1,0 +1,56 @@
+[
+  {
+    "run": "challenge.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "Claim improvement at c=0.30 below the sharp lower bound",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "1 + 0.52 / k",
+            "1 + 0.30 / k"
+          ]
+        ],
+        "guard": "a positive comparison on the reference grid reversed"
+      },
+      {
+        "name": "Claim improvement at c=1.30 above the sharp upper bound",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "1 + 0.75 / k",
+            "1 + 1.30 / k"
+          ]
+        ],
+        "guard": "a positive comparison on the reference grid reversed"
+      },
+      {
+        "name": "Reverse the penalty contribution to the fixed point",
+        "target": "headline",
+        "edits": [
+          [
+            "challenge.py",
+            "n - 3 + tx / (tx + k) + ty / (ty + k)",
+            "n - 3 - tx / (tx + k) - ty / (ty + k)"
+          ]
+        ],
+        "guard": "effective regularization trace identity"
+      },
+      {
+        "name": "Double the Q coordinate correction in (10)",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "(2*c-1)/(1+tau)**2",
+            "2*(2*c-1)/(1+tau)**2"
+          ]
+        ],
+        "guard": "isolated-coordinate insertion coefficient"
+      }
+    ]
+  }
+]

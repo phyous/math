@@ -2,6 +2,7 @@
 
 from collections import deque
 from itertools import combinations, product
+from math import log
 from check import damage
 
 
@@ -89,7 +90,46 @@ def count(m, lo, hi):
     return 2 * sum(ways)
 
 
+def count_from_left(m, lo, hi):
+    # Count choices of first switch in a remaining suffix, in reverse index order.
+    def jump(i):
+        return min(m, (hi*(2*i+1)+lo)//(2*lo))
+    suffix = [1]*(m+1)
+    for i in reversed(range(1,m)):
+        suffix[i] = suffix[i+1]+suffix[jump(i)]
+    return 2*suffix[jump(0)]
+
+
+def long_increment_bounds(lo, hi):
+    """Count a valid subpacking and exhibit a valid slope partition at huge M."""
+    M = 2**1024
+    low = log(2)
+    a = 10**5
+    prev = 0
+    # Take any single switch in every interval, and either initial symbol.
+    while True:
+        b = a+(hi-lo)*a//(200*lo)
+        if b >= M:
+            break
+        assert b >= a and lo*(2*a+1) > hi*(2*prev+1)
+        low += log(b-a+1)
+        prev = b
+        a = (a*(hi*100+hi-lo)+100*lo-1)//(100*lo)
+    a = 0
+    high = 0.
+    while a < M:
+        b = min(M, (hi*(2*a+1)+lo)//(2*lo))
+        assert b > a and lo*(2*b-1) <= hi*(2*a+1)
+        high += log(1+b-a)
+        a = b
+    lead = log(M)**2/(2*log(hi/lo))
+    assert .94*lead < low <= high < 1.06*lead, "per-increment log state coefficient"
+    print("Increment bounds / leading term at M=2^1024", lo, hi, low/lead, high/lead)
+
+
 def check():
+    for lo in (100,99):
+        long_increment_bounds(lo,101)
     cases = checked = packed = 0
     for m in range(1, 9):
         edges = machine(m)
@@ -109,7 +149,8 @@ def check():
     for m, *expected in ((255, 201, 158), (1023, 472, 335), (4095, 920, 608)):
         for lo, bits in zip((100, 99), expected):
             n = count(m, lo, 101)
-            assert (n - 1).bit_length() == bits
+            assert n == count_from_left(m,lo,101), "distinct packing recurrences disagree"
+            assert (n - 1).bit_length() == bits, "reported forced-state bit count"
             print(m + 1, "levels,", lo, "to 101 percent:", bits, "bits minimum")
 
 

@@ -21,3 +21,11 @@ Two AI-assisted reviews checked this draft and an adjudication combined them. Ea
 **What changed.** The abstract now says that [Verjovsky's Conjecture 6.1](https://arxiv.org/abs/2612.09915v1) is not proved and that taking differences is what makes the problem tractable. It also says that one sixth belongs to his four-height filter. A new remark shows this. Zero mean and compact support fix two of the three factors of the filter. With the third factor removed the same calculation gives a correlation of about 0.367. The paper now cites two complementary criteria for the Riemann hypothesis on Ford-circle data, an [rStation paper of 15 November 2026](https://rstation.ai/problems/riemann_hypothesis/papers/161/v1) and [Romero (26 October 2026)](https://doi.org/10.5281/zenodo.23674086). Heath-Brown's 2016 paper was already cited for the derivative estimate.
 
 **Still open.** The asymptotic for the undifferenced mean square is untouched. The equivalence with the Riemann hypothesis says nothing about whether it holds.
+
+## False variants and limits, January 1, 2027
+
+The matrix replay reconstructs the filter by multiplying its three linear factors. It derives the two rows by testing divisibility before reducing each dilated frequency. Splitting a numerator into an odd part and a power of two then gives the mass of the primitive shell. A direct cubic-weight sum over 32,768 numerators checks this proportion.
+
+Two coordinated changes alter a divisor weight or the two-adic averaging factor together with all the local matrix and correlation assertions that would otherwise conceal the change. The new calculation detects both. Other changes target the filter, a diagonal entry, the correlation and the numerator condition. Neither the growing-step asymptotic nor the analytic cancellation of oscillatory terms follows from the finite replay.
+
+From the repository root, run `python3 scripts/mutations.py ford` to test the [deliberate changes](mutations.json) on disposable copies.

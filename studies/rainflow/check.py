@@ -2,7 +2,7 @@
 
 from collections import deque
 from itertools import pairwise, product
-from math import prod
+from math import log, prod, sqrt
 from random import Random
 
 
@@ -172,12 +172,56 @@ def brute(M, q):
     return ans
 
 
+def reverse_chords(M, q):
+    """Separate optimality certificate without passes() or stopping on a failed chord.
+
+    For fixed b, every integer x<b requires a >= x-floor(x^2/(q*(b-x))).
+    For x<a this already holds. Intersection of all these constraints
+    gives the complete predecessor interval for b.
+    """
+    opt = [1]
+    for b in range(1, M+1):
+        first = max(x - x*x//(q*(b-x)) for x in range(b))
+        opt.append(min((b-a+1)*opt[a] for a in range(first, b)))
+    return opt
+
+
+def long_chord_bounds():
+    """Finite two-sided test of the accumulated-damage leading coefficient."""
+    M = 2**1024
+    # Continuous tolerance is at most .01 + 1.01/(4a^2) by rounding.
+    # From a>=100 on, even the latter requires b/a < 1.222.
+    u, v = 1222, 1000
+    assert (u-v)**2*100*100**2 > u*v*(4*100**2+101)
+    # Every a<100 fails at b=130, hence first crossing of 100 ends below 130.
+    assert all(any(100*(x-a)*(130-x) > x*x for x in range(a,131)) for a in range(100))
+    # On later chords, log(1+a(exp(s)-1)) is concave in s=log(b/a).
+    # Bound by the secant on [0,log(1.222)] from below and telescope.
+    L = log(M)
+    H = log(u/v)
+    low = (L**2-log(130)**2)/(2*H)+(log((u-v)/v)/H-.5)*L
+    a, high = 6, 6*log(2)
+    while a < M:
+        b = min(122*a//100, M)
+        assert a < b and 100*(b-a)**2 <= 4*a*b
+        high += log(1+b-a)
+        a = b
+    rho = (sqrt(1.01)+sqrt(.01))**2
+    lead = L**2/(2*log(rho))
+    assert .975*lead < low <= high < 1.025*lead, "accumulated-damage log state coefficient"
+    print("Surrogate bounds / leading term at M=2^1024", low/lead, high/lead)
+
+
 def test_knot_design():
     for q in (2, 4, 10, 25, 100):
         assert best(13, q)[0] == brute(13, q)
+    certificate = reverse_chords(4095, 100)
+    published = {255: (27, 69), 1023: (34, 116), 4095: (41, 176)}
     rng = Random(227)
     for M in (255, 1023, 4095):
         cost, knots = best(M, 100)
+        assert cost == certificate[M], "global state minimum from all predecessor constraints"
+        assert (len(knots)-1, (cost-1).bit_length()) == published[M], "reported surrogate optimum and bits"
         fit = [0] * (M + 1)
         for a, b in pairwise(knots):
             for x in range(a, b + 1):
@@ -204,5 +248,6 @@ def test_knot_design():
 
 
 if __name__ == "__main__":
-    check_finite()
+    long_chord_bounds()
     test_knot_design()
+    check_finite()

@@ -1,0 +1,96 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "lower-tight links alone",
+        "edits": [
+          [
+            "check.py",
+            "{l % T, u % T}",
+            "{l % T}"
+          ]
+        ],
+        "guard": "upper-tight cover arc",
+        "target": "headline"
+      },
+      {
+        "name": "only direct cover links",
+        "edits": [
+          [
+            "check.py",
+            "{v: 2 for v in c}",
+            "{v: 1 for v in c}"
+          ]
+        ],
+        "guard": "assert cover_solve(n, T, arcs, k) == opt",
+        "target": "headline"
+      },
+      {
+        "name": "halve the depth budget",
+        "edits": [
+          [
+            "check.py",
+            "2 ** (d - j)",
+            "2 ** (d - j) // 2"
+          ]
+        ],
+        "guard": "upper-tight chain arc",
+        "target": "headline"
+      },
+      {
+        "name": "omit upper leaf endpoints",
+        "edits": [
+          [
+            "check.py",
+            "for bound in (l, u)",
+            "for bound in (l,)"
+          ]
+        ],
+        "guard": "assert cover_solve(n, T, arcs, k) == opt",
+        "target": "component"
+      },
+      {
+        "name": "wrong extension objective",
+        "edits": [
+          [
+            "check.py",
+            "min(table.get(a, z), z)",
+            "max(table.get(a, z), z)"
+          ]
+        ],
+        "guard": "upper-tight chain arc",
+        "target": "component"
+      },
+      {
+        "name": "one fewer subtree edge",
+        "edits": [
+          [
+            "check.py",
+            "size <= 2*k-2",
+            "size <= 2*k-2 - int(k > 1)"
+          ]
+        ],
+        "guard": "cover subtree budget",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "links.py",
+    "cases": [
+      {
+        "name": "incorrect sharp path length",
+        "edits": [
+          [
+            "links.py",
+            "len(levels) == 2 ** (d - 1)",
+            "len(levels) == 2 ** d"
+          ]
+        ],
+        "guard": "assert len(path) == len(levels)",
+        "target": "headline"
+      }
+    ]
+  }
+]

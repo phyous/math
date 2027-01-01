@@ -1,0 +1,98 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "inflate the quarter-mass sharp radius",
+        "edits": [
+          [
+            "check.py",
+            "25: (\"7.986\",",
+            "25: (\"7.988\","
+          ]
+        ],
+        "guard": "assert abs(1 / C - A(v)) < A(tol)",
+        "target": "headline"
+      },
+      {
+        "name": "deflate the quarter-mass sharp radius",
+        "edits": [
+          [
+            "check.py",
+            "25: (\"7.986\",",
+            "25: (\"7.984\","
+          ]
+        ],
+        "guard": "assert abs(1 / C - A(v)) < A(tol)",
+        "target": "headline"
+      },
+      {
+        "name": "move the branch-independent endpoint",
+        "edits": [
+          [
+            "check.py",
+            "abs(1 / Cm - A(\"2.82452\"))",
+            "abs(1 / Cm - A(\"2.82442\"))"
+          ]
+        ],
+        "guard": "assert abs(1 / Cm - A(\"2.82442\"))",
+        "target": "headline"
+      },
+      {
+        "name": "perturb the Taylor recursion denominator",
+        "edits": [
+          [
+            "check.py",
+            "(A(1) / (2 * n + 5))",
+            "(A(1) / (2 * n + 6))"
+          ]
+        ],
+        "guard": "assert L < 1 and err < tol",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "interfaces.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "remove rapid conversion at the density front",
+        "edits": [
+          [
+            "interfaces.py",
+            "state[3] += beta*J",
+            "state[3] += 0*J"
+          ]
+        ],
+        "guard": "pulsation and finite-difference responses disagree",
+        "target": "component"
+      },
+      {
+        "name": "lower the comparison slope on phase-changing stars by one percent",
+        "edits": [
+          [
+            "interfaces.py",
+            "gap=reference(C)-slope",
+            "gap=.99*reference(C)-slope"
+          ]
+        ],
+        "guard": "phase-transition slope exceeds the stiff envelope",
+        "target": "headline"
+      },
+      {
+        "name": "allow a superluminal region in the comparison",
+        "edits": [
+          [
+            "interfaces.py",
+            "(.055,.003,1.,1.,0.)",
+            "(.055,.003,.8,.8,0.)"
+          ]
+        ],
+        "guard": "phase-transition slope exceeds the stiff envelope",
+        "target": "headline"
+      }
+    ]
+  }
+]

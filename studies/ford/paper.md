@@ -218,6 +218,8 @@ We compared (5) to a direct scan. The table gives the mixed entry in (1). The fr
 
 The larger step is a useful stress test. It has a substantial finite-window discrepancy on the shorter scan. These are fixed-step checks. A single fixed-step correlation, for example about $0.3325$ at step one, need not equal the growing-step limit.
 
+A separate check multiplies the three linear filter factors, derives the weights from unreduced divisibility conditions at two and recovers the primitive numerator mass by odd-part decomposition. The relative masses of the numerator shells are $1,2^{-3},2^{-6},\ldots$, so retaining only odd numerators gives fraction $7/8$. A direct sum through 32,768 checks that fraction. This tests the matrix normalization separately from the fixed-step comparisons.
+
 For integer steps all new chords begin at integer coordinates. Within each unit cell we substitute $x=n+u^2$ and use Gauss quadrature in $u$. The direct calculation uses the original totient sum. The faster one expands the remaining square root for each chord of age $t=x-m$ as
 $$
  x^{3/2}\frac2{x^2}\sqrt{x^2-m^2}=2\sqrt{2t}\sqrt{1-t/(2x)}.

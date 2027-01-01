@@ -1,0 +1,6 @@
+[{"run":"stress.py","cases":[
+ {"name":"increase both program thresholds and literals","edits":[["check.py","return max(\n        threshold(bins),","return 1+max(\n        threshold(bins),"],["check.py","== 8 and mas(b, 1) == 9","== 9 and mas(b, 1) == 10"]],"guard":"program threshold disagrees with locked-stack and rotational obstruction search","target":"headline"},
+ {"name":"omit rotational requirement","edits":[["check.py","if n % d == 0 and k % d != 0","if False"]],"guard":"program threshold disagrees with locked-stack and rotational obstruction search","target":"headline"},
+ {"name":"require one extra point of score gain","edits":[["stress.py","p.score+len(indices)","p.score+len(indices)+1"]],"guard":"marker score failed strict progress","target":"component"},
+ {"name":"never transfer markers","edits":[["stress.py","    return u\n","    return y if p.phase=='marker' else u\n"]],"guard":"non-goal snapshot cannot stall at full activation","target":"component"}
+]}]

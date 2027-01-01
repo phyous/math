@@ -9,7 +9,7 @@ In a nonpreemptive open shop, each job visits every machine in any order. If the
 From the repository root, run `python3 scripts/replay.py workload` and `lean formal/Workload.lean`. The [replay guide](../../REPRODUCE.md) covers prerequisites. To run the computation by hand from this directory, use
 
 ```sh
-python3 check.py && python3 challenge.py
+python3 check.py && python3 challenge.py && python3 stress.py
 ```
 
 Exact checks cover 561 grid averages, 39,270 grids with gaps and a small matching experiment. A separate finite search replays 15 schedules with 12,960 operations and 150 exchanges.

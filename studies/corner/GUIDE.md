@@ -30,6 +30,8 @@ Four upper bounds and matching rules complete a classification and answer Proble
 
 Independent. We used symmetric polynomials, Gaussian moments and rational certificates.
 
+[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
+
 ## Proof and calculations
 
 We found test formulas that give a negative average over the whole sphere while staying nonnegative at every permitted sample. No positive weights can repair that mismatch. Rules that reach the last possible degree, some known and some new, show that the limits are exact. A projection carries them to smaller dimensions.

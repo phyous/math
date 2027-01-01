@@ -483,9 +483,43 @@ def flight(mdl, c, target, r, elapsed, track, n=23):
     raise RuntimeError("time out")
 
 
+def dimensional_test(mdl, mix):
+    """Independent unscaled comparison to the stated physical equations.
+
+    Langbert et al., 2607.12972v1, (1)-(3) and Table 1.
+    Langbert and Apai, 2602.10369v1, (A1)-(A2).
+    Each convention uses a Julian year and a natural log of pressure.
+    """
+    def warm(T):
+        return B(1)/2 + ((T-273)/5).atan()/B.pi()
+
+    def albedo(T):
+        return B("0.6") - (B("0.6")-B("0.2"))*warm(T)
+
+    alpha0 = albedo(B(288)) if mix else B("0.241")
+    V = 70*warm(B(288)) if mix else B("62.831")
+    for T,P,f in ((241, "0.0001", "-0.7"), (273, "0.033", "0.1"),
+                  (288, "0.0003", "0"), (334, "0.0009", "0.8")):
+        T,P,f = B(T),B(P),B(f)
+        ratio = P/B("0.0003")
+        heat = (1365*(1-albedo(T))/4 - 1365*(1-alpha0)/4
+                - B("2.2")*(T-288) + 8*ratio.log() - 50*f)
+        bar = V-70*warm(T)*((T-288)/10).exp()*ratio.sqrt()
+        feedback = -B("0.001")*(f-((T-275)/10).tanh())
+        raw = (heat/B("2e8")*(24*3600)*B("365.25"), bar/10**9, feedback)
+        state = Mat(3,1,[(T-273)/5,ratio.log(),f])
+        x,y,z = mdl.field(state).entries()
+        for rate, direct in zip((5*x,P*y,z), raw):
+            assert abs(rate-direct) < B("1e-35"), "dimensional source rates disagree"
+
+
 def certify(mix):
     mdl = Model(mix)
+    dimensional_test(mdl, mix)
     seeds = [chart(*v) for v in SEED[mix]]
+    assert len(seeds) == (3, 4)[mix], "primitive return crossing count changed"
+    limit = (B(58) / 100, B(19) / 100)[mix]
+    assert 0 < limit < 1, "advertised derivative threshold does not force contraction"
     r = B(2) ** -60
     err = pad(2, 1, r)
     residual = Mat(2, 1)
@@ -511,10 +545,11 @@ def certify(mix):
         A = K * A
         err = residual + A * pad(2, 1, r)
         elapsed += t
-    limit = (B(58) / 100, B(19) / 100)[mix]
-    assert maximum(err) < r
     for i in range(2):
-        assert sum(A[i, j].abs_upper() for j in range(2)) < limit
+        bound = sum(A[i, j].abs_upper() for j in range(2))
+        assert bound < 1, "return derivative fails the contraction test"
+        assert bound < limit, "return derivative exceeds the reported row bound"
+    assert maximum(err) < r
     trace = A[0, 0] + A[1, 1]
     assert abs(trace - B(("-0.4169", "0.08344")[mix])) < B(1) / 1000
     assert abs(elapsed - B(("15202.880052", "20324.244188")[mix])) < B(1) / 10**6
@@ -666,6 +701,7 @@ def full(blocks, mdl, t0):
     # the autonomous flow derivative has first column (1,0,0).
     for R in B1.values():
         for i in range(3):
+            assert R[i, 0].contains(int(i == 0)), "neutral tangent direction lost"
             R[i, 0] = int(i == 0)
     L = {n: D for n, _, _, _, D in blocks}
     uniform(C, jump, B1, L)

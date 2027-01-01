@@ -182,7 +182,9 @@ def arithmetic():
     beta=(B-1)/B
     inv=K*phases*step/(boost*(1-h)*beta*(beta-cut*step/2)*(gain-loss-price/(B-1)))
     assert F('17969.11447')<inv<F('17969.11449')<17970<20669
-    print("inverse at anchor",float(inv),"gain over prior percent",float(100*F(20669-17970,17970)))
+    gain_pct = 100 * (F(1,17970)/F(1,20669) - 1)
+    assert abs(gain_pct - F("15.02")) < F(1,200), "relative gain rounds to two places"
+    print("inverse at anchor",float(inv),"gain over prior percent",float(gain_pct))
     print("radius-one code, n | original | projected | exact")
     for n in (1,2,4,8,16,32):
         original=n+1
