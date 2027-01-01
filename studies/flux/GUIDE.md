@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flux) · [Full paper](../../docs/papers/flux.pdf) · [Source](../../studies/flux/paper.md) · [Lean](../../formal/Flux.lean)
 
-**24 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
+**23 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Each singular time separated from the others by a diffusion time costs at least 34 in the record after its first diffusion time. For Type I breakdown in the fourth moment norm the signed and absolute cubic statistics both scale as distance squared. Under a recurring profile hypothesis the limiting curve determines a weighted radial spectrum.
 

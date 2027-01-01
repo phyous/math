@@ -1,8 +1,8 @@
-# Attracting periodic orbits and false positive Lyapunov estimates in a four-feedback planetary climate model
+# Finite-time Lyapunov estimates on certified periodic orbits in a planetary climate model
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/thaw.pdf) · [Review](review.md) · [Lean](../../formal/Thaw.lean)
 
-At a setting illustrated as chaotic, a model planet can repeat its climate every 15,202.88 years. A test for chaos gives a positive result on this stable cycle even with exact trajectories over 12.5 million years.
+With the constants printed in the paper, a model climate repeats every 15,202.88 years. At a phase and direction we chose, the exact test gives +0.380 per million years after 25 resets. That is about 1% of the largest survey values.
 
 ## Reproduce the checks
 
@@ -12,9 +12,9 @@ From the repository root, run `python3 scripts/replay.py thaw` and `lean formal/
 uv run --python 3.12 check.py && uv run --python 3.12 challenge.py && uv run --python 3.12 check.py --bdf
 ```
 
-The interval replay checks both cycles, phase fractions and the nonlinear experiment. A separate BDF comparison changes the five-interval estimate from about +31.76 to −0.74 by changing tolerances and sharing steps.
+For an infinitesimal shift along the cycle, the estimate after 25 resets is positive for about 62% of starting phases. Interval bounds check the orbit, extrema and finite experiment separately. A numerical control varies solver tolerances and step sharing.
 
-The proof is local, with a specified phase and perturbation direction. Other attractors could coexist. The numerical control uses stated solver choices and cannot identify the cause of the published survey results.
+Our certified orbit does not match the 275 K trajectory in Figure 2. The proof covers one printed parameter setting and a rounded-constant comparison. It leaves other attractors possible and says nothing about how common chaos is in the survey.
 
 Checks the section correction, finite displacement scaling, cancellation of consecutive speed ratios and two bounds for repeated transverse contraction.
 

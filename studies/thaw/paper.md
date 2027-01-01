@@ -1,10 +1,12 @@
 ## Abstract
 
-A four-feedback climate model has been reported to produce chaos near the freezing point of water. At one of its illustrated chaotic settings, we certify a locally attracting periodic orbit. It crosses $273$ K upward three times every $15{,}202.880052$ years using the printed constants. Computing two reference quantities from their definitions, with values that round to the same table entries, gives an attracting orbit with four crossings every $20{,}324.244188$ years. On the first orbit and in a certified neighborhood, a particular two-trajectory test at the published separation and cadence gives $+0.380013\pm0.0001$ per million years after 25 resets. The true largest Lyapunov exponent is zero. The exact test through five resets gives a negative estimate. One ordinary numerical implementation of that shorter experiment gives about $+31.76$ per million years. We separate the effect of a finite observation window from the effect of numerical integration. We do not establish uniqueness of either attractor or infer how many of the reported chaotic classifications would change.
+Using the constants printed in Table 1 of Langbert, Apai and Malhotra, we certify a locally attracting periodic orbit at $c=-50$ W m$^{-2}$ and $T_f=275$ K. This orbit does not match the trajectory shown in their Figure 2. Our certificate applies only to the orbit we find. Its period is $15{,}202.880052$ years, with three upward crossings of $273$ K. Evaluating two reference constants from their definitions instead of their rounded entries gives a four-crossing cycle of $20{,}324.244188$ years.
+
+The largest Lyapunov exponent on each orbit is zero. On the first orbit we chose a starting phase and perturbation direction to make a finite-window effect visible. At the published separation and cadence, the exact two-trajectory test gives $-0.72566\pm0.0001$ per million years after five resets and $+0.380013\pm0.0001$ after 25. The positive value is about one hundredth of the largest values in the survey and cannot by itself explain them.
 
 ## Which climate, which test?
 
-[Langbert, Apai and Malhotra, §§2–3, Table 1 and Figure 2](https://arxiv.org/abs/2607.12972v1) study a three-variable model of planetary climate. Their survey reports positive largest Lyapunov estimates in 10.4% of 35,864 simulations. The motivation is physical. Ice can amplify cooling by reflecting more sunlight. A further negative feedback activating near the same temperature might intuitively promote stability, yet this overlap is where the simulations suggest the highest prevalence of chaos. Figure 2 contrasts limit cycles at activation temperatures $269$ and $273$ K with chaos at $267$ and $275$ K. We consider the **275 K** example.
+[Langbert, Apai and Malhotra, §§2–3, Table 1 and Figure 2](https://arxiv.org/abs/2607.12972v1) study a model in which ice can amplify cooling by reflecting more sunlight. A further feedback can act near the same temperature. How well does a positive estimate over a finite time distinguish chaos from motion along a stable cycle in this model? We consider the parameters given for the 275 K example with the constants printed in Table 1.
 
 The forcing is constant. Take stellar flux $S=S_0=1365$ W m$^{-2}$, fourth feedback strength $c=-50$ W m$^{-2}$ and volcanic outgassing $V/W_0=1$. We use a Julian year of 31,557,600 seconds and the natural logarithm. With temperature $T$ in kelvin, carbon dioxide partial pressure $P$ in bar and feedback $f$, define
 $$
@@ -25,7 +27,9 @@ The $300000$ comes from $10^9$ times the reference pressure. We compare two conv
 * **Table** uses $\alpha_0=0.241$ and $V=62.831$ literally.
 * **Reference** evaluates both at the reference temperature of 288 K. It uses $\alpha_0=0.6-0.4w(3)\simeq0.240966553$ and $V=70w(3)\simeq62.83085324$.
 
-This change has the scale of rounding the constants. The two settings define different vector fields.
+Both reference values round to the entries in Table 1. Using the unrounded values changes the vector field. We use the reference convention only as a check on sensitivity to this choice.
+
+**Scope of the comparison.** For the table convention, $\gamma_f=10^{-3}$ per year. On our certified orbit the minimum and maximum of $\log_{10}(P/\mathrm{bar})$ round to $-3.22$ and $-3.06$. Those of $f$ round to $-0.81$ and $0.23$. We did not reproduce the 275 K trajectory in Figure 2 (p. 7). The lower-right panel displays a visibly wider pressure range and its labeled feedback ticks run from $-0.4$ to $0.2$. We use the figure only to identify the comparison. The certificate establishes neither the dynamics of the trajectory in that panel nor which numerical settings produced it. Other attractors could coexist at the same parameters.
 
 Let $\phi_t$ denote the exact flow. We measure displacements in the source's transformed variables $(T,\log P,f)$ with the Euclidean norm. Thus in (1) use
 $$
@@ -35,7 +39,7 @@ At the start of each interval the displacement has length $d_0=10^{-8}$. Advance
 $$
  \widehat\lambda_N=\frac2N\log\prod_{i=1}^N\frac{d_i}{d_0}. \tag{2}
 $$
-The source requires at least five successful intervals and uses up to 25. We evaluate both lengths on the same trajectory, with no solver error in the theorem. The source removes a long transient. For an orbit we can put the end of that transient at any chosen phase by starting earlier on the orbit.
+The source requires at least five successful intervals and uses up to 25. We evaluate both lengths on the same trajectory. The source removes a long transient. The authors report that the sign and overall magnitude of their estimates were insensitive to moderate changes in $d_0$, $\Delta t$, integration duration and random initial conditions (§2.3, p. 6). They do not report a test of solver tolerance. For an orbit we can put the end of the transient at any chosen phase by starting earlier on the orbit.
 
 ## Results
 
@@ -71,7 +75,7 @@ An autonomous flow has a neutral direction on a periodic orbit because $D\phi_t(
 
 These are measures of phases, with a specified perturbation direction. They do not estimate frequencies under the survey's sampling scheme.
 
-The next result uses **finite displacements**. We take the table orbit and measure from the third crossing in the list. Advance exactly $1672.29835421088353092$ years to reach $X_*$. This is about year 11977 from the first crossing. This phase was selected by a numerical scan to make the sign effect visible, before enclosing the result. Set
+The next result uses **finite displacements**. We take the table orbit and measure from the third crossing in the list. Advance exactly $1672.29835421088353092$ years to reach $X_*$. This is about year 11977 from the first crossing. We chose a direction close to the flow and selected the phase by a numerical scan to make the sign effect visible before enclosing it. Set
 $$
  \mathcal B=X_*+\left([-2^{-43},2^{-43}]
           \times[-2^{-54},2^{-54}]\times[-2^{-54},2^{-54}]\right).
@@ -101,7 +105,7 @@ For comparison we used SciPy's backward differentiation formula (BDF) solver on 
 
 The exact value for this test is negative by (4). At $10^{-6}$ with separate steps the very first interval ended with a separation of about $0.00576$ from an initial $10^{-8}$. In an experiment on such a small difference, controlling error relative to the values of the state variables leaves considerable room for error in the separation. The estimates depend on the numerical implementation, and shared steps alone do not guarantee accuracy. The comparison includes roundoff in forming the initial displacement, in converting the pressure and at every reset. Even the initial floating-point addition can put the realized direction outside the narrow certified cone. Formula (4) refers to the specified experiment before numerical rounding. No part of the discrepancy is attributed exclusively to the integrator.
 
-This control illustrates an effect large enough to matter for the scale of $30$–$40$ per million years discussed in §4 of the first source. It does **not** determine the origin of their largest estimates. The source does not give the specific starting states, perturbation direction, solver tolerances or all unit conventions needed to replay those estimates. Its Figure 2 trajectories use longer integrations than the windows in (2). Chaotic invariant sets elsewhere in the phase space, or coexisting at the same parameters, remain possible. The proof gives a concrete test for an implementation before interpreting a positive sign as evidence of chaos.
+In this five-reset control, one numerical implementation produced a value comparable to the largest estimates of $30$–$40$ per million years reported in §4 of the source. The comparison includes initialization, integration and rounding at resets. We do not know whether numerical error affected the survey. The paper does not state the solver tolerances, whether the two trajectories shared integration steps, or the specific initial states and perturbation directions needed to replay those estimates. Figure 2 also uses longer integration times than our windows. This control gives a benchmark for implementations of (2).
 
 ## Proof of the cycles
 
@@ -136,6 +140,8 @@ $$
  t^{l+1}R,\qquad t^{l+1}S .
 $$
 These are interval inclusions with signs retained. For the derivative remainder, the coefficient at intermediate time $u$ is $DT_{l+1}(\phi_u(X))D\phi_u(X)$ by composition of flows. The strict bounds preclude a first exit and ensure existence through the step. The same argument bounds the velocity using $T'(t)+(l+1)t^lR$. Every accepted tube lies in $-14<x<25$, $-5<y<12$, $-1<z<1$, strictly within the source's $200$–$400$ K and $10^{-6}$–$1000$ bar bounds.
+
+For the extrema of the table orbit we also evaluate $(\log(0.0003)+y)/\log 10$ and $z$ on every accepted tube. All four bounds use strict inequalities. Pressure in these logarithmic units stays between $-3.225$ and $-3.055$, and feedback stays between $-0.815$ and $0.235$. For the reverse bounds we check starting boxes of accepted steps on each flight, including only points reached before the next section crossing. Some box has its entire log pressure below $-3.215$ and another has it above $-3.065$. The corresponding feedback witnesses are below $-0.805$ and above $0.225$. This proves the rounded extrema without assuming that any grid point is an extremum.
 
 The number of steps makes overestimation in repeated box mappings important. We use moving coordinates, a form of Lohner's method. For background on the Taylor and wrapping arguments see [Szczelina and Zgliczyński, §§3.1, 3.5–3.6](https://arxiv.org/abs/2206.13873). At a grid point enclose the solution family by
 $$
@@ -269,7 +275,7 @@ Its enclosures are near $0.162977$ after five and $115.603$ after 25 intervals. 
 
 The main distinction is between motion along a cycle and expansion away from it. The former alone produces an apparent finite growth rate because the climate evolves slowly during much of a cycle and rapidly during short transitions. A return map factors out the time shift. For a candidate periodic trajectory the section multipliers and a check of recurrence provide useful controls alongside the finite estimate.
 
-The general cautions about finite-time diagnostics are familiar. For a recent example using forced oscillators and a different false-positive mechanism, see [Niu, §5, pp. 12–13](https://arxiv.org/abs/2607.22475). The present calculation concerns the specific planetary benchmark, certifies the return maps for the two normalizations and bounds the nonlinear finite-separation procedure over the full measurement window. No general claim about BDF or the prevalence of chaos on planets follows.
+[Niu, §5, Table 1 on p. 8 and the recommendations on p. 15](https://arxiv.org/abs/2607.22475) already reports small positive two-trajectory estimates on regular orbits of forced oscillators. Niu also reports a false positive of the 0–1 test (p. 12). Here the additional result is a certificate for the planetary model. It covers the local return maps, the finite-separation experiment in a specified neighborhood and the sign at two window lengths. It gives no estimate of how often the effect occurs in a parameter survey.
 
 Run **uv run --python 3.12 check.py** for the proof and append **--bdf** for a separate run of the empirical comparison. The proof uses 150-bit Arb balls via python-flint. Numerical guesses for centers, step sizes, cuts and frames are checked by inclusions or inequalities. The empirical comparison depends on floating-point arithmetic and adaptive decisions and may give different values on other systems. The Lean file checks the event projection, finite rescaling, product cancellation and two inequalities for repeated transport. It does not formalize the differential equations or the interval computation.
 
@@ -278,4 +284,4 @@ Run **uv run --python 3.12 check.py** for the proof and append **--bdf** for a s
 * C. Langbert, D. Apai and R. Malhotra. [When Stabilizing Feedbacks Wreak Havoc in Habitable Planets](https://arxiv.org/abs/2607.12972v1), especially Table 1, §§2.1 and 2.3, Eq. (9), §3.1, Figure 2 and §4. [Journal record](https://doi.org/10.3847/2041-8213/ae8a43). The benchmark and section numbers here use the preprint.
 * C. Langbert and D. Apai. [Not Earth-like Yet Temperate?](https://arxiv.org/abs/2602.10369v1), Appendix A and Table 2.
 * R. Szczelina and P. Zgliczyński. [High-order Lohner-type algorithm for rigorous computation of Poincaré maps in systems of delay differential equations with several delays](https://arxiv.org/abs/2206.13873), §§3.1, 3.5–3.6.
-* K. Niu. [On the alleged chaos in periodically forced traveling-wave reductions of fractional WBBM models](https://arxiv.org/abs/2607.22475), §5.
+* K. Niu. [On the alleged chaos in periodically forced traveling-wave reductions of fractional WBBM models](https://arxiv.org/abs/2607.22475), §5 and pp. 8, 12, 15.

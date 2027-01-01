@@ -62,6 +62,30 @@
           ]
         ],
         "guard": "return derivative fails the contraction test"
+      },
+      {
+        "name": "Exclude the true pressure extremum from the reported rounding bin",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "B(\"-3.225\") < pressure",
+            "B(\"-3.215\") < pressure"
+          ]
+        ],
+        "guard": "pressure tube leaves its range"
+      },
+      {
+        "name": "Exclude the true feedback extremum from the reported rounding bin",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "< B(\"0.235\"),",
+            "< B(\"0.225\"),"
+          ]
+        ],
+        "guard": "feedback tube leaves its range"
       }
     ]
   }

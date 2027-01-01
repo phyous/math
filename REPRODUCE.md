@@ -100,16 +100,6 @@ uv run --python 3.12 challenge.py events.csv &&
 python3 exchange.py
 ```
 
-### [Planetary climate dynamics](studies/thaw/README.md)
-
-`thaw` · The interval replay checks both cycles, phase fractions and the nonlinear experiment. A separate BDF comparison changes the five-interval estimate from about +31.76 to −0.74 by changing tolerances and sharing steps.
-
-```sh
-uv run --python 3.12 check.py &&
-uv run --python 3.12 challenge.py &&
-uv run --python 3.12 check.py --bdf
-```
-
 ### [Analysis of Boolean functions](studies/grading/README.md)
 
 `grading` · Exact arithmetic covers 19 weighted cubes, all individual diagonal entries in the localized identity, 1,225 spectral identities and 30,430 profile steps. A separate numerical implementation tests 288 models.
@@ -1130,6 +1120,16 @@ python3 challenge.py
 ```sh
 python3 check.py &&
 python3 challenge.py
+```
+
+### [Planetary climate dynamics](studies/thaw/README.md)
+
+`thaw` · For an infinitesimal shift along the cycle, the estimate after 25 resets is positive for about 62% of starting phases. Interval bounds check the orbit, extrema and finite experiment separately. A numerical control varies solver tolerances and step sharing.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py &&
+uv run --python 3.12 check.py --bdf
 ```
 
 ### [Mathematical relativity](studies/horizon/README.md)

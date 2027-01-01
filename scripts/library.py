@@ -85,12 +85,6 @@ highlights = {
         "Event windows · Sarkar and Biswas",
         "https://arxiv.org/abs/2601.08356v3",
     ),
-    "thaw": (
-        "Planetary climate",
-        "A stable climate cycle can give a positive estimate in a test for chaos after 12.5 million simulated years.",
-        "Figure 2 · Langbert, Apai and Malhotra",
-        "https://arxiv.org/abs/2607.12972v1",
-    ),
     "ballots": (
         "Committee elections",
         "A finite pair of elections reveals why scoring only how many winners each voter approves can never guarantee a particular equal-budget rule.",

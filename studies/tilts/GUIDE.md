@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tilts) · [Full paper](../../docs/papers/tilts.pdf) · [Source](../../studies/tilts/paper.md) · [Lean](../../formal/Tilts.lean)
 
-**22 · Circuit complexity · Significant · 14/20** · Research draft awaiting independent review
+**21 · Circuit complexity · Significant · 14/20** · Research draft awaiting independent review
 
 With one schedule the best exponent certified by the formula is about 1.377310. A second schedule improves it to about 1.377017. For both formulas the analysis leaves less than a trillionth of uncertainty.
 

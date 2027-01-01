@@ -156,6 +156,23 @@ class Track:
         self.cur = 0
         self.cuts = []
         self.data = []
+        self.extrema_seen = [False] * 4
+        self.log_p0 = (B(3) / 10000).log()
+        self.ln10 = B(10).log()
+
+    def ranges(self, start, tube):
+        # Bound every point in the accepted interval. At the left endpoint
+        # the true orbit is still before the section return, even for the
+        # last accepted step. Such points give witnesses in the opposite
+        # direction for the four extrema.
+        pressure = (self.log_p0 + tube[1, 0]) / self.ln10
+        feedback = tube[2, 0]
+        assert B("-3.225") < pressure < B("-3.055"), "pressure tube leaves its range"
+        assert B("-0.815") < feedback < B("0.235"), "feedback tube leaves its range"
+        p = (self.log_p0 + start[1, 0]) / self.ln10
+        f = start[2, 0]
+        hits = p < B("-3.215"), p > B("-3.065"), f < B("-0.805"), f > B("0.225")
+        self.extrema_seen = [old or new for old, new in zip(self.extrema_seen, hits)]
 
     def step(self, t, h, G, U, Gp, Up, K, jac, point):
         if self.cur < len(self.times):
@@ -380,6 +397,8 @@ def flight(mdl, c, target, r, elapsed, track, n=23):
         else:
             raise ValueError("step failed", t, h, tube)
         assert h > B(1) / 10**8 and t + h < 7100
+        if track:
+            track.ranges(X, tube)
         x, y, z = tube.entries()
         assert x > -14 and x < 25 and y > -5 and y < 12 and z > -1 and z < 1
         count += 1
@@ -566,6 +585,8 @@ def certify(mix):
     )
     fraction(history, elapsed, mix)
     if track:
+        assert all(track.extrema_seen), "no witness for one of the four extrema"
+        print("Table extrema, rounded: log10(P/bar) -3.22 -3.06, f -0.81 0.23", flush=True)
         blocks = track.segments(elapsed)
         full(blocks, mdl, track.times)
 

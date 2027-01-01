@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#green) · [Full paper](../../docs/papers/green.pdf) · [Source](../../studies/green/paper.md) · [Lean](../../formal/Green.lean)
 
-**30 · Geometric analysis · Significant · 14/20** · Research draft awaiting independent review
+**29 · Geometric analysis · Significant · 14/20** · Research draft awaiting independent review
 
 A weighted measurement of the region above the threshold gives comparable control. Both errors enter linearly, and smooth examples show why that power cannot improve.
 
