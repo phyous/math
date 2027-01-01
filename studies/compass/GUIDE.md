@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#compass) · [Full paper](../../docs/papers/compass.pdf) · [Source](../../studies/compass/paper.md) · [Lean](../../formal/Compass.lean)
 
-**104 · Geometry and number theory · Significant · 13/20** · Research draft awaiting independent review
+**105 · Geometry and number theory · Significant · 13/20** · Research draft awaiting independent review
 
 Stand at a grid point and draw a circle through other points. Draw an arrow to each one. To look for a preference along an axis, double each arrow’s angle from horizontal. If the new arrows add to zero, the ring passes that test. Other angle multipliers detect different patterns. Bannai and Miezaki asked this in 2010 and settled the grids with few ideal classes. Dias bounded how large the imbalance can be on a typical ring. A bound on size cannot rule out an exact zero, which is what we rule out, on almost all rings rather than all of them.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#twist) · [Full paper](../../docs/papers/twist.pdf) · [Source](../../studies/twist/paper.md) · [Lean](../../formal/Twist.lean)
 
-**141 · Nonlinear dynamics · Minor · 9/20** · Research draft awaiting independent review
+**142 · Nonlinear dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 Imagine a ring of clocks where each one ticks a little later than the last. The delays add up to one full turn. Break a link and the ends start to catch up. Even if you reconnect just before the ends are half a turn apart, the remaining motion can still erase the wave.
 

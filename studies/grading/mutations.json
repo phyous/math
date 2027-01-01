@@ -1,0 +1,120 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "double the guaranteed decrease with the same estimates",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "SMOOTH_GAIN = Q(1, 10**6)",
+            "SMOOTH_GAIN = Q(2, 10**6)"
+          ]
+        ],
+        "guard": "claimed subtraction exceeds spectral obstruction"
+      },
+      {
+        "name": "round down past the new bound",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "19947104021",
+            "19947104019"
+          ]
+        ],
+        "guard": "rational race bound"
+      },
+      {
+        "name": "remove the half-step at the corner",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "SLOPE = Q(-1, 2)",
+            "SLOPE = Q(-1, 3)"
+          ]
+        ],
+        "guard": "trapezoid primitive"
+      },
+      {
+        "name": "raise the admissible central floor",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "Q(74, 100)",
+            "Q(78, 100)"
+          ]
+        ],
+        "guard": "central atom floor"
+      }
+    ]
+  },
+  {
+    "run": "stress.py",
+    "cases": [
+      {
+        "name": "claim half the majority example slope",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "19947104021",
+            "3900000000"
+          ]
+        ],
+        "guard": "claimed sensitivity bound fails"
+      },
+      {
+        "name": "weaken distance sharing",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "DENOMINATOR_SHARE = 1",
+            "DENOMINATOR_SHARE = 2"
+          ]
+        ],
+        "guard": "Schur identity"
+      },
+      {
+        "name": "replace the sensitive discrepancy constant by zero",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "LOCAL_COEFFICIENT = Q(2,9)",
+            "LOCAL_COEFFICIENT = 0"
+          ]
+        ],
+        "guard": "sensitive discrepancy"
+      },
+      {
+        "name": "forget to add one to the complementary distance",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "Q(1,1+r)-1",
+            "Q(1,max(1,r))-1"
+          ]
+        ],
+        "guard": "Schur identity"
+      },
+      {
+        "name": "reverse the commutator sign in the local identity",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "Rh[y][x]+hR[y][x]",
+            "Rh[y][x]-hR[y][x]"
+          ]
+        ],
+        "guard": "localized Stein identity"
+      }
+    ]
+  }
+]

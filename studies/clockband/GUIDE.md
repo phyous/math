@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockband) · [Full paper](../../docs/papers/clockband.pdf) · [Source](../../studies/clockband/paper.md) · [Lean](../../formal/Clockband.lean)
 
-**29 · Semiclassical dynamics · Significant · 14/20** · Research draft awaiting independent review
+**30 · Semiclassical dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Two ensembles can share the same explosion times and pair separations while only one admits a narrow energy peak. The other loses all probability from every window of that width. The distribution of starting points along each trajectory explains the difference.
 

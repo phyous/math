@@ -101,6 +101,16 @@ uv run --python 3.12 challenge.py &&
 uv run --python 3.12 check.py --bdf
 ```
 
+### [Analysis of Boolean functions](studies/grading/README.md)
+
+`grading` · Exact arithmetic covers 19 weighted cubes, all individual diagonal entries in the localized identity, 1,225 spectral identities and 30,430 profile steps. A separate numerical implementation tests 288 models.
+
+```sh
+python3 check.py &&
+python3 stress.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Quantum magnetism](studies/triplets/README.md)
 
 `triplets` · We regenerated the thermal and trial data. Independent checks covered short rings and 78 large-ring residues. The replay below verifies the supplied numbers. See §§9–11 for regeneration.

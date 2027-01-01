@@ -30,4 +30,4 @@ The checks are internal. No external referee decision is implied.
 
 ### Competition entry
 
-We submitted [Theorem 3 to Big O Speedrun](https://github.com/bigospeedrun/site/issues/45) on January 1, 2027 at 17:27 UTC for the depth-two Walsh–Hadamard table. The submission links to the [original paper](https://github.com/phyous/math/blob/82b65fb25c310c53010130a58a14c2295ba2e6e4/docs/papers/tilts.pdf) and requests a claimed entry. Review was pending at submission. The full circuit argument is written mathematics.
+We submitted [Theorem 3 to Big O Speedrun](https://github.com/bigospeedrun/site/issues/45) on January 1, 2027 at 17:27 UTC for the depth-two Walsh–Hadamard table. The submission links to the [original paper](https://github.com/phyous/math/blob/82b65fb25c310c53010130a58a14c2295ba2e6e4/docs/papers/tilts.pdf) and requests a claimed entry. [The organizers listed the result](https://github.com/bigospeedrun/site/issues/45#issuecomment-8287172774) at 1.377018 after rounding up. They checked the statement and scope. The proof remains a written claim.

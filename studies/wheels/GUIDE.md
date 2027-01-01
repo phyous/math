@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#wheels) · [Full paper](../../docs/papers/wheels.pdf) · [Source](../../studies/wheels/paper.md) · [Lean](../../formal/Wheels.lean)
 
-**10 · Extremal graph theory · Significant · 14/20** · Research draft awaiting independent review
+**11 · Extremal graph theory · Significant · 14/20** · Research draft awaiting independent review
 
 The test at size twelve uses 44 orders for revealing the point labels. A new estimate uses the constraint that a path of intersections must return to its starting point.
 

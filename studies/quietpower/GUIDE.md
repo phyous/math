@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#quietpower) · [Full paper](../../docs/papers/quietpower.pdf) · [Source](../../studies/quietpower/paper.md) · [Lean](../../formal/Quietpower.lean)
 
-**118 · Quantum thermodynamics · Minor · 11/20** · Research draft awaiting independent review
+**119 · Quantum thermodynamics · Minor · 11/20** · Research draft awaiting independent review
 
 The lowest noise ratio falls continuously from one. At a temperature ratio of three it is about 0.919. As the ratio approaches two from above, both the available power and the possible noise reduction vanish exponentially in the reciprocal distance to two.
 

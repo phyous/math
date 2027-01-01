@@ -3,7 +3,7 @@
   "finding": "Four six-edge stars set the sharp exponent 5 − D in a count used in the Sidorenko counterexample. A general rule predicts the leading probability for other graphs, including two exceptions at the dimension threshold.",
   "sha256": {
     "paper.md": "c6874eca78be30dacb864dbd2d07b32f3af4b465866f4b80d99e1c58cb748d33",
-    "review.md": "6ddf86397f5ad7e1109e3cbce0d1eb5a036afd4fdb1ab6562b7d96918c9dfe5a"
+    "review.md": "8fc85f6b730e2ccf1659d7de6a576359a03734b492fc7ec552a5cfeb9db5475b"
   },
   "premise": "proved-here",
   "question": "How large can the weighted nondirect probability be on the 28 allowed pairs and the full 33 pairs? Which dependencies give the main term for arbitrary graphs with fixed prescribed dimensions?",

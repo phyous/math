@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#triplets) · [Full paper](../../docs/papers/triplets.pdf) · [Source](../../studies/triplets/paper.md) · [Lean](../../formal/Triplets.lean)
 
-**09 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
+**10 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
 
 Suppose a thermal measurement leaves a small amount of weight outside the lowest state. If one competitor could carry all that weight, the inferred gap might be small. Excitation trials in many momentum sectors force some weight to be spread across orthogonal states.
 

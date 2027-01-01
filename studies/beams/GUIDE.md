@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#beams) · [Full paper](../../docs/papers/beams.pdf) · [Source](../../studies/beams/paper.md) · [Lean](../../formal/Beams.lean)
 
-**14 · Gravitational radiation and variational analysis · Significant · 14/20** · Research draft awaiting independent review
+**15 · Gravitational radiation and variational analysis · Significant · 14/20** · Research draft awaiting independent review
 
 We find the exact energy limit at every beam width and a duration-independent threshold for complete concentration when the balance law permits a mismatch. Long pulses favor opposite beams for maximum permanent distortion. At short durations smooth angular profiles can do better.
 

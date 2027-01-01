@@ -1,0 +1,40 @@
+{
+  "premise": "proved-here",
+  "question": "Can a polynomial threshold nearly attain both of the inequalities that give Lebedev’s universal sensitivity coefficient?",
+  "sharedContext": "All readers knew the reflected grading comparison. The two reviewers saw the proof plan before reconstructing the local estimate and proposing the smoothed test. The 288-model test uses different orthogonalization and arithmetic.",
+  "survivingClaim": "Every sign threshold of a polynomial of degree at most d on n Boolean inputs, for n,d positive and with sign zero positive, has uniform average sensitivity at most (5/√(2π) − 10⁻⁶)d√n.",
+  "hardStep": "A coordinate error on the insensitive slots appears to cost a factor √n. Entrywise multiplication after a single bit flip turns it into twice the trace deficit. A diagonal test depending on local sensitivity then cancels an uncontrolled trace.",
+  "formalScope": "StudyGrading.combine, smoothCost, obstruction and gain check the cancellation and scalar contradiction given test bounds and error estimates. They do not verify the operator estimates or binomial average.",
+  "objection": "Odd grades alone control the diagonal cost. Local weighting destroys cyclic cancellations. Smoothing can change the mass at zero or remove the first moment used to control the second primitive.",
+  "recheck": "Every adjacent pair has one odd endpoint. The new trace term was bounded via the commutator. A pair of shifts loses r² in positive mass and preserves the full first moment by oddness. All 9 altered claims and components were rejected.",
+  "summaryCheck": "Two readings of the proof confirm the sign convention, parity adjustment, small dimension comparison and the distinction between the 10⁻⁷ triangular argument and 10⁻⁶ smoothed argument. The latter gives a coefficient below 1.9947104021.",
+  "limits": "The optimal coefficient is unresolved. The improvement is very small. No gain for nonuniform distributions or practical threshold learning follows from the result alone.",
+  "search": {
+    "journals": {
+      "query": "Crossref average sensitivity polynomial threshold functions, DataCite threshold and average sensitivity",
+      "source": "https://doi.org/10.21203/rs.3.rs-11323154/v1",
+      "comparison": "The compensated coupling paper improves the coefficient to 8/√(2π). We use a later reflection and a second test identity."
+    },
+    "terminology": {
+      "query": "Gotsman Linial, Boolean surface area, threshold sensitivity, low moments, distance-two argument in arXiv and Hexagon",
+      "source": "https://hexagonmath.org/pdf/2611.00439v1",
+      "comparison": "The square count of Lemma 3 is used explicitly. It does not give the commutator or the local multiplier comparison."
+    },
+    "baseline": {
+      "query": "Average sensitivity universal coefficients on the public race, including December 19 discussion of stronger operator estimates",
+      "source": "https://bigospeedrun.com/other/average-sensitivity",
+      "comparison": "The verified row for issue 369 bounds the coefficient by a rational just above 5/√(2π). The stronger suggested operator comparisons were conjectures."
+    },
+    "source": {
+      "query": "Lebedev Theorem 1.1 and Lemma 2.1, weighted grades, reflection and the parity argument",
+      "source": "https://github.com/NLebedev/ptf-sensitivity/blob/a03d2eb2a3ac7976c3a63b5fe6e71f836c98d074/paper/threshold.pdf",
+      "comparison": "We keep the reflected grading. The commutator estimate, the local multiplier, and the obstruction from two related tests are the new parts."
+    }
+  },
+  "version": 1,
+  "finding": "For polynomial thresholds on the Boolean cube the average sensitivity is at most (5/√(2π) − 10⁻⁶) times the degree times √n. An identity tested near the center of the spectrum rules out approaching equality in two earlier bounds together.",
+  "sha256": {
+    "paper.md": "780918ef3d38cfa0b6673b39c1fdd1df6b3c62a74c5d6ebf4686d08e4b5b5644",
+    "review.md": "7c04596e9bb4b71539235512621a8f8777bb30102a4228f4ddc0f8b0b5eb37a9"
+  }
+}

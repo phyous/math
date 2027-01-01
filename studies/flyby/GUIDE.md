@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flyby) · [Full paper](../../docs/papers/flyby.pdf) · [Source](../../studies/flyby/paper.md) · [Lean](../../formal/Flyby.lean)
 
-**159 · Space geodesy · Minor · 9/20** · Research draft awaiting independent review
+**160 · Space geodesy · Minor · 9/20** · Research draft awaiting independent review
 
 Two asteroids can have the same mass and spin inertia and still pull differently on a spacecraft. We found cases where their pull is identical at every point of a flyby, even with perfect instruments. If the asteroid turns at a known constant rate, the spacecraft samples more of the gravity pattern and the exact ambiguity disappears in a finite model.
 

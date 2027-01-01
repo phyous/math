@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#watch) · [Full paper](../../docs/papers/watch.pdf) · [Source](../../studies/watch/paper.md) · [Lean](../../formal/Watch.lean)
 
-**157 · Quantum dynamics · Minor · 9/20** · Research draft awaiting independent review
+**158 · Quantum dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 In a quantum model a particle can spread out in a wave and still have exactly zero chance of appearing in certain places. We designed the shortest repeating routes that leave it nowhere to hide, even when a different check fails on each trip. On even grids, entire waves can fit along individual diagonals. There Ruge Lin had already shown on 3 December 2026 that 2n − 2 fixed detectors are needed and enough. We add connected routes, odd grids and skipped checks. On a 100-by-100 grid the shortest reliable loop with a skipped check takes 200 steps. On odd grids of side seven or more it takes only ten steps, but those ten steps must be repeated many times. On a 101-by-101 grid the ten-step loop needs more than 39 million steps on average from a random site.
 
