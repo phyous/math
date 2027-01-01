@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crossing) · [Full paper](../../docs/papers/crossing.pdf) · [Source](../../studies/crossing/paper.md) · [Lean](../../formal/Crossing.lean)
 
-**78 · General relativity · Significant · 13/20** · Research draft awaiting independent review
+**80 · General relativity · Significant · 13/20** · Research draft awaiting independent review
 
 At each order the test determines whether the whole curvature derivative is locally square integrable. It need not recover the tensor. Each missing reading costs one extra axis and each unmarked error costs two. The best worst-case sum of squared responses to a unit polarization for four axes is 1/9.
 

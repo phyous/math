@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#widths) · [Full paper](../../docs/papers/widths.pdf) · [Source](../../studies/widths/paper.md) · [Lean](../../formal/Widths.lean)
 
-**10 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
+**12 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
 
 On bounded launch regions of bounded energy, the symplectic width of data reaching radius R by time T is at most a constant times T/R for sufficiently large R and R/T. The obstruction also holds when energy and angular momentum are fixed at regular values. Any open set of finite lifetimes would need a dense set of multiple collision ends even after isolated binary impacts are continued.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tradewelfare) · [Full paper](../../docs/papers/tradewelfare.pdf) · [Source](../../studies/tradewelfare/paper.md) · [Lean](../../formal/Tradewelfare.lean)
 
-**59 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
+**61 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 The sharp fraction is explicit for every finite list of buyer type probabilities. A polynomial-time algorithm achieves it. Optimizing exactly is tractable for distinct scalar values and NP-hard when the list of product variants grows, even with only two positive values per buyer.
 

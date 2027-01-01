@@ -1,0 +1,40 @@
+{
+  "premise": "proved-here",
+  "question": "Does the count of ordered two-by-two identities dominate the cube of the edit fraction, and which longer two-row patterns admit polynomial removal?",
+  "sharedContext": "Two readers saw the ordered removal question and earlier results before the proof. They found a different polynomial estimate and the crossing example for the identity respectively. The second reader subsequently supplied the sharper projection proof. Both checked the revision.",
+  "survivingClaim": "Theorems 1–3 and §8. The identity exponent is between four and six. Opposite columns allow arbitrary alternations with polynomial removal, and the one-run exponent in large hosts and the short-span and marker powers are sharp.",
+  "hardStep": "Control new copies created by edits. Insert columns preserving a running order, charge projection losses to earlier pairs and handle repeated runs by isolating marked entries.",
+  "formalScope": "Lean checks changes of pair order, insertions and the two inequalities for a repeated run. Global sampling, lower examples, simultaneous repairs and the weighted transfer are written proofs.",
+  "objection": "Erasing one repeated group can leave a copy inside a crossing. A second risk is a new copy spanning more than one crossing after the proposed repairs.",
+  "recheck": "The repeated ++-- test falsified the first rule. Changing q(c−1)+1 positions of a shortest run fixes the cost. Both readers rechecked this proof. The independent replay checks 787 orders, in addition to the shortest-path, pivot and span tests.",
+  "summaryCheck": "The reader who worked on projections restated the identity interval, the large-host condition and the requirement of opposite bits in every column. We checked those qualifications against the theorem statements.",
+  "limits": "No exact identity exponent, equal-bit generalization or smaller obstruction for Big O Speedrun is claimed.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles ordered matrix removal, induced removal ordered binary matrices, polynomial removal identity matrix and ordered matchings.",
+      "source": "https://doi.org/10.37236/12629",
+      "comparison": "Ordered matchings are noninduced. The present repair must respect both labels, every zero and both linear orders."
+    },
+    "terminology": {
+      "query": "Weakly separated set systems, Davenport–Schinzel matrix property testing, row permutation symmetry, entry-disjoint ordered copies.",
+      "source": "https://arxiv.org/abs/1609.04235",
+      "comparison": "Theorems 1.2 and 1.5 treat disjoint copies or families closed under permutations. The transpose gives qualitative existence in the one-run case."
+    },
+    "baseline": {
+      "query": "HexagonMath, arXiv and GitHub for ordered binary matrix removal, the 2-by-2 identity, column duplication and alternating words.",
+      "source": "https://hexagonmath.org/pdf/2612.00090v1",
+      "comparison": "Proposition 8 and Theorem 9 give powers eight for stripes and sixteen for the identity. The new large-host stripe power is three and the identity upper bound is six. The related duplication theorem already covers two runs qualitatively."
+    },
+    "source": {
+      "query": "DataCite titles polynomial removal, then Lupini's cubic question, chain repair, weighted span and markers.",
+      "source": "https://doi.org/10.5281/zenodo.23618367",
+      "comparison": "Lupini proves polynomial removal for the identity and asks for a cubic bound. We disprove both that estimate and his proposed descent condition while tightening his cube-root transfer."
+    }
+  },
+  "version": 1,
+  "finding": "The proposed cubic bound for the ordered two-by-two identity fails. Its removal exponent lies between four and six. Every two-row pattern whose columns have unequal bits admits polynomial removal.",
+  "sha256": {
+    "paper.md": "9af996862d0a664aaf00b92577f18746461fa91e354fc66321d33e523b2d0e3d",
+    "review.md": "e6939cede388536b0b8c85dd7b41bd35490d8deed2c3c87eacb900838b7900d8"
+  }
+}

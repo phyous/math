@@ -24,6 +24,16 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum statistical mechanics](studies/counting/README.md)
+
+`counting` · Exact calculations compare 204 cumulants, 168 edge moments and 75 pairs of line and ring measurements. Further tests change the signs, coefficients and boundaries.
+
+```sh
+python3 check.py &&
+python3 challenge.py &&
+python3 wrapping.py
+```
+
 ### [Quantum many-body physics](studies/bandflow/README.md)
 
 `bandflow` · The replay recovers mixed derivatives of a two-particle Green function and checks the chiral level pairing on spin-one rings of lengths six through ten.
@@ -75,6 +85,17 @@ python3 challenge.py
 
 ```sh
 python3 check.py &&
+python3 challenge.py
+```
+
+### [Combinatorics](studies/ordered/README.md)
+
+`ordered` · The replay includes exact repair distances on all 65,536 four-by-four hosts, 4,316,352 projection tests, repeated-pattern constructions, marked samples and fractional span checks.
+
+```sh
+python3 check.py &&
+python3 pivots.py &&
+python3 span.py &&
 python3 challenge.py
 ```
 

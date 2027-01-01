@@ -1,0 +1,257 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Use equal bit frequencies on both sides of a wall",
+        "edits": [
+          [
+            "check.py",
+            "2 ** bits.count(0)",
+            "1 ** bits.count(0)"
+          ]
+        ],
+        "guard": "normalization",
+        "target": "component"
+      },
+      {
+        "name": "Replace the periodic closing edge by a self edge",
+        "edits": [
+          [
+            "check.py",
+            "bits[(i + 1) % length]",
+            "bits[min(i+1,length-1)]"
+          ]
+        ],
+        "guard": "ring parity",
+        "target": "component"
+      },
+      {
+        "name": "Change the predicted mean",
+        "edits": [
+          [
+            "check.py",
+            "== Q(4, 9) and",
+            "== Q(5, 9) and"
+          ]
+        ],
+        "guard": "bulk mean",
+        "target": "component"
+      },
+      {
+        "name": "Remove the negative surface contribution",
+        "edits": [
+          [
+            "check.py",
+            "== -Q(4, 81)",
+            "== Q(0)"
+          ]
+        ],
+        "guard": "surface variance",
+        "target": "component"
+      },
+      {
+        "name": "Ignore the ring term at the winding threshold",
+        "edits": [
+          [
+            "check.py",
+            "factorial(n) * (-Q(4, 9)) ** n",
+            "0"
+          ]
+        ],
+        "guard": "first wrap",
+        "target": "component"
+      },
+      {
+        "name": "Replace the logarithmic subtraction by addition",
+        "edits": [
+          [
+            "check.py",
+            "raw[k] - correction",
+            "raw[k] + correction"
+          ]
+        ],
+        "guard": "bulk variance",
+        "target": "component"
+      },
+      {
+        "name": "Count the boundary correction once for each site",
+        "edits": [
+          [
+            "check.py",
+            "n * bulk[k] + surface[k]",
+            "n * (bulk[k] + surface[k])"
+          ]
+        ],
+        "guard": "interval boundary",
+        "target": "component"
+      },
+      {
+        "name": "Scale the ring length incorrectly",
+        "edits": [
+          [
+            "check.py",
+            "ring[k] == n * bulk[k]",
+            "ring[k] == (n-1) * bulk[k]"
+          ]
+        ],
+        "guard": "whole ring",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "Reverse the on-site energy with the same variance",
+        "edits": [
+          [
+            "challenge.py",
+            "amplitude * 3 * sign * count",
+            "-amplitude * 3 * sign * count"
+          ]
+        ],
+        "guard": "asymmetric boundary",
+        "target": "component"
+      },
+      {
+        "name": "Force a symmetric third moment",
+        "edits": [
+          [
+            "challenge.py",
+            "12 * sign",
+            "0"
+          ]
+        ],
+        "guard": "asymmetric boundary",
+        "target": "component"
+      },
+      {
+        "name": "Lose the right endpoint of the interval",
+        "edits": [
+          [
+            "challenge.py",
+            "right = (j + 1) % sites",
+            "right = (j + 1) % n"
+          ]
+        ],
+        "guard": "asymmetric boundary",
+        "target": "component"
+      },
+      {
+        "name": "Change the sign of the telescoping difference",
+        "edits": [
+          [
+            "challenge.py",
+            "-= 2 * amplitude",
+            "+= 2 * amplitude"
+          ]
+        ],
+        "guard": "asymmetric boundary",
+        "target": "component"
+      },
+      {
+        "name": "Move a single mass in the convolution",
+        "edits": [
+          [
+            "challenge.py",
+            "(-1, 4)",
+            "(1, 4)"
+          ]
+        ],
+        "guard": "convolution",
+        "target": "component"
+      },
+      {
+        "name": "Use an open support on the ring",
+        "edits": [
+          [
+            "challenge.py",
+            "sites = n if closed else n + 1",
+            "sites = n + 1"
+          ]
+        ],
+        "guard": "closing seam",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "wrapping.py",
+    "cases": [
+      {
+        "name": "Omit cyclic monomials",
+        "edits": [
+          [
+            "wrapping.py",
+            "factorial(n) if n == order else 0",
+            "0"
+          ]
+        ],
+        "guard": "closed winding",
+        "target": "component"
+      },
+      {
+        "name": "Count a cycle twice",
+        "edits": [
+          [
+            "wrapping.py",
+            "factorial(n) if n == order else 0",
+            "2*factorial(n) if n == order else 0"
+          ]
+        ],
+        "guard": "closed winding",
+        "target": "component"
+      },
+      {
+        "name": "Lose one spin flip",
+        "edits": [
+          [
+            "wrapping.py",
+            "(1 << j) | (1 << ((j + 1) % length))",
+            "(1 << j)"
+          ]
+        ],
+        "guard": "neighbor interaction",
+        "target": "component"
+      },
+      {
+        "name": "Include a field on the extra open site",
+        "edits": [
+          [
+            "wrapping.py",
+            "n - 2 * (w & ((1 << n) - 1)).bit_count()",
+            "n - 2 * w.bit_count()"
+          ]
+        ],
+        "guard": "single term",
+        "target": "component"
+      },
+      {
+        "name": "Reverse the surface sign",
+        "edits": [
+          [
+            "wrapping.py",
+            "surface = -sum",
+            "surface = sum"
+          ]
+        ],
+        "guard": "linear and constant",
+        "target": "component"
+      },
+      {
+        "name": "Count connected spans beyond the actual cutoff",
+        "edits": [
+          [
+            "wrapping.py",
+            "2 * line[i - 1][order]",
+            "line[i - 1][order]"
+          ]
+        ],
+        "guard": "connected intervals",
+        "target": "component"
+      }
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#curvature) · [Full paper](../../docs/papers/curvature.pdf) · [Source](../../studies/curvature/paper.md) · [Lean](../../formal/Curvature.lean)
 
-**86 · Flame propagation and homogenization · Significant · 13/20** · Research draft awaiting independent review
+**88 · Flame propagation and homogenization · Significant · 13/20** · Research draft awaiting independent review
 
 The derivative estimate holds at every strength above an exponentially small diffusivity and at every positive diffusivity outside the excluded set. A nonsymmetric three-wave example has exactly one positive crossing of the unsmoothed speed and a unique global maximum for every sufficiently weak amplitude.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lagrangians) · [Full paper](../../docs/papers/lagrangians.pdf) · [Source](../../studies/lagrangians/paper.md) · [Lean](../../formal/Lagrangians.lean)
 
-**23 · Extremal graph theory and finite geometry · Significant · 14/20** · Research draft awaiting independent review
+**25 · Extremal graph theory and finite geometry · Significant · 14/20** · Research draft awaiting independent review
 
 The bound holds on 28 pairs for D ≥ 5 and on all 33 pairs for D ≥ 6. For D ≥ 39 the full weighted sum is asymptotic to 4q^(5−D). The general classification requires D ≥ T−1, where T is the sum of the prescribed dimensions.
 

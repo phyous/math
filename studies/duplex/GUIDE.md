@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#duplex) · [Full paper](../../docs/papers/duplex.pdf) · [Source](../../studies/duplex/paper.md) · [Lean](../../formal/Duplex.lean)
 
-**138 · Celestial mechanics · Minor · 9/20** · Research draft awaiting independent review
+**140 · Celestial mechanics · Minor · 9/20** · Research draft awaiting independent review
 
 Prescribe either word and the remaining raw weights form a universal output law. We characterize which rules for combining the readings preserve universality on the strength of this property alone. Universality of the full pair on these levels remains open.
 

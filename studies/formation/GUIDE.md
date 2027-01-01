@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#formation) · [Full paper](../../docs/papers/formation.pdf) · [Source](../../studies/formation/paper.md) · [Lean](../../formal/Formation.lean)
 
-**93 · Swarm robotics · Significant · 13/20** · Research draft awaiting independent review
+**95 · Swarm robotics · Significant · 13/20** · Research draft awaiting independent review
 
 Two robots running the same program at the same spot might never separate. A perfectly symmetric group might also keep turning copies of itself in lockstep. Bouzid and Lamani showed in 2011 that the second obstacle settles the matter when robots start and finish at separate points. We allow robots to share a spot, targets with several robots per spot, and any starting arrangement. We found that checking both obstacles is then enough to determine how many different programs the group needs.
 

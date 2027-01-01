@@ -2676,5 +2676,36 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i in [40, 100, 160, 220, 300]:
             label(mx(i), 282, str(i), white, 18)
         label(367, 317, "Sites on the ring", white, 20)
+    elif k == "counting":
+        label(52, 29, "Probability of each outcome", white, 20, "start", True)
+        for y0 in (0, 10, 20, 30, 40):
+            h = 236 - 4.12 * y0
+            rule(h, 100, 645)
+            label(82, h + 6, f"{y0}%", white, 17, "end")
+        for out, prob in ((-3, 40), (1, 40), (2, 10), (6, 10)):
+            x = 135 + (out + 3) * 52.5
+            c = q if out < 0 else p
+            h = 236 - 4.12 * prob
+            box(x - 17, h, 34, 236 - h, c, 0.91, 4)
+            label(x, h - 10, f"{prob}%", c, 18, "middle", True)
+        x0 = 135 + 3 * 52.5
+        path([(x0, 43), (x0, 236)], white, 1.5, 0.6, dash)
+        for i in range(-3, 7):
+            label(135 + (i + 3) * 52.5, 262, str(i).replace("-", "−"), white, 18)
+        label(368, 310, "Measurement minus its mean", white, 20)
+    elif k == "ordered":
+        label(58, 29, "Copy density ÷ (edit fraction)³", white, 20, "start", True)
+        for r in range(5):
+            y0 = 236 - 43 * r
+            rule(y0, 92, 651)
+            label(73, y0 + 6, str(r), white, 18, "end")
+        for i, t in enumerate((2, 3, 5, 9, 17, 33, 65)):
+            x = 126 + 81 * i
+            r = 4 / (t - 1)
+            h = 236 - 43 * r
+            box(x - 21, h, 42, 236 - h, p, 0.95, 1)
+            label(x, h - 10, f"{r:g}", p, 18, "middle", True)
+            label(x, 265, str(t), white, 18)
+        label(370, 307, "Number of row batches", white, 20)
     else:
         raise ValueError(k)

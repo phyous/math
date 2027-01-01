@@ -1,0 +1,125 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "Erase only one letter group in every shortest run",
+        "edits": [
+          [
+            "check.py",
+            "flipcount = shortest*(c-1)+1",
+            "flipcount = c"
+          ]
+        ],
+        "guard": "run hitting distance",
+        "target": "headline"
+      },
+      {
+        "name": "Omit one factor of the batch size",
+        "edits": [
+          [
+            "check.py",
+            "predicted = m*b*b*prod",
+            "predicted = m*b*prod"
+          ]
+        ],
+        "guard": "crossing count formula",
+        "target": "headline"
+      },
+      {
+        "name": "Claim half the distance on crossing examples",
+        "edits": [
+          [
+            "check.py",
+            "d = m*b*flipcount",
+            "d = (m*b*flipcount)//2"
+          ]
+        ],
+        "guard": "packed distance sandwich",
+        "target": "headline"
+      },
+      {
+        "name": "Leave marker cuts inside a crossing",
+        "edits": [
+          [
+            "check.py",
+            "mark = '-' if i//2 < j//2 else ''",
+            "mark = '-' if i < j else ''"
+          ]
+        ],
+        "guard": "triangular marker repair",
+        "target": "headline"
+      },
+      {
+        "name": "Charge only one flip per copy",
+        "edits": [
+          [
+            "check.py",
+            "f <= h-1 + 2*count",
+            "f <= h-1 + count"
+          ]
+        ],
+        "guard": "flip-to-copy count",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "span.py",
+    "cases": [
+      {
+        "name": "Round all radii in the same direction",
+        "edits": [
+          [
+            "span.py",
+            "if (i+int(r)) % 2",
+            "if False"
+          ]
+        ],
+        "guard": "rounded radius lost cover",
+        "target": "component"
+      },
+      {
+        "name": "Drop transitive closure of earlier comparisons",
+        "edits": [
+          [
+            "span.py",
+            "time[x][y] = min(time[x][y], w)",
+            "time[x][y] = time[x][y]"
+          ]
+        ],
+        "guard": "activation order is cyclic",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "pivots.py",
+    "cases": [
+      {
+        "name": "Omit simultaneous projection losses",
+        "edits": [
+          [
+            "pivots.py",
+            "gain*gain <= 8*q",
+            "gain*gain <= 2*q"
+          ]
+        ],
+        "guard": "projected future increase",
+        "target": "component"
+      },
+      {
+        "name": "Reverse the stable order of the pivot",
+        "edits": [
+          [
+            "pivots.py",
+            "key=lambda i: -bit(y, i)",
+            "key=lambda i: bit(y, i)"
+          ]
+        ],
+        "guard": "fresh pair ledger",
+        "target": "component"
+      }
+    ]
+  }
+]

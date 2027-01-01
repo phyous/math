@@ -2,8 +2,8 @@
   "version": 1,
   "finding": "With one practice draw per option, an online selector can guarantee at least 1/2,445 of the expected value available in hindsight under any matroid constraint. The guarantee rises by 20.19% even when the arrival order can depend on every draw and every random bit.",
   "sha256": {
-    "paper.md": "633f5c89867336462369919528565c2123c098721ef3b3c84657f82f88a20436",
-    "review.md": "ab8e11653fee8476761463da00e645a8e58c2b62fab53ed105e35fabfb2295b9"
+    "paper.md": "8f6a1eb6371460c83959751a41ef26815b7f7df658a401dbb33db3baa6cc0447",
+    "review.md": "f5197599cc52aa9ebdf1ded14c6188c2efe325b93f14f9a500c663c6ad72c93e"
   },
   "premise": "proved-here",
   "question": "Can the guarantee exceed the rational bound of skudo492 for a matroid prophet who gets one sample per item and faces a permutation informed by the values, the samples and the entire seed?",

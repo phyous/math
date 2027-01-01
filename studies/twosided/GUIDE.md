@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#twosided) · [Full paper](../../docs/papers/twosided.pdf) · [Source](../../studies/twosided/paper.md) · [Lean](../../formal/Twosided.lean)
 
-**73 · Integer 3SUM · Significant · 13/20** · Research draft awaiting independent review
+**75 · Integer 3SUM · Significant · 13/20** · Research draft awaiting independent review
 
 At 19:58 UTC on January 1 this was the first entry on Big O Speedrun’s 3SUM board, marked Claimed. The organizers checked the problem statement. The proof and scripts await independent verification.
 

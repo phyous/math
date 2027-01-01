@@ -10,7 +10,7 @@ The exact numerical checks use a separate network elimination for the entire fam
 
 The 207-module pinned Lean 4.34.1 development compiled locally and a fresh kernel replay through the submission root passed. The board and verifier issue searches were repeated at 07:32 UTC on January 1, 2027. The statement file matched the challenge byte for byte. The two endpoints and ten intermediate declarations reported only extensionality of propositions, classical choice and quotient soundness. The standalone arithmetic proof passed locally in Lean 4.37.1. The competition has additional external checks.
 
-We submitted the [full Lean proof](https://github.com/phyous/contingency-tables-154521484-lean/tree/341db6fae9bfd3023ed547b49b64240b287a6bcd) of the bound $154.521484d^{11}$ to [Big O Speedrun, issue 477](https://github.com/bigospeedrun/verifier/issues/477) on January 1, 2027 at 11:32 UTC. The local replay passed. External verification was pending at submission. The additional estimate in §8 is outside the submitted Lean statement.
+We submitted the [full Lean proof](https://github.com/phyous/contingency-tables-154521484-lean/tree/341db6fae9bfd3023ed547b49b64240b287a6bcd) of the bound $154.521484d^{11}$ to [Big O Speedrun, issue 477](https://github.com/bigospeedrun/verifier/issues/477) on January 1, 2027 at 11:32 UTC. On January 1 the [official verifier returned Lean Verified](https://github.com/bigospeedrun/verifier/issues/477#issuecomment-8290323581) for that exact coefficient and pinned source. The additional estimate in §8 is outside the submitted Lean statement.
 
 ## Re-review of the stronger estimate
 

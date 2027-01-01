@@ -26,6 +26,7 @@ import formal.Compass
 import formal.Corner
 import formal.Coronagraph
 import formal.Corridors
+import formal.Counting
 import formal.Crease
 import formal.Crescent
 import formal.Critical
@@ -104,6 +105,7 @@ import formal.Oracle
 import formal.Orbitclock
 import formal.Orbitphase
 import formal.Ordercost
+import formal.Ordered
 import formal.Origami
 import formal.Pairing
 import formal.Partners

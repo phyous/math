@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dispersion) · [Full paper](../../docs/papers/dispersion.pdf) · [Source](../../studies/dispersion/paper.md) · [Lean](../../formal/Dispersion.lean)
 
-**04 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
+**05 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
 
 The result respects total spin for rotation-invariant interactions. Local probes detect every spectral window at every momentum, even at a crossing or a threshold.
 

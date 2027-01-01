@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#flagrows) · [Full paper](../../docs/papers/flagrows.pdf) · [Source](../../studies/flagrows/paper.md) · [Lean](../../formal/Flagrows.lean)
 
-**120 · Algorithms · Minor · 12/20** · Research draft awaiting independent review
+**122 · Algorithms · Minor · 12/20** · Research draft awaiting independent review
 
 The extra labels fit on the output side of the multiplication. A counting argument shows why they need no larger bound on the number of rows accessible from each input. This makes the cancellation affordable.
 

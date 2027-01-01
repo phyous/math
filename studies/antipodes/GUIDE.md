@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#antipodes) · [Full paper](../../docs/papers/antipodes.pdf) · [Source](../../studies/antipodes/paper.md) · [Lean](../../formal/Antipodes.lean)
 
-**67 · Information theory · Significant · 14/20** · Research draft awaiting independent review
+**69 · Information theory · Significant · 14/20** · Research draft awaiting independent review
 
 Each batch adds one to its own size as a factor. Multiply those factors and subtract one to get the largest dimension. With bounded sensitivity, the amount of noise the fewest yes-or-no answers can tolerate jumps as the dimension passes a power of two minus one.
 

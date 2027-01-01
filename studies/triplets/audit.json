@@ -2,8 +2,8 @@
   "version": 1,
   "finding": "For every spin-one antiferromagnetic Heisenberg ring of at least 2,304 sites at unit coupling, the gap exceeds 0.392. The proof allows odd lengths and any rotation of the closing bond.",
   "sha256": {
-    "paper.md": "e3e42a93fbf0e1b55d6ed318734de4bf941c09f2509c5ba33f45f933c8a475cf",
-    "review.md": "ff4fe5ae1eb7f0683a880271dce8243091d1361635446823ad1093b145c5ed7a"
+    "paper.md": "710d586bf4a411ce28daa4b95f5f06182de1fa4284376dfc9a33f6bed0ba7987",
+    "review.md": "02250c5963cd0c8e71332345abc5614e0a7184719d6a523cecad56f350f782ce"
   },
   "premise": "proved-here",
   "question": "Can the certified lower bound on the periodic spin-one Heisenberg gap be increased on every even length from 2304 onward?",

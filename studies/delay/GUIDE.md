@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#delay) · [Full paper](../../docs/papers/delay.pdf) · [Source](../../studies/delay/paper.md) · [Lean](../../formal/Delay.lean)
 
-**89 · Strong gravitational lensing and stellar dynamics · Significant · 13/20** · Research draft awaiting independent review
+**91 · Strong gravitational lensing and stellar dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 The sharp error law separates uncertainty in the stellar population, the absence of weakly bound stars and errors in the measured line profiles. For a quadratic energy law, four velocity readings at each of eight positions attain the predicted order at positive resolution.
 

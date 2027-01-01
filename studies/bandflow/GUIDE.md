@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bandflow) · [Full paper](../../docs/papers/bandflow.pdf) · [Source](../../studies/bandflow/paper.md) · [Lean](../../formal/Bandflow.lean)
 
-**01 · Quantum many-body physics · Significant · 17/20** · Research draft awaiting independent review
+**02 · Quantum many-body physics · Significant · 17/20** · Research draft awaiting independent review
 
 A charged probe can reach a chosen momentum by twisting the ring. In the spin-one Heisenberg chain with small uniform axial chirality, we identify the exact couplings at which the minimum in charge one switches momentum on large rings.
 
