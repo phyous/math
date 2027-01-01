@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#supports) · [Full paper](../../docs/papers/supports.pdf) · [Source](../../studies/supports/paper.md) · [Lean](../../formal/Supports.lean)
 
-**131 · Mechanical design · Minor · 11/20** · Research draft awaiting independent review
+**134 · Mechanical design · Minor · 11/20** · Research draft awaiting independent review
 
 To hold a load off center, the supports on that side have to push harder. Once those hit their limits, moving the load another inch can make balance impossible. We can now work out the safe region for every pair of missing supports at once.
 

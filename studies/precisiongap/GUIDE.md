@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#precisiongap) · [Full paper](../../docs/papers/precisiongap.pdf) · [Source](../../studies/precisiongap/paper.md) · [Lean](../../formal/Precisiongap.lean)
 
-**29 · Quantum metrology · Significant · 16/20** · Research draft awaiting independent review
+**31 · Quantum metrology · Significant · 16/20** · Research draft awaiting independent review
 
 At the maximally mixed state, with d parameters in dimension d, the collective benchmark equals d, the relaxation grows as d to the power 3/2 and the single-copy cost grows as d squared. An explicit 25-parameter Pauli example gives the three exact costs 25, 125 and 156.25.
 

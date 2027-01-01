@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induction) · [Full paper](../../docs/papers/induction.pdf) · [Source](../../studies/induction/paper.md) · [Lean](../../formal/Induction.lean)
 
-**01 · Magnetohydrodynamics · Significant · 19/20** · Research draft awaiting independent review
+**02 · Magnetohydrodynamics · Significant · 19/20** · Research draft awaiting independent review
 
 When magnetic diffusivity matches viscosity, vorticity supplies an extra growing mode. Near that value, staying close to the fluid collapse has probability zero under every nondegenerate joint Gaussian law. Just inside a stable interval, both fields can become singular in the coupled equations. Under a rank-four hypothesis this occurs on an open set of launches.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bose) · [Full paper](../../docs/papers/bose.pdf) · [Source](../../studies/bose/paper.md) · [Lean](../../formal/Bose.lean)
 
-**110 · Statistical physics · Significant · 13/20** · Research draft awaiting independent review
+**113 · Statistical physics · Significant · 13/20** · Research draft awaiting independent review
 
 One way to group particles is to count how many share the same energy state. Another comes from all the ways identical particles can trade places in the calculation. Even if six particles share one state, they could trade places in two separate groups of three. Holzmann and Krauth showed in 1999 how the average number of long cycles follows from how full the states are. The gap between our two records comes from that relation. We add the joint law of the two records and their independence in the limit.
 

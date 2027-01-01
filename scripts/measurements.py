@@ -1454,5 +1454,109 @@ def draw(k, p, q, elem, point, glint, path, oval):
             path([(x, 286), (x, 302)], q, 2)
         path([(305, 294), (415, 294)], q, 2)
         label(438, 301, "One turn", q, 20, "start", True)
+    elif k == "motions":
+        from math import cos
+
+        for i in range(5):
+            yy = 251 - i * 46
+            rule(yy, 90, 650)
+            label(76, yy + 6, f"{i * 25}%", white, 17, "end")
+            label(92 + 139 * i, 279, f"{i / 4:g}", white, 19)
+        for color, name, x in [(p, "First plane", 130), (q, "Second plane", 374)]:
+            box(x, 17, 17, 17, color, 0.96, 3)
+            label(x + 26, 33, name, color, 21, "start", True)
+        for col in (p, q):
+            path(
+                [
+                    (
+                        92 + 556 * t / 100,
+                        251
+                        - 184
+                        * (
+                            cos(1.42 * t / 100) ** 2
+                            if col == p
+                            else 1 - cos(1.42 * t / 100) ** 2
+                        ),
+                    )
+                    for t in range(101)
+                ],
+                col,
+                4,
+            )
+        label(367, 313, "Time", white, 20)
+    elif k == "defect":
+        data = [
+            0.87160046563,
+            0.95066357325,
+            0.98119964567,
+            0.99255660598,
+            0.99688275257,
+            0.99862041081,
+            0.99936183853,
+            0.99969553335,
+        ]
+        other = [
+            0.87558996875,
+            0.95181639542,
+            0.98150195470,
+            0.99263337470,
+            0.99690204709,
+            0.99862524379,
+            0.99936304770,
+            0.99969583574,
+        ]
+
+        def ydefect(a):
+            return 66 + (1 - a) * 1280
+
+        for a in (1, 0.95, 0.9, 0.85):
+            yy = ydefect(a)
+            rule(yy, 87, 652)
+            label(74, yy + 6, f"{a:.2f}", white, 18, "end")
+        for x0, c, txt in [(95, p, "Simulated shear"), (378, q, "First correction")]:
+            label(x0 + 30, 33, txt, c, 20, "start", True)
+            glint(x0 + 9, 25, 6, c)
+        for i in range(8):
+            label(91 + i * 79, 284, f"{10 * 2**i:,}", white, 17)
+        for seq, c in ((data, p), (other, q)):
+            pts = [(91 + i * 79, ydefect(val)) for i, val in enumerate(seq)]
+            path(pts, c, 4 if c == p else 2, 1, "" if c == p else dash)
+            for x, y in pts:
+                glint(x, y, 6 if c == p else 2.7, c)
+        label(370, 314, "Carrier frequency", white, 19)
+    elif k == "threeprice":
+        xs = [
+            1.8158,
+            1.8155782692290876,
+            1.815405,
+            1.815378547000142534,
+            1.814633,
+            1.8145806374,
+        ]
+        names = ["Xu", "Bebel", "luce442", "Coverston", "Awasthi", "This work"]
+
+        def xtime(v):
+            return 180 + (v - 1.8145) * 315 / 0.0014
+
+        for v in (1.8145, 1.8152, 1.8159):
+            xx = xtime(v)
+            path([(xx, 14), (xx, 252)], white, 1, 0.26)
+            label(xx, 276, f"{v:.4f}", white, 17)
+        for i, (xv, name) in enumerate(zip(xs, names, strict=True)):
+            y = 31 + 41 * i
+            cc = p if i == 5 else q
+            label(150, y + 7, name, p if i == 5 else white, 21, "end", i == 5)
+            path([(180, y), (xtime(xv), y)], cc, 4, 0.65)
+            glint(xtime(xv), y, 7, cc)
+            label(
+                680,
+                y + 7,
+                str(round(xv, 10)),
+                p if i == 5 else white,
+                21,
+                "end",
+                i == 5,
+            )
+        label(360, 315, "Time exponent · lower is better", white, 20)
     else:
         raise ValueError(k)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#chords) · [Full paper](../../docs/papers/chords.pdf) · [Source](../../studies/chords/paper.md) · [Lean](../../formal/Chords.lean)
 
-**04 · Neutrino tomography · Significant · 19/20** · Research draft awaiting independent review
+**05 · Neutrino tomography · Significant · 19/20** · Research draft awaiting independent review
 
 The optimal exponent for radial profiles of bounded variation is 2/9. The result also covers three-dimensional fields with all boundary chords, using a band of energies for square-integrable fields and finitely many channels for a smooth class. The surface loss is explicit.
 

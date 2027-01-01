@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#forecast) · [Full paper](../../docs/papers/forecast.pdf) · [Source](../../studies/forecast/paper.md) · [Lean](../../formal/Forecast.lean)
 
-**42 · Online algorithms and stochastic packing · Significant · 15/20** · Research draft awaiting independent review
+**45 · Online algorithms and stochastic packing · Significant · 15/20** · Research draft awaiting independent review
 
 For optimum M≥2 and sampled fraction 0<p<1, the worst expected excess with optimal decisions is of order 1+min(M,√(M(1−p)/p)). With random arrivals the upper bound is O(√M) for known length and O(√M log^(3/4)(2+M)) for unknown length.
 

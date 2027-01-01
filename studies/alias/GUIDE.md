@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#alias) · [Full paper](../../docs/papers/alias.pdf) · [Source](../../studies/alias/paper.md) · [Lean](../../formal/Alias.lean)
 
-**92 · Statistical physics · Significant · 14/20** · Research draft awaiting independent review
+**95 · Statistical physics · Significant · 14/20** · Research draft awaiting independent review
 
 Watching a spinning wheel under a flashing light can make it seem still. A particle that jumps randomly around a ring can fool a sensor in much the same way. Singer and Spilerman advised in 1976 to add a reading at a time that is not a multiple of the interval. We prove how the number of readings needed to spot a strong drift grows, with one interval and with two, as more jumps happen between readings. This covers every ring where a single interval can work at all. We also work out which sets of jumps can hide a drift completely. In the eight-stop example the second interval is 5.63% longer than the first.
 

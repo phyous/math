@@ -30,6 +30,7 @@ import formal.Crystal
 import formal.Current
 import formal.Curvature
 import formal.Cusp
+import formal.Defect
 import formal.Delay
 import formal.Diode
 import formal.Disjoint
@@ -73,6 +74,7 @@ import formal.Magnet
 import formal.Massscan
 import formal.Mixing
 import formal.Mobius
+import formal.Motions
 import formal.Multisite
 import formal.Neutrinos
 import formal.Oracle
@@ -139,6 +141,7 @@ import formal.Switchclock
 import formal.Talbot
 import formal.Thaw
 import formal.Thermostat
+import formal.Threeprice
 import formal.Tides
 import formal.Timetable
 import formal.Tolman

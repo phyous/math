@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Fluid dynamics](studies/defect/README.md)
+
+`defect` · Rational arithmetic reconstructs 729 stresses exactly. A separate horizontal-vorticity calculation tests eight carrier frequencies and two resolutions. The surviving unit shear reaches 0.999696 at frequency 1,280.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
 ### [Magnetohydrodynamics](studies/induction/README.md)
 
 `induction` · Exact Fourier sums check 729 output modes and opposite energy transfers. Rational arithmetic checks 202 matrix inequalities and encloses the decay coefficient between 0.00073197938593 and 0.00073197938594.
@@ -86,6 +95,15 @@ uv run --python 3.12 challenge.py
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py &&
 python3 packets.py
+```
+
+### [Symplectic geometry](studies/motions/README.md)
+
+`motions` · Checks a nonzero action period in 816 loop configurations, 240 exact nonlinear shear and translation pairs and 2,650 steps of the error estimates.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Graph pebbling](studies/disjoint/README.md)
@@ -335,6 +353,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Algorithms](studies/threeprice/README.md)
+
+`threeprice` · Exact rational interpolation checks 5,184 basis coefficients. An independent calculation rejects four near misses, and a relaxed numerical example comes within two hundred-billionths of the price ceiling.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Holographic entanglement](studies/turning/README.md)
