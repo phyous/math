@@ -87,6 +87,7 @@ import formal.Locality
 import formal.Loss
 import formal.Lotterygap
 import formal.Magnet
+import formal.Magnon
 import formal.Massscan
 import formal.Matroid
 import formal.Mesh

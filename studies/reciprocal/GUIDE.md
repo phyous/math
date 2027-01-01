@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#reciprocal) · [Full paper](../../docs/papers/reciprocal.pdf) · [Source](../../studies/reciprocal/paper.md) · [Lean](../../formal/Reciprocal.lean)
 
-**36 · Magnetohydrodynamics · Significant · 14/20** · Research draft awaiting independent review
+**37 · Magnetohydrodynamics · Significant · 14/20** · Research draft awaiting independent review
 
 A flow with arbitrarily small bounded gradient can sustain fast growth. The best growth rate for a small Lipschitz budget scales as its fourth power. Continuous spatial derivatives rule out fast growth for a fixed retracing flow.
 

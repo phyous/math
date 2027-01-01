@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#isolated) · [Full paper](../../docs/papers/isolated.pdf) · [Source](../../studies/isolated/paper.md) · [Lean](../../formal/Isolated.lean)
 
-**11 · Quantum many-body physics · Significant · 14/20** · Research draft awaiting independent review
+**12 · Quantum many-body physics · Significant · 14/20** · Research draft awaiting independent review
 
 At the same allowed momentum, the errors shrink exponentially even through a crossing. Missing a minimum between grid points can still leave an error proportional to the inverse square of the ring length.
 

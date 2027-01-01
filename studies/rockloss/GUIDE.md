@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rockloss) · [Full paper](../../docs/papers/rockloss.pdf) · [Source](../../studies/rockloss/paper.md) · [Lean](../../formal/Rockloss.lean)
 
-**188 · Computational geophysics · Minor · 9/20** · Research draft awaiting independent review
+**189 · Computational geophysics · Minor · 9/20** · Research draft awaiting independent review
 
 Each extra number a model keeps about how a rock has been shaken has to live at many points underground. We found the smallest counts that work across a hundredfold range of frequencies. A fit at a handful of frequencies can miss the worst error in between.
 

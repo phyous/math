@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#powerlaw) · [Full paper](../../docs/papers/powerlaw.pdf) · [Source](../../studies/powerlaw/paper.md) · [Lean](../../formal/Powerlaw.lean)
 
-**03 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
+**04 · Quantum many-body physics · Significant · 16/20** · Research draft awaiting independent review
 
 Every sorted ring excitation changes by at most a factor exponential in the error strength. On the infinite line the ground state stays unique and the entire positive spectrum changes by at most a constant times the strength in logarithmic distance.
 

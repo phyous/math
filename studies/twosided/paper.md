@@ -29,6 +29,8 @@ Theorem 3 below concerns a different experiment. Fix all other **widths**, allow
 
 We submitted this [written result](https://github.com/phyous/3sum-inverse-fees/tree/809d11965d27a54483dfab0165e046b2510ad33b) to [Big O Speedrun in issue 47](https://github.com/bigospeedrun/site/issues/47). Our [earlier Lean verification](https://bigospeedrun.com/receipts/direct-issue-472-53161025528-1-lean) covers the exponent $1.8145806374$.
 
+At 19:56 UTC on January 1, 2027, [Big O Speedrun accepted the entry for listing](https://github.com/bigospeedrun/site/issues/47#issuecomment-8289608909). At 19:58 UTC it ranked first on the [3SUM board](https://bigospeedrun.com/3sum), marked **Claimed**. The organizers checked that the theorem matches the problem statement. They did not check the proof or run the scripts. The new exponent and the appendix on which it depends both rely on written proofs.
+
 ### Inputs and credit
 
 We use the definitions, lemmas and exact parameter values in Appendix A of the [pinned version of V](https://github.com/virgito/integer-3sum/blob/2362fd2746a82000f27634b9adcf63910d61816e/Integer-3SUM.pdf). In particular the application relies on the polynomial comparison (A.29), the transfer inequality (A.40), the site law estimates underlying Lemma A.5.1, and the word-RAM reduction. We supply new witnesses for all rows and identify the altered parameter in §8. We do not provide a Lean verification of the algorithm. Theorems 2 and 3 are independent of these sources under their explicit analytic hypotheses.

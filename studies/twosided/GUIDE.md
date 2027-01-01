@@ -2,9 +2,9 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#twosided) · [Full paper](../../docs/papers/twosided.pdf) · [Source](../../studies/twosided/paper.md) · [Lean](../../formal/Twosided.lean)
 
-**70 · Integer 3SUM · Significant · 13/20** · Research draft awaiting independent review
+**71 · Integer 3SUM · Significant · 13/20** · Research draft awaiting independent review
 
-The earlier estimate could lose the square of the ratio of two fee increases. For one test with a second step about 20 times as large as the first, it gave a factor of 288 on the payment change. The new estimate gives about 20.07.
+At 19:58 UTC on January 1 this was the first entry on Big O Speedrun’s 3SUM board, marked Claimed. The organizers checked the problem statement. The proof and scripts await independent verification.
 
 ## What we found
 

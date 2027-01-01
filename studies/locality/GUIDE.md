@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#locality) · [Full paper](../../docs/papers/locality.pdf) · [Source](../../studies/locality/paper.md) · [Lean](../../formal/Locality.lean)
 
-**71 · Combinatorial games and graph theory · Significant · 13/20** · Research draft awaiting independent review
+**72 · Combinatorial games and graph theory · Significant · 13/20** · Research draft awaiting independent review
 
 The needed board can grow doubly exponentially even when every goal consists of just four sites. For connected graph targets the sharp universal radius after d claims is 2^(d−1)−1 for d at least three, improving 3^d. A shortest odd walk between branching vertices determines the winning time for three-edge paths in a triangle-free winning component.
 

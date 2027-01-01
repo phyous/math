@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dustscreen) · [Full paper](../../docs/papers/dustscreen.pdf) · [Source](../../studies/dustscreen/paper.md) · [Lean](../../formal/Dustscreen.lean)
 
-**191 · Cosmic microwave background · Minor · 9/20** · Research draft awaiting independent review
+**192 · Cosmic microwave background · Minor · 9/20** · Research draft awaiting independent review
 
 Dust grains emit polarized light. Light from different clouds can cancel at one frequency and add up at another. In the worst case their sum looks exactly like the same polarization from the early universe in every measured band.
 

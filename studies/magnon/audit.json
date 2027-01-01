@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "What can one prove about the low magnetic dispersion and the one-site spin response in a gapped antiferromagnet?",
+  "sharedContext": "An internal reader received the neutral question and the team's earlier spectral inputs. Other readers had seen the finite-volume and momentum arguments. Alternative visibility and simplicity arguments were recorded separately.",
+  "survivingClaim": "The magnetic minimum is a single spin-one triplet at momentum π reaching the full gap. The energy rises quadratically, and the transverse spin structure factor has strictly positive pole weight there. Theorem 1 assumes a uniform all-large-ring gap, known for spin one and nearest neighbors.",
+  "hardStep": "Sum the crossed matrix elements of opposite signs over every translation on a ring. The uniform estimate forbids additional minimizing momenta and degeneracy without assuming that finite-volume eigenvectors retain local weight.",
+  "objection": "Positivity alone on each finite ring cannot control the limiting multiplicity or a vanishing local spectral weight. A uniform local error could grow with volume on summation.",
+  "recheck": "Energy transfer filtering of centered terms gives a double occupancy bound. The high-energy component absorbs the remaining length loss. Factoring a general raising matrix unit through a single spin shows that the probe sees the whole-line threshold before the Fourier positivity argument selects π.",
+  "summaryCheck": "A separate reader summarized Theorem 1 with its sign and all-large-ring hypotheses, the conditional role of the spin-one input and the possible singlet. Another checked the metadata and the new odd-ring corollary.",
+  "search": {
+    "journals": {
+      "query": "Cached Crossref records for spin-one periodic Haldane gaps. Screened the boundary and magnon scattering title and arXiv 1104.3633 abstract.",
+      "source": "https://doi.org/10.1103/PhysRevB.84.054446",
+      "comparison": "The numerical scattering and gap work estimates physical scales. This proof shows positive curvature without assigning it a value."
+    },
+    "terminology": {
+      "query": "Cached arXiv titles and abstracts for single magnon, quasiparticle, triplet, low Heisenberg dispersion, dynamical structure factor and continuum. Screened recent preprint and DataCite Haldane gap listings.",
+      "source": "https://arxiv.org/abs/cond-mat/9606213",
+      "comparison": "Pages 21–22 and Figure 3 give variational predictions for the gap and low triplet dispersion using matrix products."
+    },
+    "baseline": {
+      "query": "Reviewed the stable heat-symbol lemma in the spin-one addendum with the credit to Yuan, Li, Jiang and Qi and the subsequent extension. Checked the assumed shell in Bachmann, Dybalski and Naaijkens §4 and probe assumption in Haegeman et al. Theorem 1.",
+      "source": "https://github.com/skudo492/spin-one-haldane-gap/blob/main/paper/addendum.tex",
+      "comparison": "The finite triplet comparison is prior work. The limiting simplicity, uniqueness of momentum, visibility and quadratic order require additional arguments."
+    },
+    "source": {
+      "query": "Read Corollary 2.4(2) for all lengths and Li and Zou Supplement (88) and (156) for preparation and energy control.",
+      "source": "https://arxiv.org/abs/2612.37712",
+      "comparison": "The cited gap and preparation theorems are used as inputs. Their strength suffices for a triplet theorem without an assumed infinite-volume pole."
+    }
+  },
+  "finding": "In the infinite spin-one Heisenberg antiferromagnet, the lowest magnetic excitation occurs only at momentum π. It reaches the full gap as one spin-one triplet. Its energy rises quadratically nearby, and a single spin couples to it with positive weight.",
+  "limits": "A spin-zero excitation could have the same minimum energy. The theorem gives no numerical curvature, residue or interval width and does not cover arbitrary interactions.",
+  "formalScope": "StudyMagnon.opposing proves the finite overlap obstruction. StudyMagnon.doubling and curvature verify the finite polynomial comparison and integer consequence for (19). The spectral assertions remain written proofs.",
+  "sha256": {
+    "paper.md": "d29f7733e6c3064588f8b15874ff318e56eca3f3558b871f3738e5590a9da400",
+    "review.md": "ee2b0099cb3cc7b16450974eb6484fe3e9a4256e927bc81437d26a13b00d43f5"
+  }
+}

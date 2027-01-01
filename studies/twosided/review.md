@@ -42,3 +42,5 @@ Save the supplement as `InverseFee.lean` and run `lake env lean InverseFee.lean`
 ## Competition record
 
 We submitted the [written proof and checks](https://github.com/phyous/3sum-inverse-fees/tree/809d11965d27a54483dfab0165e046b2510ad33b) in [issue 47](https://github.com/bigospeedrun/site/issues/47) on January 1, 2027 at 19:35 UTC. The [Lean Verified receipt for the earlier exponent](https://bigospeedrun.com/receipts/direct-issue-472-53161025528-1-lean) applies only to the previous algorithm.
+
+At 19:56 UTC on January 1, 2027, [Big O Speedrun accepted the entry for listing](https://github.com/bigospeedrun/site/issues/47#issuecomment-8289608909). At 19:58 UTC it ranked first on the [3SUM board](https://bigospeedrun.com/3sum), marked **Claimed**. The organizers checked that the theorem matches the problem statement. They did not check the proof or run the scripts. The new exponent and the appendix on which it depends both rely on written proofs.

@@ -2515,5 +2515,44 @@ def draw(k, p, q, elem, point, glint, path, oval):
             for w in pairs[::4]:
                 glint(ix(w[0]), iy(float(w[j])), 3, col)
         label(364, 317, "Sites on the ring", white, 19)
+    elif k == "magnon":
+        values = [
+            (4, 1, 4),
+            (5, 0.9643900276, 2.7376630929),
+            (6, 0.7206273626, 4.9153023711),
+            (7, 0.8568079329, 3.3396631309),
+            (8, 0.5935552544, 5.5957926919),
+            (9, 0.7701977163, 3.8472012301),
+            (10, 0.5248079504, 6.1094402173),
+            (11, 0.7044678888, 4.2806688505),
+            (12, 0.4841964699, 6.4955984544),
+        ]
+        for x0, title, col in [(252, "Even", p), (415, "Odd", q)]:
+            path([(x0 - 48, 24), (x0 - 12, 24)], col, 3)
+            glint(x0 - 30, 24, 4, col)
+            label(x0, 31, title, col, 20, "start", True)
+        for idx, off, title, low, high, ticks in [
+            (1, 73, "Energy", 0.4, 1.0, (0.4, 0.6, 0.8, 1.0)),
+            (2, 419, "One-site weight", 2, 7, (2, 3, 4, 5, 6, 7)),
+        ]:
+            label(off + 124, 69, title, white, 21, "middle", True)
+
+            def mx(n, off=off):
+                return off + 30.5 * (n - 4)
+
+            def my(v, low=low, high=high):
+                return 256 - (v - low) * 158 / (high - low)
+
+            for v in ticks:
+                rule(my(v), off - 3, off + 250)
+                label(off - 12, my(v) + 6, str(v), white, 17, "end")
+            for n in [4, 6, 8, 10, 12]:
+                label(mx(n), 282, n, white, 18)
+            for parity, col in enumerate((p, q)):
+                pts = [(mx(w[0]), my(w[idx])) for w in values if w[0] % 2 == parity]
+                path(pts, col, 3.3)
+                for xp, yp in pts:
+                    glint(xp, yp, 5, col)
+        label(360, 316, "Sites on the ring", white, 19)
     else:
         raise ValueError(k)

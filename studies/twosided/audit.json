@@ -2,8 +2,8 @@
   "version": 1,
   "finding": "In a model for pricing tensor computations, a sufficiently small initial payment change bounds the effect of a larger fee increase with a factor linear in the ratio of the steps. Applied to a recent integer 3SUM analysis, the result lowers the claimed time exponent from 1.81453948 to 1.81453865.",
   "sha256": {
-    "paper.md": "34f37ac3ef6ccb80def41b17b0e247beddec4f315014527063a3ef2a25b0ca05",
-    "review.md": "143192c4dd5e4dc84dd765c2262aff6d4c1dfcd0dc8927a56b836f0bd2e1ddb8"
+    "paper.md": "d2676a811ae961f72ce3de2a94072169810ba1ff1a68c79def3c0cc4b5cd229c",
+    "review.md": "f6fcb58cbda992b3484679c2ba8f07ef47dc0fd67ff60d879fc38da11069ab1e"
   },
   "premise": "proved-here",
   "question": "Can a short initial payment response control a far longer response at a cost linear in the scale ratio, and can this improve the recent deterministic weighted integer 3SUM bound?",

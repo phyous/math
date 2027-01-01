@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ballots) · [Full paper](../../docs/papers/ballots.pdf) · [Source](../../studies/ballots/paper.md) · [Lean](../../formal/Ballots.lean)
 
-**09 · Social choice theory · Significant · 14/20** · Research draft awaiting independent review
+**10 · Social choice theory · Significant · 14/20** · Research draft awaiting independent review
 
 We prove a conjecture of Peters and Skowron and find the exact best guarantee for two seats and every odd size. With two seats the full ballots always allow an efficient committee meeting the original budget test.
 

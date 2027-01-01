@@ -1,0 +1,146 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise magnetic minimum",
+        "edits": [
+          [
+            "check.py",
+            "0.5935552544",
+            "0.6035552544"
+          ]
+        ],
+        "guard": "finite charged gap",
+        "target": "headline"
+      },
+      {
+        "name": "decrease magnetic minimum",
+        "edits": [
+          [
+            "check.py",
+            "0.5935552544",
+            "0.5835552544"
+          ]
+        ],
+        "guard": "finite charged gap",
+        "target": "headline"
+      },
+      {
+        "name": "raise residue",
+        "edits": [
+          [
+            "check.py",
+            "2.7376630929",
+            "2.7476630929"
+          ]
+        ],
+        "guard": "finite pole weight",
+        "target": "headline"
+      },
+      {
+        "name": "decrease residue",
+        "edits": [
+          [
+            "check.py",
+            "2.7376630929",
+            "2.7276630929"
+          ]
+        ],
+        "guard": "finite pole weight",
+        "target": "headline"
+      },
+      {
+        "name": "exclude nearest staggered grid point",
+        "edits": [
+          [
+            "check.py",
+            "range(1+n//2)",
+            "range(n//2)"
+          ]
+        ],
+        "guard": "nearest magnetic momentum",
+        "target": "component"
+      },
+      {
+        "name": "omit raising factor",
+        "edits": [
+          [
+            "check.py",
+            "np.sqrt(2.)",
+            "1."
+          ]
+        ],
+        "guard": "spin normalization",
+        "target": "component"
+      },
+      {
+        "name": "wrong odd Fourier convention",
+        "edits": [
+          [
+            "check.py",
+            "np.exp(-2j*",
+            "np.exp(2j*"
+          ]
+        ],
+        "guard": "shift residual",
+        "target": "component"
+      },
+      {
+        "name": "fold second-neighbor term onto first",
+        "edits": [
+          [
+            "check.py",
+            "(2, j2)",
+            "(1, j2)"
+          ]
+        ],
+        "guard": "finite charged gap",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "uv": false,
+    "cases": [
+      {
+        "name": "opposite off-diagonal sign",
+        "edits": [
+          [
+            "challenge.py",
+            "SIGN = -1",
+            "SIGN = 1"
+          ]
+        ],
+        "guard": "positive heat domination",
+        "target": "component"
+      },
+      {
+        "name": "remove too much hopping",
+        "edits": [
+          [
+            "challenge.py",
+            "DELETE = 1",
+            "DELETE = 5"
+          ]
+        ],
+        "guard": "positive heat domination",
+        "target": "component"
+      },
+      {
+        "name": "reverse operator order",
+        "edits": [
+          [
+            "challenge.py",
+            "mul(hv, jet)",
+            "mul(jet, hv)"
+          ]
+        ],
+        "guard": "signed heat cancellation",
+        "target": "component"
+      }
+    ]
+  }
+]

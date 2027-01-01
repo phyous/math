@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#faircuts) · [Full paper](../../docs/papers/faircuts.pdf) · [Source](../../studies/faircuts/paper.md) · [Lean](../../formal/Faircuts.lean)
 
-**192 · Fair division · Minor · 9/20** · Research draft awaiting independent review
+**193 · Fair division · Minor · 9/20** · Research draft awaiting independent review
 
 One person divides a row of jobs, the other chooses a share. We require a strong form of fairness. If someone would prefer the other share, setting aside any single job from their own must remove that envy. The exact worst-case handover count depends on the ratio of the two job sizes as judged by the divider.
 

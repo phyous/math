@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/magnon/README.md)
+
+`magnon` · Ten small rings were diagonalized. A separate exact calculation checked 13,020 Taylor coefficients for comparisons of heat operators on short open chains.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
 ### [Quantum many-body physics](studies/dispersion/README.md)
 
 `dispersion` · The pair example passes 1,275 exact moment comparisons. A finite-pattern challenge checks 75,660 cuts after changing coordinates by an alternating circuit.
