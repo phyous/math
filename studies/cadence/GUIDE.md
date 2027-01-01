@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cadence) · [Full paper](../../docs/papers/cadence.pdf) · [Source](../../studies/cadence/paper/paper.tex) · [Lean](../../formal/Cadence.lean)
 
-**101 · Exoplanet surveys · Minor** · Research draft awaiting independent review
+**106 · Exoplanet surveys · Minor** · Research draft awaiting independent review
 
 A daily schedule can pass over the same brief transit again and again. In a simulation, the uneven schedule missed 0.7996% on average, compared with 0.9124% for even spacing and 0.3100% with visits randomized within eight-hour blocks.
 

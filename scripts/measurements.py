@@ -539,5 +539,123 @@ def draw(k, p, q, elem, point, glint, path, oval):
         for i in range(7):
             label(96 + 91 * i, 277, f"1/{2 ** (5 + i)}", white, 18)
         label(367, 310, "Energy step", white, 20)
+    elif k == "thermostat":
+        years = [2020, 2040, 2050, 2060, 2066, 2070, 2080, 2090, 2100]
+        rows = [
+            [0.2752, 1.0362, 1.5489, 2.067, 2.4029, 2.6771, 3.3508, 4.0802, 4.8095],
+            [1.156, 1.3202, 1.428, 1.5402, 1.5933, 1.6238, 1.6826, 1.6964, 1.6694],
+        ]
+        for a in [0, 1, 2, 3, 4, 5]:
+            y = 274 - 41.5 * a
+            path(
+                [(85, y), (658, y)],
+                white,
+                2 if a == 2 else 1,
+                0.78 if a == 2 else 0.21,
+                dash if a == 2 else "",
+            )
+            label(71, y + 6, str(a) + " K", white, 17, "end")
+        for i, (col, title) in enumerate(
+            [(p, "Minimum, CO₂ varies"), (q, "Maximum, CO₂ fixed")]
+        ):
+            x = 85 + 295 * i
+            path([(x, 31), (x + 32, 31)], col, 4, 1)
+            label(x + 40, 38, title, white, 20, "start")
+            pts = [
+                (87 + 7.1 * (t - 2020), 274 - 41.5 * y)
+                for t, y in zip(years, rows[i], strict=True)
+            ]
+            path(pts, col, 3, 0.95)
+            for a, b in pts:
+                point(a, b, 5, col)
+        for i in range(5):
+            label(87 + 142 * i, 304, 2020 + 20 * i, white, 19)
+    elif k == "icarotation":
+        label(360, 36, "Excess over the asymptotic formula", white, 23)
+        for a in [0, 2, 4, 6]:
+            rule(252 - a * 31, 83, 665)
+            label(67, 258 - a * 31, str(a) + "%", white, 18, "end")
+        for i, (count, val) in enumerate(
+            [(10, 5.1298), (21, 1.2253), (56, 0.36), (100, 0.1995)]
+        ):
+            x = 157 + 144 * i
+            box(x - 37, 252 - 31 * val, 74, 31 * val, p if i < 3 else q, 0.94, 3)
+            label(x, 240 - 31 * val, f"{val:.2f}%", white, 21, "middle", True)
+            label(x, 279, count, white, 19)
+        label(367, 312, "Number of sources", white, 20)
+    elif k == "lessons":
+        y0 = 258
+        b = 12
+        for r in [0, 4, 8, 12, 16]:
+            rule(y0 - r * b, 94, 652)
+            label(80, y0 - r * b + 6, f"{r}%", white, 18, "end")
+        for j, (n, values, col) in enumerate(
+            [
+                (8, [13.9896076796, 8.1779668208, 7.0363342796, 6.5847372113], p),
+                (12, [12.7078719309, 6.8792498297, 5.8376621251, 5.224196792], q),
+            ]
+        ):
+            x = 109 + 264 * j
+            path([(x, 31), (x + 38, 31)], col, 4, 1)
+            label(x + 52, 38, f"{n} visible votes", white, 21, "start")
+            pts = [(110 + 166 * i, y0 - y * b) for i, y in enumerate(values)]
+            path(pts, col, 3, 1)
+            for x, y in pts:
+                point(x, y, 5, col)
+            label(
+                635,
+                pts[-1][1] + (19 if j else -4),
+                f"{values[-1]:.2f}%",
+                col,
+                18,
+                "middle",
+                True,
+            )
+        for i in range(4):
+            label(110 + 166 * i, 282, i, white, 18)
+        label(360, 311, "Rounds of combining judgments", white, 19)
+    elif k == "sheargap":
+        caps = [14.85, 15, 16, 17, 20, 22, 23, 29, 45, 100]
+        vals = [
+            42.768,
+            37.639,
+            28.656,
+            25.317,
+            20.924,
+            19.463,
+            18.921,
+            16.890,
+            14.866,
+            13.361,
+        ]
+        label(358, 34, "Lower limit on angular mass at each radius", white, 22)
+
+        def mg(a):
+            return 248 - (a - 10) * 5.4
+
+        for y in [15, 25, 35, 45]:
+            rule(mg(y), 75, 678)
+            label(60, mg(y) + 6, y, white, 17, "end")
+        path([(74, mg(12.3768)), (680, mg(12.3768))], q, 1.5, 0.88, dash)
+        label(81, mg(12.3768) - 9, "Limit   12.38", q, 18, "start", True)
+        for i, (x, y) in enumerate(zip(caps, vals, strict=True)):
+            u = 96 + i * 62
+            point(u, mg(y), 6.7, q if x in (15, 29) else p)
+            if x in (15, 29):
+                label(u + 15, mg(y) - 10, f"{y:.2f}", white, 19, "start", True)
+            label(u, 270, x, white, 17)
+        label(372, 307, "Inner radius of shear coverage in stellar radii", white, 20)
+    elif k == "unlinked":
+        label(360, 40, "Squared weights of the same response", white, 24)
+        for y, name, a, b in [(117, "Fit A", 256, 17), (203, "Fit B", 1, 272)]:
+            label(104, y + 7, name, white, 23, "end", True)
+            box(128, y - 14, a * 1.92, 28, p)
+            box(128 + a * 1.92, y - 14, b * 1.92, 28, q)
+            label(128, y - 26, "1" if a == 256 else "1/256", white, 21, "start")
+            label(652, y - 26, "17/256" if b == 17 else "17/16", white, 21, "end")
+        for i, word in enumerate(["First predictor", "Second predictor"]):
+            x = 140 + 233 * i
+            box(x, 270, 23, 21, p if i == 0 else q, 1, 3)
+            label(x + 35, 288, word, white, 21, "start")
     else:
         raise ValueError(k)

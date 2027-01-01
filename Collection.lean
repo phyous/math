@@ -43,11 +43,13 @@ import formal.Heading
 import formal.Heatmodes
 import formal.Helicity
 import formal.Horizons
+import formal.Icarotation
 import formal.Induced
 import formal.Laminate
 import formal.Lattice
 import formal.Leakage
 import formal.Lensmap
+import formal.Lessons
 import formal.Likelihood
 import formal.Lotterygap
 import formal.Magnet
@@ -92,6 +94,7 @@ import formal.Scatter
 import formal.Seismic
 import formal.Shadow
 import formal.Shaping
+import formal.Sheargap
 import formal.Shearlayers
 import formal.Shells
 import formal.Shrink
@@ -108,6 +111,7 @@ import formal.Supports
 import formal.Switchclock
 import formal.Talbot
 import formal.Thaw
+import formal.Thermostat
 import formal.Tides
 import formal.Timetable
 import formal.Tolman
@@ -117,6 +121,7 @@ import formal.Traffic
 import formal.Traps
 import formal.Triangle
 import formal.Twist
+import formal.Unlinked
 import formal.Updates
 import formal.Verdict
 import formal.Virial

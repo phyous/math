@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#starbands) · [Full paper](../../docs/papers/starbands.pdf) · [Source](../../studies/starbands/paper.md) · [Lean](../../formal/Starbands.lean)
 
-**53 · Stellar astronomy · Significant** · Research draft awaiting independent review
+**58 · Stellar astronomy · Significant** · Research draft awaiting independent review
 
 A distant star looks like a single point. A dark spot makes it dimmer as it comes into view, but several different spots can produce the same change in brightness. When the equator spins faster, each latitude leaves its own timing signal. Two colors can weight the edge of the star differently enough to separate those signals. Harmon and Crews showed in 2000 that using several filters improves spot maps. We count exactly what a single filter misses in an ideal model.
 

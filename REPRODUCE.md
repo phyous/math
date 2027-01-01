@@ -24,12 +24,39 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Statistical identifiability](studies/unlinked/README.md)
+
+`unlinked` · Compares 62,464 finite coefficient rows, all 5,040 orders of seven geometric blocks and 288 rigorously bracketed points in a three-predictor continuum.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Bayesian social learning](studies/lessons/README.md)
+
+`lessons` · Exact checks cover 1,056 joint report patterns, 1,053 checks on small evidence changes and 255 majority nodes with asymmetric signals.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Auction design](studies/lotterygap/README.md)
 
 `lotterygap` · Checks 576 rival cells in exact arithmetic, 840 direct menu comparisons and 2,000 polynomial coefficients. A separate replay reproduced Sun's lower bound.
 
 ```sh
 uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
+### [Signal separation](studies/icarotation/README.md)
+
+`icarotation` · Compares 308 complex products, 54 Hessian entries and 31 leading Hermite coefficients. Sixteen radial integrations reproduce two published benchmarks and test six additional cases. Twenty small perturbations test using an estimated kurtosis.
+
+```sh
+python3 check.py &&
 python3 challenge.py
 ```
 
@@ -68,6 +95,15 @@ python3 challenge.py
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py &&
 python3 packets.py
+```
+
+### [Climate attribution](studies/thermostat/README.md)
+
+`thermostat` · Three scenarios, four thresholds and 49,152 control trajectories. A separate calculation uses rounded temperatures and exact rational attribution weights. The offline replay uses the saved outputs.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Elasticity and geometric analysis](studies/eshelby/README.md)
@@ -141,6 +177,15 @@ uv run --python 3.12 challenge.py
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py &&
 uv run --python 3.12 volume.py
+```
+
+### [Time-delay cosmography](studies/sheargap/README.md)
+
+`sheargap` · Interval arithmetic verifies twelve nonlinear systems and inequalities over all radii. A separate smooth example solves fifteen equations and matches the shear throughout the observed part of the halo.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Relativistic stellar structure](studies/radii/README.md)

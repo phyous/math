@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#siting) · [Full paper](../../docs/papers/siting.pdf) · [Source](../../studies/siting/paper.md) · [Lean](../../formal/Siting.lean)
 
-**37 · Mechanism design · Significant** · Research draft awaiting independent review
+**42 · Mechanism design · Significant** · Research draft awaiting independent review
 
 Suppose a city picks sites by asking people where they live. If it tries too hard to minimize total travel, someone can benefit a lot by giving a false address. Fullerton, Hu and Plaxton showed in 2025 that adding a last stretch of travel at each site bounds that temptation for two sites on a line. We sharpen their bound and extend it to any number of sites, any way of measuring distance and groups who lie together. The closer the planner gets to the lowest total mileage, the bigger the worst incentive to lie becomes.
 

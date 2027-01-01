@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pose) · [Full paper](../../docs/papers/pose.pdf) · [Source](../../studies/pose/paper.md) · [Lean](../../formal/Pose.lean)
 
-**62 · Robotics · Significant** · Research draft awaiting independent review
+**67 · Robotics · Significant** · Research draft awaiting independent review
 
 Each tag measures its distance to one fixed point. A circle on both sides would make two opposite turns look alike when the centers line up. Stretch just the anchors into an ellipse and five readings separate the turns, even away from the center. Engineers who build moving platforms on legs already know that extra legs make bad poses rarer, so it is no surprise that a typical set of five fails somewhere and a typical set of six does not. What we add is that every set of four fails and that this special set of five never does.
 
