@@ -5,6 +5,7 @@ import formal.Antipodes
 import formal.Averaging
 import formal.Ballotgap
 import formal.Ballots
+import formal.Belt
 import formal.Bose
 import formal.Bridge
 import formal.Burnin
@@ -29,6 +30,7 @@ import formal.Curvature
 import formal.Cusp
 import formal.Delay
 import formal.Diode
+import formal.Disjoint
 import formal.Dispatch
 import formal.Dissipation
 import formal.Dustscreen

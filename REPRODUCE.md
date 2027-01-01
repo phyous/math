@@ -52,6 +52,15 @@ uv run --python 3.12 challenge.py &&
 python3 packets.py
 ```
 
+### [Graph pebbling](studies/disjoint/README.md)
+
+`disjoint` · Checked the potential on 1,236,664 directed edges across 16 graphs. Separate path searches replayed 1,988 moves in 26 tests at the proposed boundary.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Semiclassical dynamics](studies/clockband/README.md)
 
 `clockband` · Rational calculations enclose five optimal probabilities. Independent quadrature and 35 two-orbit tests check the spectral bounds and sharp variance formula.
@@ -328,6 +337,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Solar system gravity](studies/belt/README.md)
+
+`belt` · Reconstructs the scores in five models and checks all 6,998 intervals per model using the supplied tables. The optional full run starts from the archived transits, refits 3,437 orbits and repeats the analysis with half-size integration steps.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Electromagnetic resonance](studies/planar/README.md)

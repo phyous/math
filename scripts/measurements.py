@@ -1117,5 +1117,75 @@ def draw(k, p, q, elem, point, glint, path, oval):
         path([(xx(1), yy(pi / 4) - 10), (xx(1), yy(0.87))], q, 2, 0.8, dash)
         label(xx(1), yy(0.87) - 12, "Semicircle   0.785", q, 20, "middle", True)
         label(375, 312, "Rim width / half the gap", white, 20)
+    elif k == "disjoint":
+
+        def xx(t):
+            return 92 + 70 * (t - 24)
+
+        def yy(n):
+            return 250 - 5.95 * (n - 96)
+
+        label(86, 30, "Pairs available", p, 21, "start", True)
+        label(330, 30, "Pairs required", q, 21, "start", True)
+        for n in range(96, 129, 8):
+            rule(yy(n), 79, 670)
+            label(67, yy(n) + 6, n, white, 19, "end")
+        path([(xx(28), yy(112)), (xx(28), yy(96))], white, 1.7, 0.65, dash)
+        for t in (24, 26, 28, 29, 30, 32):
+            label(xx(t), 279, t, white, 20)
+        for color, vals in [
+            (q, [4 * t for t in (24, 26, 28, 29, 30, 32)]),
+            (p, [84 + t for t in (24, 26, 28, 29, 30, 32)]),
+        ]:
+            points = [(xx(t), yy(m)) for t, m in zip((24, 26, 28, 29, 30, 32), vals)]
+            path(points, color, 3.1)
+            for x, y in points:
+                glint(x, y, 5.2, color)
+        glint(xx(28), yy(112), 7, white)
+        label(xx(28) - 10, yy(112) - 24, "112 pairs", white, 19, "end", True)
+        label(375, 313, "Requested deliveries", white, 20)
+    elif k == "belt":
+
+        def xx(i):
+            return 92 + 70 * i
+
+        def yy(v):
+            return 255 - 229 * (v - 0.7)
+
+        for x, c, t in (
+            (72, p, "Four radii"),
+            (285, q, "16 bins"),
+            (478, white, "Full response"),
+        ):
+            path([(x, 27), (x + 27, 27)], c, 3, 1, dash if c == white else "")
+            label(x + 37, 34, t, c, 20, "start", True)
+        for n in (0.75, 1, 1.25, 1.5):
+            rule(yy(n), 80, 670)
+            label(69, yy(n) + 6, f"{n:.2f}", white, 19, "end")
+        path([(82, yy(1)), (670, yy(1))], white, 1.8, 0.75, dash)
+        for color, vals in [
+            (
+                q,
+                [
+                    0.7372,
+                    1.3854,
+                    1.3030,
+                    1.0608,
+                    1.0208,
+                    1.0818,
+                    1.1743,
+                    1.2489,
+                    0.7752,
+                ],
+            ),
+            (p, [1, 1.4377, 1.3177, 1.0558, 1.0125, 1.0393, 1.1141, 1.2352, 1]),
+        ]:
+            points = [(xx(i), yy(v)) for i, v in enumerate(vals)]
+            path(points, color, 2.7)
+            for x, y in points:
+                glint(x, y, 4.5, color)
+        for i in range(9):
+            label(xx(i), 280, f"{1.5 + 0.25 * i:.2f}", white, 18)
+        label(375, 313, "Shell radius (astronomical units)", white, 20)
     else:
         raise ValueError(k)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#induced) · [Full paper](../../docs/papers/induced.pdf) · [Source](../../studies/induced/paper.md) · [Lean](../../formal/Induced.lean)
 
-**104 · Ultrafast optics · Minor · 12/20** · Research draft awaiting independent review
+**106 · Ultrafast optics · Minor · 12/20** · Research draft awaiting independent review
 
 The signal adds up products of the pulse with itself, weighted by the response of the apparatus. In principle two different pulses could give the same sum. We prove that an analytic weight that is nonzero at the edge cannot hide the first trace of a difference. The same theorem applies to gravitational waves from the early universe, where the upper half of the frequency range determines the source. Christian Balfagon announced that result on 28 December 2026, before us, together with a warning about stability. We add a written proof and an explicit example.
 
