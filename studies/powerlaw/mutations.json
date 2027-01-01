@@ -1,0 +1,96 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "doubling the limiting coefficient",
+        "edits": [
+          [
+            "check.py",
+            "SHIFTED_GAP_COEFFICIENT = 2",
+            "SHIFTED_GAP_COEFFICIENT = 4"
+          ]
+        ],
+        "guard": "scaled splitting bracket",
+        "target": "headline"
+      },
+      {
+        "name": "halving the limiting coefficient",
+        "edits": [
+          [
+            "check.py",
+            "SHIFTED_GAP_COEFFICIENT = 2",
+            "SHIFTED_GAP_COEFFICIENT = 1"
+          ]
+        ],
+        "guard": "scaled splitting bracket",
+        "target": "headline"
+      },
+      {
+        "name": "taking the difference of echo frequencies",
+        "edits": [
+          [
+            "check.py",
+            "if i + j == 0",
+            "if i - j == 0"
+          ]
+        ],
+        "guard": "two-cut projection",
+        "target": "component"
+      },
+      {
+        "name": "reversing the direction of the spectral transfer",
+        "edits": [
+          [
+            "check.py",
+            "mm(E[i], D[i])",
+            "mm(D[i], E[i])"
+          ]
+        ],
+        "guard": "forward spectral filter",
+        "target": "component"
+      },
+      {
+        "name": "replacing the gap power by a quadratic decay",
+        "edits": [
+          [
+            "check.py",
+            "n * n * z",
+            "n * n * n * z"
+          ]
+        ],
+        "guard": "scaled splitting bracket",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "dropping the narrow-filter compensation",
+        "edits": [
+          [
+            "challenge.py",
+            "F(m, m - u) if narrow",
+            "F(1) if narrow"
+          ]
+        ],
+        "guard": "compensated filter",
+        "target": "component"
+      },
+      {
+        "name": "independent of the observed opposite boundary",
+        "edits": [
+          [
+            "challenge.py",
+            "if (next_phase + j) % p == minus[0]",
+            "if j == lengths[0]"
+          ]
+        ],
+        "guard": "cyclic seam",
+        "target": "component"
+      }
+    ]
+  }
+]

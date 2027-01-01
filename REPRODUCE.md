@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum many-body physics](studies/powerlaw/README.md)
+
+`powerlaw` · Exact checks cover noncommuting reconnections, frequency projection, a correlated length register, 64 matrix units and 85,293 colorings of small rings.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Numerical integration](studies/corner/README.md)
 
 `corner` · Two sign tests verify the four obstructions. A separate power-sum calculation reconstructs all four rules and checks 74 projections exactly. Using the wrong radial power preserves total weight but fails at degree twelve.

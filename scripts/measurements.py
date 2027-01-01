@@ -2340,5 +2340,33 @@ def draw(k, p, q, elem, point, glint, path, oval):
             path([(j - 53, 32), (j - 10, 32)], col, sz)
             label(j, 39, name, white, 21, "start", True)
         label(370, 318, "Grade j", white, 18)
+    elif k == "powerlaw":
+
+        def y(v):
+            return 84 - 22.7 * log2(v)
+
+        label(50, 37, "Gap at inverse-square decay", white, 22, "start", True)
+        label(660, 37, "Field 0.05", q, 21, "end", True)
+        for j, t in enumerate(["1", "1/4", "1/16", "1/64", "1/256"]):
+            rule(y(4**-j), 109, 664)
+            label(92, y(4**-j) + 6, t, white, 18, "end")
+        path([(109, 84), (664, 84)], p, 3.3)
+        label(385, 74, "Zero-field lower bound", p, 19)
+        pts = []
+        for i, L in enumerate([64, 128, 256, 512]):
+            x = 151 + 153 * i
+            cutoff = 8192
+            # Integral from the first omitted term, with a half-step correction.
+            gap = L * (
+                sum(r**-3 for r in range(L // 2, cutoff))
+                + 0.5 * (cutoff**-2 + cutoff**-3)
+            )
+            pts.append((x, y(gap)))
+            label(x, y(gap) - 16, f"{gap:.4f}", q, 19, "middle", True)
+            label(x, 293, L, white, 19)
+        path(pts, q, 3)
+        for x, v in pts:
+            glint(x, v, 6, q)
+        label(380, 319, "Number of sites", white, 18)
     else:
         raise ValueError(k)

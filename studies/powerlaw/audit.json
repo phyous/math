@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "For translation-invariant spin rings with a unique, uniformly gapped ground state, pair forces decaying faster than inverse square by any fixed power allow weak disorder of the same decay. At inverse square a fixed arbitrarily weak field can make the gap vanish in the limit under the half-ring cutoff.",
+  "sha256": {
+    "paper.md": "c5881d72f0d4f11f8ca21f01420053a0057b88fa92f45889db8bc57cf6abc233",
+    "review.md": "9c9069a46e14f2928b1fbb1588d257eb699fb2ea0ea420c7f3d6307c6e31fedc"
+  },
+  "premise": "proved-here",
+  "question": "Do simple uniform gaps of periodic spin chains survive nonperiodic interactions with long-range tails, even if the reference also has long-range forces?",
+  "sharedContext": "Two internal readers already knew the periodic spin-one studies. Their blind attempts covered finite-range and product-ground cases. They subsequently read the entangled proof and the all-state line extension.",
+  "survivingClaim": "Theorems 1 and 6 give relative stability of all sorted ring excitations and logarithmic Hausdorff stability of the full positive GNS spectrum under a finite moment of order above one. The retained-span convention admits instability at inverse square.",
+  "hardStep": "Reconnecting two cuts gives the overlap at one. The correction profile must retain the interval length for remote terms to close a multiscale trace-distance argument.",
+  "formalScope": "StudyPowerlaw.select checks extraction from weighted energy and local-bias estimates. StudyPowerlaw.separated checks a finite atomic separation inequality. Neither checks the quantum or thermodynamic arguments.",
+  "objection": "An unconditioned average of two independently chosen length registers can spoil the seam. Double-echo frequencies taken with opposite signs can pass spurious excited pairs. Time averaging alone allows isolated defects.",
+  "recheck": "Exact tests distinguish the frequency sign and incompatible length pairs. The proof uses the two exact long-region marginals separately, sums frequencies and closes the line argument by two local repairs.",
+  "summaryCheck": "A second reader checked the abstract against the theorem statements and the endpoint. The full logarithmic claim is after removing the vacuum, and the fixed-field failure is for a specified cutoff.",
+  "limits": "All sufficiently long rings must have a simple uniform gap. The negative example uses a specific cutoff, discarding spans at least half the circumference. The proof uses recent locality estimates and gives no numerical disorder budget.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles periodic finite volume gap stability power law quantum spin chains and spin chain long-range first moment GNS uniqueness periodic gap.",
+      "source": "https://doi.org/10.1103/PhysRevA.99.033610",
+      "comparison": "Search results on dynamics with disordered power-law interactions concern a different observable. These title results gave no matching theorem. OpenAlex was rate-limited and DataCite timed out."
+    },
+    "terminology": {
+      "query": "Long-range local stability, relative form, preservation of spectral gaps, GNS, distant perturbations, algebraic ground states in arXiv and contemporary AI indexes.",
+      "source": "https://arxiv.org/abs/2612.06286",
+      "comparison": "Theorem I and Table 1 concern strong distant perturbations under frustration-free and related structure. Here small irregular changes can occur throughout a frustrated chain."
+    },
+    "baseline": {
+      "query": "Quantitative excitation number, bulk spectral flow and local determination in long-range spin systems. Also compared 2612.37712 Theorem 2.2.",
+      "source": "https://arxiv.org/abs/2610.40299",
+      "comparison": "Theorem 3.9(b) and its spin extension already give the same exponent condition for product vacua with excitation control. The proof here starts at a uniform simple ring gap without that additional premise."
+    },
+    "source": {
+      "query": "Li and Zou p. 5 and Supplement I, III, V, VI, XI. Read also 2611.03441 Theorems 2.6–2.9 and Remark 6.6.",
+      "source": "https://arxiv.org/abs/2611.06528",
+      "comparison": "The main source fixes the perturbation range. Its energy-defect method and exact repair inform the new power-law argument. Lossless local propagation is supplied by the separate cited theorem."
+    }
+  }
+}

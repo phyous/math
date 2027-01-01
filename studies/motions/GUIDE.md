@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#motions) · [Full paper](../../docs/papers/motions.pdf) · [Source](../../studies/motions/paper.md) · [Lean](../../formal/Motions.lean)
 
-**03 · Symplectic geometry · Significant · 14/20** · Research draft awaiting independent review
+**04 · Symplectic geometry · Significant · 14/20** · Research draft awaiting independent review
 
 In D dimensions it suffices that the Cartesian square of the set have zero (D−1)-dimensional Hausdorff measure. Every prescribed continuous motion of a compact set this thin can be followed arbitrarily closely with arbitrarily small Hofer length. A separate endpoint theorem gives the sharp box-dimension threshold for squeezing the set itself.
 

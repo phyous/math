@@ -113,6 +113,7 @@ import formal.Polarfly
 import formal.Polyspectra
 import formal.Pose
 import formal.Powder
+import formal.Powerlaw
 import formal.Precisiongap
 import formal.Pulses
 import formal.Pump

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#catalyst) · [Full paper](../../docs/papers/catalyst.pdf) · [Source](../../studies/catalyst/paper.md) · [Lean](../../formal/Catalyst.lean)
 
-**104 · Quantum thermodynamics · Significant · 13/20** · Research draft awaiting independent review
+**105 · Quantum thermodynamics · Significant · 13/20** · Research draft awaiting independent review
 
 Picture a microscopic heat engine with a helper that can occupy a few different states. Each cycle starts with the same hot and cold systems. If the helper comes back exactly as it was, there is a best efficiency for each helper size. Ruge Lin published a proof of that on 27 December 2026 for hot and cold bodies with two levels each. We prove it for bodies with any finite number of levels. Then we let the helper come back slightly changed. We find the most extra work that this can add in one stroke. That extra comes from using up part of the helper. The best efficiency can come with almost no work.
 
