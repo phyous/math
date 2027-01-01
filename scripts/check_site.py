@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from impact import AXES, breakdown
-from library import check, records, repo, root, site
+from library import active_series, check, records, repo, root, series_key, site
 
 docs = root / "docs"
 
@@ -51,6 +51,7 @@ class Parser(HTMLParser):
         if a.get("class") == "card":
             d = records[len(self.cards)]
             assert all(a[f"data-{k}"] == str(d["impactProfile"][k]) for k in AXES)
+            assert a["data-series"] == series_key(d)
             self.cards.append(a["data-key"])
             self.levels.append(a["data-level"])
         if a.get("class", "").startswith("impact "):
@@ -112,7 +113,7 @@ if __name__ == "__main__":
     }
     assert page.rating_ids == list(expected)
     assert page.tip_text == expected
-    assert {"minor", "significant"} <= page.names
+    assert {"minor", "significant", *active_series} <= page.names
     for s in page.links:
         validate(s, docs / "index.html")
     for f in [

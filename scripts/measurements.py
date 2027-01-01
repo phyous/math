@@ -908,5 +908,142 @@ def draw(k, p, q, elem, point, glint, path, oval):
             label(sx(z), 275, f"{z:.0%}", white, 19)
         label(400, 61, "Peak 0.125", q, 21, "start", True)
         label(375, 311, "Chance a bidder values service at 3", white, 20)
+    elif k == "reciprocal":
+        data = [
+            (10, 14),
+            (21, 25),
+            (29, 33),
+            (36, 40),
+            (40, 44),
+            (43, 47),
+            (45, 46),
+            (43, 47),
+            (40, 44),
+            (35, 39),
+            (28, 32),
+            (19, 25),
+            (8, 14),
+        ]
+
+        def sy(v):
+            return 249 - 3.85 * v
+
+        label(49, 32, "Growth rate in millionths per time unit", white, 20, "start")
+        for v in range(0, 51, 10):
+            rule(sy(v), 85, 665)
+            label(73, sy(v) + 6, v, white, 19, "end")
+        for j, (lo, hi) in enumerate(data):
+            x = 104 + 45.2 * j
+            c = q if j == 6 else p
+            path([(x, sy(lo)), (x, sy(hi))], c, 4)
+            for v in (lo, hi):
+                path([(x - 8, sy(v)), (x + 8, sy(v))], c, 3)
+            label(x, 277, j + 1, white, 19)
+        label(375, 124, "45 to 46", q, 20, "middle", True)
+        label(375, 314, "Axial wave number", white, 20)
+    elif k == "kasner":
+        label(50, 29, "Limiting gain by derivative order", white, 21, "start")
+        for v, txt in [
+            (-5, "1/32"),
+            (0, "1"),
+            (5, "32"),
+            (10, "1,024"),
+            (15, "32,768"),
+        ]:
+            y = 205 - 10 * v
+            rule(y, 103, 555)
+            label(93, y + 7, txt, white, 19, "end")
+        for order, rate, c in [(6, 3, p), (7, 1, q), (8, -1, white)]:
+            pts = [(115 + 85 * i, 205 - 10 * rate * i) for i in range(6)]
+            path(pts, c, 4)
+            for x, y in pts:
+                box(x - 4, y - 4, 8, 8, c, 1, 4)
+            label(563, pts[-1][1] + 7, f"Order {order}", c, 22, "start", True)
+        for i in range(6):
+            label(115 + 85 * i, 283, 14 * i, white, 19)
+        label(328, 315, "Halvings of time remaining", white, 20)
+    elif k == "clockband":
+        label(55, 32, "Maximum probability", white, 21, "start")
+        for y in range(0, 101, 25):
+            yy = 248 - 1.89 * y
+            rule(yy, 107, 665)
+            label(94, yy + 6, f"{y}%", white, 18, "end")
+        for i, (row, num) in enumerate(
+            zip(
+                ["0.10", "0.25", "0.50", "0.75", "1.00"],
+                [0.099726534, 0.245783041, 0.467791059, 0.649105423, 0.783368789],
+            )
+        ):
+            x = 163 + 111 * i
+            box(x - 35, 248 - 189 * num, 70, 189 * num, q if i == 4 else p, 0.9, 4)
+            label(x, 238 - 189 * num, f"{num * 100:.1f}%", white, 19)
+            label(x, 275, row, white, 20)
+        label(390, 314, "Scaled bandwidth   BL / (2π)", white, 20)
+    elif k == "rebound":
+        label(75, 45, "Power", white, 20)
+        for j, s in enumerate(["0.1", "0.01", "0.001", "Limit"]):
+            label(210 + 137 * j, 45, s, white, 22)
+        for i, (beta, row) in enumerate(
+            [
+                ("2/3", (1.910376, 1.9991, 1.999991, 2)),
+                ("1", (0.78007, 0.07998, 0.008, 0)),
+                ("6/5", (1.754362, 1.9975, 1.999975, 2)),
+                ("4/3", (1.130943, 0.11993, 0.012, 0)),
+            ]
+        ):
+            y = 91 + 59 * i
+            label(75, y + 8, beta, white, 24, "middle", True)
+            for j, v in enumerate(row):
+                x = 210 + 137 * j
+                c = p if i % 2 == 0 else q
+                box(x - 61, y - 24, 122, 48, c, 0.1 + v * 0.125, 5)
+                box(x - 61, y + 21, 61 * v, 3, c)
+                label(
+                    x,
+                    y + 7,
+                    str(v) if j == 3 else f"{v:.3f}",
+                    white,
+                    23,
+                    "middle",
+                    j == 3,
+                )
+    elif k == "orbitphase":
+        for j, n in enumerate([32, 64, 128]):
+            label(298 + 149 * j, 46, f"{n} modes", white, 20, "middle", True)
+        rows = [
+            ("Golden angle", (0.864774, 0.855894, 0.859332)),
+            ("Tuned grid step", (0.861337, 0.862149, 0.859787)),
+            ("Binary reversal", (0.831409, 0.827543, 0.825555)),
+            ("Shuffled grid", (0.862945, 0.822079, 0.692199)),
+            ("Random angles", (0.354160, 0.188731, 0.041663)),
+        ]
+        for i, (name, vals) in enumerate(rows):
+            y = 83 + 48 * i
+            label(205, y + 8, name, white, 21, "end")
+            for j, v in enumerate(vals):
+                x = 298 + 149 * j
+                winner = v == max(row[1][j] for row in rows)
+                c = q if winner else p
+                box(x - 62, y - 19, 124, 39, c, 0.1 + v * 0.2, 5)
+                box(x - 62, y + 17, 124 * v, 3, c)
+                label(x, y + 7, f"{v:.3f}", white, 21, "middle", winner)
+    elif k == "fibers":
+        label(57, 34, "Angle between the fibers", white, 22, "start")
+        for v in (0, 2, 4, 6):
+            y = 242 - 29 * v
+            rule(y, 85, 651)
+            label(72, y + 6, f"{v}°", white, 19, "end")
+        for values, title, col, dy in [
+            ([5.660, 5.551, 5.517, 5.507], "With stretch", q, 34),
+            ([0.577, 0.287, 0.143, 0.072], "Direct", p, -25),
+        ]:
+            pts = [(122 + i * 158, 242 - 29 * v) for i, v in enumerate(values)]
+            path(pts, col, 4)
+            for x, y in pts:
+                box(x - 5, y - 5, 10, 10, col, 1, 5)
+            label(354, pts[1][1] + dy, title, col, 22, "middle", True)
+        for i, v in enumerate(["13.7%", "6.0%", "2.8%", "1.4%"]):
+            label(122 + i * 158, 273, v, white, 20)
+        label(357, 314, "Fluid excursion ceiling", white, 21)
     else:
         raise ValueError(k)

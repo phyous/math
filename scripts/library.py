@@ -40,6 +40,30 @@ groups = {
 }
 
 
+series = {
+    "openai": ("OpenAI · 31 Dec 2026", "https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/"),
+    "pebbling": ("Graph pebbling", "https://github.com/Appozai/Graph-Pebbling/"),
+}
+roles = {
+    "extension": "What the new result adds",
+    "conditional": "Which claims we assume",
+    "inspiration": "Where the question came from",
+    "method": "How we adapted the method",
+}
+
+
+def series_key(d):
+    if "releaseRole" not in d:
+        return ""
+    assert d["releaseRole"] in roles, d["id"]
+    key, = (k for k, (_, link) in series.items() if d["sourceLink"].startswith(link))
+    return key
+
+
+active_series = {key: label for key, (label, _) in series.items()
+                 if any(series_key(d) == key for d in records)}
+
+
 # Each entry gives a plain-language starting point and a specific source for comparison.
 highlights = {
     "dissipation": (
@@ -192,6 +216,10 @@ def count(k):
 
 def check():
     ids = {d["id"] for d in records}
+    assert ids.isdisjoint(series) and set(series).isdisjoint(groups)
+    for d in records:
+        if any(d.get("sourceLink", "").startswith(link) for _, link in series.values()):
+            assert series_key(d), d["id"]
     assert [x["impact"] for x in records] == ["significant"] * significant + ["minor"] * minor
     scores = [d["impactRating"] for d in records]
     assert scores[:significant] == sorted(scores[:significant], reverse=True)

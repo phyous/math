@@ -5,6 +5,7 @@ import sys
 
 from impact import breakdown
 from library import (
+    active_series,
     check,
     count,
     earlier,
@@ -21,6 +22,7 @@ from library import (
     release,
     repo,
     root,
+    series_key,
     significant,
     site,
     snapshot,
@@ -110,6 +112,8 @@ The [guide to the {linked} connections](studies/source/APPLICATIONS.md) traces t
 [Andrew Sutherland’s tracker]({tracker}) reported six passes and two checks with no verdict on December 30, 2026. The two checks could not handle the export size. These checks compare the proofs with the formal statements. Whether those statements express the intended mathematical claims is a separate question.
 
 ## Table of contents
+
+Browse by research source on the website. {" · ".join(f"[{label}]({site}#{key})" for key, label in active_series.items())}
 
 Select a question to open its illustrated explanation. The study numbers match the [printed collection](docs/papers/collection.pdf). This index groups the same studies by their connection to the release.
 
@@ -214,7 +218,7 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 {d.get("impactNote", "")}
 
-## Connection to the release
+## Connection to {active_series.get(series_key(d), "the release")}
 
 {d["connection"]}
 """

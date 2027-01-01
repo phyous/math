@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#timetable) · [Full paper](../../docs/papers/timetable.pdf) · [Source](../../studies/timetable/paper.md) · [Lean](../../formal/Timetable.lean)
 
-**43 · Public transport · Significant · 14/20** · Research draft awaiting independent review
+**49 · Public transport · Significant · 14/20** · Research draft awaiting independent review
 
 A train might have to leave 4 to 8 minutes after another arrives. A few such times can connect the rules for a much larger network. We show how to pin down those key times by testing combinations where some rules are met exactly. The remaining events can then be scheduled separately.
 

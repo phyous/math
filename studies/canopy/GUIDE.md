@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#canopy) · [Full paper](../../docs/papers/canopy.pdf) · [Source](../../studies/canopy/paper.md) · [Lean](../../formal/Canopy.lean)
 
-**05 · Online network design · Significant · 16/20** · Research draft awaiting independent review
+**10 · Online network design · Significant · 16/20** · Research draft awaiting independent review
 
 The guarantee holds after each terminal insertion in any fixed finite metric. The algorithm tracks the value of alternate connections serving at most four terminals each.
 

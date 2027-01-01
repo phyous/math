@@ -92,6 +92,28 @@ async function run(engine) {
       await page.click('[data-topic="' + topic + '"]');
       assert.equal(await count(), studies.filter((d) => !topic || d.topic === topic).length, topic);
     }
+    for (const [source, prefix] of Object.entries({
+      openai: 'https://github.com/openai/math/',
+      pebbling: 'https://github.com/Appozai/Graph-Pebbling/',
+    })) {
+      const subset = studies.filter((d) => d.releaseRole && d.sourceLink.startsWith(prefix));
+      if (!subset.length) continue;
+      await page.evaluate((k) => { location.hash = k; }, source);
+      await page.waitForFunction((k) => document.querySelector('#relation').value === k, source);
+      const filtered = () => page.locator('.card:visible').evaluateAll((v) => v.map((c) => c.dataset.key));
+      assert.deepEqual(await filtered(), subset.map((d) => d.id));
+      await page.locator('.card:visible .primary').first().click();
+      await page.waitForSelector('.reader.current#' + subset[0].id);
+      assert.equal(await page.locator('.reader.current [href="#' + source + '"]').count(), 1);
+      await page.click('.reader.current .return');
+      await page.waitForSelector('#studies:visible');
+      assert.deepEqual(await filtered(), subset.map((d) => d.id));
+      await page.click('#reset');
+      assert.equal(await count(), studies.length);
+      await page.selectOption('#relation', source);
+      assert.equal(await count(), subset.length);
+      await page.selectOption('#relation', '');
+    }
     for (const relation of [...new Set(studies.map((d) => d.relation)), '']) {
       await page.selectOption('#relation', relation);
       assert.equal(

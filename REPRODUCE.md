@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Quantum collision dynamics](studies/rebound/README.md)
+
+`rebound` · Checks 140 polynomial Laplacians, 108 exact operator products, 32 Fourier comparisons and 12 nearly radial return orbits.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Econometric identification](studies/pairing/README.md)
 
 `pairing` · Checks 100 changed markets, 2,793 discrete utility vectors and two linear programs. A separate simulation recovers central probabilities to within 0.002 on its finest grid of synthetic markets.
@@ -41,6 +50,42 @@ uv run --python 3.12 challenge.py
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py &&
 python3 packets.py
+```
+
+### [Semiclassical dynamics](studies/clockband/README.md)
+
+`clockband` · Rational calculations enclose five optimal probabilities. Independent quadrature and 35 two-orbit tests check the spectral bounds and sharp variance formula.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Magnetohydrodynamics](studies/reciprocal/README.md)
+
+`reciprocal` · Exact rational Fourier sums with a bound on all omitted paths certify 13 growing axial modes of one smooth example at fixed resistivity.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Mathematical relativity](studies/kasner/README.md)
+
+`kasner` · Gaussian propagation checks the predicted gains for 36 wavefront and time combinations at four orders. A separate exact check tests the constraint correction on a torus.
+
+```sh
+uv run check.py &&
+python3 challenge.py
+```
+
+### [Dynamical sampling](studies/orbitphase/README.md)
+
+`orbitphase` · Checks 40 exact cumulative cutoffs, 200 prefix inequalities, 126 binary grids, 504 angular sums and nine finite designs against two sets of 100 random trials each.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Nonequilibrium transport](studies/current/README.md)
@@ -218,6 +263,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Flow control](studies/fibers/README.md)
+
+`fibers` · Exact identities on 383 shapes, comparison of 54 motion segments against direct integration, and a separate 55-digit calculation of the separation of two initially vertical axes.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Bayesian social learning](studies/lessons/README.md)

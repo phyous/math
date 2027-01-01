@@ -9,6 +9,7 @@
   const filter = $('#relation'),
     input = $('#search'),
     tabs = all('[data-topic]');
+  const sources = new Set(all('#relation [data-source]').map((o) => o.value));
   const reset = $('#reset'),
     summary = $('#summary');
   const normalize = (t) =>
@@ -149,7 +150,7 @@
       el.hidden = !!(
         (topic === 'highlights' ? el.dataset.featured === '0' : topic && el.dataset.field !== topic) ||
         (impact && el.dataset.level !== impact) ||
-        (filter.value && el.dataset.link !== filter.value) ||
+        (filter.value && (sources.has(filter.value) ? el.dataset.series : el.dataset.link) !== filter.value) ||
         !words.every((word) => text.includes(word))
       );
       if (!el.hidden) n++;
@@ -164,7 +165,8 @@
     $('.empty').hidden = n > 0;
   }
   function markShelf() {
-    const target = topic === 'highlights' ? 'highlights' : impact || 'studies';
+    const shelfKey = sources.has(filter.value) ? filter.value : 'studies';
+    const target = topic === 'highlights' ? 'highlights' : impact || shelfKey;
     if (location.hash !== '#' + target) history.replaceState(history.state, '', '#' + target);
   }
   for (const level of levels)
@@ -182,7 +184,10 @@
       apply();
     });
   input.addEventListener('input', apply);
-  filter.addEventListener('change', apply);
+  filter.addEventListener('change', () => {
+    apply();
+    markShelf();
+  });
   function clear(relation = '') {
     topic = '';
     impact = '';
@@ -234,8 +239,12 @@
       $('.skip').href = '#' + key;
     } else {
       $('.skip').href = '#studies';
-      const returning = prior && anchor && (['studies', 'highlights', 'significant', 'minor', ''].includes(key));
-      if (['significant','minor'].includes(key) && !returning) {
+      const fromSource = sources.has(key);
+      const returning = prior && anchor && (['studies', 'highlights', 'significant', 'minor', ''].includes(key) ||
+        (fromSource && filter.value === key));
+      if (fromSource && !returning) {
+        clear(key);
+      } else if (['significant','minor'].includes(key) && !returning) {
         impact = key;
         topic = '';
         filter.value = '';
@@ -247,14 +256,14 @@
         input.value = '';
         topic = 'highlights';
         apply();
-      } else if ((topic === 'highlights' || impact) && key === 'studies' && !returning) {
+      } else if ((topic === 'highlights' || impact || sources.has(filter.value)) && key === 'studies' && !returning) {
         clear();
       }
       if (returning && !anchor.closest('.card').hidden) {
         markShelf();
         anchor.focus({ preventScroll: true });
         anchor.scrollIntoView({ block: 'center' });
-      } else if (['highlights','significant','minor'].includes(key)) {
+      } else if (fromSource || ['highlights','significant','minor'].includes(key)) {
         $('#studies').scrollIntoView();
       } else if (['release', 'studies', 'top'].includes(key)) {
         document.getElementById(key).scrollIntoView();

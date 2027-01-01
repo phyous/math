@@ -8,6 +8,7 @@ from html import escape as e
 from additional import examples
 from impact import AXES, breakdown
 from library import (
+    active_series,
     check,
     earlier,
     edition,
@@ -20,7 +21,9 @@ from library import (
     records,
     release,
     repo,
+    roles,
     root,
+    series_key,
     significant,
     site,
     studies,
@@ -95,7 +98,7 @@ def eyebrow(i, d, view):
 def card(i, d):
     k = d["id"]
     profile = " ".join(f'data-{axis}="{d["impactProfile"][axis]}"' for axis in AXES)
-    return f'''<article class="card" data-key="{k}" {profile} data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}">
+    return f'''<article class="card" data-key="{k}" {profile} data-recent="{d.get("sequence", 0)}" data-featured="{(list(highlights).index(k) + 1) if k in highlights else 0}" data-field="{d["topic"]}" data-level="{d["impact"]}" data-link="{d["relation"]}" data-series="{series_key(d)}">
     <a class="art" href="#{k}" tabindex="-1" aria-hidden="true"><img src="assets/{k}.svg" width="720" height="330" alt="" loading="{"eager" if i < 4 else "lazy"}" decoding="async"></a>
     {eyebrow(i, d, "card")}
     <h3><a class="primary" href="#{k}">{e(d["title"])}</a></h3>
@@ -161,6 +164,15 @@ def reader(i, d):
     if "sourceLink" in d and k not in highlights:
         extra += f'<div class="links">{xlink(d["sourceLink"], e(d["sourceLabel"]))}</div>'
     extra += f'<h3>Potential impact · {d["impactRating"]}/20</h3><p class="score-line">{breakdown(d)}</p><p>{e(d["impactReason"])}</p>'
+    key = series_key(d)
+    if key:
+        badge = active_series[key]
+        heading = roles[d["releaseRole"]]
+        more = f'<a class="ext" href="#{key}">Other studies from this source {ico("go")}</a>'
+    else:
+        badge = groups[d["relation"]][0]
+        heading = "How the math enters" if d["relation"] == "independent" else "Connection to the gln release"
+        more = f'<a class="ext" href="#release">About the release {ico("go")}</a>'
     if "followup" in d:
         extra += f'<h3>What happened next?</h3><p>{e(d["update"])}</p><div class="links">{xlink(d["followup"], "Read the outside calculation")}</div>'
     return f'''<article class="reader" id="{k}" aria-labelledby="heading-{k}" data-tag="{e(d.get("theorem", ""))} {e(d.get("paper", ""))}" tabindex="-1">
@@ -176,8 +188,8 @@ def reader(i, d):
         {result}
         <section><h2>Why it matters</h2><p>{e(d["why"])}</p>{extra}{compare}</section>
         <section><h2>What we checked</h2><p>{e(d["test"])}</p><p>{e(d["limit"])}</p></section>
-        <section><div class="kicker">{groups[d["relation"]][0]}</div><h2>{"How the math enters" if d["relation"] == "independent" else "Connection to the gln release"}</h2><p>{e(d["connection"])}</p>
-        {statement}<div class="links"><a class="ext" href="#release">About the release {ico("go")}</a></div></section>
+        <section><div class="kicker">{e(badge)}</div><h2>{e(heading)}</h2><p>{e(d["connection"])}</p>
+        {statement}<div class="links">{more}</div></section>
        </div></div>
       <section class="evidence">
         <div><div class="kicker">Review the evidence</div><h2>Proof and calculations</h2><p>{e(d["proof"])}</p>
@@ -204,6 +216,8 @@ def make():
         for a in fields
     )
     links = "".join(f'<option value="{g}">{v[0]}</option>' for g, v in groups.items())
+    filters = "".join(f'<option data-source value="{key}">{e(label)}</option>' for key, label in active_series.items())
+    anchors = "".join(f'<span id="{key}" aria-hidden="true"></span>' for key in active_series)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -263,13 +277,13 @@ def make():
   <figcaption><a href="#kerr"><span>Study {next(i for i, d in enumerate(records, 1) if d["id"] == "kerr"):02}</span> Gravitational waves {ico("go")}</a></figcaption>
 </figure></div>
 </section>
-<section id="studies" aria-labelledby="index-title">
+<section id="studies" aria-labelledby="index-title">{anchors}
 <div class="wrap">
  <div class="shelf" id="highlights">
    <div><h2 id="index-title">The studies</h2><p class="inventory">{studies} research drafts</p></div>
    <div class="tools">
      <label class="find">{ico("search")}<input id="search" type="search" autocomplete="off" placeholder="Search studies" aria-label="Search studies"></label>
-     <label class="select"><select id="relation" aria-label="Connection to the gln release"><option value="">All connections</option>{links}</select>{ico("chevron")}</label>
+     <label class="select"><select id="relation" aria-label="Research source or connection to gln"><option value="">All connections</option><optgroup label="Research source">{filters}</optgroup><optgroup label="Connection to gln">{links}</optgroup></select>{ico("chevron")}</label>
    </div>
  </div>
  <div class="tabs" role="group" aria-label="Browse by collection or subject"><button data-topic="" aria-pressed="true">All <small>{len(records)}</small></button><button data-topic="highlights" id="highlight-tab" aria-pressed="false">Highlights <small>{len(highlights)}</small></button>{buttons}</div>

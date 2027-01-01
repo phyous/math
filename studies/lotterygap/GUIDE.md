@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#lotterygap) · [Full paper](../../docs/papers/lotterygap.pdf) · [Source](../../studies/lotterygap/paper.md) · [Lean](../../formal/Lotterygap.lean)
 
-**07 · Auction design · Significant · 16/20** · Research draft awaiting independent review
+**12 · Auction design · Significant · 16/20** · Research draft awaiting independent review
 
 The upper bound survives mixtures of deterministic menus chosen separately against each rival. Even this wider class falls short by more than 0.00006976. At the published randomized benchmark, some allocation must be fractional on more than nine profiles per million in probability.
 
