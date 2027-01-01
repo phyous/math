@@ -1,343 +1,442 @@
 ## Abstract
 
-One independent sample per option suffices to get at least $1/17970$ of the expected offline optimum of any finite matroid, even if the arrival order is chosen after the values, samples and random bits are known. This is a relative increase of $2699/17970$, about $15.02\%$, over the $1/20669$ certificate of Awasthi [2]. We use the existing finite-bit algorithm with different parameters. The largest change to its analysis is to count residual sets only on coordinates where two tilted probability laws can be distinguished. An independent erasure mask implements this comparison. We also bound an overload loss by adding labels at an auxiliary sampling density, and separate small candidate groups from the exponential estimate. A complete Lean proof accompanies the bound.
+A selector has one sample from the law of each arriving weight. The constraints form a matroid and the order can depend on the actual weights, the samples and the entire random seed. We prove a guarantee of $1/2445$ of the prophet's expected reward. This is a $20.19\%$ increase over the rational guarantee of skudo492 [2]. We use the rank comparison of [2] and the projected likelihood bound of [3]. Before counting possible histories we condition on the absence of a spanning subset from the density sample. We then estimate growth of expected rank using twelve choices of likelihood on successive ranges of the probe probability. The online policy uses no additional probes. A Lean proof covers the full distributional statement.
 
-## 1. One sample and an informed adversary
+## 1. Guarantee and comparison
 
-A matroid describes a family of feasible sets. Subsets of a feasible set are feasible. From a larger feasible set one can always add some element to a smaller feasible set while keeping the latter feasible. For instance, when the elements are links in a network, the allowed sets might be forests. Given link values, the offline optimum is the weight of a maximum-weight feasible set.
-
-Suppose the links arrive one at a time, a decision is irrevocable and the value is seen only on arrival. Each distribution is unknown. The only training data consist of one independent draw per link. Even a private random choice of strategy would be a serious advantage if the arrival order had to be fixed before seeing it. Here the adversary sees that choice as well.
+**Theorem 1.** Let $M$ be any known matroid on $n$ labels. For each label $e$ there is a nonnegative actual value $v_e$ and a nonnegative initial sample $s_e$ with the same law. All $2n$ coordinates are independent. Their laws may vary by label and are unknown. Suppose the maximum total value $\operatorname{OPT}_M(v)$ of an independent set is integrable. There is a measurable online rule using $53n+27$ independent fair bits, independent of the draws, with the following guarantee for **every** measurable arrival permutation, even one chosen with access to all the draws and bits. Decisions are irrevocable on seeing a labeled arrival, every accepted prefix is independent and the reward is integrable with
+$$
+ \mathbb E[\operatorname{reward}]\ \ge\ \frac{1}{2445}\mathbb E[\operatorname{OPT}_M(v)] . \tag{1}
+$$
+The rule depends on the matroid. We give no efficiency guarantee. Equation (1) compares expectations and makes no promise for a particular draw.
 
-**Theorem 1.** For any matroid $M$ on $n$ labeled elements there is a single measurable policy with $53n+27$ independent fair bits and the following guarantee. Let $S_e,V_e$ be mutually independent nonnegative random variables with $S_e$ and $V_e$ identically distributed for each $e$. The policy sees $S$ in advance. It sees the realized values $V_e$ in any measurable order, including one chosen using $S,V$ and the entire independent seed. It keeps an independent set after every prefix and, for integrable $\operatorname{OPT}_M(V)$, earns integrable reward satisfying
+The direct comparison in the same model [1] is [2, pp. 1, 14]. Its exported rational is
 $$
- \mathbb E\,\mathrm{reward}\ \ge\ \frac{1}{17970}\mathbb E\,\operatorname{OPT}_M(V).
- \tag{1}
+ c_{\rm old}=\frac{4885937721668393039213}{14358196187997520527360000},
+ \qquad 1/c_{\rm old}=2938.677692\ldots .
 $$
-The policy has no other information about the distributions. There is no restriction on computation in this benchmark.
+Comparing (1) to this fraction gives a relative increase of $20.1913\ldots\%$. Even using the slightly larger symbolic grid expression in [2, (14)], with reciprocal between $2938.6231506625$ and $2938.6231506626$, the increase exceeds $20\%$. These are improvements to guarantees. The worst inputs for the two rules are unknown.
 
-The formal statement is `Race.bound` at the unchanged `OAI.MatroidProphet.Bound` of [1]. Its stronger finite-bit version is `OAI.MatroidProphet.oneSample_matroid_prophet_improved`. The constant remains small. It is a guarantee for all matroids and all allowed inputs. It says little about a typical instance, or even the best attainable worst case.
+OpenAI [4] gave a universal constant in this information model. The formal proofs in [5–8] strengthened the analysis of sampled weight classes. Two recent approaches answer different questions within the proof. In [2, §§3–6] the selector earns a fraction of a rank evaluated on a random set. For any realization one can pay for just a spanning subset. In [3] one can charge a collection of candidate explanations for a random mask by the patterns on a smaller random set of labels. Our first step is to apply this latter estimate **after removing the potential spanning subset from the experiment**. This saves both a probability factor and the count on the removed coordinates. Our second step uses the fact that the same expected rank obeys many distinct inequalities, allowing the best tradeoffs to change as the probe grows. We also tighten the conversion from a rank increment to a finite difference and the cost of selecting a common contraction. The revised probabilities and numerical certificate use the earlier policy structure.
 
-OpenAI [3] proved a positive constant for this model. We build directly on the subsequent Lean proofs [2,4–6]. In particular, the structure of the online rule, its feasibility, common contraction of a candidate group, the affine sign count and the telescoping external protection estimate are prior work. We state the parts of those arguments that we use and give the new estimates in full. The proof files recheck the dependencies from source.
+Known laws [9], order fixed independently of the draws and bits [10], and large numbers of matroid copies [11] give other regimes. In particular the half guarantees of [9,10] cannot be substituted into this comparison.
 
-The motivating problem in the estimate is simple to state. A finite sample of 0s and 1s may be explained by one of many possible subsets of the coordinates. A separate likelihood bound for every subset can be much too expensive. What matters is how many subsets can actually be distinguished over the noise. We start with this question because the resulting bound does not require matroids.
+## 2. Rule and rank comparison used from [2]
 
-## 2. The cost of distinguishing subsets
+Write $r(A\mid P)=r(A\cup P)-r(P)$ for conditional rank and $\operatorname{cl}$ for closure. First consider a fixed vector $x\ge0$. A seed designates labels whose values the rule sees before the arrivals and gives up the right to accept. In the actual problem use $s_e$ at such labels and $v_e$ at the rest. Conditional on the seed the resulting vector has the original product law. We will bound the **seed expectation of the minimum over orders** for each fixed $x$. Thus even the extra coordinates discarded in forming $x$ cannot help the adversary violate the bound [4, Lemma 2.2, and 2, §1].
 
-For a finite family $\mathcal R\subseteq 2^Y$ and $H\subseteq Y$ put
-$\mathcal R|_H=\{R\cap H:R\in\mathcal R\}$.
-Choose $0<s<p<1$, and put $\lambda=s/p-s$. Under the hypothesis $R$, let $P_R$ be the law of independent bits on $Y$ with success probability $s/p$ on $R$ and $s$ elsewhere.
+Set
+$$
+ k=18,\quad m_0=2^{25},\quad \theta=1+2153/2^{34},\quad B=\theta^{m_0},
+ \quad \beta=1-1/B,\quad c_0=212245 .
+$$
+Take a uniform phase $q\in\{0,\ldots,m_0-1\}$. When $q<c_0$, use the maximum branch with probability $1/2$. All remaining cases use the main branch.
 
-**Lemma 2 (random projection).** If each label is retained in $H$ independently with probability $\lambda$, then
+In the maximum branch round positive values down to powers of $\theta$, ignore loops and zeros, and break ties by smaller label. Observe a random half sample by independent bits. Take the first unobserved eligible arrival ahead of every observed eligible label. The best eligible label is forced whenever it is unobserved and the runner-up observed. The expected reward is at least $m_*/4$, where $m_*$ is the maximum fine-rounded nonloop value, zero by default. The same estimate holds with fewer than two eligible labels.
+
+In the main branch round positives down to $w_i=\theta^q B^i$ for integers $i$. Higher levels have priority, then smaller label. Draw four independent masks, independently across labels, with rates
 $$
- \sum_{D\subseteq Y}\ \max_{R\in\mathcal R} P_R(D)
-       \ \le\ \mathbb E_H\#(\mathcal R|_H) .                    \tag{2}
+ H:\lambda=25/256,\qquad D:\rho=122/256,\qquad
+ \widehat C,\widehat T:\tau=35524/2^{18}.
 $$
-We interpret the maximum over an empty family as zero. On the right we count distinct traces.
+Use $C=\widehat C\setminus D$, $T=\widehat T\setminus D$. Observe $H\cup D\cup C$ and draw a fair parity. Counting one extra bit per label for the maximum branch gives $1+8+8+18+18=53$ bits per label. The phase, branch coin and parity account for the other 27.
 
-**Proof.** The masses shared by the two possible laws, in order 0 and 1, are $(1-s/p,s)$. This part has mass $1-\lambda$. The remaining mass $\lambda$ is at the input bit. Thus we can generate the output by revealing each input bit independently with probability $\lambda$, and otherwise sampling from the normalized common part.
+### Selection by layers
 
-Give the observer $H$ as well. Distributing the maximum inside the sum over $H$ can only increase the left side. At fixed $H$ two hypotheses with the same trace give the same conditional law. Distinct traces have disjoint output supports because the bits in $H$ are known exactly. The sum of the conditional maxima is therefore exactly the number of traces. This proves (2). $\square$
+A candidate at level $i$ is a positive label outside $H$ and outside the closure of higher-priority members of $H$. Write $U_i$ for all such candidates. List the levels with $D\cap U_i\ne\varnothing$ in increasing order. In this paragraph subscripts $j=0,\ldots,m-1$ name positions in that list, and $D_j,C_j,T_j$ denote the restrictions to the corresponding candidates. The list and the first two restrictions are available initially. A live arrival can be tested for candidacy from $H$ and its own value.
 
-The sum in (2) is the normalizing sum for maximum likelihood, also called the Shtarkov sum. The shared-mass decomposition is a standard comparison of binary experiments. The useful step here is introducing this comparison *before* counting residuals and after forcing some coordinates to be present. For the full Boolean cube the two sides coincide at $(1+\lambda)^{|Y|}$. A smaller reveal rate would already fail on a single bit. For the empty set and all singletons on $n$ coordinates the cost of counting every hypothesis is $n+1$. The projected bound is $1+n\lambda$ and the actual sum is
+For a flat $P$ and set $S$ let $Q_k(P,S)$ be the largest flat $Q\supseteq P$ maximizing $|S\cap Q|-kr(Q)$. The existence of a largest maximizer and monotonicity in $P,S$ follow by comparing meets and joins using supermodularity. Write $P_0(b)$ for the loop flat at integer $b<0$ and the full ground set at $b\ge0$. With $a_j=-3(j+1)$ put
 $$
- 1+\frac{\lambda}{s}\big[1-(1-s)^n\big].
+ X_j(b)=
+ \begin{cases}
+ P_j(b)&b<a_j,\\
+ Q_k(P_j(b),D_j)&b\ge a_j,
+ \end{cases}
+ \qquad
+ P_{j+1}(b)=\operatorname{cl}\!\big(X_j(b)\cup(C_j\cap X_j(b+1))\big).
 $$
-Indeed the empty hypothesis is best on the all-zero output, and otherwise a singleton at any 1 is best. This also shows some room left by (2).
+The paths are nested in $b$ and extensive from one group to the next. Before $a_j$ the path $X_j$ equals the loop flat. At $a_j$ and $a_j+1$ it equals $Q_k(\operatorname{cl}(\varnothing),D_j)$, called the baseline. At 0 it is the full ground set. These endpoint facts follow by induction using the three-unit spacing.
+
+Set $L_j(b)=X_j(b)\setminus X_j(b-1)$. Only a listed group offers arrivals, and only the labels in $S_j(b)=(T_j\setminus C_j)\cap L_j(b)$ with $a_j+2\le b\le0$ of the chosen parity. Within each such layer accept greedily in arrival order over the base $P_m(b-2)$. Offers lie in $P_m(b)$, so the rank chain rule over the spaced layers proves prefix feasibility.
 
-### Forcing generators
+### Two comparison ranks
 
-Here is the precise form needed below. On a finite universe $U$ let $Y\subseteq U$ be tested, and draw $D$ with independent probabilities $s$ on $Y$ and $\eta$ elsewhere. Write $\widetilde{\mathbb E}$ for this law, where $0<\eta<1$. Set $t=(p-s)/(1-s)$ so $p=s+(1-s)t$. For a prescribed $J\subseteq U$ and $R\subseteq Y$ define
+Fix $i$ at position $j$. Let $K_b=\bigcup_{l<j}(T_l\cap L_l(b))$. Sum over its eligible late layers of chosen parity to define
 $$
- A_R(D)=p^{-|R\cap D|}(t/p)^{|R\setminus D|},\qquad
- g(e)=\begin{cases}s/p&e\in Y,\\ \eta&e\notin Y.\end{cases}
+ \Lambda_i=\sum_b r(S_j(b)\mid P_m(b-2)\cup K_b),\qquad
+ \Pi_i(V)=\sum_b r(S_j(b)\mid P_{j+1}(b-2)\cup K_b\cup V).
 $$
-For families $\mathcal R_J\subseteq 2^Y$,
+Both are zero if $i$ is unlisted. The final greedy choices span the offers over each base. Lower groups use only labels in $K_b$ there, so the number chosen from levels at least $i$ bounds $\Lambda_i$ from above. Each chosen label can appear in this count for many $i$, with geometric sum at most $1/\beta$ times its rounded value. Consequently
 $$
- \widetilde{\mathbb E}\left[\mathbf 1_{J\subseteq D}
-                \max_{R\in\mathcal R_J} A_R(D)\right]
- \ \le\ \prod_{e\in J}g(e)\ \mathbb E_{H\subseteq Y\setminus J}
-                  \#(\mathcal R_J|_H),                              \tag{3}
+ \operatorname{reward}\ge\beta\sum_i w_i\Lambda_i . \tag{2}
 $$
-where $H$ has independent retention $\lambda$. Each tested coordinate forced into $D$ costs at most $s/p$, regardless of its membership in the maximizing residual. An untested forced bit costs $\eta$. On $Y\setminus J$ the factor $A_R$ changes each bit law exactly into the law in Lemma 2 since $(1-s)t/p=1-s/p$. The other bits sum out. This proves (3), including overlaps $J\cap Y$.
 
-In `Reveal.lean`, the namespace `TightCorner.Static` contains the proofs `cover` and `mean_budget`. They construct a single pointwise majorant. This majorant sums the mass of a trace once per reveal set. This has the same upper bound and avoids selecting a maximizer.
+For a fixed level with $U=U_i$, let $N=|U|$ and now write $D$ for its local density subset. For $Z\subseteq U$ define
+$$
+ R_D(Z)=\sum_{b=a_j+2}^{0}
+ r\big((Z\setminus D)\cap X_j(b)\mid X_j(b-1)\cup V\big) \tag{3}
+$$
+when listed, and zero otherwise. The sum uses both parities. Fix $H$, the density choices and $V$, with $V$ independent of the lower and focal guard and test masks given those choices. For independent $Z$ at rate $\tau$ the reverse exposure and rank transfer of [2, (5) and §4, pp. 5–6] give
+$$
+ \mathbb E\Pi_i(V)\ \ge\ f\,\mathbb E R_D(Z),\qquad f=(1-\tau)/4. \tag{4}
+$$
+Here the lower masks are averaged on both sides. Specifically the reverse exposure gives a factor $1/2$ by resampling queried lower guard bits from tests, whose common rate is arbitrary. On layer $b$ simulate the probe by focal tests on that layer and guards elsewhere. Deleting guarded labels from a basis costs a factor $1-\tau$, and parity costs $1/2$. This is the inherited comparison, formalized in `Rank/Path` and `Rank/Transfer`. Its hypotheses use equal independent raw rates for guards and tests and hold for the new $\tau$.
 
-## 3. A score bound with multiple witnesses
+For the next three sections fix $H$, density outside $U$, lower guard bits and $V$. Choose $V$ without using the focal density outcome, and independently of the lower masks as required in (4). For every nonempty $D\subseteq U$ the position $j$, activation time $a_j$ and incoming path $P_j$ are the same. The averaged consequence of our bound can therefore be used on the right of (4). The case $D=\varnothing$ will be charged separately.
 
-The calculation below is finite. It is useful to spell out its hypotheses so the improvement can be separated from the matroid construction.
+## 3. Removing a chosen basis before counting
 
-Fix $k\ge6$, $N\ge0$ integers. There are families $\mathcal R_J\subseteq2^Y$ and parameters $0<v,\delta\le1$ satisfying for all $J\subseteq U$, $H\subseteq Y\setminus J$,
+Write
+$$
+ \Delta_D=|(U\setminus D)\cap Q_k(\operatorname{cl}(\varnothing),D)|,\qquad
+ A_D(Z)=\sum_{e\in U}\big(R_D(Z\cup\{e\})-R_D(Z)\big).
 $$
- \delta^N v^{|J|}\#(\mathcal R_J|_H)
-       \ \le\ (1+\delta)^{|J|}(1+v)^{|H|}.                      \tag{4}
+The first quantity is the number missed at the baseline and the second is the total remaining one-element marginal. The set function in (3) is monotone and submodular, being a sum of restricted and contracted ranks.
+
+We specify the combinatorial inputs from [2, §5] and [3, `StaticResource`, `Reveal`]. Fix $D\ne\varnothing$. For each summand in (3) choose a basis of the indicated set over its base. Let $A$ be their union, so
 $$
-A score $S(D)$ is at most $|U|-kN$ and $S(\varnothing)\le0$. For every nonempty $D\subseteq U$ there is a residual $R$ and some integer $0\le j\le |D|/k$ such that at least $k^j$ **distinct** generators $J\subseteq D$ of size $j$ have $R\in\mathcal R_J$. For $L,m>0$ the same residual satisfies
+ A\subseteq Z,\qquad A\cap D=\varnothing,\qquad |A|\le R_D(Z).
 $$
- S(D)\le |R\cap D|-L|R\setminus D|-\frac{m}{k}|D|.               \tag{5}
+Set $V'=V\cup A$, $U'=U\setminus A$. On $U'$ call a label a survivor if the first time $b\ge a_j$ with $e\in X_j(b)$ is unchanged when $X_j(b)$ is enlarged to $\operatorname{cl}(X_j(b)\cup V')$. Write $Y$ for these survivors. Then
 $$
-Neither the residual nor its generators need to be independent of $D$.
-
-Use $x,z\ge0$ and $d>0$ with
+ |Y\setminus D|\le\Delta_D+A_D(Z),\qquad
+ |D|\le |Y\cap D|+k|V'|. \tag{5}
 $$
- e^{-xd}\le\delta,\quad e^d\le1/p,\quad e^{-Ld}\le t/p,\quad
- e^{-md}\le kz.
+Indeed any late survivor outside $D$ at $b$ is outside the closure of $X_j(b-1)\cup V\cup A$, so it contributes an increment in (3). For the other inequality let $X=X_j(b)$, $X'=X_j(b+1)$ and $W=X'\cap\operatorname{cl}(X\cup V')$. A displaced density label born at $b+1$ belongs to $W\setminus X$. By comparing $X$ with $W$ in its maximization the number at that step is at most
 $$
-For nonnegative $a,b,\ell$ require
+ k r(W\mid X)\ \le\ k\big(r(V'\mid X)-r(V'\mid X')\big).
 $$
- \begin{split}
- 1+(1+\delta)z\eta/v&\le e^a,\\
- 1+\lambda v+(1+\delta)zs/(vp)&\le e^{a+b},\\
- \eta\log(\eta/s)+(1-\eta)\log((1-\eta)/(1-s))&\le\ell .
- \end{split}                                                    \tag{6}
+Sum from $a_j$ to $-1$. Baseline labels cannot move earlier, and no member of $D$ was removed from $U'$.
+
+For **fixed** $A$ and $V'$ the same survivor set $Y$ is witnessed by at least $k^l$ distinct generating subsets $J\subseteq D$ of a common size $l\le |D|/k$. For each fixed $J$ there is a family $\mathcal Y_J$ of possibilities, independent of the remaining density choices. For every $H'\subseteq U'\setminus J$ and $0<v,\delta\le1$ it satisfies
 $$
+ \delta^{|V'|} v^{|J|}
+ \left|\{Y\cap H':Y\in\mathcal Y_J\}\right|
+ \le (1+\delta)^{|J|}(1+v)^{|H'|}. \tag{6}
+$$
+Here and below $v$ used as a scalar is a counting parameter.
+
+For clarity, the multiplicity in [2, p. 8] comes from completing the previous flat together with the incoming flat to the current density maximizer. When $d'$ rank units remain, comparison with the current partial flat gives at least $kd'$ choices in the maximizer outside that partial flat. Permutations within a batch cost at most $d'!$ and the path determines the batch of each chosen element. Summing the initial deficits counts at least $kl$ distinct newly entered density labels. To count survivals one compares greedy streams before and after inserting $V'$ first, as in [7] and [2, p. 8]. At most $|V'|$ of the $l$ generating labels can be skipped after the insertion. For fixed skips the birth comparisons are strict affine signs in $l$ movable times encoded by sufficiently separated powers. Restricting to $H'$ uses only $|H'|$ tests and gives at most $\sum_{i\le l}\binom{|H'|}{i}$ patterns. Multiplication by $v^l$ bounds this by $(1+v)^{|H'|}$. Weighting each skip choice by $\delta^{|V'|}$ and summing gives (6). This is the projected form used in [3] and in the proof of `Probe.fixed_budget`.
 
-**Proposition 3.** Write $\mathbb E_\eta$ for independent sampling of all of $U$ at rate $\eta$. At the parameters of §7, if $|U|\ge2$ or $N>0$ then
+## 4. A local tradeoff valid at any probe rate
+
+Let $D$ have independent inclusion probability $\rho$. Independently let $Z$ have inclusion probability $t$. All expectations here keep fixed the data specified at the end of §2. Define
 $$
- d\,\mathbb E_\eta[S(D)-xN]
- \ \le\ a|U|+(b+\ell)|Y|+7/50 .                                  \tag{7}
+ F(t)=\mathbb E R_D(Z),\qquad H(t)=\mathbb E A_D(Z),\qquad
+ \bar\Delta=\mathbb E\Delta_D .
 $$
+In particular these functions are independent of the auxiliary parameters that follow.
 
-**Proof for $|U|\ge6$.** By (5) and $j\le |D|/k$ the quantity $e^{d S(D)}$ is at most $(kz)^j A_R(D)$ for $D\ne\varnothing$. Each of the distinct generators can pay $z^j A_R(D)$, so for every $D$
+**Lemma 2.** Suppose $N\ge2$. Take positive $p,s,m,x,y,d,L,\delta,z,v,a,b,\ell,r_0,\zeta,\eta,\omega$ with $s<p<1$, $\delta,v\le1$. Put $t_0=(p-s)/(1-s)$, $\nu=s/p-s$. Require
 $$
- e^{d S(D)}\le\mathbf1_{D=\varnothing}
-       +\sum_{J\subseteq U} z^{|J|}\mathbf1_{J\subseteq D}
-                   \max_{R\in\mathcal R_J} A_R(D).
+ e^d\le1/p,\quad e^{-Ld}\le t_0/p,\quad
+ e^{-md}\le kz,\quad e^{-xd}\le\delta,\quad e^{-yd}\le\zeta ,
 $$
-Multiply by $e^{-xdN}$ and take the tilted expectation. By (3) and (4) the term for $J$ is bounded by
 $$
- \left(\frac{(1+\delta)z}{v}\right)^{|J|}
- \prod_{e\in J}g(e)\,(1+\lambda v)^{|Y\setminus J|}.
+ 1+v\nu+\frac{(1+\delta)zs}{vp}\le e^{a+b},\quad
+ (1-s)e^{-(a+b)}\le r_0,\quad
+ 1+\zeta r_0\le e^\eta,\quad 1+r_0^2\le e^\omega,
 $$
-This is the probability calculation that changes the constant. A tested coordinate either contributes the generator factor or has a chance to reveal its bit. The two charges never multiply at one site. The earlier estimate [2, `StaticMoment`] used $(1+v)(1+(1+\delta)zs/(vp))$ for a tested bit. Our replacement is the second left side in (6).
-
-Sum over $J$ by multiplying the two choices independently at each site. The result is at most $\exp(a|U|+b|Y|)$. For the empty-mask exception we have $s,\eta\ge7/25$, hence probability at most $(18/25)^6<7/50$. Adding this to an exponential with nonnegative exponent increases its logarithm by at most $7/50$. Finally Jensen's inequality for the log of the tilted mean, written under the $\eta$ law using the density ratio, gives
+$$
+ \rho\log(\rho/s)+(1-\rho)\log((1-\rho)/(1-s))\le\ell .
+$$
+Then for $0\le t\le t_1\le1$,
 $$
- d\,\mathbb E_\eta[S-xN]
- \le \log\widetilde{\mathbb E}\exp(d(S-xN))
-          + |Y|\operatorname{KL}(\operatorname{Ber}(\eta)\Vert\operatorname{Ber}(s)).
+ K F(t)+L H(t)\ge
+ gN-K_0|V|-L\bar\Delta-\omega/d,\qquad
+ \begin{aligned}
+ K_0&=k+x,\quad K=K_0+y,\\
+ g&=\rho(1-m/k)-(a+b+\ell+\eta t_1)/d .
+ \end{aligned} \tag{7}
 $$
-This proves (7). The KL direction is essential.
 
-**Small groups.** For $|U|\le5$ and $N>0$, $S(D)\le0$. Otherwise $N=0$ and $2\le u=|U|\le5$. Necessarily $j=0$. Equation (4) with $J=\varnothing,H=Y$ gives $\#\mathcal R_\varnothing\le(1+v)^5<2$. Thus one fixed $R$ works for every nonempty $D$. On the empty mask use zero, removing the negative term $-L|R|$ that (5) would have given. Consequently
+**Proof.** Fix $Z$ and change the law of $D$ to independent inclusion probability $s$. Consider the score
 $$
- \mathbb E_\eta S
- \le [\eta-L(1-\eta)+L(1-\eta)^u]|R|-m\eta u/k .
+ S_D=(1-m/k)|D|-K_0|V|-KR_D(Z)-L(\Delta_D+A_D(Z)).
 $$
-For $0\le |R|\le |Y|\le u$, (7) follows from four scalar tests
+For nonempty $D$ choose $A$ as above. By (5) and $l\le |D|/k$,
 $$
- u\big[d(\eta-L(1-\eta)+L(1-\eta)^u-m\eta/k)-(a+b+\ell)\big]\le7/50
- \qquad (u=2,3,4,5).
+ S_D\le |Y\cap D|-L|Y\setminus D|-ml-x|V'|-y|A|.
 $$
-Indeed the other two vertices of the triangle in $(|R|,|Y|)$ have $|R|=0$, where the claim is immediate. The tests use the exact parameters below. $\square$
+For each of the $k^l$ or more generators, the first two terms after exponentiation cost at most the product of $1/p$ for labels in $Y\cap D$ and $t_0/p$ for labels in $Y\setminus D$. The multiplicity pays the $k^l$ in the bound $e^{-dml}\le(kz)^l$. Thus we may upper bound $e^{dS_D}$ by summing over **all** $A\subseteq Z$ disjoint from $D$, then all $J\subseteq D$, with weight $\zeta^{|A|}\delta^{|V'|} z^{|J|}$ times the largest of these products over $Y\in\mathcal Y_J$. An empty family contributes zero.
 
-## 4. The online rule and the existing matroid estimates
+First charge absence of $D$ on $A$. This costs $(1-s)^{|A|}$ and leaves the original tilted product law on $U'$. Each generator coordinate must be in $D$ and costs at most $s/p$. For each remaining coordinate the product times the probability of its density bit is one of two Bernoulli laws. Outside $Y$ the probability of 1 is $s$. Inside $Y$ the masses are $s/p$ and $(1-s)t_0/p=1-s/p$.
 
-We specify how the score enters the policy. The source for the prior lemmas in this section is [2] at commit `024ab44d`. Names such as `StaticRank` refer to files in its `Submission/Sampled` directory. We keep its mask architecture, set $k=25$ and use the rates in §7. The proof uses the structural lemmas from those files with the numeric instantiations checked anew.
-
-### First fix all the values
-
-In the auxiliary problem a seed selects an observation mask. Its values are visible from the start and its elements cannot be accepted. Every other value is hidden until arrival. For every fixed vector of nonnegative values we will bound the expectation over the seed of the *minimum over all orders*, with the minimum taken separately at each seed.
-
-This suffices by the sample simulation of [3], formalized in `Simulation` and `Gluing`. Use the training draw $S_e$ on the observation mask and the real value $V_e$ off it. Conditional on any seed the resulting vector has exactly the product law of $V$, so the resulting vector and the seed are independent. The reward of the simulated rule is the reward on that vector, since it can never accept an observed label. For every realization it is at least the minimum over orders. This argument even permits dependence of the order on unused coordinates of both draws. Integrability follows from feasibility and domination by the actual offline optimum.
-
-### Rounding and masks
-
-Write $P=2^{25}$, $\theta=1+2299/2^{34}$, $B=\theta^P$. Draw a uniform phase $q=0,\ldots,P-1$. For $q<20787$ use the auxiliary maximum rule with probability $1/2$, and otherwise run the main rule. The maximum rule observes each item with an independent fair bit and takes the first unobserved positive nonloop beating every observed positive nonloop by fine level $\lfloor\log_\theta w\rfloor$ and a fixed label tie break. Its expected worst-order reward is at least one quarter of the largest fine-rounded nonloop weight. It suffices that the top-ranked one be hidden and the runner-up observed. With just one positive nonloop hiding it suffices.
+Use the common-noise decomposition of [3, `Reveal`]. The two laws share masses $s$ at 1 and $1-s/p$ at 0. The remaining mass $\nu$ reveals membership in $Y$ exactly. Expand the product by the set $H'$ of revealing coordinates. The maximum of a sum of nonnegative terms is bounded by the sum of their maxima. Conditional on the revealing set the common noise sums to one and the number of distinct possible revealed words is the trace count in (6). Each remaining coordinate is revealed independently with probability $\nu$. After including $\delta^{|V'|}$ and the generator weights, the expected contribution at a fixed $J\subseteq U'$ is therefore at most
+$$
+ \left(\frac{(1+\delta)zs}{vp}\right)^{|J|}
+ (1+v\nu)^{|U'|-|J|}.
+$$
+The sum over $J$ is at most $e^{(a+b)|U'|}$. This argument bounds an adaptive choice of $A$ by a sum over possible choices. It never conditions the density law on the event that a particular $A$ was actually chosen.
 
-The main rule rounds each positive value down to $w_i=\theta^q B^i$. Zero values have no level. Priority is higher level first, smaller label first within a level. Use independent masks $H_0,D,C_{\rm raw},T_{\rm raw}$ with rates $h,r,\tau,\tau$, respectively. Set $C=C_{\rm raw}\setminus D$, $T=T_{\rm raw}\setminus D$. The observation mask is $H_0\cup D\cup C$. An independent fair bit chooses a parity. These choices, including the maximum mask, require $1+8+8+18+18=53$ bits per item and $25+1+1=27$ common bits.
+Let $r=(1-s)e^{-(a+b)}$. Empty $D$ has nonpositive score and probability $(1-s)^N$. Summing over $A$ now gives
+$$
+ \mathbb E_s e^{dS_D}
+ \le e^{(a+b)N}\big[r^N+(1+\zeta r)^{|Z|}\big]
+ \le \exp\big((a+b)N+\omega+\eta |Z|\big). \tag{8}
+$$
+The second step uses $0<r<1$ and $N\ge2$. In [2, §6] the corresponding sum pays the full coordinate count even on the possible basis and charges 1 for the empty case before normalization. Here both discounts use the same omitted mass.
 
-An item is a candidate if positive, outside $H_0$ and outside the matroid closure of earlier-priority $H_0$ items. Here $\operatorname{cl}(S)$ consists of the items whose addition would leave the rank of $S$ unchanged. Write $U_i$ for all candidates at level $i$. A level is *listed* if $D_i=D\cap U_i$ is nonempty. Process listed levels in **increasing** level order. All listed levels and the sets $D_i,C_i=C\cap U_i$ on them are known from the observation mask.
+Apply Jensen to the exponential times the ratio of the $s$ and $\rho$ laws, under the $\rho$ law. The logarithm of this ratio has expectation at least $-N\ell$. It follows that $d\mathbb E_\rho S_D\le(a+b+\ell)N+\omega+\eta |Z|$. Average over $Z$ using $\mathbb E|Z|=tN\le t_1 N$ and rearrange. $\square$
 
-### The path of flats
+## 5. Growing rank across twelve intervals
 
-A flat equals its own closure. Given a base flat $F$ and set $D_i$, expand $F$ to the largest flat $X\supseteq F$ maximizing
+**Lemma 3.** For $0\le t<t'<1$ one has
 $$
-                 |D_i\cap X|-k\,\operatorname{rank}(X).           \tag{8}
+ F(t')-F(t)\ \ge\ \frac{t'-t}{1-t'}H(t'). \tag{9}
 $$
-Supermodularity of the objective and closure give existence of a largest maximizer. Start with a path of flats $F(t)$ at integer times, equal to the loops for $t<0$ and the entire ground set for $t\ge0$. At listed position $j$, numbered from zero, set $a_j=-3(j+1)$. Form $X(t)$ by expanding $F(t)$ with $D_i$ at each $t\ge a_j$, leaving it unchanged earlier. Keep this nominal path for level $i$. Replace the working path by
+
+**Proof.** Take a probe $Z$ at rate $t$ and add an independent mask $W$ at rate $p'=(t'-t)/(1-t)$. For each $e$ let $m_e(S)=R_D(S\cup\{e\})-R_D(S)$. By diminishing returns the rank increase is at least
 $$
-           F_{\rm next}(t)=\operatorname{cl}(X(t)\cup(C_i\cap X(t+1))).
+ \sum_{e\in W} m_e\big(Z\cup(W\setminus\{e\})\big).
 $$
-Call the final path $F_*$. For a candidate in this listed group its nominal birth $b$ is the first $t\ge a_j$ with the item in $X(t)$.
-
-At arrival, an unobserved candidate must be in $T$, belong to a listed level and have birth $b\ge a_j+2$ of the chosen parity. In layer $b$ accept greedily in arrival order after contracting $F_*(b-2)$, meaning accept when adding the item raises rank above the base and previously accepted items of that layer. In particular, items in the base are ineligible. Any item in an earlier accepted layer belongs to this base because the paths grow, and eligible birth times differ by at least two. Thus the union is independent after every prefix. This finite collection of mask choices, countably valued comparisons and matroid operations is measurable. See `ChenPolicy.mainCore_feasible` and `hidden_feasible` for the exact rule.
+In expectation this is $p'$ times the sum over all $e$ of the expectations of the displayed marginals. On the other hand $m_e(Z\cup W)$ vanishes when $e\in W$, and otherwise equals the same marginal. Hence $H(t')$ equals $1-p'$ times that sum. The ratio is exactly the factor in (9). $\square$
 
-### Three inputs from earlier work
+The factor improves the conservative growth step of [2, §6]. It cannot be raised uniformly for ranks, since a free matroid gives equality for every pair of rates. Our use of (9) is coupled to a change of score at prescribed endpoints.
 
-We give the estimates in the form used here. All expectations in them hold for a fixed vector and phase.
+### A grid with a fixed guaranteed increment
 
-* For each listed level $i$ define $\Lambda_i$ as a sum over eligible times $b$ of the rank gained by adding the unobserved tested candidates of that level born at $b$, above the base $F_*(b-2)$ together with all lower listed groups' $T$-candidates entering their respective nominal paths at $b$. Use the increments $X(b)\setminus X(b-1)$ for these lower groups even when their eligibility test would fail. Set $\Lambda_i=0$ for unlisted levels. The count of accepted elements of weight at least $w_i$ dominates $\Lambda_i$. Indeed greediness spans every eligible item in the layer and all its lower-weight accepted competitors are covered by the enlarged base. Multiplying these inequalities by $\beta w_i$, $\beta=(B-1)/B$, and summing gives a reward lower bound $\beta\sum_i w_i\Lambda_i$, by geometric summation. This is the rank statistic of `ChenRankPayoff` and `ChenFixedVector`.
-* Fix a candidate group $U_0=U_i$, a tested subset $Y_0\subseteq U_0$ and all masks needed outside this group to form its incoming path. Here “tested” is an analytic subset, separate from the random policy mask $T$. Use a common protection set $V$ fixed before drawing the internal masks. Write $D,C$ for their restrictions to $U_0$ for the remainder of this paragraph. For a listed level let $M_i(V)$ count the $e\in Y_0\setminus D$ for which, at some $a_j+2\le b\le0$,
+On $[t_0',t_1]$ of width $D'=t_1-t_0'>0$, take $n_0=64$, $c=n_0(2-t_0'-t_1)$ and
 $$
-      e\in X(b),\qquad e\notin\operatorname{cl}(X(b-1)\cup V\cup C).
+ T_i=t_0'+\frac{2D'(1-t_0')i}{c+D'i},\quad 0\le i\le n_0,\qquad
+ u=\frac{2D'}{c-D'}.
 $$
-  Use zero on unlisted levels. Let $Q_k(D)$ be (8) with the loop flat as base and $D$ in place of $D_i$. Put $\Delta=|(U_0\setminus D)\cap Q_k(D)|$. For $D\ne\varnothing$, the residual $R\subseteq Y_0\setminus C$ consists of the labels whose nominal birth is unchanged when $V\cup C$ is adjoined starting at activation. Then
+For $t_1<1$ these endpoints are exact and $c>D'$. Direct division gives
 $$
- |Y_0\cap D|\le k(|V|+|C|)+|R\cap D|,\qquad
- |R\setminus D|\le M_i(V)+\Delta.                               \tag{9}
+ \frac{T_{i+1}-T_i}{1-T_{i+1}}
+ =\frac{2D'c}{(c+D'i)(c-D'(i+1))}\ge u .
 $$
-  These are `StaticRank.retained_count` and `retained_misses` with the initial flat separated as in `StaticResource.resource`. The first two activation positions share that flat. The second inequality therefore counts all exceptions before the eligible range.
-* For $U=U_0\setminus C$, $Y=Y_0\setminus C$, $N=|V|+|C|$, the residual in (9) has the multiplicity required before (5), with families satisfying (4). Here the incoming path is fixed for every nonempty internal $D$, because the level is then listed at a position determined by the outside masks. `StaticCodes.many` produces at least $k^j$ generator sets. The time slices are recoverable from the generator set and the increments of the nominal path, so they are distinct as sets. A generator schedule inserts each $e\in J$ at an integer time between activation and zero. It generates a path by closing the incoming flat together with the generators inserted so far. The admissible schedules are those retaining all generators in the uncontracted greedy scan. Split the schedules by which generators that scan drops under contraction. For each fixed pattern the affine comparison estimate `StaticSigns.family_weight` bounds the number of residuals on $H$ by $v^{-|J|}(1+v)^{|H|}$. At most $N$ generators can be dropped, by `StaticLoss.skipped_le`. A pattern with $b'$ drops gets a factor $\delta^N\le\delta^{b'}$. Summing over patterns gives (4), as in `StaticLoss.discounted`. Restriction to $H$ just changes the labels at which birth times are compared. The scan itself and admissible schedules are unaffected. This last property allows the use of (3).
+The slack after clearing the common positive factor is
+$c(c-D')-(c+D'i)(c-D'(i+1))=(D')^2i(i+1)$.
 
-The common protection step also uses a prior estimate, stated where applied in §5. It is essential that $V$ be independent of the internal masks. A choice tailored to their actual realization need not have the trace count just used.
-
-## 5. From one level to the main reward
-
-Put
+Call the right side of (7) $C_*$. Use (7) at $T_{i+1}$, together with (9) and $H\ge0$. Then
+$$
+ (L+uK)F(T_{i+1})\ge L F(T_i)+uC_* .
+$$
+In particular, without any sign assumption on $C_*$,
 $$
- \begin{split}
- c&=(1-r)\tau,\qquad \eta=r/(1-c),\qquad K=k+x,\qquad b_* =K\tau/L,\\
- \gamma&=\frac r4-\frac{(1-c)(b+\ell)}{4d},\qquad
- u_0=\frac{mr}{4k}+\frac{(1-c)a}{4d}+\frac{Kc}{4},\qquad
- f_0=\frac{7/50}{4d}.
- \end{split}
+ F(t_1)\ge w F(t_0')+\alpha C_*,
+ \qquad w=\left(\frac L{L+uK}\right)^{n_0},\qquad
+ \alpha=\frac{1-w}{K}. \tag{10}
 $$
-Although the rule generates $D$ first, the joint distribution within a fixed group can be generated by drawing $C$ at rate $c$, then $D$ at rate $\eta$ on $U_0\setminus C$. This follows by checking the three mutually exclusive outcomes at a single label.
 
-If $|U_0|\ge2$, condition on $C$ and use the notation in the last bullet above. Define
+### Change the inequality while retaining the rank
+
+Use twelve consecutive intervals $[(i-1)\tau/12,i\tau/12]$. The actual $D$ law, $V$, candidate set, incoming path and rank function never change. In each interval choose its own parameters in (7). Start at $F(0)=0$. Maintain
 $$
- S(D)=|Y_0\cap D|-kN-\frac m k|D|-L(M_i(V)+\Delta).
+ F(i\tau/12)\ge G_i N-X_i^*|V|-Y_i^*\bar\Delta-O_i .
 $$
-The upper bounds on $S$ are automatic. Inequality (9) gives (5). If $|U|\le1$ then $N>0$, so Proposition 3 applies throughout. Average (7) over $C$. We have $\mathbb E|D|=r|U_0|$, $\mathbb E|Y_0\cap D|=r|Y_0|$ and $\mathbb E|Y|=(1-c)|Y_0|$. After dividing by $4d$ and rearranging we obtain
+All four coefficients start at zero. At each step apply
 $$
- \gamma |Y_0|-u_0|U_0|-f_0-\frac L4\mathbb E\Delta
- \ \le\ \frac L4\mathbb E M_i(V)+\frac K4|V|.                 \tag{10}
+ (G,X^*,Y^*,O)\longmapsto
+ w(G,X^*,Y^*,O)+\alpha(g,K_0,L,\omega/d), \tag{11}
 $$
-For original groups with $|U_0|\le1$ this holds directly since $\gamma\ge0$ and $\gamma-u_0\le f_0$. This check comes before the mask reversal.
+rounding the first entry down and the other three up to the recorded decimal bounds. The full inputs are given in §8. Some intermediate values show how the tradeoff changes.
 
-### A common protection set
+| Interval $i$ | Tilt $s$ | Marginal price $L$ | $G_i$ |
+| --- | --- | --- | --- |
+| 1 | 0.1614 | 0.63533872 | 0.0027292594 |
+| 3 | 0.2284 | 0.9330458 | 0.0060157545 |
+| 6 | 0.26715 | 1.26963337 | 0.0086590813 |
+| 9 | 0.28585 | 1.5622048 | 0.0101163083 |
+| 12 | 0.29658 | 1.82549918 | 0.0110029998 |
 
-Use $Y_0=U_0$. Write $U_>$ for the candidates of higher level. After the outside density mask and the higher-level guard mask are fixed, let $I$ and $W$ be the elements of $U_>$ in $D$ and $C$ respectively. The prior transfer lemma [2, `StaticTransfer.common`] supplies a choice of $V$, common across the focal density and guard draws, such that
+| Interval $i$ | $X_i^*$ | $Y_i^*$ | $O_i$ |
+| --- | --- | --- | --- |
+| 1 | 0.289840836 | 0.0094613792 | 0.0051906186 |
+| 3 | 0.5617440759 | 0.0234216552 | 0.010470824 |
+| 6 | 0.7300378061 | 0.0393597964 | 0.013684757 |
+| 9 | 0.8031834176 | 0.0527203513 | 0.0149074724 |
+| 12 | 0.8395854389 | 0.0647239724 | 0.015384084 |
+
+Write $G,X^*,Y^*,O$ for the final row. If $N\le1$, then $G N-O\le0$ and the final estimate holds by nonnegativity, without using the estimate $r^N\le r^2$. At every size, averaging over the lower masks and using (4) gives
 $$
- |V|\le |W|+\frac{14|I|}{5k},\qquad
- \frac{\tau}{4}\mathbb E M_i(V)
-       \le \mathbb E\Lambda_i+ F_0\,|I|/k,\qquad
- F_0=\frac{1283111}{25000000}.                                \tag{11}
+ \mathbb E\Pi_i(V)\ge f\big(G N-X^*|V|-Y^*\bar\Delta-O\big). \tag{12}
 $$
-The expectations here also average over lower guards, the test mask and parity where relevant. In that lemma the temporary protection cost depends on the guard draw, so one first averages the costs, then selects a common set. The telescope in [2, `StaticSelect.averaged_descent`] leaves the factor $(1-14/(5k))^k$ or less, bounded by $F_0$ at $k=25$. The proof checks this new instantiation in `StaticSelect`.
+Here $i$ again denotes the focal level. Choices of parameters in the proof require no random bits from the rule.
+
+## 6. Costs across levels
 
-Multiply (10) by $\tau/L=b_*/K$, use (11), then take the remaining expectations conditional on $H_0$. The means of $|I|,|W|$ are $r|U_>|,c|U_>|$. This gives
+### Common contraction for the higher levels
+
+Conditional on $H$ and the density and guard choices above level $i$, let $I$ collect all higher density candidates, $n_I=|I|$, and $W$ all higher guard candidates. By the price comparison of [2, §7] and [8, `StaticSelect`], for $V\supseteq W$ there is a nonnegative cost $c(V)$ averaged over all remaining masks such that
 $$
- \mathbb E[\Lambda_i\mid H_0]\ \ge\
- \frac{b_*}{K}\left[(\gamma-u_0)|U_i|-f_0
-      -\frac L4\mathbb E[\Delta_i\mid H_0]-P_0|U_>|\right],
-\quad
- P_0=\frac{Kc}{4}+\frac{Kr}{k}\left(\frac{14}{20}+\frac{F_0}{b_*}\right).
- \tag{12}
+ \mathbb E\Lambda_i\ge\mathbb E\Pi_i(V)-c(V),\qquad
+ kc(V)\le n_I,\qquad
+ \sum_{e\in I\setminus V}(c(V)-c(V\cup\{e\}))\ge kc(V).
 $$
-Here $\Delta_i$ denotes the initial flat loss $\Delta$ of the focal group.
+For reference, in a higher group at step $b$ with output flat $Q$, previous output $Q^-$ and incoming flat $P$, the cost before averaging is the rank missing from $Q\cap\operatorname{cl}(P\cup Q^-\cup V)$ to $Q$. Each missing rank unit has at least $k$ density labels in the difference in aggregate, by optimality of $Q$. Each such insertion drops the cost by at least one and the differences are disjoint across steps. Extensions spanning the missing units account for the total possible loss from later flats, since all later guards are already in $V$ and the losses telescope across layers of the selected parity [2, p. 11]. The inequalities also hold at an unlisted level with zero cost. Averaging **before** selecting $V$ is essential.
 
-Let $A=\sum_i w_i|U_i|$. The sum is over all nonempty candidate levels, even if unlisted. The weight of lower levels counted for any candidate is at most its own rounded weight divided by $B-1$. The sum of all distinct positive levels present is at most $m_q/\beta$ for $m_q$ the largest rounded nonloop weight, set to zero if none exists. Using the first rank bound in §4, the main reward in phase $q$, minimized over orders before averaging, has expectation at least
+Starting at $W$, make up to $m_I=\lfloor n_I/10\rfloor$ best insertions from $I$. At insertion number $s'+1$ the remaining price contracts by a factor at most $1-k/(n_I-s')$ if $n_I-s'\ge k$. With fewer than $k$ available labels the price must be zero. For $n_I-m_I\ge k$ the product bound equals
 $$
- \frac{b_*}{K}\left[
-  \beta\left(S_B\,\mathbb E A-\frac L4\sum_i w_i\mathbb E\Delta_i\right)
-  - f_0 m_q\right],\qquad
-       S_B=\gamma-u_0-\frac{P_0}{B-1}.                           \tag{13}
+ \frac{\binom{n_I-m_I}{18}}{\binom{n_I}{18}}
+ \le \left(1-\frac{2m_I}{2n_I-17}\right)^{18}. \tag{13}
 $$
-The sum involving $\Delta_i$ can be taken over every weight level in the fixed vector, using zero on empty groups. The observation mask $H_0$ is now also averaged.
-
-## 6. Measuring the missed labels at higher density
-
-Fix $U_i=U$ temporarily and write
+Indeed $\log(1-m_I/x)$ is concave on $x>m_I$. Apply Jensen at $x=n_I-j$, $0\le j<18$. For $n_I\ge180$ we have $343\le2n_I-17\le20m_I+1$, so the fraction subtracted in (13) is at least $0.0997$, and $0.9003^{18}<0.151$. For $18\le n_I<180$ direct integer comparison of the binomials gives maximum $1998392060/13255789423$ at $119$, below $0.151$. This proves
 $$
- L_j(Z)=\max_X\big[|Z\cap X|-j\,\operatorname{rank}(X)\big].
+ |V|\le |W|+\frac{9n_I}{5k},\qquad c(V)\le0.151\,n_I/k.
 $$
-Write $Q_j(Z)$ for its largest maximizing flat. This is the expansion in (8) from the loop flat. The previous estimate of $\mathbb E\Delta$ used a smaller rank coefficient $j<k$ to control the part of the initial flat already in $D$ [2, `FloodMass`]. We keep $k$ fixed.
+The larger insertion budget $14n_I/(5k)$ of [2] yields a smaller residual cost. The smaller budget here is favorable at our new coefficient of $|V|$.
+
+### Initial spill
 
-**Lemma 4.** Draw $D\subseteq U$ independently at rate $r$. For $r<r'<1$ set $\alpha=(r'-r)/(1-r)$. Let $D'$ be an independent-coordinate draw on $U$ at rate $r'$. Then
+Let $G_i'$ be the labels at level $i$ in a fixed priority greedy optimum for the phase-rounded vector that lie outside $H$. They are candidates since each passed the span test against all higher-priority labels. Put $N_i=|U_i|$. The raised-density argument [3, `Rise`] yields, after averaging also over $H$,
 $$
- \alpha\,\mathbb E|(U\setminus D)\cap Q_k(D)|
-       +\mathbb E L_k(D)\ \le\ \mathbb E L_k(D').                  \tag{14}
+ \mathbb E\Delta_i\le b_{\rm sp}\mathbb E(N_i-|G_i'|),\qquad
+ b_{\rm sp}=\frac{\rho'(1-\rho)}{\rho'-\rho}
+ \left(\frac{(1-\lambda)\rho'}{\lambda+(1-\lambda)\rho'}\right)^{17},
+ \qquad \rho'=0.681. \tag{14}
 $$
+Here $\Delta_i$ means the baseline spill at level $i$. To recall why the density can change, for $j'\ge1$ let $L_{j'}(D)$ be the maximum of $|D\cap Q|-j'r(Q)$ over flats. Raise the density from $\rho$ to $\rho'$ by adding each absent label with probability $(\rho'-\rho)/(1-\rho)$. The old maximizing flat is still feasible and gains that fraction of the old spill in expectation. At the raised density the joint decay lemma [7, `Joint`] bounds the expected load at $18$ by that at 1 times the seventeenth power in (14). Its conditioning is on the union of $H$ and a fresh raw $\rho'$ mask. Within this union each member is independently outside $H$ with the probability inside the power. A label passing the span test and falling into the current maximizing flat either increments the load if outside $H$, or enters an independent subset of the final flat if in $H$, with the candidacy span test made before revealing the type. Comparing adjacent load coefficients gives the decay at each step. Finally the expected load at 1 is at most $\rho'\mathbb E(N_i-|G_i'|)$ since $G_i'$ is independent in the matroid and fixed given $H$. This gives (14).
 
-**Proof.** Couple the two draws by adding each absent label independently with probability $\alpha$. The old flat is feasible in the new maximization. Its objective increases by exactly the number of added elements in that flat. Condition on $D$ and average. $\square$
+## 7. The final fraction
 
-No larger density is used by the actual policy. Combine (14) with the joint decay argument of [4, `Joint.joint_decay`]. Write
+Take the exact constants
 $$
-       q'=\frac{(1-h)r'}{h+(1-h)r'} .
+ b_*=0.725810441,\quad K_*=18.5,\quad \gamma=0.060611906,
+ \quad L_*=1.426172291,\quad d_*=\frac{0.6931472}{4\cdot2.044781938}.
 $$
-On averaging over the initial observations as well, the decay estimate is
+These let us use the existing aggregation formulas with the four separately accumulated coefficients in (12). Define
 $$
-               \mathbb E L_k(D')\le (q')^{k-1}\mathbb E L_1(D'). \tag{15}
+ h_*=\frac{b_*\gamma}{K_*},\qquad
+ j_*=\frac{b_*L_*}{4K_*},\qquad D_*=\frac{b_*d_*}{K_*},\qquad
+ P_*=\frac{b_*}{4}\left((1-\rho)\tau+\frac{9\rho}{5k}\right)
+               +0.151\,\frac{\rho}{k}.
 $$
-To see this, sample the auxiliary $r'$ mask on the entire ground set and condition on its union with $H_0$. Within this union the observation bits are independent at rate $1-q'$. The members of the auxiliary sample that are candidates in the chosen level are precisely its unobserved labels outside the span of earlier observations. This accounts for the dependence of the candidate group on $H_0$.
-
-Scan in priority order within the union. For fixed $j\ge1$ consider an element in the chosen level outside the span of earlier observations and in the largest maximizing flat of the earlier sampled candidates at coefficient $j$. Whether it passes these two tests is decided before its own observation bit. If unobserved it contributes one unit of overload to $L_j$. These are all increases in overload. Indeed adding an item raises the integer maximum by one exactly when a previous maximizer already contains it. If observed, such elements are independent by the span test and belong to the final maximizing flat. For this last assertion the largest maximizing flat grows when labels are added, by supermodularity of the objective and monotonicity of the added term under inclusion. Thus
+The rational comparisons are
 $$
- (1-q')\mathbb E L_j(D')\le q'\mathbb E\operatorname{rank}(Q_j(D')).
+ fG\ge h_*,\qquad fX^*\le b_*/4,\qquad fY^*\le j_*,\qquad fO\le D_* .
 $$
-Testing $Q_j(D')$ at $j-1$ bounds $L_j(D')+\operatorname{rank}(Q_j(D'))$ by $L_{j-1}(D')$. Combining and iterating from $j=k$ down to 2 proves (15).
-
-Let $G_i$ consist of the elements in this level from the full priority greedy optimum that survive outside $H_0$. They belong to $U_i$ because passing the span test against all earlier elements implies passing it against the observed subset. Since $G_i$ is independent, $L_1(D')\le|D'\setminus G_i|$. Equations (14)–(15) now give
+Conditional on $H$, the expected sizes of $I,W$ are $\rho N_{>i}$ and $(1-\rho)\tau N_{>i}$, where $N_{>i}=\sum_{l>i}N_l$. The preceding results give
 $$
- \mathbb E\Delta_i\le
-       \frac{r'}{\alpha}(q')^{k-1}\,\mathbb E(|U_i|-|G_i|).       \tag{16}
+ \mathbb E[\Lambda_i\mid H]
+ \ge h_*N_i-j_*\mathbb E[\Delta_i\mid H]-D_*-P_*N_{>i}
 $$
-The subtraction matters. A bound just proportional to $|U_i|$ would eat into the guaranteed greedy mass, including when there is no excess at all.
-
-Put $G=\sum_i w_i|G_i|$. By the greedy theorem,
-$\mathbb E G=(1-h)W_q$, where $W_q$ is the offline optimum under phase-$q$ rounding. Moreover $A\ge G$. At our parameters
+for each nonempty candidate group. Empty groups cost nothing. In summing (2), use
 $$
- \frac{Lr'}{4\alpha}(q')^{k-1}
-       \le 0.333971\,\gamma\le S_B .                            \tag{17}
+ \sum_{i:N_i>0} w_i N_{>i}\le \frac{1}{B-1}\sum_i w_i N_i,
+ \qquad \beta\sum_{i:N_i>0}w_i\le m_q ,
 $$
-Use (16) in (13) and retain the nonnegative coefficient of $\mathbb E(A-G)$. The resulting phase guarantee for the main rule is at least
+where $m_q$ is the largest rounded nonloop value or zero. Define $A_B=h_*-P_* /(B-1)$. The degree-45 binomial lower sum for $B=\theta^{m_0}$ exceeds $67$, and
 $$
- \frac{b_*}{K}\big[\beta S_B(1-h)W_q-f_0 m_q\big].                \tag{18}
+ j_* b_{\rm sp}\le 0.835779\, h_* \le A_{67}\le A_B.
 $$
-
-## 7. Phase sum and exact numerical certificate
-
-Let $m_*$ be the largest fine-rounded nonloop value, or zero if there is none. Write $p_q$ for the probability of using the auxiliary maximum branch and $E=\sum_q p_q=20787/2$. For each positive value the $P$ coarse roundings over the phases are exactly its fine rounding times $1,\theta^{-1},\ldots,\theta^{-(P-1)}$ in some order. Thus $\sum_q m_q\le \theta m_*/(\theta-1)$. As
+Thus (14) consumes no more than the coefficient on the candidate surplus. Since $\mathbb E\sum_i w_i |G_i'|=(1-\lambda)\operatorname{OPT}_M(x^{(q)})$ for the rounded vector $x^{(q)}$, the main branch earns at least
 $$
-        \frac{b_* f_0}{K}\frac{\theta}{\theta-1}\le E/4 ,
+ \beta(1-\lambda) A_B\operatorname{OPT}_M(x^{(q)})-D_*m_q .
 $$
-the auxiliary branch pays for the entire maximum deficit in (18), even without its discount by $1-p_q$.
 
-The sum of the coarse roundings of each individual value is at least $\beta/(\theta-1)$ times that value. Evaluate on one original optimal independent set, then use $W_q\le\operatorname{OPT}_M$ to obtain
+For any positive value its phase roundings are its fine rounding times $\theta^{-l}$, $0\le l<m_0$, in some order. Summing them gives at least $\beta/(\theta-1)$ times the value. Apply this to a fixed optimum. Also $\sum_q m_q\le \theta m_*/(\theta-1)$ by the same series and monotonicity. There are $P_0=c_0/2$ maximum branches in expectation summed over phases. The bound
 $$
- \sum_q(1-p_q)W_q
-       \ge\left(\frac{\beta}{\theta-1}-E\right)\operatorname{OPT}_M.
+ \frac{c_0-1}{8}<D_*\frac{\theta}{\theta-1}\le\frac{c_0}{8}
 $$
-Substitute into (18) and divide by $P$. The certified fraction of the fixed-vector optimum is
+makes $c_0$ the smallest integer cutoff paying the full charge under this estimate. Forgoing the main branch costs at most $\beta(1-\lambda) A_B P_0\operatorname{OPT}_M(x)$ in the positive terms of the phase sum. We obtain the fraction
 $$
-     \frac{b_*(1-h)\beta\,[\beta-E(\theta-1)]S_B}
-          {KP(\theta-1)} .                                    \tag{19}
+ C(B)=\frac{(1-\lambda)\beta A_B}{2^{25}}
+          \left(\frac{\beta}{\theta-1}-P_0\right),
+ \qquad \beta=1-1/B. \tag{15}
 $$
-All claims include the zero-optimum case. For an empty matroid the empty policy works.
-
-Here are the exact parameters. Terminating decimals stand for rationals.
+All factors are positive and nondecreasing for $B\ge67$. Rational calculation gives
 $$
- \begin{array}{c|rrrr}
- \text{masks}&h=20/256&r=131/256&\tau=2491/2^{18}&r'=89/125\\
- \text{tilt}&p=.397676&t=.15279827&s=(p-t)/(1-t)&d=.92211767\\
- \text{count}&v=.048984&\delta=.35363357&z=.0010678515&x=1.12729\\
- \text{score}&k=25&L=1.037307&m=3.92925&F_0=.05132444\\
- \text{bounds}&a=.01505689&b=.02694148&\ell=.11110652&
- \end{array}
+ 2444.63024 < \frac{1}{C(67)} < 2444.63025.
 $$
-For orientation, $\gamma\simeq0.09067645$, $u_0\simeq0.05447659$ and $P_0\simeq0.51934211$. We have $q'=5251/5876$ and $\alpha=6409/15625$. For the second inequality in (17) even $B\ge89$ leaves more than $0.000014$ of slack.
+This proves (1) after the reduction in §2. The countably many rounding bins are measurable and all comparisons within each bin pattern involve finite operations. The offline optimum dominates every nonnegative realized reward, giving integrability. At the actual grid the reciprocal in (15) lies between $2444.41596$ and $2444.41597$. The proposed stronger $1/2444$ therefore fails **as a consequence of this numerical certificate**. No impossibility result for the online problem follows.
+
+## 8. Numerical certificate and evidence
+
+The next four tables give the exact inputs in interval order. Each cell is an integer to be divided by $10^h$ with the exponent $h$ shown below its column. Starting from four zero coefficients, carry out (10)–(11) on each interval using rational arithmetic. After each interval round $G$ down and the other three entries up to multiples of $10^{-10}$. The resulting four bounds at interval twelve are those used in §7.
+
+
+| $i$ | $p$ | $s$ | $m$ | $x$ |
+| --- | --- | --- | --- | --- |
+| $h$ | 5 | 5 | 5 | 5 |
+| 1 | 24607 | 16140 | 231326 | 146303 |
+| 2 | 28885 | 20362 | 274111 | 121995 |
+| 3 | 30721 | 22840 | 300298 | 102558 |
+| 4 | 31635 | 24526 | 318341 | 87347 |
+| 5 | 32122 | 25763 | 331580 | 75314 |
+| 6 | 32387 | 26715 | 341694 | 65653 |
+| 7 | 32531 | 27470 | 349643 | 57798 |
+| 8 | 32605 | 28081 | 356016 | 51333 |
+| 9 | 32639 | 28585 | 361218 | 45967 |
+| 10 | 32648 | 29006 | 365517 | 41463 |
+| 11 | 32643 | 29359 | 369101 | 37667 |
+| 12 | 32629 | 29658 | 372113 | 34444 |
+
+| $i$ | $y$ | $d$ | $L$ | $\delta$ |
+| --- | --- | --- | --- | --- |
+| $h$ | 5 | 8 | 8 | 8 |
+| 1 | 135316 | 140213910 | 63533872 | 12855846 |
+| 2 | 129706 | 124184762 | 79951454 | 21980995 |
+| 3 | 137572 | 118022359 | 93304580 | 29807394 |
+| 4 | 146512 | 115090595 | 105266687 | 36594150 |
+| 5 | 155072 | 113562890 | 116390356 | 42516092 |
+| 6 | 163018 | 112741294 | 126963337 | 47702785 |
+| 7 | 170384 | 112297657 | 137087408 | 52253778 |
+| 8 | 177226 | 112070440 | 146821891 | 56254104 |
+| 9 | 183630 | 111966216 | 156220480 | 59769476 |
+| 10 | 189647 | 111938645 | 165329481 | 62868107 |
+| 11 | 195332 | 111953961 | 174090203 | 65593277 |
+| 12 | 200722 | 111996859 | 182549918 | 67993235 |
+
+| $i$ | $z$ | $v$ | $a$ | $b$ |
+| --- | --- | --- | --- | --- |
+| $h$ | 9 | 5 | 7 | 7 |
+| 1 | 2168144 | 5697 | 202619 | 345519 |
+| 2 | 1846594 | 5628 | 188939 | 359990 |
+| 3 | 1605116 | 5484 | 179443 | 370107 |
+| 4 | 1424155 | 5334 | 172310 | 377740 |
+| 5 | 1286423 | 5197 | 166721 | 383713 |
+| 6 | 1179489 | 5076 | 162239 | 388514 |
+| 7 | 1095242 | 4971 | 158601 | 392413 |
+| 8 | 1027879 | 4882 | 155566 | 395666 |
+| 9 | 973325 | 4805 | 153056 | 398364 |
+| 10 | 928520 | 4738 | 150963 | 400629 |
+| 11 | 891502 | 4682 | 149146 | 402576 |
+| 12 | 860566 | 4632 | 147645 | 404185 |
+
+| $i$ | $\ell$ | $r_0$ | $\zeta$ | $\eta$ | $\omega$ |
+| --- | --- | --- | --- | --- | --- |
+| $h$ | 7 | 8 | 8 | 7 | 7 |
+| 1 | 2692760 | 79387025 | 14997022 | 1124863 | 4887211 |
+| 2 | 1855767 | 75384258 | 19973758 | 1402581 | 4499787 |
+| 3 | 1473928 | 73034081 | 19717627 | 1345361 | 4274860 |
+| 4 | 1250161 | 71434663 | 18521920 | 1242605 | 4123025 |
+| 5 | 1102166 | 70261169 | 17186561 | 1140024 | 4012317 |
+| 6 | 996800 | 69357942 | 15915352 | 1047074 | 3927530 |
+| 7 | 918191 | 68641608 | 14758185 | 964937 | 3860560 |
+| 8 | 857635 | 68061880 | 13721866 | 892863 | 3806545 |
+| 9 | 809671 | 67583640 | 12796025 | 829433 | 3762113 |
+| 10 | 770943 | 67184071 | 11968610 | 773406 | 3725079 |
+| 11 | 739388 | 66849145 | 11227332 | 723707 | 3694101 |
+| 12 | 713301 | 66565476 | 10560777 | 679375 | 3667910 |
+
+For $\log t$ at $t\ge1$ put $w=(t-1)/(t+1)$. Sum $2w^{2i+1}/(2i+1)$ over $0\le i<48$ and bound the remaining positive tail by $2w^{97}/(97(1-w^2))$. Use reciprocals for arguments below one. The exponential comparisons in §4 other than $e^d\le 1/p$ reduce to lower bounds on exponentials of nonnegative arguments. Taylor sums through degree 35 suffice. The latter comparison uses $d\le\log(1/p)$. These instructions certify all interval inputs and the directed roundings. The constants were found by numerical optimization of feasible lower bounds. Neither optimality of the parameters nor accuracy of a floating-point optimizer is needed.
+
+### What the formal and finite checks cover
 
-We describe a short rational verification of every nonrational comparison. To enclose $\log t_0$ for $t_0\ge1$ set $w=(t_0-1)/(t_0+1)$ and sum $2w^{2i+1}/(2i+1)$ for $0\le i<23$. The remainder lies between zero and $2w^{47}/(47(1-w^2))$. Use reciprocals below one. To bound a positive exponential from below use terms of orders 0 through 31. These checks establish (6), the preceding four exponential inequalities and the numerical tests in §3. To bound $B$ below, sum orders 0 through 43 of the binomial for $(1+2299/2^{34})^{2^{25}}$. This yields $B>89.142308$. The reciprocal in (19) decreases with $B$ in this range. At $B=89.142308$ it lies strictly between $17969.11447$ and $17969.11449$. Thus (19) implies (1), by the fixed-vector reduction of §4. $\square$
+The full Lean 4.34.1 proof uses the statement in [1]. The declarations `Race.bound` and `Race.grid_bound` in `Submission.lean` give (1) and the symbolic grid bound. The [fixed-seed theorem](https://github.com/phyous/matroid-prophet-2445-lean/blob/805820e96d5fd250515c0ac42a87cf95721fcac0/Submission/Sampled/ChenFixedVector.lean#L264) gives the bit count before it is forgotten by the competition interface. In particular, the proof includes feasibility and the passage to arbitrary product laws and measurable orders.
 
-## 8. Scope and reproduction
+The new argument runs through `Rank/Coding` and `Rank/Focal` for the forced absences and moment, `Rank/Growth` and `Rank/Flow` for accumulation, and `Sampled/Stage01` through `Stage12` for the certificates joined by `StaticNumbers`. The tighter insertion count is in `StaticSelect`. The derivative works retain the notices and licenses of [2,3]. The exposition uses their inherited inputs at the points stated. The full formal proof includes those inputs.
 
-The competitive fraction in (1) uses the strong information model of [1]. With known distributions or with order fixed independently of the data and seed, substantially larger fractions are known [7,8]. Sharp asymptotic rates in the number of copies of a matroid [9] also address a different question. Here the constraint is a single arbitrary matroid. We make no optimality claim for the parameters, nor any claim about speed of the policy.
+The short companion `formal/Matroid.lean` checks only an integer form of the mesh identity and recurrence, the final comparison at 67 and the gain over $c_{\rm old}$. The rational script `check.py` verifies the scalar certificate and recomputes both comparisons to [2]. On all 406 labeled matroids of size five, (9) holds at 6,090 pairs of rates tested, with 480 equalities. Multiplying its right side by $1.001$ fails in 479 of these comparisons. These tests check the marginal argument on ordinary rank functions. They give no general policy guarantee by themselves.
 
-The new formal modules `Reveal` and `Rise` prove the projected likelihood estimate and the version of (14) with the nonnegative old load dropped. The changes in `StaticMoment`, `StaticEntropy`, `StaticRate` and `StaticResource` implement the witness, entropy and small-group estimates. The parameter verification runs through `StaticNumbers`, `Parameters`, `FloodMass` and `BranchRetune`. The inherited matroid accounting, including the fixed-vector reduction, is checked as part of the full theorem. The final proof uses 199 source modules with Lean 4.34.1 and [Mathlib at d13f23b7](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). Its binomial comparison uses two blocks.
+A separate calculation in `challenge.py` replays all 768 increments individually with directed log and exponential bounds, encloses $B$ by repeated squaring and tests six false variants. It can match 360 parameters directly to the formal sources. All checks described here are local.
 
-We submitted the [full Lean proof](https://github.com/phyous/matroid-prophet-17970-lean/tree/64ff6a85f0ed36276385c3dbd8c3c6211888e4b3) of the bound $1/17970$ to [Big O Speedrun, issue 476](https://github.com/bigospeedrun/verifier/issues/476) on January 1, 2027 at 11:32 UTC. The local replay passed. External verification was pending at submission.
+### Competition and revision history
 
-The separate `formal/Matroid.lean` here proves (2) for binary codebooks of arbitrary finite length with common integer weights, including repeated words, by induction on the bits. Clearing denominators gives the rational form used here. The separate `check.py` uses Python 3 integer and rational arithmetic. It tests all 65,536 families on four bits in an asymmetric binary channel. It also enumerates 98,610 possible enlargements for matroids on six elements and checks the averaged surplus bound for each matroid and rank coefficient. It recomputes (19) from the displayed parameters. Additional controls by an independent reviewer within the project test all 128 choices of a forced set in one seven-coordinate example and 193 lengths of a parallel class, including nonzero overload at $k=25$. A separate high-precision calculation at the actual $B$ gives a reciprocal of about $17969.11442$, consistent with the rigorous anchor bound. Neither auxiliary file is required by the full Lean proof.
+We submitted the [complete Lean proof](https://github.com/phyous/matroid-prophet-2445-lean/tree/805820e96d5fd250515c0ac42a87cf95721fcac0) to [Big O Speedrun, issue 482](https://github.com/bigospeedrun/verifier/issues/482) at 17:28 UTC on January 1, 2027. The local build passed. External verification was pending at submission. This revision supersedes the [earlier paper](https://github.com/phyous/math/blob/0178b52ccb599ed4af334ec0a57b29b8b4912d9f/docs/papers/matroid.pdf) on $1/17970$. Its [checks and review](https://github.com/phyous/math/tree/0178b52ccb599ed4af334ec0a57b29b8b4912d9f/studies/matroid) remain available. The two versions count as one result.
 
 ## References
 
-1. Big O Speedrun. [One-sample matroid prophet inequality](https://bigospeedrun.com/other/matroid-prophet). [Model](https://github.com/bigospeedrun/verifier/blob/main/challenges/other-matroid-prophet/Statement.lean), `Feasible` and `OneSampleAtAnySeed`.
-2. Priyam Awasthi. [Certificate for $1/20669$](https://github.com/priyam-awasthi/matroid-prophet-20669/tree/024ab44d5bf6503bb16478b0b13a23ef60d17880/Submission/Sampled). The selection argument uses `StaticSelect` and the code count uses `StaticSigns`, `StaticLoss` and `StaticCodes`. For the static estimates see `StaticTransfer` and `StaticRate`. [Verifier issue 437](https://github.com/bigospeedrun/verifier/issues/437).
-3. OpenAI. [One sample suffices for matroid prophet inequalities against an almighty adversary](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/One-Sample-Suffices-for-Matroid-Prophet-Inequalities-against-an-Almighty-Adversary-September-23-2026/final.pdf), main theorem and fixed-vector reduction.
-4. Alex Lipkinz. [Common contraction and surplus analysis at $1/20844$](https://github.com/bigospeedrun/verifier/issues/427), especially `Joint` and `FloodDecay`. [Earlier revision](https://github.com/bigospeedrun/verifier/issues/388).
-5. Jerry Jiaheng Chen. [Certificate for $1/34537$](https://github.com/bigospeedrun/verifier/issues/395).
-6. Max Petersen. [Certificate for $1/50000$](https://github.com/bigospeedrun/verifier/issues/341).
-7. H. Abdi, K. Banihashem, M. Hajiaghayi, D. Mittal. [Optimal matroid prophets against almighty adversaries and delegation](https://arxiv.org/abs/2611.30933), Theorem 1.1.
-8. H. Abdi, K. Banihashem, M. Hajiaghayi, Z. Huang, D. Mittal, S. Singla. [As easy as rank one](https://arxiv.org/abs/2611.08869), Theorem 1.2.
-9. Y. Zhang and Y. Yang. [Sharp rates for one-sample matroid prophets and secretaries](https://hexagonmath.org/2612.07479v1), §1 and the main theorem for a $k$-fold union.
+1. Big O Speedrun. [One-sample matroid prophet inequality](https://bigospeedrun.com/other/matroid-prophet/). [Formal model](https://github.com/bigospeedrun/verifier/blob/main/challenges/other-matroid-prophet/Statement.lean), including the definitions of `Feasible` and `OneSampleAtAnySeed`.
+2. skudo492. [A rank bound for one-sample matroid prophets against an almighty adversary](https://github.com/skudo492/matroid-prophet-rank/blob/8419ec81c938336eda4dc56df235e347ebc54617/paper.pdf), 1 January 2027. [Proof sources](https://github.com/skudo492/matroid-prophet-rank/tree/8419ec81c938336eda4dc56df235e347ebc54617/Submission). [Issue 479](https://github.com/bigospeedrun/verifier/issues/479).
+3. phyous. [Projected likelihoods and the $1/17970$ proof](https://github.com/phyous/matroid-prophet-17970-lean/tree/64ff6a85f0ed36276385c3dbd8c3c6211888e4b3), 1 January 2027, especially `Reveal`, `StaticMoment` and `Rise`. [Issue 476](https://github.com/bigospeedrun/verifier/issues/476).
+4. OpenAI. [One sample suffices for matroid prophet inequalities against an almighty adversary](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/One-Sample-Suffices-for-Matroid-Prophet-Inequalities-against-an-Almighty-Adversary-September-23-2026/final.pdf), Theorem 1.1 and Lemma 2.2.
+5. Max Petersen. [One-sample certificate for $1/50000$](https://github.com/bigospeedrun/verifier/issues/341).
+6. Jerry Jiaheng Chen. [One-sample certificate for $1/34537$](https://github.com/bigospeedrun/verifier/issues/395).
+7. Alex Lipkinz. [Common contraction and surplus analysis](https://github.com/bigospeedrun/verifier/issues/427), especially the affine counts, `Joint` and `FloodDecay`.
+8. Priyam Awasthi. [One-sample certificate for $1/20669$](https://github.com/priyam-awasthi/matroid-prophet-20669/tree/024ab44d5bf6503bb16478b0b13a23ef60d17880/Submission/Sampled), especially `StaticSelect`.
+9. H. Abdi, K. Banihashem, M. Hajiaghayi and D. Mittal. [Optimal matroid prophets against almighty adversaries and delegation](https://arxiv.org/abs/2611.30933), §1.1 and Theorem 1.1.
+10. H. Abdi, K. Banihashem, M. Hajiaghayi, Z. Huang, D. Mittal and S. Singla. [As easy as rank one](https://arxiv.org/abs/2611.08869), Theorem 1.2 and §3.1.
+11. Y. Zhang and Y. Yang. [Sharp rates for one-sample matroid prophets and secretaries](https://hexagonmath.org/2612.07479v1), §1 and the main theorem on the $k$-fold union.

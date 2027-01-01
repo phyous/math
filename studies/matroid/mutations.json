@@ -2,78 +2,13 @@
   {
     "run": "check.py",
     "cases": [
-      {
-        "name": "stronger guarantee at anchor",
-        "edits": [
-          [
-            "check.py",
-            "assert F('17969.11447')<inv<F('17969.11449')<17970<20669",
-            "assert inv < 17000"
-          ]
-        ],
-        "guard": "assert inv < 17000",
-        "target": "headline"
-      },
-      {
-        "name": "stronger decimal guarantee",
-        "edits": [
-          [
-            "check.py",
-            "17969<1/ratio<17970",
-            "1/ratio<17960"
-          ]
-        ],
-        "guard": "assert 1/ratio<17960",
-        "target": "headline"
-      },
-      {
-        "name": "absolute percentage point claim",
-        "edits": [
-          [
-            "check.py",
-            "100 * (F(1,17970)/F(1,20669) - 1)",
-            "100 * (F(1,17970) - F(1,20669))"
-          ]
-        ],
-        "guard": "relative gain rounds",
-        "target": "headline"
-      },
-      {
-        "name": "reveal probability one third",
-        "edits": [
-          [
-            "check.py",
-            "projected = 3**n * sum(sizes)",
-            "projected = sum(m * 2**h.bit_count() * 4**(n-h.bit_count()) for h,m in enumerate(sizes))"
-          ]
-        ],
-        "guard": "assert direct <= projected",
-        "target": "component"
-      },
-      {
-        "name": "omit forced coordinate cost",
-        "edits": [
-          [
-            "check.py",
-            "revealed*(s/p)**e",
-            "revealed*s**e"
-          ]
-        ],
-        "guard": "assert actual<=bound",
-        "target": "component"
-      },
-      {
-        "name": "stronger decay exponent",
-        "edits": [
-          [
-            "check.py",
-            "new<=r2*q**(k-1)*excess",
-            "new<=r2*q**k*excess"
-          ]
-        ],
-        "guard": "assert 0<=alpha*loss",
-        "target": "component"
-      }
+      {"name":"claim 1/2444 from the anchor","edits":[["check.py","SMALL = 2445,","SMALL = 2444,"]],"target":"headline","guard":"best unit fraction certified at 67"},
+      {"name":"shift the computed reciprocal down","edits":[["check.py","Q(244463024,100000), Q(244463025,100000)","Q(244462024,100000), Q(244462025,100000)"]],"target":"headline","guard":"reported anchor reciprocal"},
+      {"name":"shift the computed reciprocal up","edits":[["check.py","Q(244463024,100000), Q(244463025,100000)","Q(244464024,100000), Q(244464025,100000)"]],"target":"headline","guard":"reported anchor reciprocal"},
+      {"name":"leave one branch slot unpaid","edits":[["check.py","BRANCH = 212245","BRANCH = 212244"]],"target":"component","guard":"minimal phase cutoff"},
+      {"name":"shift the endpoint correction forward","edits":[["check.py","u = 2*width/(c-width)","u = 2*width/(c-2*width)"]],"target":"component","guard":"growth coefficient"},
+      {"name":"discount the empty event twice","edits":[["check.py","4887211 27292594","3000000 27292594"]],"target":"component","guard":"empty outcome"},
+      {"name":"increase every claimed marginal by a factor 1.001","edits":[["check.py","rhs=(b-a)*marginal","rhs=Q(1001,1000)*(b-a)*marginal"]],"target":"component","guard":"finite probe growth"}
     ]
   }
 ]

@@ -35,6 +35,6 @@
   "finding": "An integer circuit computes the Walsh–Hadamard transform on N inputs with at most a constant times N to the power 1.377017273549 wires. Letting two groups of coordinates move at different speeds beats a limit of the previous method.",
   "sha256": {
     "paper.md": "33eda888240529b84c54249e9740b6fdf5b0b389ea4b937fbda7b6739d8112e0",
-    "review.md": "7b007aa330051072050c3ce44a089701daea6d6aab2166af3dfcc93db0546fd5"
+    "review.md": "4ea6c4d475c47901d8e6657409bf016eadc173cdf02a818b9fe56d61d3abd876"
   }
 }

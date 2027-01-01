@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "With one practice draw per option, an online selector can guarantee at least 1/2,445 of the expected value available in hindsight under any matroid constraint. The guarantee rises by 20.19% even when the arrival order can depend on every draw and every random bit.",
+  "sha256": {
+    "paper.md": "633f5c89867336462369919528565c2123c098721ef3b3c84657f82f88a20436",
+    "review.md": "ab8e11653fee8476761463da00e645a8e58c2b62fab53ed105e35fabfb2295b9"
+  },
+  "premise": "proved-here",
+  "question": "Can the guarantee exceed the rational bound of skudo492 for a matroid prophet who gets one sample per item and faces a permutation informed by the values, the samples and the entire seed?",
+  "sharedContext": "The first internal reviewer knew the rank and projection proofs. That reviewer independently derived a one-interval improvement, contributed the 9/5 insertion estimate and then challenged the full adaptive calculation. Another reader saw only the new theorem. A third checked the core proof.",
+  "survivingClaim": "With one practice draw per option, an online selector can guarantee at least 1/2,445 of the expected value available in hindsight under any matroid constraint. The guarantee rises by 20.19% even when the arrival order can depend on every draw and every random bit.",
+  "hardStep": "For each possible spanning subset charge its absence before counting projected traces on the remaining labels. Carry a single rank function across twelve different exponential moment bounds without changing the actual probe law at their boundaries.",
+  "formalScope": "The pinned Lean 4.34.1 source proves the full theorem, including the sample model and 53n + 27 fair bits. The short companion proves the mesh identity, one propagation inequality and the final rational comparisons.",
+  "objection": "Choosing a basis after seeing a density mask can invalidate product conditioning. Changing the likelihood parameters can also obscure the requirement to retain the same rank function.",
+  "recheck": "The proof sums over possible subsets, fixing the absence event for each. A separate script retained the same four accumulated coefficients at every boundary, matched 360 stage fields, checked 768 updates and rejected six false variants. Seven additional mutations failed their intended guards.",
+  "summaryCheck": "An independent statement-only summary gave the expected permitted hindsight maximum, one sample, arbitrary matroids and full information for the adversary. We compared the new fraction with the exact earlier exported fraction and with its slightly stronger symbolic expression.",
+  "limits": "Values must be independent and nonnegative. The guarantee compares expectations, remains small and makes no promise about computation time or any particular outcome.",
+  "search": {
+    "journals": {
+      "query": "Crossref for one sample matroid prophet inequalities, single sample prophet secretary matroids almighty adversary and random-order contention resolution matroid. OpenAlex rate-limited requests.",
+      "source": "https://doi.org/10.1145/3670865.3673506",
+      "comparison": "Fu et al., arXiv:2406.12799 p. 2, use a sample budget of order log to the fourth power for a near-quarter bound. This does not give one sample per item."
+    },
+    "terminology": {
+      "query": "Almighty adversary, single sample, matroid prophet, prophet secretary, contention resolution and matroid copies. Followed references and checked the HexagonMath and RStation indexes.",
+      "source": "https://arxiv.org/abs/2611.30933",
+      "comparison": "Abdi et al. p. 4 require known laws and compare their result explicitly to the one-sample fixed-order model. The current theorem fixes the rule before the laws and permits an informed order."
+    },
+    "baseline": {
+      "query": "Big O Speedrun verifier, matroid-prophet issues and public Lean repositories. Recomputed equation (14) at 96 and at its actual phase grid.",
+      "source": "https://github.com/skudo492/matroid-prophet-rank/tree/8419ec81c938336eda4dc56df235e347ebc54617",
+      "comparison": "The prior exported rational has reciprocal 2938.677692, and its actual grid has reciprocal 2938.623151. The new bound exceeds either by more than 20%."
+    },
+    "source": {
+      "query": "Rank paper Sections 3 to 7, reverse exposure, basis compression and tilted growth. Compared to Reveal, StaticMoment and Rise in the projected likelihood proof.",
+      "source": "https://github.com/phyous/matroid-prophet-17970-lean/tree/64ff6a85f0ed36276385c3dbd8c3c6211888e4b3",
+      "comparison": "The earlier proofs give the policy, rank transfer, projected likelihood and density enlargement. Forced absence, corrected rank growth, a nonuniform mesh and successive score changes give the new fraction."
+    }
+  }
+}

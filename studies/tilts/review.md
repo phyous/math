@@ -27,3 +27,7 @@ For the lower bounds we checked separately the direction of the entropy relaxati
 * Lean checks twelve auxiliary results. In particular `StudyTilts.twoSpeed` proves the scalar product inequality for the split in §9, `StudyTilts.box` combines the two chord bounds, and `StudyTilts.childPotential` handles the completion of the square in §10. No formal circuit theorem is claimed. The combinatorics, analytic reduction and interval comparisons require separate review.
 
 The checks are internal. No external referee decision is implied.
+
+### Competition entry
+
+We submitted [Theorem 3 to Big O Speedrun](https://github.com/bigospeedrun/site/issues/45) on January 1, 2027 at 17:27 UTC for the depth-two Walsh–Hadamard table. The submission links to the [original paper](https://github.com/phyous/math/blob/82b65fb25c310c53010130a58a14c2295ba2e6e4/docs/papers/tilts.pdf) and requests a claimed entry. Review was pending at submission. The full circuit argument is written mathematics.

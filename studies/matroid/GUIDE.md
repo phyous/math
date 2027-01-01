@@ -1,56 +1,58 @@
-# How much can one practice draw tell an online selector?
+# How much does one sample tell an online selector?
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#matroid) · [Full paper](../../docs/papers/matroid.pdf) · [Source](../../studies/matroid/paper.md) · [Lean](../../formal/Matroid.lean)
 
-**125 · Online selection · Minor · 9/20** · Research draft awaiting independent review
+**18 · Online selection · Significant · 14/20** · Research draft awaiting independent review
 
-Several explanations of a random sample can be indistinguishable. Counting only how they differ on the bits that reveal information makes the guarantee stronger. A second estimate adds hypothetical observations to bound the cost of missed items.
+Imagine testing a random share of the options in a group. How many independent choices do the tests reveal, and how much would one extra test help? Twelve successive estimates trade these quantities against each other as the share grows. These tests are part of the proof and consume no extra samples.
 
 ## What we found
 
-With one practice draw per option, a selector can guarantee at least 1/17,970 of the expected value obtained with full hindsight. This raises the previous guarantee by 15.02 percent, even when the arrival order can depend on every draw and every random bit.
+With one practice draw per option, an online selector can guarantee at least 1/2,445 of the expected value available in hindsight under any matroid constraint. The guarantee rises by 20.19% even when the arrival order can depend on every draw and every random bit.
 
-[Priyam Awasthi, previous one-sample proof and 1/20669 certificate](https://github.com/priyam-awasthi/matroid-prophet-20669/tree/024ab44d5bf6503bb16478b0b13a23ef60d17880/Submission/Sampled)
+[skudo492, rank comparison and prior certificate](https://github.com/skudo492/matroid-prophet-rank/tree/8419ec81c938336eda4dc56df235e347ebc54617)
 
-**Written proof · Partial check**
+**Written proof · Exact certificate**
 
-The finite tests cover small families and the overload comparison. The linked formal entry concerns the guarantee in the specified one-sample model.
+The external Lean package proves the full guarantee. Two rational calculations replay its bounds. The local Lean companion checks mesh algebra and comparisons.
 
 ## Why it matters
 
-An online selector may have to choose links before knowing which other links will arrive. The method handles any matroid constraint, including a rule against forming cycles.
+Consider a network designer who must accept or reject each offered link immediately and cannot form a cycle. One example of the value of each link must stand in for its unknown distribution.
 
-**Potential impact 9/20** · Research 2/4 · Practice 1/4 · Advance 2/4 · Reach 1/4
+**Potential impact 14/20** · Research 3/4 · Practice 1/4 · Advance 3/4 · Reach 2/4
 
-The same algorithm with a sharper count and revised parameters raises the guaranteed fraction by about 15% relative to the previous certificate. The fraction is still small and no efficient implementation follows.
+Charging for the sample labels missing from an adaptive basis lets a rank estimate improve across twelve intervals. The guarantee rises by 20.19% over the previous full certificate for all finite matroids. It remains small, with no claim of efficient implementation.
 
-The guarantee improves for every finite matroid in the single-sample benchmark while keeping the same number of practice draws and random bits.
+Raises the certified fraction for all finite matroids by over 20% in the single-sample model with an informed adversary. A transferable estimate improves the conversion of rank increments to total rank. No runtime or operational gain has been measured.
 
 ## Connection to the release
 
-The calculation combines an elementary comparison of probability distributions with matroid rank, relative entropy and a count of distinct subsets.
+The proof combines two recent ways to measure how much information a sample carries. One tracks independent choices and the other counts which explanations of the sample can be distinguished.
 
 [Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)
 
+[Search record, objection and recheck](audit.json)
+
 ## Proof and calculations
 
-The proof compares two binary experiments, counts the surviving patterns, treats tiny groups separately and bounds an expectation by increasing an auxiliary sampling probability.
+Every possible set chosen to span the tested options must avoid the initial density sample. Charging for that absence tightens the probability estimate. Comparing successive test rates then gives a stronger bound on the number of independent choices.
 
-Integer tests check all 65,536 four-bit families. The overload test enumerates 98,610 mask enlargements. A separate rational calculation verifies the new fraction.
+Separate calculations check all 768 updates and replay the previous public fraction. All 406 labeled five-element matroids pass 6,090 local growth checks. Increasing the local charge by 0.1% breaks 479 of them.
 
 [Read the argument](../../studies/matroid/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-The standalone proof covers the projection inequality for arbitrary binary codebooks. A separate pinned Lean 4.34.1 package proves the full one-sample theorem with 53n + 27 fair bits.
+The pinned Lean 4.34.1 source proves the full theorem, including the sample model and 53n + 27 fair bits. The short companion proves the mesh identity, one propagation inequality and the final rational comparisons.
 
-* [Matroid.lean](../../formal/Matroid.lean) — `one`, `boundTotal`, `projection`
+* [Matroid.lean](../../formal/Matroid.lean) — `mesh`, `propagate`, `fraction`, `gain`
 
 [All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
 
 ## What remains open
 
-The values must be independent and nonnegative. The fraction is a worst-case guarantee, remains small and gives no bound on computation time.
+Values must be independent and nonnegative. The guarantee compares expectations, remains small and makes no promise about computation time or any particular outcome.
 
 Independent review of the argument, evidence and priority is pending.
 

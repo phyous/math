@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pauligain) · [Full paper](../../docs/papers/pauligain.pdf) · [Source](../../studies/pauligain/paper.md) · [Lean](../../formal/Pauligain.lean)
 
-**32 · Quantum estimation · Significant · 14/20** · Research draft awaiting independent review
+**33 · Quantum estimation · Significant · 14/20** · Research draft awaiting independent review
 
 At fixed confidence the optimal count scales as D divided by ε² log(2 + D ε²), for target dimension D and additive error ε. For random gates D is the square of the gate dimension. Requiring physical channels also improves the worst sensitivity to errors in all Pauli expectations by a factor of order √log D.
 

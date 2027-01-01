@@ -71,7 +71,7 @@ The core result stands on its own. Additional assumptions extend the prediction 
 
 <a id="compass"></a>
 
-### 103 · Geometry and number theory
+### 104 · Geometry and number theory
 
 **Riemann hypotheses for ring class fields**
 
@@ -83,7 +83,7 @@ The density theorem, the discrepancy estimate and the existence of suitable new 
 
 <a id="bose"></a>
 
-### 105 · Statistical physics
+### 106 · Statistical physics
 
 **Selberg’s eigenvalue conjecture**
 
@@ -212,7 +212,7 @@ We propose two-way links between measurable quantities and specific statements i
 
 <a id="corridors"></a>
 
-### 91 · Kinetic theory
+### 92 · Kinetic theory
 
 **The ordinary Riemann hypothesis**
 
@@ -224,7 +224,7 @@ The proposed accuracy for long free flights through a four-dimensional cubic gri
 
 <a id="visible"></a>
 
-### 116 · Mathematical diffraction
+### 117 · Mathematical diffraction
 
 **The ordinary Riemann hypothesis**
 

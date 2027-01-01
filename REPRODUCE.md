@@ -193,6 +193,15 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Online selection](studies/matroid/README.md)
+
+`matroid` · Separate calculations check all 768 updates and replay the previous public fraction. All 406 labeled five-element matroids pass 6,090 local growth checks. Increasing the local charge by 0.1% breaks 479 of them.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Non-Newtonian fluid mechanics](studies/strain/README.md)
 
 `strain` · Two calculations compare the signed and squared pulse responses in 18 cases. A separate exact calculation tracks the strain estimate across 528 boxes with uneven force allowances.
@@ -1152,15 +1161,6 @@ python3 challenge.py
 ### [Algorithms](studies/sparserows/README.md)
 
 `sparserows` · Rational arithmetic checks every one of 16,384 binary basis coefficients, all seven price bounds, the moment estimates and the 28 charges. Three perturbed certificates are rejected.
-
-```sh
-python3 check.py &&
-python3 challenge.py
-```
-
-### [Online selection](studies/matroid/README.md)
-
-`matroid` · Integer tests check all 65,536 four-bit families. The overload test enumerates 98,610 mask enlargements. A separate rational calculation verifies the new fraction.
 
 ```sh
 python3 check.py &&

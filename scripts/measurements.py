@@ -1663,30 +1663,33 @@ def draw(k, p, q, elem, point, glint, path, oval):
             )
         label(350, 315, "Unused exponent budget · millionths", white, 19)
     elif k == "matroid":
-        tilt = 0.397676
-        sbit = (tilt - 0.15279827) / (1 - 0.15279827)
-        lam = sbit / tilt - sbit
+        label(
+            35, 36, "Share of hindsight value in basis points", white, 22, "start", True
+        )
 
-        def ycode(x):
-            return 248 - 6.6 * x
+        def xp(v):
+            return 193 + 99 * v
 
-        for ytick in [0, 8, 16, 24, 32]:
-            rule(ycode(ytick), 68, 497)
-            label(54, ycode(ytick) + 6, str(ytick), white, 18, "end")
-        for i in range(6):
-            label(68 + 85 * i, 276, str(2**i), white, 19)
-        for fs, col, name in (
-            (lambda n: 1 + n, white, "All subsets in R"),
-            (lambda n: 1 + lam * n, p, "Projection"),
-            (lambda n: 1 + lam / sbit * (1 - (1 - sbit) ** n), q, "Exact cost"),
+        for j, (name, val) in enumerate(
+            [
+                ("Projection", 10000 / 17970),
+                ("skudo492", 10000 / 2938.677692),
+                ("Adaptive", 10000 / 2445),
+            ]
         ):
-            path(
-                [(68 + 0.85 * i, ycode(fs(2 ** (i / 100)))) for i in range(501)], col, 3
-            )
-            for ix in range(6):
-                glint(68 + 85 * ix, ycode(fs(2**ix)), 5, col)
-            label(517, ycode(fs(32)) + 6, name, col, 20, "start", True)
-        label(282, 311, "Number of tested bits", white, 20)
+            y = 84 + 66 * j
+            col = p if j == 1 else q if j == 2 else white
+            x = xp(val)
+            label(165, y + 7, name, white, 21, "end")
+            rule(y, 193, 645)
+            path([(193, y), (x, y)], col, 5, 0.83)
+            glint(x, y, 9, col)
+            label(x + 16, y - 9, f"{val:.4f}", col, 22, "start", True)
+        for j in range(5):
+            x = xp(j)
+            path([(x, 251), (x, 264)], white, 1.6, 0.7)
+            label(x, 294, str(j), white, 19)
+        path([(193, 253), (645, 253)], white, 1.3, 0.6)
     elif k == "incidence":
 
         def coeff(n, late):

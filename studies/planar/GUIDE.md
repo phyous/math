@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#planar) · [Full paper](../../docs/papers/planar.pdf) · [Source](../../studies/planar/paper.md) · [Lean](../../formal/Planar.lean)
 
-**73 · Electromagnetic resonance · Significant · 13/20** · Research draft awaiting independent review
+**74 · Electromagnetic resonance · Significant · 13/20** · Research draft awaiting independent review
 
 Every shape attaining that leading cost must approach the semicircle’s slope law in an averaged sense. The analysis controls low modes using the full thickness map, with errors quadratic in slab width even at corners or closing edges.
 

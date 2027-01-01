@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#gravitylens) · [Full paper](../../docs/papers/gravitylens.pdf) · [Source](../../studies/gravitylens/paper.md) · [Lean](../../formal/Gravitylens.lean)
 
-**66 · Inverse gravimetry · Significant · 13/20** · Research draft awaiting independent review
+**67 · Inverse gravimetry · Significant · 13/20** · Research draft awaiting independent review
 
 At a fixed inertial origin, use the highest angular harmonics of the potential through order 2n + 1 and their first two time derivatives. The complete list determines every velocity at generic positions and masses. With the lower orders supplied, 2n + 1 generic acceleration combinations handle all velocities, and n + 1 handle all radial velocities. For generic states, 7n + 1 scalar combinations in total suffice. Almost every layout of size 7n fails on an open set.
 
