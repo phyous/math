@@ -1,0 +1,288 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise neutral shift",
+        "edits": [
+          [
+            "check.py",
+            "0.19577393482",
+            "0.20577393482"
+          ]
+        ],
+        "guard": "reported five-site shift",
+        "target": "headline"
+      },
+      {
+        "name": "lower neutral shift",
+        "edits": [
+          [
+            "check.py",
+            "0.19577393482",
+            "0.18577393482"
+          ]
+        ],
+        "guard": "reported five-site shift",
+        "target": "headline"
+      },
+      {
+        "name": "coordinated onsite change",
+        "edits": [
+          [
+            "check.py",
+            "8*(a.bit_count()+b.bit_count())",
+            "9*(a.bit_count()+b.bit_count())"
+          ],
+          [
+            "check.py",
+            "16-4*np.cos",
+            "18-4*np.cos"
+          ],
+          [
+            "check.py",
+            "8*k-2",
+            "9*k-2"
+          ]
+        ],
+        "guard": "absolute five-site energy",
+        "target": "headline"
+      },
+      {
+        "name": "wrong pair overlap",
+        "edits": [
+          [
+            "check.py",
+            "1/n**2)<TOL",
+            "1/n**3)<TOL"
+          ]
+        ],
+        "guard": "local pair overlap",
+        "target": "headline"
+      },
+      {
+        "name": "wrong seam sign",
+        "edits": [
+          [
+            "check.py",
+            "phi*(y==0)",
+            "-phi*(y==0)"
+          ]
+        ],
+        "guard": "charge seam rotation",
+        "target": "headline"
+      },
+      {
+        "name": "drop uniform length",
+        "edits": [
+          [
+            "check.py",
+            "else phi/n)",
+            "else phi)"
+          ]
+        ],
+        "guard": "charge seam rotation",
+        "target": "headline"
+      },
+      {
+        "name": "wrong kinetic factor",
+        "edits": [
+          [
+            "check.py",
+            "16-4*np.cos",
+            "16-3*np.cos"
+          ]
+        ],
+        "guard": "neutral twist formula",
+        "target": "headline"
+      },
+      {
+        "name": "double ordered change",
+        "edits": [
+          [
+            "check.py",
+            "4*np.sin((2*k-1)",
+            "8*np.sin((2*k-1)"
+          ]
+        ],
+        "guard": "ordered shifts",
+        "target": "headline"
+      },
+      {
+        "name": "reverse Ky Fan cusp",
+        "edits": [
+          [
+            "check.py",
+            "pi*(k%2)",
+            "pi*(1-k%2)"
+          ]
+        ],
+        "guard": "Ky Fan shift",
+        "target": "headline"
+      },
+      {
+        "name": "reverse background direction",
+        "edits": [
+          [
+            "check.py",
+            "test(n,-pi/2,pi/2)",
+            "test(n,+pi/2,pi/2)"
+          ]
+        ],
+        "guard": "fixed background lowers gap",
+        "target": "headline"
+      },
+      {
+        "name": "move pair to forbidden basis",
+        "edits": [
+          [
+            "check.py",
+            "pair = ix[(1,1)]",
+            "pair = ix[(3,3)]"
+          ]
+        ],
+        "guard": "local pair overlap",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "raise crossover",
+        "edits": [
+          [
+            "challenge.py",
+            "2.382097877891",
+            "2.392097877891"
+          ]
+        ],
+        "guard": "threshold continuum shift",
+        "target": "component"
+      },
+      {
+        "name": "lower crossover",
+        "edits": [
+          [
+            "challenge.py",
+            "2.382097877891",
+            "2.372097877891"
+          ]
+        ],
+        "guard": "threshold continuum shift",
+        "target": "component"
+      },
+      {
+        "name": "raise long shift",
+        "edits": [
+          [
+            "challenge.py",
+            "8.96672934013636e-29",
+            "8.97672934013636e-29"
+          ]
+        ],
+        "guard": "long-ring binding shift",
+        "target": "component"
+      },
+      {
+        "name": "lower long shift",
+        "edits": [
+          [
+            "challenge.py",
+            "8.96672934013636e-29",
+            "8.95672934013636e-29"
+          ]
+        ],
+        "guard": "long-ring binding shift",
+        "target": "component"
+      },
+      {
+        "name": "omit sinh normalization",
+        "edits": [
+          [
+            "challenge.py",
+            "mp.exp(n*k)*mp.cosh(k)",
+            "mp.exp(n*k)"
+          ]
+        ],
+        "guard": "binding exponent and scale",
+        "target": "component"
+      },
+      {
+        "name": "double decay rate",
+        "edits": [
+          [
+            "challenge.py",
+            "mp.exp(n*k)*mp.cosh(k)",
+            "mp.exp(2*n*k)*mp.cosh(k)"
+          ]
+        ],
+        "guard": "binding exponent and scale",
+        "target": "component"
+      },
+      {
+        "name": "reverse subthreshold frequency",
+        "edits": [
+          [
+            "challenge.py",
+            "mp.j*increasing_root",
+            "1*increasing_root"
+          ]
+        ],
+        "guard": "crossover approximation",
+        "target": "component"
+      },
+      {
+        "name": "wrong transfer impurity",
+        "edits": [
+          [
+            "challenge.py",
+            "a+d-u*c",
+            "a+d-(u/2)*c"
+          ]
+        ],
+        "guard": "independent seam diagonalization",
+        "target": "component"
+      },
+      {
+        "name": "weaken root precision",
+        "edits": [
+          [
+            "challenge.py",
+            "245 if wide else 132",
+            "132"
+          ]
+        ],
+        "guard": "binding exponent and scale",
+        "target": "component"
+      },
+      {
+        "name": "shift seam angle",
+        "edits": [
+          [
+            "challenge.py",
+            "1j if turn",
+            "(1j+1)/2**.5 if turn"
+          ]
+        ],
+        "guard": "independent seam diagonalization",
+        "target": "component"
+      },
+      {
+        "name": "coordinated length scale",
+        "edits": [
+          [
+            "challenge.py",
+            "u=a/n",
+            "u=a/(n+1)"
+          ]
+        ],
+        "guard": "crossover approximation",
+        "target": "component"
+      }
+    ]
+  }
+]

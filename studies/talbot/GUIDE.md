@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#talbot) · [Full paper](../../docs/papers/talbot.pdf) · [Source](../../studies/talbot/paper.md) · [Lean](../../formal/Talbot.lean)
 
-**185 · Wave optics · Minor · 9/20** · Research draft awaiting independent review
+**186 · Wave optics · Minor · 9/20** · Research draft awaiting independent review
 
 A grating splits light into waves that travel at different angles. Sometimes they line up again and the original pattern reappears without a lens. For nine waves, we found a grating spacing that brings them back together about eight times sooner than the conventional family of solutions. The shortcut vanishes at fifteen waves under the same phase tolerance.
 

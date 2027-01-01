@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ordered) · [Full paper](../../docs/papers/ordered.pdf) · [Source](../../studies/ordered/paper.md) · [Lean](../../formal/Ordered.lean)
 
-**08 · Combinatorics · Significant · 16/20** · Research draft awaiting independent review
+**09 · Combinatorics · Significant · 16/20** · Research draft awaiting independent review
 
 Adjacent swaps isolate violations that cannot all be removed cheaply. A row projection algorithm bounds the repair cost. A separate argument gives the sharp square-root dependence on the maximum row span of a violation.
 

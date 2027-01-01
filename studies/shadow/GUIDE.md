@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#shadow) · [Full paper](../../docs/papers/shadow.pdf) · [Source](../../studies/shadow/paper.md) · [Lean](../../formal/Shadow.lean)
 
-**188 · Exoplanets · Minor · 9/20** · Research draft awaiting independent review
+**189 · Exoplanets · Minor · 9/20** · Research draft awaiting independent review
 
 A rotating star gives light from different strips of its surface slightly different colors. As a planet passes, the missing light can tell us what blocked each strip. In our model seven perfect measurements can distinguish three opaque bands from any translucent alternative. We built a pair that shows just how perfect the measurements might have to be.
 

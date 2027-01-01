@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "premise": "proved-here",
+  "question": "How small is the change in the first neutral excitation under a full range of boundary twists? Is exponential suppression valid with a local probe of polynomial weight?",
+  "sharedContext": "The first reader saw a neutral question, Watanabe's source, the ring hypotheses and the permission to use the Gapped theorem. They had helped review that earlier input. They obtained the example and algebraic rates before seeing this proof. A second reader worked from the statement and source.",
+  "survivingClaim": "The model alone disproves the indicated same-charge exponential rate. The clean algebraic sum bound uses Li and Zou's preparation. With the analytic transport of Gapped the paper proves sharp angle laws and a finite-ring criterion for exponential stability below the opposite-charge threshold.",
+  "hardStep": "Compare positive energies to the moving ground state using relative forms uniformly in the rank of a selected sum. Then bound the number of low neutral levels at one momentum below a two-charge threshold and continue a symmetric polynomial rather than individual crossing eigenvectors.",
+  "objection": "A lower bound on the vacuum gap may leave arbitrarily close excited levels. A twist also acts on the vacuum and can change the relative momentum if the net charge changes. A cut into two copies need not preserve charge exactly.",
+  "recheck": "We checked the seam gauge and relative shift at neutral charge, the infimum curvature via trial functions, the scaled linear estimate and Riesz circle, and the charge leakage norm in (32) and (33). The active-pattern count and characteristic polynomial bounds were rechecked including (25a).",
+  "summaryCheck": "Two readers recovered the same-charge qualification, the L^-2 first-level rate, the relative sum bound and its separation improvement. The findings distinguish the first excitation in that sector from the lower charged levels in the example.",
+  "search": {
+    "journals": {
+      "query": "Crossref title Insensitivity of bulk properties to the twisted boundary condition plus correction gap Watanabe, DOI record and APS abstract. Alternate index rate limited.",
+      "source": "https://doi.org/10.1103/PhysRevB.98.155137",
+      "comparison": "The abstract includes the excitation gap in exponential suppression. No update found in the cached DOI record. The exact comparison is to the accessible v3 text."
+    },
+    "terminology": {
+      "query": "ArXiv titles and abstracts on twist, flux insensitivity, Bloch theorem, persistent current, ordering, excitonic Aharonov-Bohm effects, and late preprint listings. Compared lattice Bloch estimates (9)-(11), (18)-(19).",
+      "source": "https://arxiv.org/abs/1904.02700",
+      "comparison": "The extensive Taylor remainder gives order 1/L in one dimension. Here a relative coefficient on positive excitations produces the finer scale."
+    },
+    "baseline": {
+      "query": "Recomputed the one-dimensional free pair, bound-state pole, critical binding and leading flux term from Palmero et al. (4)-(5),(10)-(12). Compared Römer and Raikh (18)-(19).",
+      "source": "https://arxiv.org/abs/cond-mat/0505151",
+      "comparison": "The energies, crossover mechanism and leading coefficient are prior. They witness sharpness once the sector and moving vacuum have been controlled."
+    },
+    "source": {
+      "query": "Watanabe v3 §III boundary condition, §VI.B pp. 6–7 including (44)-(47), Appendix C (C6), and Li–Zou Supplement (88) and (156).",
+      "source": "https://arxiv.org/abs/1803.06558v3",
+      "comparison": "The same-sector premise allows our polynomial local overlap. A fixed-fraction exclusion with a filter length diverging as the tolerance shrinks does not imply the stated exponential rate."
+    }
+  },
+  "finding": "In a finite-range, translation-invariant spin chain with integer charge symmetry and a unique uniformly gapped ground state on all long rings, a boundary twist can shift the first excitation in the ground state’s charge sector by order L⁻². This is the sharp general rate, even when a local probe can detect the excitation.",
+  "limits": "The comparison concerns the same-sector rate in arXiv:1803.06558v3. The example has lower charged states. It leaves the nonzero limiting gap and ground-state results intact. The general theorems are one-dimensional and give no explicit constants.",
+  "formalScope": "StudyFluxgap.periodicLipschitz and minimumLipschitz prove the scalar periodic slope estimate from quadratic upper supports. Further declarations check the contour ratio, linear-term bound and scalar charge cost. The operator, analytic and asymptotic claims remain written proofs.",
+  "sha256": {
+    "paper.md": "ed93275df6a90461ff756ebe64111bf5d806eedb6902b352e8f54821f4a34ad8",
+    "review.md": "024d0c42f129a2ca53e79910ad76446b69a8345a70b5bdf176d280604464189e"
+  }
+}

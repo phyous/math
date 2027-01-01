@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#abcflow) · [Full paper](../../docs/papers/abcflow.pdf) · [Source](../../studies/abcflow/paper.md) · [Lean](../../formal/Abcflow.lean)
 
-**30 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
+**31 · Fluid dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The effective amplitude is the multiplier times the square root of the spread of the squared coefficients, divided by viscosity. Small effective amplitude guarantees regularity. At one viscosity a value of 90 suffices to approximate any prescribed smooth target of the stated class, however large. A thin-shell launch with one sign of spin can reverse nearly all its remaining signed helicity fraction.
 

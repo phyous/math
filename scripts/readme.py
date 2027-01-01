@@ -179,6 +179,8 @@ The original manuscripts keep their bylines. Philip Youssef directed the researc
 
 
 def guides():
+    # Preserve the numbering of a fixed guide independently of the live index.
+    fixed_guide_numbers = {"seismic": 8}
     total = sum(count(d["id"]) for d in records)
     a = f"""# What Lean verifies
 
@@ -206,7 +208,7 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 
 [Collection](../../README.md) · [Plain-English explanation]({site}#{k}) · [Full paper](../../docs/papers/{k}.pdf) · [Source](../../{manuscript(k)}) · [Lean](../../{lean(k)})
 
-**{i:02} · {d["field"]} · {d["impact"].title()} · {d["impactRating"]}/20** · Research draft awaiting independent review
+**{fixed_guide_numbers.get(k, i):02} · {d["field"]} · {d["impact"].title()} · {d["impactRating"]}/20** · Research draft awaiting independent review
 
 {d["detail"]}{result}
 
@@ -229,7 +231,7 @@ Use `lake build` at the root or `lean formal/Fixture.lean` for a single file. Ru
 {d["connection"]}
 """
         if (root / "studies" / k / "mutations.json").exists():
-            lines += f"\n[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)\n"
+            lines += "\n[Deliberately false variants](mutations.json) · [How to run them](../../REVIEW.md#test-the-tests)\n"
         if (root / "studies" / k / "audit.json").exists():
             lines += "\n[Search record, objection and recheck](audit.json)\n"
         if "statement" in d:

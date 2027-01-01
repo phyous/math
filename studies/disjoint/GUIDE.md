@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#disjoint) · [Full paper](../../docs/papers/disjoint.pdf) · [Source](../../studies/disjoint/paper.md) · [Lean](../../formal/Disjoint.lean)
 
-**33 · Graph pebbling · Significant · 14/20** · Research draft awaiting independent review
+**34 · Graph pebbling · Significant · 14/20** · Research draft awaiting independent review
 
 Start with one per site in total. Add two per extra delivery and subtract one per extra destination. This exact price holds through one third of the degree, or one half for diameter two. The next request can break it.
 

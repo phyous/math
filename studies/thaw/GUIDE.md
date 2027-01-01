@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#thaw) · [Full paper](../../docs/papers/thaw.pdf) · [Source](../../studies/thaw/paper.md) · [Lean](../../formal/Thaw.lean)
 
-**131 · Planetary climate dynamics · Minor · 9/20** · Research draft awaiting independent review
+**132 · Planetary climate dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The cycle’s long-run exponent is zero. Near one chosen phase and direction, a finite shift gives −0.726 per million years after five resets and +0.380 after 25. Evaluating two rounded constants from their definitions gives a second cycle of 20,324.24 years in the modified model.
 

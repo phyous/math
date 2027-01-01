@@ -88,6 +88,15 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Quantum many-body physics](studies/fluxgap/README.md)
+
+`fluxgap` · Complete charge blocks on three- through five-site rings check the first energies, local overlap and ordered shifts. Transfer matrices and independent seam diagonalization test the crossover for a localized particle.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Combinatorics](studies/ordered/README.md)
 
 `ordered` · The replay includes exact repair distances on all 65,536 four-by-four hosts, 4,316,352 projection tests, repeated-pattern constructions, marked samples and fractional span checks.

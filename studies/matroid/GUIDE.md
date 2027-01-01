@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#matroid) · [Full paper](../../docs/papers/matroid.pdf) · [Source](../../studies/matroid/paper.md) · [Lean](../../formal/Matroid.lean)
 
-**27 · Online selection · Significant · 14/20** · Research draft awaiting independent review
+**28 · Online selection · Significant · 14/20** · Research draft awaiting independent review
 
 Imagine testing a random share of the options in a group. How many independent choices do the tests reveal, and how much would one extra test help? Twelve successive estimates trade these quantities against each other as the share grows. These tests are part of the proof and consume no extra samples.
 

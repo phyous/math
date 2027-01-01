@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#plasma) · [Full paper](../../docs/papers/plasma.pdf) · [Source](../../studies/plasma/paper.md) · [Lean](../../formal/Plasma.lean)
 
-**190 · Ionospheric sounding · Minor · 9/20** · Research draft awaiting independent review
+**191 · Ionospheric sounding · Minor · 9/20** · Research draft awaiting independent review
 
 A radio beam passing through charged gas bends and slows. In our models, one of the heights where the beam meets a particular refractive radius moves by 766 meters. Even so, every beam through the gas agrees in direction, phase and travel time at one frequency. The first change in delay as we vary the frequency tells the models apart.
 

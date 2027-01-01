@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#bridge) · [Full paper](../../docs/papers/bridge.pdf) · [Source](../../studies/bridge/paper.md) · [Lean](../../formal/Bridge.lean)
 
-**46 · Radiative transport · Significant · 14/20** · Research draft awaiting independent review
+**47 · Radiative transport · Significant · 14/20** · Research draft awaiting independent review
 
 Two photons can scatter equally often and travel very different distances. Earlier work predicted the shape of long return paths. We prove a joint limit for the paths and escape angles at a specified first-return count. The resulting estimate for distant receivers holds from zero absorption through any bounded range of positive absorption.
 

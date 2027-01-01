@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#triplets) · [Full paper](../../docs/papers/triplets.pdf) · [Source](../../studies/triplets/paper.md) · [Lean](../../formal/Triplets.lean)
 
-**18 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
+**19 · Quantum magnetism · Significant · 14/20** · Research draft awaiting independent review
 
 The total thermal weight outside the ground state limits how large the first excited weight can be. Trial states show that many other levels must receive some weight too. Counting the states made with two disturbances consumes more of this budget. We then follow that constraint as temperature falls.
 
