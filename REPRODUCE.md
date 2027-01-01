@@ -184,6 +184,15 @@ python3 stress.py &&
 python3 mixedcensus.py
 ```
 
+### [Quantum magnetism](studies/disorder/README.md)
+
+`disorder` · Exact calculations check both tolerances and the bounds at every scale. A second calculation uses 544 complex products to check the handling of phases.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Non-Newtonian fluid mechanics](studies/strain/README.md)
 
 `strain` · Two calculations compare the signed and squared pulse responses in 18 cases. A separate exact calculation tracks the strain estimate across 528 boxes with uneven force allowances.
@@ -191,6 +200,18 @@ python3 mixedcensus.py
 ```sh
 uv run --python 3.12 check.py &&
 python3 challenge.py
+```
+
+### [Circuit complexity](studies/tilts/README.md)
+
+`tilts` · Two calculations bound the construction costs independently. Interval arithmetic checks all rectangles in two proofs of the limits. The routing, extraction and passage to arbitrary sizes need the paper.
+
+```sh
+uv run --python 3.12 conditioned.py &&
+python3 replica.py &&
+uv run --python 3.12 check.py &&
+python3 challenge.py &&
+uv run --python 3.12 barrier.py
 ```
 
 ### [Fluid dynamics](studies/abcflow/README.md)

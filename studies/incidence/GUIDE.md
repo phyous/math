@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#incidence) · [Full paper](../../docs/papers/incidence.pdf) · [Source](../../studies/incidence/paper.md) · [Lean](../../formal/Incidence.lean)
 
-**124 · Markov chains · Minor · 9/20** · Research draft awaiting independent review
+**126 · Markov chains · Minor · 9/20** · Research draft awaiting independent review
 
 Several mismatches can be repaired into the same table. Counting only the rows still visible in each random ordering improves the coefficient by a factor of 62.5 where both estimates apply. The best bound for the walk itself remains open.
 

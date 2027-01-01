@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ripples) · [Full paper](../../docs/papers/ripples.pdf) · [Source](../../studies/ripples/paper.md) · [Lean](../../formal/Ripples.lean)
 
-**160 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
+**162 · Fluid dynamics · Minor · 9/20** · Research draft awaiting independent review
 
 The computer needs a starting point. If we insist on starting at a crest of the first wave and a positive total water height, one combination disappears. Fixing only the first wave lets us see how the others pull it down.
 

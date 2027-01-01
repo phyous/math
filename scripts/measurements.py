@@ -2260,5 +2260,54 @@ def draw(k, p, q, elem, point, glint, path, oval):
             )
             label(f(s), 284, s, white, 18)
         label(360, 314, "Sites in the shorter arc", white, 19)
+    elif k == "tilts":
+        label(38, 36, "Depth-two wire exponent", white, 22, "start", True)
+
+        def xp(v):
+            return 203 + (v - 1.377) * 469000
+
+        for j, (name, val, stamp) in enumerate(
+            [
+                ("Ye", 1.377857665035446, "1.377858"),
+                ("Ordinary", 1.377309784085, "1.377310"),
+                ("Conditioned", 1.377017273549, "1.377017"),
+            ]
+        ):
+            y = 87 + 66 * j
+            col = p if j == 0 else q
+            x = xp(val)
+            label(166, y + 7, name, white, 21, "end")
+            rule(y, 203, 672)
+            glint(x, y, 10, col)
+            label(
+                x + (-21 if j == 0 else 21),
+                y - 10,
+                stamp,
+                col,
+                22,
+                "end" if j == 0 else "start",
+                True,
+            )
+        for j, stamp in enumerate(["1.3770", "1.3775", "1.3780"]):
+            x = 203 + 234.5 * j
+            path([(x, 250), (x, 265)], white, 1.6, 0.7)
+            label(x, 294, stamp, white, 19)
+        path([(203, 252), (672, 252)], white, 1.3, 0.6)
+    elif k == "disorder":
+        label(42, 35, "Allowed operator norm per position", white, 21, "start", True)
+        for i, tick in enumerate(["10⁻⁵", "10⁻⁶", "10⁻⁷", "10⁻⁸", "10⁻⁹", "10⁻¹⁰"]):
+            y = 65 + i * 33
+            rule(y, 118, 670)
+            label(96, y + 6, tick, white, 19, "end")
+        pts = []
+        for r in range(2, 14):
+            size = 9e-5 / sum(9 ** min(i, r - i) for i in range(1, r))
+            x = 124 + (r - 2) * 49
+            pts.append((x, 65 + 33 * (-5 - log10(size))))
+            label(x, 272, str(r), white, 19)
+        path(pts, p, 3)
+        for x, y in pts:
+            glint(x, y, 5.5, q)
+        label(390, 310, "Number of spins touched by each error", white, 19)
     else:
         raise ValueError(k)

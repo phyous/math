@@ -1,0 +1,438 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "smaller exponent by one trillionth",
+        "edits": [
+          [
+            "check.py",
+            "377309784085",
+            "377309784084"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "ten times fewer steps",
+        "edits": [
+          [
+            "check.py",
+            "n = 100000",
+            "n = 10000"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "omit the outer recursion",
+        "edits": [
+          [
+            "check.py",
+            "n = 20",
+            "n = 1"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "common slope one fifth",
+        "edits": [
+          [
+            "check.py",
+            "z = mid * (e * (1 + e) / (r - e * mid * mid)).sqrt()",
+            "z = w / 5"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "two-step outer path has identical table",
+        "edits": [
+          [
+            "check.py",
+            "n = 20",
+            "n = 2"
+          ]
+        ],
+        "guard": "reported table",
+        "target": "component"
+      },
+      {
+        "name": "move the join too close to the outer endpoint",
+        "edits": [
+          [
+            "check.py",
+            "MID = A(9) / 20",
+            "MID = A(2) / 5"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "change the row density",
+        "edits": [
+          [
+            "check.py",
+            "39808624",
+            "39808000"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "headline"
+      },
+      {
+        "name": "charge the right leg at the previous abscissa",
+        "edits": [
+          [
+            "check.py",
+            "e + z **",
+            "e + u **"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "component"
+      },
+      {
+        "name": "discount the wrong row type",
+        "edits": [
+          [
+            "check.py",
+            "a = (1 - p)",
+            "a = p"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "component"
+      },
+      {
+        "name": "smaller rate for the inner block",
+        "edits": [
+          [
+            "check.py",
+            "h(p) + h(q) - 1",
+            "h(p) + h(q) - A(101) / 100"
+          ]
+        ],
+        "guard": "tilt endpoint",
+        "target": "component"
+      },
+      {
+        "name": "impossible precision at center",
+        "edits": [
+          [
+            "check.py",
+            "377309784084708",
+            "377309784084707"
+          ]
+        ],
+        "guard": "reported table",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  },
+  {
+    "run": "barrier.py",
+    "cases": [
+      {
+        "name": "raise lower barrier past explicit witness",
+        "edits": [
+          [
+            "barrier.py",
+            "377309784084",
+            "377309784085"
+          ]
+        ],
+        "guard": "central path barrier",
+        "target": "headline"
+      },
+      {
+        "name": "omit most positive denominator terms",
+        "edits": [
+          [
+            "barrier.py",
+            "K=40",
+            "K=4"
+          ]
+        ],
+        "guard": "central path barrier",
+        "target": "component"
+      },
+      {
+        "name": "small price cutoff too large",
+        "edits": [
+          [
+            "barrier.py",
+            "LO = F(1, 1024)",
+            "LO = F(1, 512)"
+          ]
+        ],
+        "guard": "small price exponent",
+        "target": "component"
+      },
+      {
+        "name": "reduce the weighted integral",
+        "edits": [
+          [
+            "barrier.py",
+            "return 1 + ball(y) *",
+            "return 1 + A(99) / 100 * ball(y) *"
+          ]
+        ],
+        "guard": "central path barrier",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "zero discretization slack",
+        "edits": [
+          [
+            "challenge.py",
+            "M = 100000",
+            "M = 3000"
+          ]
+        ],
+        "guard": "midpoint path center",
+        "target": "component"
+      },
+      {
+        "name": "rational center bound below continuous limit",
+        "edits": [
+          [
+            "challenge.py",
+            ".377309784085",
+            ".377309784084"
+          ]
+        ],
+        "guard": "midpoint path center",
+        "target": "headline"
+      },
+      {
+        "name": "too few coarse bins",
+        "edits": [
+          [
+            "challenge.py",
+            "g = 4096",
+            "g = 64"
+          ]
+        ],
+        "guard": "midpoint path at nine twentieths",
+        "target": "component"
+      },
+      {
+        "name": "reuse the outer density in the curved path",
+        "edits": [
+          [
+            "challenge.py",
+            ".39808624",
+            ".4"
+          ]
+        ],
+        "guard": "midpoint path center",
+        "target": "headline"
+      }
+    ]
+  },
+  {
+    "run": "conditioned.py",
+    "cases": [
+      {
+        "name": "claim below the conditioned central score",
+        "edits": [
+          [
+            "conditioned.py",
+            "HIGH = A(377017273549)",
+            "HIGH = A(377017273548)"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "move conditioned lower barrier above the witness",
+        "edits": [
+          [
+            "conditioned.py",
+            "G = A(377017273548)",
+            "G = A(377017273549)"
+          ]
+        ],
+        "guard": "conditioned global bound",
+        "target": "headline"
+      },
+      {
+        "name": "halve the terminal schedule",
+        "edits": [
+          [
+            "conditioned.py",
+            "n = 200000",
+            "n = 100000"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "synchronize exit times again",
+        "edits": [
+          [
+            "conditioned.py",
+            "opt = weight / norm",
+            "opt = du"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "reuse the ordinary join",
+        "edits": [
+          [
+            "conditioned.py",
+            "A(19) / 40, A(1) / 2",
+            "A(9) / 20, A(1) / 2"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "omit the square root on the exit price",
+        "edits": [
+          [
+            "conditioned.py",
+            "weight = du / (k + v * v).sqrt()",
+            "weight = du / (k + v * v)"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "force a constant slope change",
+        "edits": [
+          [
+            "conditioned.py",
+            "181228397",
+            "181218397"
+          ]
+        ],
+        "guard": "conditioned exponent",
+        "target": "headline"
+      },
+      {
+        "name": "drop hidden price from first dual",
+        "edits": [
+          [
+            "conditioned.py",
+            "+ y * t\n",
+            "+ y * t / 2\n"
+          ]
+        ],
+        "guard": "conditioned global bound",
+        "target": "component"
+      },
+      {
+        "name": "lose mass at the large-x endpoint",
+        "edits": [
+          [
+            "conditioned.py",
+            "x + y * ((1 - x * x)",
+            "x + y / 3 * ((1 - x * x)"
+          ]
+        ],
+        "guard": "cone at high x",
+        "target": "component"
+      },
+      {
+        "name": "draw the axial box too wide",
+        "edits": [
+          [
+            "conditioned.py",
+            "CUT = F(1, 1024)",
+            "CUT = F(1, 256)"
+          ]
+        ],
+        "guard": "axial gain",
+        "target": "component"
+      },
+      {
+        "name": "wrong rate at the last upward decimal",
+        "edits": [
+          [
+            "conditioned.py",
+            "377017273548773",
+            "377017273548772"
+          ]
+        ],
+        "guard": "conditioned table",
+        "target": "component"
+      }
+    ],
+    "uv": true
+  },
+  {
+    "run": "replica.py",
+    "cases": [
+      {
+        "name": "independent stricter exponent",
+        "edits": [
+          [
+            "replica.py",
+            ".377017273549",
+            ".377017273548"
+          ]
+        ],
+        "guard": "conditioned central upper",
+        "target": "headline"
+      },
+      {
+        "name": "independent coarse conditioned path",
+        "edits": [
+          [
+            "replica.py",
+            "M = 200000",
+            "M = 100000"
+          ]
+        ],
+        "guard": "conditioned central upper",
+        "target": "headline"
+      },
+      {
+        "name": "scale every optional step twice",
+        "edits": [
+          [
+            "replica.py",
+            "Q(w(j) + 1, G)",
+            "Q(2*w(j) + 2, G)"
+          ]
+        ],
+        "guard": "conditioned flank upper",
+        "target": "component"
+      },
+      {
+        "name": "reweight only the central price",
+        "edits": [
+          [
+            "replica.py",
+            "hmax = base *",
+            "hmax = (base+S//10000) *"
+          ]
+        ],
+        "guard": "conditioned central upper",
+        "target": "component"
+      }
+    ]
+  }
+]

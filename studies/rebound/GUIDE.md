@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rebound) · [Full paper](../../docs/papers/rebound.pdf) · [Source](../../studies/rebound/paper.md) · [Lean](../../formal/Rebound.lean)
 
-**24 · Quantum collision dynamics · Significant · 14/20** · Research draft awaiting independent review
+**26 · Quantum collision dynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The result handles any finite series of isolated pair encounters in the plane or in space. Smooth measurements before and after admit an expansion to every even order in reduced Planck’s constant. For a planar potential proportional to the negative inverse power of distance, only powers 2 − 2/k for integers k from two up allow universal prediction from the incoming semiclassical law.
 

@@ -1,0 +1,156 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "rounded 14-cell tail up",
+        "guard": "rounded 14-cell tail",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            ".000040696566",
+            ".000040697566"
+          ]
+        ]
+      },
+      {
+        "name": "rounded 14-cell tail down",
+        "guard": "rounded 14-cell tail",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            ".000040696566",
+            ".000040695566"
+          ]
+        ]
+      },
+      {
+        "name": "inflated per-bond tolerance",
+        "guard": "bond purity at maximal length",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "A = F(\"1e-5\")",
+            "A = F(\"1.1e-5\")"
+          ]
+        ]
+      },
+      {
+        "name": "inflated field-only tolerance",
+        "guard": "field purity at maximal length",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "FIELD = F(\"4e-5\")",
+            "FIELD = F(\"4.2e-5\")"
+          ]
+        ]
+      },
+      {
+        "name": "inflated rate in the final gap conversion",
+        "guard": "gap versus scale exponent",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "GAP = F(\".10\")",
+            "GAP = F(\".11\")"
+          ]
+        ]
+      },
+      {
+        "name": "missing extra events on alternating cuts",
+        "guard": "off-diagonal insertion count",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "v**11*e",
+            "v**10*e"
+          ]
+        ]
+      },
+      {
+        "name": "use thirteen cells per triple instead of fourteen",
+        "guard": "all new lengths split into three old lengths",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "BOND_N = 14",
+            "BOND_N = 13"
+          ]
+        ]
+      },
+      {
+        "name": "mistaken sharper field cone gain",
+        "guard": "invariant cone",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "F(\".994\"),F(\"9.7e-5\")",
+            "F(\".9944\"),F(\"9.7e-5\")"
+          ]
+        ]
+      },
+      {
+        "name": "lower the exterior-power bound",
+        "guard": "exterior product norm",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "F(\".9332\")",
+            "F(\".9330\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "reverse only the pair in the numerator",
+        "edits": [
+          [
+            "challenge.py",
+            "reflected([m, n])",
+            "reflected([n, m])"
+          ]
+        ],
+        "guard": "cyclic reflection identity",
+        "target": "component"
+      },
+      {
+        "name": "sum only the real parts",
+        "edits": [
+          [
+            "challenge.py",
+            "ratio = Q(square(z), 1)",
+            "ratio = Q(z[0]**2, 1)"
+          ]
+        ],
+        "guard": "cyclic trace estimate",
+        "target": "component"
+      },
+      {
+        "name": "omit conjugate adjoint",
+        "edits": [
+          [
+            "challenge.py",
+            "tuple(conj(a[i])",
+            "tuple(a[i]"
+          ]
+        ],
+        "guard": "reflected positivity",
+        "target": "component"
+      }
+    ]
+  }
+]

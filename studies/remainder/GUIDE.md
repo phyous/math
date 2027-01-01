@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#remainder) · [Full paper](../../docs/papers/remainder.pdf) · [Source](../../studies/remainder/paper.md) · [Lean](../../formal/Remainder.lean)
 
-**112 · Special functions · Minor · 11/20** · Research draft awaiting independent review
+**114 · Special functions · Minor · 11/20** · Research draft awaiting independent review
 
 The approximation is a weighted average of simpler terms. Each term passes the test on its own. The mixture fails for every fixed number of correction terms once the underlying derivative order is large enough.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#gridlimit) · [Full paper](../../docs/papers/gridlimit.pdf) · [Source](../../studies/gridlimit/paper.md) · [Lean](../../formal/Gridlimit.lean)
 
-**65 · Algebraic rigidity · Significant · 13/20** · Research draft awaiting independent review
+**67 · Algebraic rigidity · Significant · 13/20** · Research draft awaiting independent review
 
 The test also tells how many pairs are needed to survive arbitrary losses. To guarantee a contradiction after any two pairs are lost, the starting pattern needs at least 34 pairs.
 

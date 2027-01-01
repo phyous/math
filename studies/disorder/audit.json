@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "At unit exchange, arbitrary Hermitian errors of norm at most 0.00001 on every bond leave the spin-one Heisenberg ring gap above 0.10. The result holds from 132 sites even with arbitrary spin rotations on the bonds. On the infinite line the ground state stays unique with gap at least 0.10.",
+  "sha256": {
+    "paper.md": "c66df5f82402b45aae1217adfa7029aabee75fa34cca6b6d09b3c3f1312f2a31",
+    "review.md": "b0d0082d7065029361295fa9649691543bb79cd4dee2657ddc9ac2a487bfb869"
+  },
+  "premise": "proved-here",
+  "question": "How much Hermitian disorder can be present on every bond of the unit spin-one antiferromagnet with a guaranteed spectral gap?",
+  "sharedContext": "Both internal reviewers knew the clean thermal criterion. One suggested the cyclic pair ratio, the other had worked on the clean gap and obtained an independent two-buffer proof with a smaller class of bonds.",
+  "survivingClaim": "Theorem 1 gives gap above 0.10 from independent errors of 0.00001 on every bond. Theorem 2 gives uniqueness and gap at least 0.10 on the infinite line. The abstract propagation proposition remains without the thermal inputs.",
+  "hardStep": "Physical traces must control joins even when transfer products are complex and the alignment lower bound deteriorates with scale. For the line, separate agreement at distant boundaries alone could leave hidden joint correlations.",
+  "formalScope": "StudyDisorder.cycle and squareStep check the log scalar implication and purity squaring, sparse and repairs the last variational estimates. Singular directions, trace estimates, and quantum channels remain written arguments.",
+  "objection": "Odd test lengths can break the exact tripling cover. The initial single-site cone growth estimate was too large. Complex phases can invalidate a naive product of signed overlaps.",
+  "recheck": "Even starting lengths 14 and 162 cover all integers. The site row now uses 0.994 and 0.9332, confirmed separately and challenged by mutation. The cyclic comparison controls the modulus and all remainder runs.",
+  "summaryCheck": "One reader wrote the conclusion directly from Theorems 1 and 2. The statement agrees on independent bond and site errors, size 132 for arbitrary rotations and the line guarantee.",
+  "limits": "No optimality, phase boundary or open-chain gap is claimed. The model application uses the two thermal inequalities of the companion paper. Without these, Proposition 3 is a criterion for general word classes.",
+  "search": {
+    "journals": {
+      "query": "Crossref titles Haldane gap disorder stability antiferromagnet, random field spin one antiferromagnetic Heisenberg chain phase gap. OpenAlex DOI metadata.",
+      "source": "https://doi.org/10.1103/PhysRevB.62.5541",
+      "comparison": "The abstract concerns distributions of random exchange and a real-space recursion. The proof here works for every Hermitian sequence within a uniform tolerance."
+    },
+    "terminology": {
+      "query": "Haldane, anisotropy, disordered spin chains, reflection positivity, spacetime bootstrap, CertifiedGaps, Big O boards",
+      "source": "https://arxiv.org/abs/2611.11049",
+      "comparison": "Supplement SIII treats periodic cells in a real reflection-positive form. Here independent letters need not have a common leading vector or real coefficients."
+    },
+    "baseline": {
+      "query": "Stability under nonperiodic perturbations, gap locality spin chains, Li Zou, Teufel",
+      "source": "https://arxiv.org/abs/2612.37712",
+      "comparison": "Theorem 2.2 and Corollary 2.4 yield qualitative smallness thresholds. They do not supply the numerical tolerance or simultaneous lower bound here."
+    },
+    "source": {
+      "query": "OpenAI periodic Haldane gap sections 3 and 4, companion thermal estimates and field insertion sections 7 and 10",
+      "source": "https://github.com/phyous/math/blob/main/studies/triplets/paper.md",
+      "comparison": "The two rounded inequalities of section 10 give the clean seed only. The reflected-pair identity and tripling step permit independent errors on every bond."
+    }
+  }
+}

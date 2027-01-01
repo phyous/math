@@ -38,6 +38,7 @@ import formal.Defect
 import formal.Delay
 import formal.Diode
 import formal.Disjoint
+import formal.Disorder
 import formal.Dispatch
 import formal.Dissipation
 import formal.Duplex
@@ -164,6 +165,7 @@ import formal.Thaw
 import formal.Thermostat
 import formal.Threeprice
 import formal.Tides
+import formal.Tilts
 import formal.Timetable
 import formal.Tolman
 import formal.Tomo

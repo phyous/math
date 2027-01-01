@@ -1,0 +1,40 @@
+{
+  "premise": "proved-here",
+  "question": "Can a depth-two integer circuit beat Ye’s path score for the Walsh–Hadamard transform, and how far can the same estimates be pushed?",
+  "sharedContext": "Independent readers knew the recent circuit source and benchmark. One derived the curved path before seeing the solution and then attacked the conditioned schedule from a fresh question. Another checked the common-length interpolation.",
+  "survivingClaim": "For every positive n the total wire count is at most a constant times N^1.377017273549, N=2^n. The lower limits are on the two path estimates. Sections 8 and 10 include the combinatorial construction, extraction and degree recursion.",
+  "hardStep": "Two schedules for the different coordinates of a column give an arithmetically better price. The proof transfers single-owner routing, normalizes both horizontal motions and establishes a separate lower bound for all path choices.",
+  "formalScope": "StudyTilts.twoSpeed, pointwise, cone, box and childPotential check the split, local bounds, interpolation and parts of rebalancing. The circuit construction, limiting arguments and numerical certificates remain outside Lean.",
+  "objection": "The two input layers have different extraction rates. Also a pointwise minimum of convex functions need not be convex, and changing the query owner could introduce duplicate or missing monomial contributions.",
+  "recheck": "Each path uses its own source length for a common target. Interpolation is per circuit. We checked both owner choices, the integer coefficient identity and the two successive permutation repairs. A separate fixed-point calculation agreed. All 34 falsifications were detected.",
+  "summaryCheck": "An independent reading of Theorems 3 and 4 gave a wire exponent of 1.377017273549 for unrestricted middle width, with a different bound for the central score. We checked both ordered quantifiers and the scope of the two lower limits.",
+  "limits": "No practical runtime or optimal unrestricted exponent is established. The construction uses extremely large fixed block lengths, unbounded coefficients and nonuniform choices.",
+  "search": {
+    "journals": {
+      "query": "Crossref bounded depth Walsh Hadamard Alman Guan Padaki, lower upper bounds depth two linear circuits Ye partial match",
+      "source": "https://doi.org/10.1137/1.9781611977554.ch160",
+      "comparison": "The SODA 2023 Kronecker power result is a predecessor with depth-two exponent about 1.442235. A later nested-cover paper supplies a closer comparison."
+    },
+    "terminology": {
+      "query": "Walsh-Hadamard linear circuits, query-conditioned, 1.377017, 2612.27217, partial match, nested covers, public race and repository searches",
+      "source": "https://arxiv.org/abs/2612.05835v1",
+      "comparison": "Appendix A.12 equation (A.28) gives a conditioned formula for partial match. That method is credited. We specialize, transfer and optimize it for integer Walsh circuits."
+    },
+    "baseline": {
+      "query": "Depth-two transform over complex numbers, central tilt, Table 4 and equation 18.17, rounded score",
+      "source": "https://bigospeedrun.com/other/walsh-hadamard-depth-two",
+      "comparison": "The listed result is 1.377858. Recomputing at Ye’s central parameters gives limiting exponent 1.377857665035446..., versus a strict fixed bound 1.377017273549 here."
+    },
+    "source": {
+      "query": "Ye v2 sections 18.1 through 18.6, Proposition 18.8, Remark 18.11, Lemma 18.12, Theorem 18.14 and Appendix C",
+      "source": "https://arxiv.org/abs/2612.27217v2",
+      "comparison": "The source already gives the optimizing curve at balance and suggests a menu. Our certificates use distinct ambient lengths and a second schedule, and limit both formulas to intervals of width one trillionth."
+    }
+  },
+  "version": 1,
+  "finding": "An integer circuit computes the Walsh–Hadamard transform on N inputs with at most a constant times N to the power 1.377017273549 wires. Letting two groups of coordinates move at different speeds beats a limit of the previous method.",
+  "sha256": {
+    "paper.md": "33eda888240529b84c54249e9740b6fdf5b0b389ea4b937fbda7b6739d8112e0",
+    "review.md": "7b007aa330051072050c3ce44a089701daea6d6aab2166af3dfcc93db0546fd5"
+  }
+}
