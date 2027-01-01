@@ -178,6 +178,15 @@ uv run --python 3.12 check.py &&
 python3 challenge.py
 ```
 
+### [Relativistic optics](studies/snapshot/README.md)
+
+`snapshot` · Direct integration at 42 settings, 24,555 perturbed return samples and 46,020 rotated disk tests challenge the estimates. A separate control loses angular precision when the contraction rates are too far apart.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Random waves](studies/cloud/README.md)
 
 `cloud` · Exact sphere moments check the one-point covariance. Two calculations agree on the variance at 15 radii. Another Fourier calculation tests 108 contributions to the local pressure calculation.
@@ -416,6 +425,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Discrete geometry](studies/richcircles/README.md)
+
+`richcircles` · Exact arithmetic verifies all six spherical polynomials, 334 periodic breakpoints, 63 gap inequalities and the parameter budgets. Auxiliary tests include 90 graph risks, 15,354 clipping examples and two exact 36-row changes of basis.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Algorithms](studies/sparserows/README.md)

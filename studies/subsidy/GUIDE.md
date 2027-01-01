@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#subsidy) · [Full paper](../../docs/papers/subsidy.pdf) · [Source](../../studies/subsidy/paper.md) · [Lean](../../formal/Subsidy.lean)
 
-**64 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
+**66 · Mechanism design · Significant · 14/20** · Research draft awaiting independent review
 
 If the allowed expected deficit is optimal welfare times n to a fixed power α below one, the leading factor is 1−α times the self-financing loss. We also give the order for arbitrary subsidy levels.
 

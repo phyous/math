@@ -120,6 +120,7 @@ import formal.Randombases
 import formal.Rebound
 import formal.Reciprocal
 import formal.Remainder
+import formal.Richcircles
 import formal.Ridges
 import formal.Ring
 import formal.Ripples
@@ -137,6 +138,7 @@ import formal.Shells
 import formal.Shrink
 import formal.Siting
 import formal.Sky
+import formal.Snapshot
 import formal.Sparserows
 import formal.Spectra
 import formal.Spin

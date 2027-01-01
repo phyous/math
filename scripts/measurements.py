@@ -1917,5 +1917,52 @@ def draw(k, p, q, elem, point, glint, path, oval):
             box(250 + min(v, 0) * 41, y - 9, abs(v) * 41, 18, col, 0.93, 3)
             label(660, y + 7, f"{v:+.5f}".replace("-", "−"), col, 20, "end", True)
         label(360, 320, "Difference in the fifth reading", white, 19)
+    elif k == "snapshot":
+        from math import exp
+
+        def sx(u):
+            return 89 + 540 * u / 32
+
+        def sy(y):
+            return 254 - 19.5 * y
+
+        for v in (0, 2, 4, 6, 8, 10):
+            label(69, sy(v) + 6, v, white, 18, "end")
+            rule(sy(v), 80, 636)
+        for t in [0, 4, 8, 16, 24, 32]:
+            label(sx(t), 280, t, white, 18)
+        for H, cc, x in [(2, p, 130), (5, q, 301), (10, white, 474)]:
+            glint(x, 25, 5, cc)
+            label(x + 14, 32, f"H = {H}", cc, 20, "start", True)
+
+            def yy(t, H=H):
+                return sy(H / (1 + H) * (1 + H * (1 - exp(-t / H))))
+
+            path([(sx(i / 8), yy(i / 8)) for i in range(257)], cc, 3)
+            for t in (0, 1, 2, 4, 8, 16, 32):
+                glint(sx(t), yy(t), 4, cc)
+        label(358, 312, "Time in the source region", white, 19)
+    elif k == "richcircles":
+        rows = [
+            ("Solymosi", -149 - log10(3.375), "−149.53"),
+            ("MoLinG-666", -36, "−36"),
+            ("This paper", -30, "−30"),
+        ]
+
+        def position(z):
+            return 180 + (160 + z) * 395 / 160
+
+        for z in [-160, -120, -80, -40, 0]:
+            xx = position(z)
+            path([(xx, 34), (xx, 233)], white, 1, 0.3)
+            label(xx, 261, str(z).replace("-", "−"), white, 18)
+        for i, (name, v, a) in enumerate(rows):
+            y = 64 + 70 * i
+            cc = p if i == 2 else q
+            label(155, y + 7, name, p if i == 2 else white, 21, "end", i == 2)
+            path([(180, y), (position(v), y)], cc, 6, 0.65)
+            glint(position(v), y, 7, cc)
+            label(681, y + 7, a, cc, 22, "end", True)
+        label(360, 306, "Log₁₀ of exponent saving · higher is better", white, 20)
     else:
         raise ValueError(k)

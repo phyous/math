@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#crease) · [Full paper](../../docs/papers/crease.pdf) · [Source](../../studies/crease/paper.md) · [Lean](../../formal/Crease.lean)
 
-**49 · Geometric optics and inverse problems · Significant · 15/20** · Research draft awaiting independent review
+**51 · Geometric optics and inverse problems · Significant · 15/20** · Research draft awaiting independent review
 
 For five derivatives the optimal fixed-design error falls as the sample count to the power −3/4, compared with −4 for sequential placement. Both stop improving at a scale set by the reading error to the power 3/5. Detecting a crease above a small threshold takes only a double logarithm of the required precision.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#echo) · [Full paper](../../docs/papers/echo.pdf) · [Source](../../studies/echo/paper/paper.tex) · [Lean](../../formal/Echo.lean)
 
-**175 · Wave sensing · Minor · 4/20** · Research draft awaiting independent review
+**177 · Wave sensing · Minor · 4/20** · Research draft awaiting independent review
 
 We built a model where 1,024 different wave patterns all give the same reading at 1,024 separate spots. Mix the waves together and the sensors still agree. We found a way to tell the patterns apart by comparing readings just to either side of each spot.
 

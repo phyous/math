@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#duplex) · [Full paper](../../docs/papers/duplex.pdf) · [Source](../../studies/duplex/paper.md) · [Lean](../../formal/Duplex.lean)
 
-**59 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
+**61 · Celestial mechanics · Significant · 14/20** · Research draft awaiting independent review
 
 Fix either reading’s code and the other codes still carry the full raw output weights of a universal machine. Extremely large readings at either end can also coexist with a bounded opposite end.
 

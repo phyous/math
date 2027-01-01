@@ -119,6 +119,7 @@
   "arxiv:1503.08796": "A Logarithmic Additive Integrality Gap for Bin Packing",
   "arxiv:1504.03897": "Limits of renewal processes and Pitman-Yor distribution",
   "arxiv:1505.00142": "Structure of Helicity and Global Solutions of Incompressible Navier-Stokes Equation",
+  "arxiv:1505.07017": "Shadow of a naked singularity",
   "arxiv:1506.02160": "Complementary Lattice Arrays for Coded Aperture Imaging",
   "arxiv:1507.00558": "Coherent quantum tomography",
   "arxiv:1507.04725": "Cutoff on all Ramanujan graphs",
@@ -621,6 +622,7 @@
   "arxiv:2612.43910": "Reconstructing Solar Gravity between Mars and Jupiter with Gaia DR4 Asteroid Orbits",
   "arxiv:2612.45645": "When Do Unadjusted Langevin Algorithms Mix Abruptly?",
   "arxiv:2612.46005": "Separation-Dependent Minimax Rates for Finite Location-Scale Gaussian Mixtures",
+  "arxiv:2612.46499": "Rich unit circles and planar unit distances",
   "arxiv:2612.47060": "On normalized remainders in the asymptotic expansions of the logarithm of the gamma function and of the polygamma functions",
   "arxiv:2612.47091": "Sublinear Worst-Case Time and Subquadratic Space for Fully-Dynamic Steiner Tree on Graphs with Constant Recourse",
   "arxiv:2612.47965": "Advancing Revenue Certificates for DSIC Auction Design",
@@ -923,6 +925,8 @@
   "openai:Tidal-observation-and-steering-in-the-Newtonian-N-body-problem-December-29-2026": "Tidal observation and steering in the Newtonian N-body problem",
   "openai:Universal-computation-and-algorithmic-randomness-in-Newtonian-gravity-December-29-2026": "Universal computation and algorithmic randomness in Newtonian gravity",
   "openai:Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026": "Vacuum gravitational collapse I: Failure of weak and strong cosmic censorship in vacuum",
+  "openai:Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026": "Vacuum gravitational collapse II: Gravitational radiation and the endpoints of null infinity",
+  "openai:Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026": "Vacuum gravitational collapse IV: Stabilization by focused gravitational waves",
   "openai:Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026": "Vacuum gravitational collapse V: Stable attractors and curvature growth in vacuum collapse",
   "openai:Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026": "Vacuum gravitational collapse VI: Black hole formation and the concealment of vacuum singularities"
 }
