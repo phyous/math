@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#critical) · [Full paper](../../docs/papers/critical.pdf) · [Source](../../studies/critical/paper.md) · [Lean](../../formal/Critical.lean)
 
-**24 · Information theory · Significant · 16/20** · Research draft awaiting independent review
+**27 · Information theory · Significant · 16/20** · Research draft awaiting independent review
 
 Imagine trying to locate a point inside a ball. Some triples are too spread out for one estimate to work even though each pair can share an estimate. The method asks questions that eliminate many such groups regardless of the answer.
 

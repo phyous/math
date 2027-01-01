@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Magnetohydrodynamics](studies/induction/README.md)
+
+`induction` · Exact Fourier sums check 729 output modes and opposite energy transfers. Rational arithmetic checks 202 matrix inequalities and encloses the decay coefficient between 0.00073197938593 and 0.00073197938594.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Celestial mechanics](studies/widths/README.md)
 
 `widths` · Checks 260 exact weighted metrics, 72 close-cluster gradients, 192 root-coordinate identities and 24 section Jacobians, including a crossing exactly at the eleventh binary impact.
@@ -31,6 +40,15 @@ The papers and guide files document which assumptions are required. The [release
 ```sh
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py
+```
+
+### [Symplectic geometry](studies/barriers/README.md)
+
+`barriers` · Checks 12,096 smoothed comparisons, 207,360 exact gradient segments, 311,040 seam cases and carries through 100 digits. An independent construction tests 4,320 perturbations.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Neutrino tomography](studies/chords/README.md)
@@ -100,6 +118,15 @@ python3 challenge.py
 ### [Magnetohydrodynamics](studies/reciprocal/README.md)
 
 `reciprocal` · Exact rational Fourier sums with a bound on all omitted paths certify 13 growing axial modes of one smooth example at fixed resistivity.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Probability](studies/mixing/README.md)
+
+`mixing` · Compares 60 power norms, 12 total variation values and 12 information measurements with a solvable reflected model. A separate integration checks 42 height and time pairs before exit.
 
 ```sh
 python3 check.py &&

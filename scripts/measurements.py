@@ -1377,5 +1377,82 @@ def draw(k, p, q, elem, point, glint, path, oval):
             label(xrad(r) + 17, yrad(r) - 10, t, q, 21, "start", True)
             label(xrad(r), 283, str(r) + "×", white, 18)
         label(373, 315, "Target distance relative to a reference radius", white, 19)
+    elif k == "mixing":
+        for i, (name, vv) in enumerate(
+            [
+                ("Total variation", 282),
+                ("Power 1.25", 329),
+                ("Power 1.5", 387),
+                ("Power 2", 512),
+                ("Power 3", 764),
+                ("Power 5", 1269),
+            ]
+        ):
+            cy = 32 + i * 44
+            cc = q if not i else p
+            label(162, cy + 7, name, white, 19, "end")
+            box(181, cy - 10, 438 * vv / 1269, 20, cc, 1, 3)
+            label(192 + 438 * vv / 1269, cy + 7, f"{vv:,}", cc, 20, "start", True)
+        label(362, 310, "Time to fall below 0.1", white, 20)
+    elif k == "induction":
+
+        def xx(n):
+            return 91 + (n - 5) * 550 / 95
+
+        def yy(n):
+            return 248 - n * 190 / 70
+
+        for m in (0, 20, 40, 60):
+            rule(yy(m), 86, 652)
+            label(72, yy(m) + 6, str(m), white, 18, "end")
+        v = [
+            (5, 2.244),
+            (6, 2.764),
+            (8, 3.839),
+            (10, 4.954),
+            (12, 6.102),
+            (16, 8.477),
+            (20, 10.939),
+            (25, 14.117),
+            (32, 18.718),
+            (40, 24.155),
+            (50, 31.172),
+            (64, 41.332),
+            (80, 53.338),
+            (100, 68.832),
+        ]
+        path([(xx(n), yy(m)) for n, m in v], p, 4)
+        label(88, 30, "Sufficient magnetic diffusivity", white, 20, "start")
+        for n, m in v:
+            if n in (5, 10, 25, 50, 80, 100):
+                glint(xx(n), yy(m), 5, q)
+            if n in (10, 50, 100):
+                label(
+                    xx(n) - 9 if n > 10 else xx(n) + 16,
+                    yy(m) - 19,
+                    f"{m:.3f}",
+                    q,
+                    20,
+                    "end" if n > 10 else "start",
+                    True,
+                )
+        for n in (5, 25, 50, 75, 100):
+            label(xx(n), 278, str(n), white, 19)
+        label(352, 314, "Eighth root of the period mean", white, 21)
+    elif k == "barriers":
+        for i in range(11):
+            path([(85 + i * 55, 44), (85 + i * 55, 264)], white, 1, 0.24)
+        for j in range(3):
+            yy = 44 + 110 * j
+            path([(85, yy), (635, yy)], white, 1, 0.24)
+            for i in range(11):
+                xx = 85 + 55 * i
+                point(xx, yy, 12.1, p, 0.19)
+                oval(xx, yy, 12.1, 12.1, p, 0, 2)
+                point(xx, yy, 3.1, q)
+        for x in [305, 415]:
+            path([(x, 286), (x, 302)], q, 2)
+        path([(305, 294), (415, 294)], q, 2)
+        label(438, 301, "One turn", q, 20, "start", True)
     else:
         raise ValueError(k)

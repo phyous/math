@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#queue) · [Full paper](../../docs/papers/queue.pdf) · [Source](../../studies/queue/paper.md) · [Lean](../../formal/Queue.lean)
 
-**29 · Communications · Significant · 16/20** · Research draft awaiting independent review
+**32 · Communications · Significant · 16/20** · Research draft awaiting independent review
 
 Imagine eight packets arriving before the switch can send one. The last is worth just a little more than the others. If a full batch of even better packets is about to arrive, sending that last one now is optimal. But reaching it means throwing away the first seven. What if the forecast is wrong? The question is the open problem in Section 5 of an April 2026 preprint by Hsieh and Liang. A later formalization by Google DeepMind reports that the four headline claims of that preprint's Section 4 fail as stated for queues with two or more places. Nothing in our proof uses them. On a long stream, where both totals grow without bound, the full queue-size factor needs packet values with no ceiling.
 

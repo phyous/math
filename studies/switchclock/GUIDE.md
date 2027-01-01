@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#switchclock) · [Full paper](../../docs/papers/switchclock.pdf) · [Source](../../studies/switchclock/paper.md) · [Lean](../../formal/Switchclock.lean)
 
-**68 · Stochastic clocks · Significant · 14/20** · Research draft awaiting independent review
+**71 · Stochastic clocks · Significant · 14/20** · Research draft awaiting independent review
 
 Even when both readouts remember all past state information they need, feedback helps. With the upper rate set to five times the number of clocks, the shortfall from twice the array size grows like the cube root of the size under feedback and the square root at fixed rates.
 

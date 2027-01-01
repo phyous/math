@@ -5,6 +5,7 @@ import formal.Antipodes
 import formal.Averaging
 import formal.Ballotgap
 import formal.Ballots
+import formal.Barriers
 import formal.Belt
 import formal.Bose
 import formal.Bridge
@@ -57,6 +58,7 @@ import formal.Helicity
 import formal.Horizons
 import formal.Icarotation
 import formal.Induced
+import formal.Induction
 import formal.Irrigation
 import formal.Kasner
 import formal.Laminate
@@ -69,6 +71,7 @@ import formal.Loss
 import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
+import formal.Mixing
 import formal.Mobius
 import formal.Multisite
 import formal.Neutrinos
