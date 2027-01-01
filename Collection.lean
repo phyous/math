@@ -59,6 +59,7 @@ import formal.Geodesic
 import formal.Ghost
 import formal.Gravitylens
 import formal.Green
+import formal.Gridlimit
 import formal.Hall
 import formal.Heading
 import formal.Heatmodes
@@ -71,6 +72,7 @@ import formal.Induced
 import formal.Induction
 import formal.Irrigation
 import formal.Kasner
+import formal.Lagrangians
 import formal.Laminate
 import formal.Lattice
 import formal.Leakage
@@ -150,6 +152,7 @@ import formal.Square
 import formal.Starbands
 import formal.Starts
 import formal.Stepwise
+import formal.Strain
 import formal.Stump
 import formal.Subsidy
 import formal.Supports

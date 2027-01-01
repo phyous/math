@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rossby) · [Full paper](../../docs/papers/rossby.pdf) · [Source](../../studies/rossby/paper/paper.tex) · [Lean](../../formal/Rossby.lean)
 
-**136 · Oceanography · Minor · 9/20** · Research draft awaiting independent review
+**139 · Oceanography · Minor · 9/20** · Research draft awaiting independent review
 
 In a rotating ocean, two waves can push a third at just the right moments. Each trio that can match needs one particular setting. Bustamante and Hayat gave the formula for that setting in 2013. We count the trios whose setting lies above a high threshold. When the threshold doubles, the count roughly halves. The law counts trios and not different settings, because several trios can need the same one.
 

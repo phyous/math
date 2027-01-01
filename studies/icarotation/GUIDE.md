@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#icarotation) · [Full paper](../../docs/papers/icarotation.pdf) · [Source](../../studies/icarotation/paper.md) · [Lean](../../formal/Icarotation.lean)
 
-**101 · Signal separation · Minor · 11/20** · Research draft awaiting independent review
+**104 · Signal separation · Minor · 11/20** · Research draft awaiting independent review
 
 The exact exponential rate agrees with the November conjecture. A pilot can learn the unknown kurtosis while retaining the sharp sample requirement, even as the signals approach Gaussian distributions.
 

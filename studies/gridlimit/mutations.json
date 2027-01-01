@@ -1,0 +1,156 @@
+[
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "let a complete grid below thirty obstruct",
+        "edits": [
+          [
+            "check.py",
+            "m, (), True,",
+            "m, (), False,"
+          ]
+        ],
+        "guard": "individual relative transcendence",
+        "target": "headline"
+      },
+      {
+        "name": "destroy the obstruction with a single missing pair",
+        "edits": [
+          [
+            "check.py",
+            "excess = 1 if",
+            "excess = 0 if"
+          ]
+        ],
+        "guard": "individual relative transcendence",
+        "target": "headline"
+      },
+      {
+        "name": "allow two missing pairs on five by six",
+        "edits": [
+          [
+            "check.py",
+            "excess = 1 if",
+            "excess = 2 if"
+          ]
+        ],
+        "guard": "individual relative transcendence",
+        "target": "headline"
+      },
+      {
+        "name": "raise the near-miss label rank",
+        "edits": [
+          [
+            "check.py",
+            "r - (n - 1) * (m - 1)",
+            "1 + r - (n - 1) * (m - 1)"
+          ]
+        ],
+        "guard": "total relative rank",
+        "target": "headline"
+      },
+      {
+        "name": "reverse the derivative sign",
+        "edits": [
+          [
+            "check.py",
+            "lam = (2 - d - s)",
+            "lam = (2 - d + s)"
+          ]
+        ],
+        "guard": "label logarithmic derivative sign",
+        "target": "component"
+      },
+      {
+        "name": "use an unsigned chord",
+        "edits": [
+          [
+            "check.py",
+            "r), potentials[j], -1",
+            "r), potentials[j], 1"
+          ]
+        ],
+        "guard": "cycle failed to kill a gradient",
+        "target": "component"
+      },
+      {
+        "name": "forget row scaling",
+        "edits": [
+          [
+            "check.py",
+            "pow(s, -1, P) % P for t",
+            "1 % P for t"
+          ]
+        ],
+        "guard": "distance differential recovery",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "lower deletion budget by one",
+        "edits": [
+          [
+            "challenge.py",
+            "best == 3 * v - 4 + t",
+            "best == 3 * v - 5 + t"
+          ]
+        ],
+        "guard": "robust deletion optimum",
+        "target": "headline"
+      },
+      {
+        "name": "raise deletion budget by one",
+        "edits": [
+          [
+            "challenge.py",
+            "best == 3 * v - 4 + t",
+            "best == 3 * v - 3 + t"
+          ]
+        ],
+        "guard": "robust deletion optimum",
+        "target": "headline"
+      },
+      {
+        "name": "round radical the wrong way",
+        "edits": [
+          [
+            "challenge.py",
+            "4 * t + 19",
+            "4 * t + 20"
+          ]
+        ],
+        "guard": "robust deletion optimum",
+        "target": "headline"
+      },
+      {
+        "name": "change the complete-grid constant",
+        "edits": [
+          [
+            "challenge.py",
+            "3 * (n + m) + 5",
+            "3 * (n + m) + 4"
+          ]
+        ],
+        "guard": "complete-grid deletion cost",
+        "target": "headline"
+      },
+      {
+        "name": "remove the marked edge from the rigidity set",
+        "edits": [
+          [
+            "challenge.py",
+            "G - set(chosen[1:])",
+            "G - set(chosen)"
+          ]
+        ],
+        "guard": "forest-only copy",
+        "target": "component"
+      }
+    ]
+  }
+]

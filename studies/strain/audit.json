@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "One small force, smooth except at a single final point, keeps the Newtonian velocity gradient small and continuous yet makes the strain diverge there under both corrections, for every positive material time up to a prescribed ceiling.",
+  "sha256": {
+    "paper.md": "3d57bd2b49d9da4652c8cc728786cbc09273172d7bebe9d6799d485bfbf6d0f0",
+    "review.md": "3c9bdba78061095cb869656a6186cb4ee88da090785116af1cccda57a5d54545"
+  },
+  "premise": "proved-here",
+  "question": "Can one and the same small forced experiment be regular for the ordinary Navier–Stokes law and singular in strain under both material corrections?",
+  "sharedContext": "A separate reader had the source question and parameter requests before the draft and independently found a shear route and the heat square in two transverse dimensions. A third reader summarized Theorem 1.",
+  "survivingClaim": "A single rough forcing gives this separation for all positive material times below any chosen finite ceiling. Smallness in a rearrangement-invariant Banach force space on a bounded cylinder protects the gradient precisely under embedding in L^{5,1}.",
+  "hardStep": "Control the nonlinear error in the full projected system for unbounded strain, then handle all force envelopes by comparing finite experiments at common times.",
+  "formalScope": "StudyStrain.escape, transfer and clock check the abstract scalar divergence and two cumulative bounds. Existence, the PDE step and limiting exponents are on paper.",
+  "objection": "The second scalar viscosity can return to one, and diffusion of the past train can swamp a new pulse under a sharply varying force majorant.",
+  "recheck": "Confirmed scaling, low frequencies and the common-time comparison after the independent shear construction. All ten false variants failed, including two additional single-frequency tests. Moving equation tags 10 and 25 outside their alignment groups left the formulas unchanged.",
+  "summaryCheck": "Theorem 1 and a separate summary written from its statement agree on the same input, continuous small Newtonian gradient, both laws, every positive material time up to a prescribed ceiling and the single exceptional point.",
+  "limits": "The driving force is smooth off a single space-time point and rough there. No unforced singularity or divergence under entirely smooth data is inferred.",
+  "search": {
+    "journals": {
+      "query": "Crossref title: gradient continuity Lorentz critical nonlinear parabolic systems",
+      "source": "https://doi.org/10.1007/s00208-014-1055-1",
+      "comparison": "Borderline gradient regularity for systems is prior work. Index entry checked, full text not verified. The endpoint exponent alone is not credited here."
+    },
+    "terminology": {
+      "query": "arXiv abstracts: optimal AND rearrangement AND Riesz potential",
+      "source": "https://arxiv.org/abs/1903.03808",
+      "comparison": "Section 6 studies optimal rearrangement spaces for linear Riesz potentials. Here a second flow must be regular under exactly the same input."
+    },
+    "baseline": {
+      "query": "arXiv abstracts: p-Stokes AND counterexample",
+      "source": "https://arxiv.org/abs/1711.07834",
+      "comparison": "Theorem 5 and Remark 9 give unbounded stationary strain with L² forcing manufactured from the singular field. The new input is specified from a regular Newtonian evolution."
+    },
+    "source": {
+      "query": "Mishra relaxation time fluid, arXiv:2612.08050v1 equations (3.9)–(3.11), Theorem 4.1 and §6.4",
+      "source": "https://arxiv.org/abs/2612.08050v1",
+      "comparison": "The explicit force class allows L² in space and time. The source gives bounded speed for the two stated laws and asks about strain. We use exactly this forced reading."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "finding": "Four six-edge stars set the sharp exponent 5 − D in a count used in the Sidorenko counterexample. A general rule predicts the leading probability for other graphs, including two exceptions at the dimension threshold.",
+  "sha256": {
+    "paper.md": "1ed9a04a061dddebec3d02bf7b57e6f108280d701a1c2dfc286bbe42e43fae44",
+    "review.md": "e97699337e8eaac7eb9713727dcdb0f294dcf455d00469b020273f4e7aad8c05"
+  },
+  "premise": "proved-here",
+  "question": "How large can the weighted nondirect probability be on the 28 allowed pairs and the full 33 pairs? Which dependencies give the main term for arbitrary graphs with fixed prescribed dimensions?",
+  "sharedContext": "Two internal reviewers knew the OpenAI source and the existence of earlier sequential bounds. The second had checked a different wheel estimate. Both froze independent arguments from question briefs before receiving the proposed proof of their part.",
+  "survivingClaim": "The pair-space exponent 5−D is sharp. For any fixed simple graph with positive labels and selected nonedge exclusions, the leading probability is determined at D at least the sum of the labels minus one. These results need no analytic transfer theorem.",
+  "hardStep": "For the original count a spectral deletion bound and rank count overlap. The first critical double requires two additional orthogonality equations. For general labels a fixed minimal local relation controls all extensions and a disconnected disjointness graph explains the two boundary ties.",
+  "formalScope": "StudyLagrangians.residual assumes recurrence or charge evidence. Additional Lean lemmas check support implications and exponent comparisons. The separate public weighted_bound_8 theorem covers actual restricted profiles. The sharp count and general asymptotics are written results.",
+  "objection": "The first rank proof assumed the current edge realizes the smallest degree sum in a prefix. A different edge can realize that minimum. A separate concern was whether a global relation can tie the largest local one at the threshold.",
+  "recheck": "A lower bound of eight at the current edge supplies disjoint predecessors even if the minimum is elsewhere. An independent reader checked the repair. Another reader independently recovered both boundary corrections and tested all nonedge prescriptions on twelve small hosts. Eighteen mutations failed at their intended assertions.",
+  "summaryCheck": "Checked 5 − D against Theorem 1 and the leading coefficient against (2). The host has four vertices of degree six. The two exceptions in Theorem 3 change the leading coefficient only at D = T−1 with all edge dimensions one.",
+  "limits": "The graph and dimensions stay fixed as the field grows. The sharp exponent is for the indicated weighted dependence count, not a threshold for the entire signed construction. The board lists only the weaker proof as Claimed.",
+  "search": {
+    "journals": {
+      "query": "Crossref query.title=tight frames eigenspaces laplacian dual polar graphs",
+      "source": "https://doi.org/10.1090/conm/544/10745",
+      "comparison": "The level-two distance kernel already appears in Levstein, Maldonado and Penazzi, preprint Definition 5.2, Lemma 5.3 and Corollary 5.5. The weighted dependence comparison goes beyond that spectrum. A separate paper by Ma et al. was accessible only in metadata."
+    },
+    "terminology": {
+      "query": "arXiv: \"dual polar\" AND \"eigenvalues\", \"polar spaces\" AND \"association scheme\", \"random Lagrangian\" AND (\"finite\" OR \"intersection\"). Hexagon Math and RStation indexes: Sidorenko.",
+      "source": "https://arxiv.org/abs/1510.01697",
+      "comparison": "Theorem 7.2 and Corollary 7.3 give pair overlaps and spectra with symplectic parameter one. Pair distances alone do not impose dependence among all edge spaces. Smaller counterexample graphs address a separate question."
+    },
+    "baseline": {
+      "query": "GitHub issues: repo:bigospeedrun/verifier sidorenko. Read placed_nondirect_exponent_transfer_24 and placed_nondirect_exponent_transfer_29_17.",
+      "source": "https://github.com/mvp593/math/blob/3f309eba52c836952c365f53dd500d0b35ece628/sidorenko/README.md",
+      "comparison": "Petersen gives 28 as a common threshold and offset. His refinements imply offsets 24 for D at least 28 and 17 for D at least 29 by positivity of the defect. The separate submission at 8 concerns the restricted weighted profiles and is listed as claimed."
+    },
+    "source": {
+      "query": "Original text: Lemma 7.4, Lemma 7.5, Lemma 7.6, Proposition 7.7, 1641, 1575, 7.15. Also read Table 1, Lemma 5.1 and Proposition 5.3.",
+      "source": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/A-counterexample-to-Sidorenkos-conjecture-September-23-2026/paper.pdf",
+      "comparison": "The source supplies the pair containment law, isolated triangle product count, strict defect and the 28-pair restriction. Lemma 7.6 gives 1575 plus at most 66 for the gain. The new results include the sharp exponent, extremizers and arbitrary mixed zero constraints."
+    }
+  }
+}

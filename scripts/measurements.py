@@ -2069,5 +2069,89 @@ def draw(k, p, q, elem, point, glint, path, oval):
                     True,
                 )
         label(370, 316, "Maker turns", white, 20)
+    elif k == "lagrangians":
+        # D=39. Computed by the exact star count check.star_weighted.
+        label(86, 30, "Weighted probability divided by q⁵⁻ᴰ", p, 21, "start", True)
+        data = [
+            (3, 2.357966959),
+            (5, 1.518740824),
+            (7, 1.296908920),
+            (11, 1.150913353),
+            (31, 1.039598887),
+            (101, 1.010588377),
+            (1009, 1.000997957),
+        ]
+
+        def pt(x, y):
+            return 91 + 551 * log(x / 3) / log(1009 / 3), 239 - 127 * (y - 1)
+
+        for v in (1, 1.5, 2):
+            y = pt(3, v)[1]
+            label(62, y + 7, v, white, 20, "end")
+            rule(y, 78, 670)
+        path([pt(3, 1), pt(1200, 1)], q, 2, 0.9, dash)
+        path([pt(*z) for z in data], p, 3)
+        for i, (field, y) in enumerate(data):
+            x, t = pt(field, y)
+            glint(x, t, 5, p)
+            label(x, 272, f"{field:,}", white, 18)
+            if i in (0, 6):
+                label(
+                    x + (18 if i == 0 else 4),
+                    t - (14 if i == 6 else -5),
+                    f"{y:.3f}",
+                    q,
+                    20,
+                    "start" if i == 0 else "end",
+                    True,
+                )
+        label(360, 310, "Field size q, logarithmic scale", white, 21)
+    elif k == "strain":
+        # Section 8. Compute the signed convolution for each specified field.
+        points = [
+            (0.1, 0.00251407339, 0.00541506935),
+            (0.5, 0.254772832, 25.5175273),
+            (0.8164966, 0.212450014, 10.3547858),
+            (1.0, 0.137928147, 0.23559998),
+            (1.1547005, 0.0898211169, 0.146644892),
+            (1.5, 0.0325876407, 0.00765389359),
+            (2.0, 0.00800532571, 0.000116372486),
+        ]
+
+        def sx(v):
+            return 103 + 267 * v
+
+        def sy(v):
+            return 117 - 34 * log10(v)
+
+        for e in (-4, -3, -2, -1, 0, 1):
+            yy = sy(10**e)
+            rule(yy, 105, 668)
+            label(91, yy + 6, f"{10**e:g}", white, 17, "end")
+        for i, clr in [(1, p), (2, q)]:
+            pts = [(sx(row[0]), sy(row[i])) for row in points]
+            path(pts, clr, 3.5, 1, dash if i == 2 else "")
+            for x, y in pts:
+                glint(x, y, 5.3, clr)
+        for x in (0.1, 0.5, 1, 1.5, 2):
+            label(sx(x), 280, x, white, 19)
+        label(375, 313, "Initial Weissenberg number", white, 20)
+        label(50, 33, "Strain response", white, 22, "start", True)
+        for x, t, clr, d in [(391, "Law I", p, ""), (532, "Law II", q, dash)]:
+            path([(x - 35, 26), (x - 5, 26)], clr, 4, 1, d)
+            label(x + 6, 33, t, clr, 21, "start", True)
+    elif k == "gridlimit":
+        label(49, 32, "Starting pairs", white, 21, "start", True)
+        for y in [0, 10, 20, 30, 40]:
+            rule(256 - 4.8 * y, 72, 670)
+            label(55, 263 - 4.8 * y, y, white, 18, "end")
+        for j, y in enumerate([29, 30, 34, 35, 36, 40]):
+            x = 124 + j * 97
+            c = p if j < 2 else q
+            top = 256 - 4.8 * y
+            box(x - 27, top, 54, 256 - top, c, 0.76, 5)
+            label(x, top - 10, y, white, 21, "middle", True)
+            label(x, 282, j, white, 18)
+        label(360, 314, "Allowed deletions", white, 21)
     else:
         raise ValueError(k)

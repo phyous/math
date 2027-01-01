@@ -119,6 +119,26 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Extremal graph theory and finite geometry](studies/lagrangians/README.md)
+
+`lagrangians` · The checks compare 4,485,600 incidence values, exact star probabilities, 107,727 one-relation cases and finite quotient spaces. An independent census checks 7,282 nonedge prescriptions on twelve examples.
+
+```sh
+python3 check.py &&
+python3 challenge.py &&
+python3 stress.py &&
+python3 mixedcensus.py
+```
+
+### [Non-Newtonian fluid mechanics](studies/strain/README.md)
+
+`strain` · Two calculations compare the signed and squared pulse responses in 18 cases. A separate exact calculation tracks the strain estimate across 528 boxes with uneven force allowances.
+
+```sh
+uv run --python 3.12 check.py &&
+python3 challenge.py
+```
+
 ### [Fluid dynamics](studies/abcflow/README.md)
 
 `abcflow` · Exact Fourier sums check the limiting sign and magnitude for two periodic examples. Other checks cover 64 extreme tensors, 153 polarization calculations and 2,560 schedules of powers.
@@ -547,6 +567,15 @@ python3 challenge.py
 ```sh
 python3 check.py &&
 uv run --python 3.12 challenge.py
+```
+
+### [Algebraic rigidity](studies/gridlimit/README.md)
+
+`gridlimit` · Checks 28,770 individual labels in finite-field calculations and 168 separate tree partitions. A search over block sizes tests the first 300 deletion budgets.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Random waves](studies/cloud/README.md)

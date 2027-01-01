@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traffic) · [Full paper](../../docs/papers/traffic.pdf) · [Source](../../studies/traffic/paper.md) · [Lean](../../formal/Traffic.lean)
 
-**103 · Traffic flow and statistical physics · Minor · 11/20** · Research draft awaiting independent review
+**106 · Traffic flow and statistical physics · Minor · 11/20** · Research draft awaiting independent review
 
 Place cars randomly on a road made of squares. Cars can move either alone or in pairs. Below a certain density the road eventually clears. At that density the cars still approach full speed, but watching for twice as long gives only a modest improvement. Kujala and Lukka worked out the steady flow in 2002. Fukś measured how fast it is approached in 2004. We prove that rate and find the constant in front of it.
 

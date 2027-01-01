@@ -1,0 +1,133 @@
+[
+  {
+    "run": "check.py",
+    "uv": true,
+    "cases": [
+      {
+        "name": "increase the material-time crossing ratio",
+        "edits": [
+          [
+            "check.py",
+            "claimed=9/16",
+            "claimed=0.563"
+          ]
+        ],
+        "target": "headline",
+        "guard": "threshold ratio differs from the pulse response"
+      },
+      {
+        "name": "decrease the material-time crossing ratio",
+        "edits": [
+          [
+            "check.py",
+            "claimed=9/16",
+            "claimed=0.562"
+          ]
+        ],
+        "target": "headline",
+        "guard": "threshold ratio differs from the pulse response"
+      },
+      {
+        "name": "change law II terminal strain power",
+        "edits": [
+          [
+            "check.py",
+            "else 1/15",
+            "else 1/14"
+          ]
+        ],
+        "target": "headline",
+        "guard": "large-strain response gives a different exponent"
+      },
+      {
+        "name": "discard the anisotropic part of the tangent stress",
+        "edits": [
+          [
+            "check.py",
+            "d=g+4*w*w*derivative*beta",
+            "d=g"
+          ]
+        ],
+        "target": "component",
+        "guard": "projected pulse and squared filter disagree"
+      },
+      {
+        "name": "lose one heat factor in the pulse design",
+        "edits": [
+          [
+            "check.py",
+            "source=ddlog+dlog**2+2*c*dlog+c*c",
+            "source=dlog+c"
+          ]
+        ],
+        "target": "component",
+        "guard": "signed terminal response lost positivity"
+      },
+      {
+        "name": "alter the relative heat derivative in the physical forcing",
+        "edits": [
+          [
+            "check.py",
+            "source=ddlog+dlog**2+2*c*dlog+c*c",
+            "source=ddlog+dlog**2+1.99*c*dlog+c*c"
+          ]
+        ],
+        "target": "component",
+        "guard": "Newtonian pulse did not cancel"
+      },
+      {
+        "name": "budget the force with the next smaller measure",
+        "edits": [
+          [
+            "check.py",
+            "b=min(F(1),quotas[j-1])",
+            "b=min(F(1),quotas[j]/stride)"
+          ]
+        ],
+        "guard": "force exceeds rearranged allowance",
+        "target": "component"
+      },
+      {
+        "name": "omit inherited scales in the energy envelope",
+        "edits": [
+          [
+            "check.py",
+            "d=e+prev/2",
+            "d=e"
+          ]
+        ],
+        "guard": "past regularity cannot fit in the comparison envelope",
+        "target": "component"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "reverse the second heat sign",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "heat(heat(chi, c), c)",
+            "heat(heat(chi, c), -c)"
+          ]
+        ],
+        "guard": "single frequency convolution coefficients"
+      },
+      {
+        "name": "remove a terminal filter factor",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "(c - a) ** 2",
+            "(c - a)"
+          ]
+        ],
+        "guard": "single frequency convolution coefficients"
+      }
+    ]
+  }
+]

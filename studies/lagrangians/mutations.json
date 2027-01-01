@@ -1,0 +1,243 @@
+[
+  {
+    "run": "stress.py",
+    "cases": [
+      {
+        "name": "reduce the sharp additive constant to four",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "ADDITIVE = 5",
+            "ADDITIVE = 4"
+          ]
+        ],
+        "guard": "exact star polynomial disagrees with the claimed sharp exponent"
+      },
+      {
+        "name": "claim six is sharp and adjust the displayed star normalization",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "ADDITIVE = 5",
+            "ADDITIVE = 6"
+          ],
+          [
+            "check.py",
+            "q**12*P**6",
+            "q**13*P**6"
+          ]
+        ],
+        "guard": "exact star polynomial disagrees with the claimed sharp exponent"
+      },
+      {
+        "name": "count only three extremizing stars",
+        "target": "headline",
+        "edits": [
+          [
+            "check.py",
+            "STAR_COUNT = 4",
+            "STAR_COUNT = 3"
+          ]
+        ],
+        "guard": "leading coefficient disagrees with the labeled star contributions"
+      },
+      {
+        "name": "drop one power from the center gain",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "q**12*P**6",
+            "q**11*P**6"
+          ]
+        ],
+        "guard": "weighted star value disagrees with moment inversion"
+      },
+      {
+        "name": "omit triangle identifications",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "if all(e in E for e in triangle):",
+            "if False:"
+          ]
+        ],
+        "guard": "admissible dependence classified as impossible"
+      },
+      {
+        "name": "retain two-star relations at transverse leaves",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "and leaves not in Z",
+            "and True"
+          ]
+        ],
+        "guard": "predicted relations in an empty quotient census"
+      },
+      {
+        "name": "ignore simultaneous maximizers",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "candidates.count(W)",
+            "1"
+          ]
+        ],
+        "guard": "wrong multiplicity of maximum supports"
+      },
+      {
+        "name": "charge only one ambient defect in the last branch",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "return 2,sum(E.values())",
+            "return 1,sum(E.values())"
+          ]
+        ],
+        "guard": "leading defect disagrees with the quotient census"
+      },
+      {
+        "name": "lose the common-scalar quotient in the leading power",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "W-1-rho",
+            "W-rho"
+          ]
+        ],
+        "guard": "wrong residual power for leading kernels"
+      },
+      {
+        "name": "subtract one power too many for a shared line",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "*q**(D+4)",
+            "*q**(D+5)"
+          ]
+        ],
+        "guard": "common-line triangle leading term failed"
+      },
+      {
+        "name": "lose the exceptional term at K4",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "if len(E)==6:",
+            "if len(E)==7:"
+          ]
+        ],
+        "guard": "wrong number of terms at the boundary"
+      },
+      {
+        "name": "double the exceptional term at C4",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "if set(degrees.values())=={2} and not Z:\n        return 1",
+            "if set(degrees.values())=={2} and not Z:\n        return 2"
+          ]
+        ],
+        "guard": "wrong number of terms at the boundary"
+      },
+      {
+        "name": "retain the exceptional cycle term with a constrained diagonal",
+        "target": "headline",
+        "edits": [
+          [
+            "stress.py",
+            "if set(degrees.values())=={2} and not Z:",
+            "if set(degrees.values())=={2}:"
+          ]
+        ],
+        "guard": "wrong number of terms at the boundary"
+      }
+    ]
+  },
+  {
+    "run": "challenge.py",
+    "cases": [
+      {
+        "name": "halve the first nonconstant eigenvalue",
+        "target": "component",
+        "edits": [
+          [
+            "challenge.py",
+            "p * h[D - 1] * 2 * X",
+            "p * h[D - 1] * X"
+          ]
+        ],
+        "guard": "dual polar recurrence disagrees with incidence eigenvalue"
+      }
+    ]
+  },
+  {
+    "run": "check.py",
+    "cases": [
+      {
+        "name": "omit both extra orthogonality conditions",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "exponent -= 2",
+            "exponent -= 0"
+          ]
+        ],
+        "guard": "one-relation count loses the orthogonality saving"
+      }
+    ]
+  },
+  {
+    "run": "mixedcensus.py",
+    "cases": [
+      {
+        "name": "remove one exceptional cycle line",
+        "target": "component",
+        "edits": [
+          [
+            "mixedcensus.py",
+            "free[1, 2, 1] == 8",
+            "free[1, 2, 1] == 7"
+          ]
+        ],
+        "guard": "cycle exceptional line count changed"
+      },
+      {
+        "name": "add one exceptional complete-graph line",
+        "target": "component",
+        "edits": [
+          [
+            "mixedcensus.py",
+            "free[1, 2, 2] == 32",
+            "free[1, 2, 2] == 33"
+          ]
+        ],
+        "guard": "complete exceptional line count changed"
+      },
+      {
+        "name": "retain a cycle line after prescribing a zero diagonal",
+        "target": "component",
+        "edits": [
+          [
+            "mixedcensus.py",
+            "table[1, 2, 1] == 0",
+            "table[1, 2, 1] > 0"
+          ]
+        ],
+        "guard": "a constrained diagonal must exclude the cycle correction"
+      }
+    ]
+  }
+]

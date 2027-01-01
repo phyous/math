@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#horizon) · [Full paper](../../docs/papers/horizon.pdf) · [Source](../../studies/horizon/paper.md) · [Lean](../../formal/Horizon.lean)
 
-**109 · Mathematical relativity · Minor · 9/20** · Research draft awaiting independent review
+**112 · Mathematical relativity · Minor · 9/20** · Research draft awaiting independent review
 
 We also construct a continuation that admits no further continuous extension. Two fixed events there allow trips of arbitrarily long duration, but no single computer can run forever and report back. This separates two versions of a question posed by Etesi.
 

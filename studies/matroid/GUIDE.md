@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#matroid) · [Full paper](../../docs/papers/matroid.pdf) · [Source](../../studies/matroid/paper.md) · [Lean](../../formal/Matroid.lean)
 
-**115 · Online selection · Minor · 9/20** · Research draft awaiting independent review
+**118 · Online selection · Minor · 9/20** · Research draft awaiting independent review
 
 Several explanations of a random sample can be indistinguishable. Counting only how they differ on the bits that reveal information makes the guarantee stronger. A second estimate adds hypothetical observations to bound the cost of missed items.
 

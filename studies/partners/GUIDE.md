@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#partners) · [Full paper](../../docs/papers/partners.pdf) · [Source](../../studies/partners/paper.md) · [Lean](../../formal/Partners.lean)
 
-**62 · Quantum dynamics · Significant · 13/20** · Research draft awaiting independent review
+**65 · Quantum dynamics · Significant · 13/20** · Research draft awaiting independent review
 
 The rates are leading coefficients of log₂(1/h) for positions and momenta with independent Gaussian classical limits. At four bodies, with the same classical laws, one can arrange either vanishing entanglement or growth faster than any one prescribed sublogarithmic rate at a countable list of times. A separate collinear preparation gives almost one unit of rate for a chosen pair among any finite number of unequal masses.
 

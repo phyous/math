@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#radii) · [Full paper](../../docs/papers/radii.pdf) · [Source](../../studies/radii/paper.md) · [Lean](../../formal/Radii.lean)
 
-**39 · Relativistic stellar structure · Significant · 14/20** · Research draft awaiting independent review
+**41 · Relativistic stellar structure · Significant · 14/20** · Research draft awaiting independent review
 
 On one stable branch, compactness rises with central pressure and the largest logarithmic radius slope at each compactness is set by matter with sound speed equal to the speed of light. Across branches, a lighter stable star can be more than 31 times as compact as the most massive stable star. There is no universal upper bound on that ratio.
 

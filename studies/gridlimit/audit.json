@@ -1,0 +1,40 @@
+{
+  "premise": "proved-here",
+  "question": "Can a smaller complete grid ever work under the actual field quantifiers, and what changes if one can select pairs or has to tolerate losses?",
+  "sharedContext": "Both solvers knew the posted record and read the trusted rules, OpenAI's algebraic step and Arun's count. The second solver froze its argument before seeing the manuscript. It later reviewed the erasure and minimizer extensions.",
+  "survivingClaim": "The least complete area is 30. The field models realize all smaller shapes. The exact criterion uses a subgraph with at least 3v−4 pairs. It yields an exact deletion cost and 29 as the least incomplete size.",
+  "hardStep": "A nonconstant infinitesimal motion alone does not make every label transcendental. One must compute the rank gain for each incidence-only copy over the field generated after choosing roots.",
+  "formalScope": "StudyGridlimit.completeGrid proves minimality and equality cases from a dense witness. StudyGridlimit.robustCost assumes a block list with capacity and cost inequalities. The field criterion and the production of the list remain in the manuscript.",
+  "objection": "The earlier parameter count already found 30. Could an edge be frozen in every motion of a smaller shape? Also, a first reference for the rank formula treated copies of just one matroid.",
+  "recheck": "The two derivations matched on individual label increments and the generic plane construction. Section 3 proves the rank formula directly for the two different row spaces. We checked shared vertices and floor losses in the erasure extension. All twelve revised variants failed.",
+  "summaryCheck": "Compared the independent theorem summary with (2), (4), (8), the erasure cost and the final card. A single missing pair in the five-by-six witness suffices. Incomplete grids are outside the competition rule.",
+  "limits": "The problem concerns the last algebraic obstruction under joint genericity. The countermodels are field-theoretic. No new upper bound for unit distances, realization through heights or lower score on the existing leaderboard follows.",
+  "search": {
+    "journals": {
+      "query": "Crossref title search for global rigidity bipartite Euclidean plane Bolker Roth Whiteley complete bipartite, plus the Laman and Edmonds–Fulkerson sources.",
+      "source": "https://doi.org/10.1007/BF01534980",
+      "comparison": "The generic plane distance rank and rigid blocks are standard. The new ingredient relative to this rank is the individual variation test over the cycle field."
+    },
+    "terminology": {
+      "query": "arXiv pseudorange AND rigidity, conic frameworks, coordinated edge motion, matroid union AND sparsity, unit distances AND grid. Also searched recent AI indexes and DataCite for unit-distance grid obstructions.",
+      "source": "https://arxiv.org/abs/2401.05025",
+      "comparison": "Theorem 1 and the interpretation on p. 9 already give a distance–graphic union and a radical determinant argument for additive clock measurements. The label equation, admissible curve cases and relative rank question differ."
+    },
+    "baseline": {
+      "query": "Big O unit-distance final grid, verifier issue 257, Arun joint proof and section What the method cannot do. Checked the trusted definitions GeneralPosition, Rectangular, GridObstruction and Bound.",
+      "source": "https://github.com/rohanarun/unit-distance-grid-refinement/blob/c7005415a88d4195d41fa4c7ec14665364de225f/proof.tex",
+      "comparison": "Arun states 30 as the floor of a count and exhibits nonconstant scalar parts. Petersen verified the upper bound. Those results do not supply a field with all labels individually transcendental for every smaller shape."
+    },
+    "source": {
+      "query": "OpenAI proof section 07-algebra, negligible heights, differentiation, separate odd valuation for each radicand and unused sign change.",
+      "source": "https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-power-saving-for-planar-unit-distances-September-23-2026/build/sections/07-algebra.tex",
+      "comparison": "Adapted the existing private valuations one row at a time to the trusted statement, and kept the locus and cycle fields distinct. The arbitrary-subset rank formula and erasure argument are separate."
+    }
+  },
+  "version": 1,
+  "finding": "Thirty pairs are necessary in the complete grid used in a proof about unit distances. Allowing a single missing pair lowers the minimum to 29. We give an exact test for every pattern of available pairs.",
+  "sha256": {
+    "paper.md": "3f86f840e67b531ed92662345dfe8d4d36fcc2ad89a426a6d7b17bfdbb7037d6",
+    "review.md": "97cfd1bd490223860d15609873a7e785b2adb7084c343ead258802f86b969756"
+  }
+}
