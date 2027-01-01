@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#ridges) · [Full paper](../../docs/papers/ridges.pdf) · [Source](../../studies/ridges/paper.md) · [Lean](../../formal/Ridges.lean)
 
-**86 · Mixture models · Significant · 14/20** · Research draft awaiting independent review
+**89 · Mixture models · Significant · 14/20** · Research draft awaiting independent review
 
 Some long, nearly parallel ridges first form peaks with other families and then meet each other far away. Three lines there can produce four peaks. The count still improves after subtracting all crossings sacrificed to make the new ones.
 

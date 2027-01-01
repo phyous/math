@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#barriers) · [Full paper](../../docs/papers/barriers.pdf) · [Source](../../studies/barriers/paper.md) · [Lean](../../formal/Barriers.lean)
 
-**05 · Symplectic geometry · Significant · 19/20** · Research draft awaiting independent review
+**06 · Symplectic geometry · Significant · 19/20** · Research draft awaiting independent review
 
 For any open set of positions, even one extending to infinity, restrict momentum to a unit ball. The area of the narrowest cylinder that can hold the result is comparable to the radius of the largest ball fitting among the positions. This gives a sharp answer to a question about deleting parallel planes.
 

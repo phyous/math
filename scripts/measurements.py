@@ -1838,5 +1838,84 @@ def draw(k, p, q, elem, point, glint, path, oval):
         label(107, 29, "34.13", q, 19, "middle", True)
         label(656, 223, "0.218", q, 20, "end", True)
         label(373, 314, "Delay in diffusion times", white, 20)
+    elif k == "cloud":
+        levels = [
+            0.30381470278,
+            0.59387977139,
+            1.0906050121,
+            1.6777296805,
+            2.0282747024,
+            2.1721160488,
+            2.2189978927,
+            2.2317260852,
+            2.2349777443,
+            2.2357951199,
+        ]
+
+        def ycloud(a):
+            return 252 - 88 * a
+
+        for t in (0, 0.5, 1, 1.5, 2):
+            rule(ycloud(t), 75, 666)
+            label(61, ycloud(t) + 6, f"{t:g}", white, 18, "end")
+        path([(75, ycloud(5**0.5)), (666, ycloud(5**0.5))], q, 2, 1, dash)
+        label(650, 36, "Limit  √5 ≈ 2.236", q, 20, "end", True)
+        pts = [(88 + 62 * i, ycloud(a)) for i, a in enumerate(levels)]
+        path(pts, p, 3)
+        for (x, y), name in zip(
+            pts, ["⅛", "¼", "½", "1", "2", "4", "8", "16", "32", "64"], strict=True
+        ):
+            glint(x, y, 5, p)
+            label(x, 280, name, white, 19)
+        label(368, 314, "Gaussian averaging radius", white, 20)
+    elif k == "vortex":
+        from math import exp
+
+        def vxy(a, best):
+            b = 2**a
+            v = (
+                (1 + 2 * (b - 1) * exp(-b / (b - 1))) ** 2 - 1
+                if best
+                else b**4 * (2 * b * b - 2 * b + 1) / (2 * b - 1) ** 3 - 1
+            )
+            return 99 + 108 * (a - 1), 252 - 34 * (log10(v) + 0.5)
+
+        for i, txt in enumerate(["1", "10", "100", "1K", "10K", "100K"]):
+            line = 235 - 34 * i
+            label(76, line + 6, txt, white, 18, "end")
+            rule(line, 90, 661)
+        for j in range(1, 7):
+            label(99 + 108 * (j - 1), 280, 2**j, white, 19)
+        for name, col, flag, x in (
+            ("Ordinary sampling", p, False, 113),
+            ("Optimal weighting", q, True, 387),
+        ):
+            glint(x, 26, 5, col)
+            label(x + 14, 33, name, col, 20, "start", True)
+            path([vxy(i / 40, flag) for i in range(40, 241)], col, 3)
+            for i in range(1, 7):
+                glint(*vxy(i, flag), 5, col)
+        label(370, 312, "Axial stretch", white, 20)
+    elif k == "gravitylens":
+        rows = [
+            ("+++−", 6.58601),
+            ("++−+", 1.64415),
+            ("++−−", 5.34395),
+            ("+−++", -2.40375),
+            ("+−+−", 4.45754),
+            ("+−−+", -0.31024),
+            ("+−−−", 3.66482),
+        ]
+        for z in [-2, 0, 2, 4, 6]:
+            x = 250 + 41 * z
+            label(x, 29, z, white, 18)
+            path([(x, 37), (x, 297)], white, 2 if not z else 1, 0.75 if not z else 0.2)
+        for i, (signs, v) in enumerate(rows):
+            y = 54 + i * 38
+            col = p if v > 0 else q
+            label(111, y + 7, " ".join(signs), white, 22, "end", True)
+            box(250 + min(v, 0) * 41, y - 9, abs(v) * 41, 18, col, 0.93, 3)
+            label(660, y + 7, f"{v:+.5f}".replace("-", "−"), col, 20, "end", True)
+        label(360, 320, "Difference in the fifth reading", white, 19)
     else:
         raise ValueError(k)

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#traps) · [Full paper](../../docs/papers/traps.pdf) · [Source](../../studies/traps/paper.md) · [Lean](../../formal/Traps.lean)
 
-**132 · Random walks · Minor · 11/20** · Research draft awaiting independent review
+**135 · Random walks · Minor · 11/20** · Research draft awaiting independent review
 
 Four sensors monitor a grid where a particle moves randomly. Some steps can jump over a sensor, and the particle can also restart somewhere new. One layout minimizes average waiting time for all those possibilities at once in this model.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#clockband) · [Full paper](../../docs/papers/clockband.pdf) · [Source](../../studies/clockband/paper.md) · [Lean](../../formal/Clockband.lean)
 
-**13 · Semiclassical dynamics · Significant · 18/20** · Research draft awaiting independent review
+**14 · Semiclassical dynamics · Significant · 18/20** · Research draft awaiting independent review
 
 An exact formula relates the narrowest energy spread to the distribution of starting points along individual trajectories. Even a small change in that distribution can multiply the cost by any factor while leaving all pair separation statistics unchanged.
 

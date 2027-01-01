@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#horizons) · [Full paper](../../docs/papers/horizons.pdf) · [Source](../../studies/horizons/paper.md) · [Lean](../../formal/Horizons.lean)
 
-**93 · Cosmology · Significant · 14/20** · Research draft awaiting independent review
+**96 · Cosmology · Significant · 14/20** · Research draft awaiting independent review
 
 The early universe left patterns whose sizes help us work out how fast it grew. A faster expansion can shrink these patterns. We tried to shrink three together while adding as little energy as possible when the universe became transparent. With the number of free electrons held fixed, at least 22.3% of the total energy must be new. When the electrons respond to the faster expansion, a model with 14.35% does the job. Knox and Millea described this response in 2019 without calculating it. Davide Pedrotti’s lower bound of about 15% extra expansion leaves it out.
 

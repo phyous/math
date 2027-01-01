@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Inverse gravimetry](studies/gravitylens/README.md)
+
+`gravitylens` · Certifies seven false four-body fits by interval arithmetic and a fixed-point argument, separates each by the fifth reading, verifies 42 exact differential ranks and recomputes the quartic determinant from the pair forces.
+
+```sh
+python3 check.py &&
+uv run --python 3.12 challenge.py
+```
+
 ### [Stochastic fluid dynamics](studies/noisy/README.md)
 
 `noisy` · Exact rational Fourier tests check 612 output modes and detect 12 omitted terms. Nine adaptive probability trees test overlapping trial windows, with 30 offset checks. An energy cycle tests how close the waiting-time bound can be.
@@ -169,6 +178,15 @@ uv run --python 3.12 check.py &&
 python3 challenge.py
 ```
 
+### [Random waves](studies/cloud/README.md)
+
+`cloud` · Exact sphere moments check the one-point covariance. Two calculations agree on the variance at 15 radii. Another Fourier calculation tests 108 contributions to the local pressure calculation.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Fluid dynamics](studies/abcflow/README.md)
 
 `abcflow` · Exact Fourier sums check the limiting sign and magnitude for two periodic examples. Other checks cover 64 extreme tensors, 153 polarization calculations and 2,560 schedules of powers.
@@ -190,6 +208,15 @@ python3 challenge.py
 ### [Fluid dynamics](studies/flux/README.md)
 
 `flux` · Rational bounds certify both thresholds. Exact Fourier calculations compare differentiated energies and all six cubic contributions on 48 overlapping field pairs.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Fluid dynamics](studies/vortex/README.md)
+
+`vortex` · Two smooth stretching vortices give exact ordinary and optimal variance. Independent quadrature and a radial moment equation check 24 stretch factors in each. A three-dimensional test checks all 81 gradient covariance entries and 500 ordered products.
 
 ```sh
 python3 check.py &&

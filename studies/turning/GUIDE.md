@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#turning) · [Full paper](../../docs/papers/turning.pdf) · [Source](../../studies/turning/paper.md) · [Lean](../../formal/Turning.lean)
 
-**45 · Holographic entanglement · Significant · 15/20** · Research draft awaiting independent review
+**48 · Holographic entanglement · Significant · 15/20** · Research draft awaiting independent review
 
 The reduced response still has a sharp upper bound. In units of the common central charge, divide capacity by squared entropy. Its excess above inverse transmission is bounded by 5.875185818… times the excess of inverse transmission above one. Smooth two-field walls approach the constant with a positive lower spectral gap.
 

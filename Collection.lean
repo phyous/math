@@ -19,6 +19,7 @@ import formal.Cell
 import formal.Chords
 import formal.Clockband
 import formal.Clockwalk
+import formal.Cloud
 import formal.Compass
 import formal.Corner
 import formal.Coronagraph
@@ -55,6 +56,7 @@ import formal.Formation
 import formal.Fusion
 import formal.Geodesic
 import formal.Ghost
+import formal.Gravitylens
 import formal.Green
 import formal.Hall
 import formal.Heading
@@ -166,6 +168,7 @@ import formal.Updates
 import formal.Verdict
 import formal.Virial
 import formal.Visible
+import formal.Vortex
 import formal.Warehouse
 import formal.Watch
 import formal.Waves

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#multisite) · [Full paper](../../docs/papers/multisite.pdf) · [Source](../../studies/multisite/paper.md) · [Lean](../../formal/Multisite.lean)
 
-**59 · Singularity formation · Significant · 14/20** · Research draft awaiting independent review
+**62 · Singularity formation · Significant · 14/20** · Research draft awaiting independent review
 
 For any finite list of returning profiles, add one condition per extra site and one per additional nondecaying direction outside the changes of time, place and pose. We obtain both the required conditions and families that attain the count. A separate preparation hypothesis lets different amplitudes of one velocity select different events.
 
