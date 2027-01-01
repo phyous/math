@@ -2314,32 +2314,34 @@ def draw(k, p, q, elem, point, glint, path, oval):
         label(390, 310, "Number of spins touched by each error", white, 19)
     elif k == "grading":
 
-        def y(v):
-            return 267 - 4.45 * (v - 155)
-
         def x(j):
-            return 83 + 14.3 * (j - 80)
+            return 97 + 33 * (j - 4436)
 
-        def raw(j):
-            return 2 * j if j < 100 else 198.5 if j == 100 else 399 - 2 * j
+        def y(v):
+            return 159 - 86 * v
 
-        def smooth(j):
-            return sum(raw(j + i) for i in range(-10, 11)) / 21
+        def raw(m, j):
+            return 1 if j < m else -0.5 if j == m else -1
 
-        for t in [160, 170, 180, 190, 200]:
-            rule(y(t), 83, 655)
-            label(69, y(t) + 6, t, white, 18, "end")
-        for j in [80, 90, 100, 110, 120]:
-            label(x(j), 291, j, white, 19)
+        def mean(j):
+            return sum(raw(m, j) for m in range(4441, 4449)) / 8
+
+        for t in [-1, -0.5, 0, 0.5, 1]:
+            rule(y(t), 97, 625)
+            label(81, y(t) + 6, str(t).replace("-", "−"), white, 18, "end")
+        for j in range(4436, 4453, 4):
+            label(x(j), 282, j, white, 19)
         for col, f, sz, name, j in [
-            (p, raw, 7, "Triangle", 145),
-            (q, smooth, 4.5, "21-shift average", 398),
+            (p, lambda u: raw(4444, u), 6, "One width", 158),
+            (q, mean, 4.5, "Eight widths", 424),
         ]:
-            path([(x(i), y(f(i))) for i in range(80, 121)], col, sz, 0.98)
-            glint(x(100), y(f(100)), 6.5, col)
+            pts = [(x(i), y(f(i))) for i in range(4436, 4453)]
+            path(pts, col, sz, 0.95)
+            for u, v in pts[4:14]:
+                glint(u, v, 4.5, col)
             path([(j - 53, 32), (j - 10, 32)], col, sz)
             label(j, 39, name, white, 21, "start", True)
-        label(370, 318, "Grade j", white, 18)
+        label(364, 319, "Grade j", white, 19)
     elif k == "powerlaw":
 
         def y(v):

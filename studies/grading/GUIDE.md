@@ -4,17 +4,17 @@
 
 **10 · Analysis of Boolean functions · Significant · 14/20** · Research draft awaiting independent review
 
-The estimate holds for every dimension and degree under the uniform distribution with positive sign at zero. A basic triangular test saves 10⁻⁷ and averaging 21 shifted tests saves 10⁻⁶.
+The bound uses uniform inputs and assigns positive sign at zero. The exact rational coefficient 857715902903/430000000000 has a complete Lean proof. The slightly sharper expression involving π is proved in the paper.
 
 ## What we found
 
-For polynomial thresholds on the Boolean cube the average sensitivity is at most (5/√(2π) − 10⁻⁶) times the degree times √n. An identity tested near the center of the spectrum rules out approaching equality in two earlier bounds together.
+For a degree d polynomial on n bits, the average number of bits that flip its sign when reversed is at most (5/√(2π) − 1/43,000) d√n. Eight closely spaced tests force a gap between two earlier estimates.
 
 [Lebedev, Theorem 1.1 and Lemma 2.1](https://github.com/NLebedev/ptf-sensitivity/blob/a03d2eb2a3ac7976c3a63b5fe6e71f836c98d074/paper/threshold.pdf)
 
 **Written proof · Partial check**
 
-Exact tests check the matrix identities on small cubes, profile differences and scalar margins. The uniform spectral and trace estimates still require the paper’s argument.
+The linked full Lean proof covers the rational bound in the competition model. The site checks constants, 19 exact cubes and eight large binomial profiles. The sharper expression involving π uses the paper.
 
 ## Why it matters
 
@@ -38,15 +38,15 @@ A degree bound turns multiplication by one bit into a matrix with only three act
 
 A coordinate crosses a sensitive edge or one of the remaining edges. Near equality constrains how much matrix energy can be placed farther away. Testing the same spectrum globally and with weights proportional to a function of sensitivity forces a discrepancy.
 
-Exact arithmetic covers 19 weighted cubes, all individual diagonal entries in the localized identity, 1,225 spectral identities and 30,430 profile steps. A separate numerical implementation tests 288 models.
+Exact checks cover 7,260 entry costs, 713,008 binomial steps and 19 weighted cubes. An independent numerical test covers 288 further examples. Eighteen false variants failed.
 
 [Read the argument](../../studies/grading/paper.md) · [Reproduction instructions](README.md) · [Files and data](./)
 
 ## What Lean checks
 
-StudyGrading checks the cancellation of the two estimates and the final implication from the smoothed test to a saving of 10⁻⁶. The matrix inequalities, test averages and uniform comparison are proved in writing.
+StudyGrading checks three scalar steps. The separate complete Lean proof linked in §8 gives the rational coefficient for every polynomial in the competition model. It has passed local kernel replay.
 
-* [Grading.lean](../../formal/Grading.lean) — `combine`, `smoothCost`, `obstruction`, `gain`
+* [Grading.lean](../../formal/Grading.lean) — `combine`, `score`, `gain`
 
 [All Lean checks](../../formal/README.md) · [Replay guide](../../REPRODUCE.md)
 

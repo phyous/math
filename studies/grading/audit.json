@@ -2,12 +2,12 @@
   "premise": "proved-here",
   "question": "Can a polynomial threshold nearly attain both of the inequalities that give Lebedev’s universal sensitivity coefficient?",
   "sharedContext": "All readers knew the reflected grading comparison. The two reviewers saw the proof plan before reconstructing the local estimate and proposing the smoothed test. The 288-model test uses different orthogonalization and arithmetic.",
-  "survivingClaim": "Every sign threshold of a polynomial of degree at most d on n Boolean inputs, for n,d positive and with sign zero positive, has uniform average sensitivity at most (5/√(2π) − 10⁻⁶)d√n.",
+  "survivingClaim": "Every polynomial threshold on the uniform cube with degree bound d ≥ 1 has average sensitivity at most (5/√(2π) − 1/43000) d√n using positive sign at zero.",
   "hardStep": "A coordinate error on the insensitive slots appears to cost a factor √n. Entrywise multiplication after a single bit flip turns it into twice the trace deficit. A diagonal test depending on local sensitivity then cancels an uncontrolled trace.",
-  "formalScope": "StudyGrading.combine, smoothCost, obstruction and gain check the cancellation and scalar contradiction given test bounds and error estimates. They do not verify the operator estimates or binomial average.",
-  "objection": "Odd grades alone control the diagonal cost. Local weighting destroys cyclic cancellations. Smoothing can change the mass at zero or remove the first moment used to control the second primitive.",
-  "recheck": "Every adjacent pair has one odd endpoint. The new trace term was bounded via the commutator. A pair of shifts loses r² in positive mass and preserves the full first moment by oddness. All 9 altered claims and components were rejected.",
-  "summaryCheck": "Two readings of the proof confirm the sign convention, parity adjustment, small dimension comparison and the distinction between the 10⁻⁷ triangular argument and 10⁻⁶ smoothed argument. The latter gives a coefficient below 1.9947104021.",
+  "formalScope": "Separate Lean proof of the rational ceiling 857715902903/430000000000 for all real polynomials with 1 ≤ d ≤ n. StudyGrading.combine, score and gain check only the scalar steps here. The π expression is written.",
+  "objection": "The size of the commutator may preclude the proposed gain. The unweighted estimate must first remove the edge entries, and dropping the current term in the second primitive changes the second moment.",
+  "recheck": "Odd endpoints pay for the off-diagonal blocks. The reciprocal distance kernel removes the large common part. In the new estimate J cancels and each l_i enters the missing mass 2i−1 times. All 51 proof modules passed local kernel replay.",
+  "summaryCheck": "An independent reconstruction and two implementations agree on the sign convention, eight-width tests, joint charge and the slight difference between the rational ceiling and the coefficient with π.",
   "limits": "The optimal coefficient is unresolved. The improvement is very small. No gain for nonuniform distributions or practical threshold learning follows from the result alone.",
   "search": {
     "journals": {
@@ -32,9 +32,9 @@
     }
   },
   "version": 1,
-  "finding": "For polynomial thresholds on the Boolean cube the average sensitivity is at most (5/√(2π) − 10⁻⁶) times the degree times √n. An identity tested near the center of the spectrum rules out approaching equality in two earlier bounds together.",
+  "finding": "For a degree d polynomial on n bits, the average number of bits that flip its sign when reversed is at most (5/√(2π) − 1/43,000) d√n. Eight closely spaced tests force a gap between two earlier estimates.",
   "sha256": {
-    "paper.md": "780918ef3d38cfa0b6673b39c1fdd1df6b3c62a74c5d6ebf4686d08e4b5b5644",
-    "review.md": "7c04596e9bb4b71539235512621a8f8777bb30102a4228f4ddc0f8b0b5eb37a9"
+    "paper.md": "ccf134552f02f98f6683f24c65a9f2ffb465c4b727ae3e7540f56dc702e59cc2",
+    "review.md": "7b2a5d4a2b71200e2ea50c085a6efb48a3d6fdf4e09655311b3e3e9d6a09a447"
   }
 }

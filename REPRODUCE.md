@@ -111,7 +111,7 @@ python3 exchange.py
 
 ### [Analysis of Boolean functions](studies/grading/README.md)
 
-`grading` · Exact arithmetic covers 19 weighted cubes, all individual diagonal entries in the localized identity, 1,225 spectral identities and 30,430 profile steps. A separate numerical implementation tests 288 models.
+`grading` · Exact checks cover 7,260 entry costs, 713,008 binomial steps and 19 weighted cubes. An independent numerical test covers 288 further examples. Eighteen false variants failed.
 
 ```sh
 python3 check.py &&

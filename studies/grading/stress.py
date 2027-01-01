@@ -8,12 +8,13 @@ orthogonalization or choice of a square root is needed.
 from fractions import Fraction as Q
 from math import comb, gcd
 import random
-from check import TARGET
+from check import TARGET, JOINT
 
 DENOMINATOR_SHARE = 1
 SENSITIVE_FACTOR = Q(1,3)
-GLOBAL_COEFFICIENT = Q(2,3)
-LOCAL_COEFFICIENT = Q(2,9)
+COMM = Q(1, 2)
+LOSS = Q(1, 3)
+GAIN_WEIGHT = Q(2, 3)
 
 
 def audit(n, d, weights):
@@ -28,8 +29,6 @@ def audit(n, d, weights):
                            for col in zip(*b)) for row in a)
     def trace(a):
         return sum(a[x][x] for x in V)/Q(N)
-    def mix(a,b):
-        return sum(a[x][y]*b[y][x] for x in V for y in V)/Q(N)
     def energy(a):
         return sum(a[x][y]**2 * Q(w[x],w[y]) for x in V for y in V)/N
     def comm(a,b):
@@ -82,7 +81,7 @@ def audit(n, d, weights):
     assert gram==function(lambda k:k*k), "weighted spectral resolution"
 
     # Odd primitive of a non-affine, even profile, tested on every grade.
-    profile=lambda k:Q((abs(k)*7+3*n+d)%23-11,11)
+    profile=lambda k:max(0, 1-Q(abs(k),8))
     def integral(k):
         return sign(k)*sum(profile(j)+profile(j+2) for j in range(0,abs(k),2))
     h=function(profile)
@@ -94,6 +93,11 @@ def audit(n, d, weights):
     assert lam>=0
     err=loc=variation=deficit=inactive=Q(0)
     test=[0]*N
+    z=[Q(v,n) for v in sd]
+    g=[v/(1-GAIN_WEIGHT*v) for v in z]
+    m1=J=jump=dual=feedback=multiplier=Q(0)
+    normal=local=ordered=local_ordered=expansion=local_expansion=Q(0)
+    correction=commutator=delta=Q(0)
     for i in range(n):
         flip=lambda x:x^(1<<i)
         L=[int(H[x]==H[flip(x)]) for x in V]
@@ -121,10 +125,52 @@ def audit(n, d, weights):
                 for y in V:
                     r=(x^y).bit_count()
                     assert XP[x][y]==(Q(1,1+r)-1)*RP[x][y], "Schur identity needs the shifted distance"
+        # Compare row and column prices in the nonsymmetric basis.
+        Ph=mul(P,h)
+        Eh=mul(E,h)
+        jump+=energy(minus(hR,Rh))
+        for x in V:
+            bi=1-Q(2,3)*L[x]
+            J+=(3-g[x])*E[x][x]/N
+            delta+=(1+Q(2,3)*g[x])*Eh[x][x]/N
+            m1+=RP[x][x]/N
+            xr=sum(X[x][y]*Rh[y][x] for y in V)
+            edge=(1-L[x])*sum(X[x][y]*Ph[y][x] for y in V)
+            c=COMM*sum(T[x][y]*(hR[y][x]-Rh[y][x]) for y in V)
+            rest=xr-Q(2,3)*(1-L[x])*Eh[x][x]
+            correction+=edge/N
+            ordered+=(xr-edge)/N
+            local_ordered+=g[x]*xr/N
+            commutator+=g[x]*c/N
+            expansion+=(rest+c)/N
+            local_expansion+=g[x]*(rest+c)/N
+            main=bi*h[x][x]-LOSS*Eh[x][x]
+            normal+=main/N
+            local+=g[x]*main/N
+            for y in V:
+                # Column x, row y, energy uses w[y]/w[x].
+                weight=Q(w[y],N*w[x])
+                dual+=weight*(Rh[y][x]**2/3 if L[x] else (Rh[y][x]-Ph[y][x])**2)
+                feedback+=weight*Rh[y][x]**2*bi*g[x]**2
+                multiplier+=weight*g[y]**2*T[y][x]**2
     assert all(test[x]==KF[x][x] for x in V), "localized Stein identity with reciprocal distances"
-    assert variation<=8*(deficit-S), "variation charge"
-    assert err<=GLOBAL_COEFFICIENT*lam, "distance discrepancy"
-    assert loc<=LOCAL_COEFFICIENT*lam, "sensitive discrepancy"
+    assert variation<=4*(deficit-S), "grade variation charge"
+    assert jump<=(deficit-S)/16, "adjacent jump charge"
+    M=n-a-m1
+    phi=lam-(deficit-S)/2
+    joint=err+2*loc
+    assert 0<=M and M+inactive<=2*phi, "shared budget for two losses"
+    assert joint<=JOINT*phi, "joint discrepancy"
+    assert dual<=Q(4,3)*(a-deficit)+M+inactive/3, "unweighted dual expense"
+    assert feedback<=3*(a-deficit)+2*J, "feedback expense using sensitivity"
+    assert multiplier<=3*a, "sensitive commutator multiplier"
+    assert delta<=3*deficit-Q(2,3)*J, "joint reflected deficit"
+    assert abs(correction)<=2*M, "uncancelled edge contribution"
+    assert trace(KF)-normal==expansion, "unweighted trace expansion"
+    assert sum(g[x]*KF[x][x] for x in V)/N-local==local_expansion, "weighted trace expansion"
+    assert ordered**2<=joint*dual and local_ordered**2<=joint*feedback, "dual Cauchy costs"
+    assert commutator**2<=multiplier*jump/4, "commutator cost"
+    assert all(g[x]*(1-Q(2,3)*z[x])==z[x] for x in V), "sensitivity cancellation"
     # Reconstruct the exact nonnegative slack directly from the unordered cube.
     dist = Q(0)
     for x in V:
@@ -135,7 +181,7 @@ def audit(n, d, weights):
                 cost=Q(1,2) if j==2 else Q(j-3,2)+c
                 dist+=cost*K[x][y]*K[y][x]/N
     assert lam==(deficit-S)/2+inactive+dist, "distance-two count or total loss"
-    return lam,err,loc,variation
+    return lam,joint,feedback,abs(correction),abs(commutator),variation
 
 
 if __name__=="__main__":
@@ -150,3 +196,4 @@ if __name__=="__main__":
             data.append(audit(n,d,w))
     assert all(any(x>0 for x in col) for col in zip(*data)), "some tests were degenerate"
     print("exact weighted models",len(data),"noncommuting",sum(x[-1]>0 for x in data))
+    print("nonzero correction and weighted commutator",sum(x[-3]>0 for x in data),sum(x[-2]>0 for x in data))

@@ -3,52 +3,124 @@
     "run": "check.py",
     "cases": [
       {
-        "name": "double the guaranteed decrease with the same estimates",
+        "name": "increase the gain just past the certified contradiction",
         "target": "headline",
         "edits": [
           [
             "check.py",
-            "SMOOTH_GAIN = Q(1, 10**6)",
-            "SMOOTH_GAIN = Q(2, 10**6)"
+            "GAIN = Q(1, 43000)",
+            "GAIN = Q(1, 42700)"
           ]
         ],
-        "guard": "claimed subtraction exceeds spectral obstruction"
+        "guard": "claimed saving exceeds the obstruction"
       },
       {
-        "name": "round down past the new bound",
+        "name": "move the numerator to the first integer below the exact coefficient",
         "target": "headline",
         "edits": [
           [
             "check.py",
-            "19947104021",
-            "19947104019"
+            "857715902903",
+            "857715902863"
           ]
         ],
-        "guard": "rational race bound"
+        "guard": "rounds below the proved estimate"
       },
       {
-        "name": "remove the half-step at the corner",
+        "name": "pay one less thousandth for the unweighted term",
         "target": "component",
         "edits": [
           [
             "check.py",
-            "SLOPE = Q(-1, 2)",
-            "SLOPE = Q(-1, 3)"
+            "Q(\"1.038\")",
+            "Q(\"1.037\")"
           ]
         ],
-        "guard": "trapezoid primitive"
+        "guard": "unweighted Cauchy price"
       },
       {
-        "name": "raise the admissible central floor",
+        "name": "pay one less thousandth for feedback",
         "target": "component",
         "edits": [
           [
             "check.py",
-            "Q(74, 100)",
-            "Q(78, 100)"
+            "Q(\"1.556\")",
+            "Q(\"1.555\")"
           ]
         ],
-        "guard": "central atom floor"
+        "guard": "feedback Cauchy price"
+      },
+      {
+        "name": "round the commutator down at three decimals",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "Q(\"0.435\")",
+            "Q(\"0.433\")"
+          ]
+        ],
+        "guard": "adjacent-grade commutator price"
+      },
+      {
+        "name": "underprice the missing primitive by a first moment",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "==4*C-2*B",
+            "==4*C-3*B"
+          ]
+        ],
+        "guard": "missing primitive mass"
+      },
+      {
+        "name": "seven widths at the same jump cap",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "WIDTHS = 8",
+            "WIDTHS = 7"
+          ]
+        ],
+        "guard": "eight-width adjacent jump"
+      },
+      {
+        "name": "omit the half step in each corner",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "CORNER = -1",
+            "CORNER = 0"
+          ]
+        ],
+        "guard": "triangle does not close"
+      },
+      {
+        "name": "raise the uniform central floor",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "ATOMS = Q(\"1.428\")",
+            "ATOMS = Q(\"1.431\")"
+          ]
+        ],
+        "guard": "uniform two-sided atom floor"
+      },
+      {
+        "name": "shave the paired distance budget",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "JOINT = Q(2, 3)",
+            "JOINT = Q(13, 20)"
+          ]
+        ],
+        "guard": "two-step joint price"
       }
     ]
   },
@@ -56,19 +128,19 @@
     "run": "stress.py",
     "cases": [
       {
-        "name": "claim half the majority example slope",
+        "name": "claim below the majority lower bound",
         "target": "headline",
         "edits": [
           [
             "check.py",
-            "19947104021",
-            "3900000000"
+            "857715902903",
+            "167700000000"
           ]
         ],
         "guard": "claimed sensitivity bound fails"
       },
       {
-        "name": "weaken distance sharing",
+        "name": "replace the reciprocal share by double",
         "target": "component",
         "edits": [
           [
@@ -80,19 +152,7 @@
         "guard": "Schur identity"
       },
       {
-        "name": "replace the sensitive discrepancy constant by zero",
-        "target": "component",
-        "edits": [
-          [
-            "stress.py",
-            "LOCAL_COEFFICIENT = Q(2,9)",
-            "LOCAL_COEFFICIENT = 0"
-          ]
-        ],
-        "guard": "sensitive discrepancy"
-      },
-      {
-        "name": "forget to add one to the complementary distance",
+        "name": "leave the distance unchanged after an edge",
         "target": "component",
         "edits": [
           [
@@ -104,7 +164,7 @@
         "guard": "Schur identity"
       },
       {
-        "name": "reverse the commutator sign in the local identity",
+        "name": "subtract the reflected ordering in the local identity",
         "target": "component",
         "edits": [
           [
@@ -114,6 +174,54 @@
           ]
         ],
         "guard": "localized Stein identity"
+      },
+      {
+        "name": "reverse the commutator in the error expansion",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "COMM = Q(1, 2)",
+            "COMM = Q(-1, 2)"
+          ]
+        ],
+        "guard": "weighted trace expansion"
+      },
+      {
+        "name": "undercharge the main reflected deficit",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "LOSS = Q(1, 3)",
+            "LOSS = Q(1, 4)"
+          ]
+        ],
+        "guard": "unweighted trace expansion"
+      },
+      {
+        "name": "misprice sensitivity in the test weight",
+        "target": "component",
+        "edits": [
+          [
+            "stress.py",
+            "GAIN_WEIGHT = Q(2, 3)",
+            "GAIN_WEIGHT = Q(1, 2)"
+          ]
+        ],
+        "guard": "sensitivity cancellation"
+      },
+      {
+        "name": "erase the joint discrepancy budget",
+        "target": "component",
+        "edits": [
+          [
+            "check.py",
+            "JOINT = Q(2, 3)",
+            "JOINT = Q(0, 3)"
+          ]
+        ],
+        "guard": "joint discrepancy"
       }
     ]
   }

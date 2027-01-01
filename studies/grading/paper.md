@@ -1,6 +1,6 @@
 ## Abstract
 
-The degree of a polynomial bounds how often its sign can change along the edges of a Boolean cube. We show that the average sensitivity of a degree-$d$ threshold on $n$ variables is at most $(5/\sqrt{2\pi}-10^{-6})d\sqrt n$. The gap below Lebedev's coefficient is small. Its source is a restriction on the matrices in the proof. If the known inequalities nearly saturate, then a single spectral test must satisfy two incompatible estimates, one averaged over all vertices and one weighted toward sensitive vertices. An exact finite-difference identity makes this comparison possible without a limit theorem.
+The degree of a polynomial bounds how often its sign can change along the edges of a Boolean cube. We show that the average sensitivity of a degree-$d$ threshold on $n$ variables is at most $(5/\sqrt{2\pi}-1/43000)d\sqrt n$. Lean verifies the rational consequence with coefficient $857715902903/430000000000$. The gap below Lebedev's coefficient is small. Its source is a restriction on the matrices in the proof. If the known inequalities nearly saturate, then a single spectral test must satisfy two incompatible estimates, one averaged over all vertices and one weighted toward sensitive vertices. An exact finite-difference identity makes this comparison possible without a limit theorem.
 
 ## 1. The bound
 
@@ -13,11 +13,11 @@ $$
 **Theorem 1.** Let $n,d\ge1$. If $p$ is a real polynomial of degree at most $d$ and $f=\operatorname{sign}p$ with $\operatorname{sign}(0)=1$, then
 $$
  \operatorname{AS}(f)
- \le \left(\frac5{\sqrt{2\pi}}-10^{-6}\right)d\sqrt n
- < 1.9947104021\,d\sqrt n .
+ \le \left(\frac5{\sqrt{2\pi}}-1/43000\right)d\sqrt n
+ < \frac{857715902903}{430000000000}\,d\sqrt n .
 $$
 
-The proof of the uniform $O(d\sqrt n)$ bound in [1] introduced a grading of weighted polynomials. The coupling refinements in [2] improved the constant, and Niedbala Giraudin [3] compared the grading to the edge count using squares of the cube. Lebedev [4] changed the operator by reflecting its low grades and reached $5/\sqrt{2\pi}$. We continue with precisely that reflected operator. The numerical gain in Theorem 1 is about five hundred-thousandths of a percent. We do not determine the optimal coefficient. For comparison the ordinary majority function in odd dimension already requires a coefficient asymptotically at least $\sqrt{2/\pi}$.
+The proof of the uniform $O(d\sqrt n)$ bound in [1] introduced a grading of weighted polynomials. The coupling refinements in [2] improved the constant, and Niedbala Giraudin [3] compared the grading to the edge count using squares of the cube. Lebedev [4] changed the operator by reflecting its low grades and reached $5/\sqrt{2\pi}$. We continue with precisely that reflected operator. The new leading coefficient is about $0.00117\%$ smaller. The Lean theorem proves the rational upper bound displayed on the right, using $1.9947114021$ in place of $5/\sqrt{2\pi}$. We do not determine the optimal coefficient. For comparison the ordinary majority function in odd dimension already requires a coefficient asymptotically at least $\sqrt{2/\pi}$.
 
 The important feature of the old argument is the cost of using a long entry of the matrix in place of a cube edge. In a putative near-equality example, nearly all the relevant energy outside the edges must occur at distance three. This imposes a multiplier of $1/3$ on the sensitive part of a certain sum. We derive two versions of this constraint using the eigenvalues of the reflected operator. A short test supported near the center of its spectrum rules out near equality. The argument uses no conjectured operator comparison on general functions on the cube.
 
@@ -49,7 +49,7 @@ Thus $R_i$ retains precisely the entries crossing bit $i$. We need the following
 **Lemma 2.** Each $R_i$ is a contraction, each $E_i$ commutes with $K$, and
 $$
  D\ge S,\qquad
- \sum_i\|[K,R_i]\|_2^2\le8(D-S). \tag{1}
+ \sum_i\|[K,R_i]\|_2^2\le4(D-S). \tag{1}
 $$
 
 
@@ -78,8 +78,17 @@ $$
 $$
 Only these alternate grades are controlled by this estimate.
 
-The blocks of $ZKZ$ at grade gap two vanish by $B_{j+1}B_j=0$. Its $(j+1,j)$ block is
-$2A_{j+1}B_j=-2B_j A_j$. Therefore the corresponding block of $[K,R_i]$ has norm $\|\cdot\|_2$ at most twice that of $A_j$ or $A_{j+1}$, whichever is odd. Counting two orientations and at most two neighbors at each odd grade gives $16\sum_{i,j\ \mathrm{odd}}\|A_j\|_2^2=8(D-S)$ as claimed. $\square$
+Write $B=[K,Z]/2$ and $A_{\rm diag}=\sum_j A_j$. Since $R_i=BZ$, its part between different grades is $BA_{\rm diag}$. In fact $B(Z-A_{\rm diag})$ is grade diagonal by $B_{j+1}B_j=0$. The off-diagonal part $BA_{\rm diag}$ is symmetric and supported only between opposite parities of grades. Since $\|B\|=\|R_i\|\le1$,
+$$
+ \|BA_{\rm diag}\|_2^2
+ =2\|BA_{\rm diag}P_{\rm odd}\|_2^2
+ \le 2\sum_{j\ \mathrm{odd}}\|A_j\|_2^2 .
+$$
+Thus these off-diagonal parts have total squared norm at most $D-S$. Each nonzero block crosses eigenvalues of $K$ at distance two, proving (1). More generally, for any function $h$ on the even integers with $|h(j+2)-h(j)|\le b_*$,
+$$
+ \sum_i\|[h(K),R_i]\|_2^2\le b_*^2(D-S).
+$$
+This last estimate is the one used below. $\square$
 
 ### Loss in the edge count
 
@@ -104,7 +113,11 @@ $$
  \lambda=\frac{D-S}{2}+D_I+\frac{m_2}{2}
  +\sum_{j\ge3}\left(\frac{j-3}{2}m_j+c_j\right). \tag{2}
 $$
-All terms are nonnegative. In particular $M=n-a-m_1\le2\lambda$.
+All terms are nonnegative. We keep separate the parts
+$$
+ \psi=(D-S)/2,\quad \phi=\lambda-\psi,\quad M=n-a-m_1.
+$$
+Indeed $M=D_I+\sum_{j\ge2} c_j$. Using $c_2=m_2$ gives the joint bound $M+D_I\le2\phi$.
 
 The elementary identity in §3 gives $A=S+2dt$, so
 $$
@@ -145,182 +158,267 @@ Since $T_i$ and $R_i$ change sign under conjugation by $Z$, for **every diagonal
 $$
  \tau g K F=\frac12\sum_i\tau g T_i (R_i h+h R_i). \tag{5}
 $$
-In fact one may replace $F$ by $(F-Z F Z)/2$ inside $\tau g T_i F$ and then conjugate the second summand by $Z$. For $g=I$ the two traces agree by transposition and cyclicity. For a general $g$ we shall use
-$$
- \|[h,R_i]\|_2\le\|[K,R_i]\|_2,
-$$
-which follows on grade blocks since $|h(j)-h(k)|\le|j-k|$ on the even lattice.
+In fact one may replace $F$ by $(F-Z F Z)/2$ inside $\tau g T_i F$ and then conjugate the second summand by $Z$. For $g=I$ the two traces agree by transposition and cyclicity. For a general $g$ the difference between the two orderings is a commutator. By (1) its cost depends on $\psi$, while the discrepancy between short and long entries in the first ordering will be paid from $\phi$.
 
 ## 4. Controlling the error of the distance-three approximation
 
-Write $b=I-2z/3$. The next lemma compares (5) with a formula involving only $b$ and the total coordinate deficit $E$.
-
-**Lemma 3.** Suppose $\lambda\le10^{-6}\Gamma$, and let $L$ bound the Lipschitz constant of $h$ on the even integers. Then
+For §§4–5 suppose
 $$
-\begin{aligned}
- |\tau KF-\tau(n b-E/3)h|&\le1.76\sqrt{\lambda\Gamma},\\
- |\tau g KF-\tau g(n b-E/3)h|&\le C_L\sqrt{\lambda\Gamma}
-                       &&(0\le g\le3z,\ g\ \mathrm{diagonal}).
-\end{aligned} \tag{6}
+ a\le2\Gamma,\qquad a-S\le1.21\Gamma,\qquad \lambda\le\Gamma/43000.
 $$
-
-Here $C_L=\sqrt{15}+\tfrac12\sqrt{360}L+0.002$.
-
-**Proof.** Set $X_i=T_i-(I-2L_i/3)R_i$. The discrepancy is zero on each singleton edge. At distance three it is zero on every sensitive slot. More precisely (2) gives
+Set
 $$
- \sum_i\|X_i\|_2^2\le\tfrac23\lambda,\qquad
- \sum_i\|L_i X_i\|_2^2\le\tfrac29\lambda.
+ b_i=I-2L_i/3,\qquad b=I-2z/3,\qquad g=z/b,
+ \qquad J=\tau (3I-g)E .
+$$
+Division is pointwise. We have $\sum_i b_i=nb$, $gb=z$, $0\le g\le3z\le3I$, and $J\ge0$. Write $\xi=\sqrt{\phi\Gamma}$ and $\upsilon=\sqrt{\psi\Gamma}$.
+
+**Lemma 3.** For the test $h$ in §3, define
+$$
+ \mathcal E(w,h)=\tau wKF-\tau w(nb-E/3)h.
+$$
+Then
+$$
+ \begin{aligned}
+ |\mathcal E(I,h)|&\le C_0:=1.038\,\xi+2M+\tfrac23 D_I,\\
+ |\mathcal E(g,h)|&\le C_1:=1.556\,\xi+.435\,\upsilon+\phi+J/3+2 D_I .
+ \end{aligned} \tag{6}
+$$
+The second estimate requires $|h(j+2)-h(j)|\le1/4$. Its term $J/3$ will cancel exactly against a term in the main expression.
+
+**Proof.** Set
+$$
+ X_i=T_i-b_i R_i,\qquad X'_i=b_i^{-1/2}X_i.
+$$
+The discrepancy is zero on each singleton edge. At distance three it is zero on every sensitive slot. The choice of weight in $X'_i$ permits a single estimate for both kinds of slots,
+$$
+ \sum_i \|X'_i\|_2^2
+ =\sum_i\left(\|X_i\|_2^2+2\|L_iX_i\|_2^2\right)\le\tfrac23\phi.
  \tag{7}
 $$
-At distance two the respective costs are $(1/4+1/36)m_2$ and $m_2/36$ since $c_2=m_2$. At distance $j\ge3$ the total cost is
-$(jm_j-c_j)(1/3-1/j)^2+c_j(1-1/j)^2$, of which only the first term occurs in the second estimate. Compare with $(j-3)m_j/2+c_j$. Both sides are affine in $c_j$, so it suffices to check $c_j=0,jm_j$. In the first case the ratio is $2(j-3)/(9j)$ for $j>3$, with zero cost at $j=3$. In the second it is $2(j-1)/(3j)$ for the full cost and zero for the sensitive part.
+At distance two the cost is $(1/4+3/36)m_2=m_2/3$ since $c_2=m_2$. At $j\ge3$ it is
+$$
+ 3(jm_j-c_j)(1/3-1/j)^2+c_j(1-1/j)^2 .
+$$
+It is enough by affinity to check $c_j=0,jm_j$ against $(j-3)m_j/2+c_j$ in (2). At zero the ratio is $2(j-3)/(3j)$ for $j>3$, with no cost for $j=3$. At $jm_j$ it is $2(j-1)/(3j)$. This proves (7).
 
-We first prove the averaged estimate. Applying Cauchy–Schwarz immediately against all of $R_i$ would give an error of order $\sqrt{\lambda n}$, too large when $d/\sqrt n$ is small.
+Expand (5) using $b_iR_i^2=b_i-E_i/3-2Q_i E_i/3$. In $\mathcal E(w,h)$ we obtain
+$$
+ \sum_i \tau w X_i R_i h
+ -\tfrac23\sum_i\tau w Q_i E_i h
+ +\tfrac12\sum_i\tau w T_i[h,R_i].
+$$
+For $w=I$ the last sum vanishes by symmetry. For $w=I,g$ the respective costs of the middle term are at most $2D_I/3,2D_I$, since $-E_i\le E_i h\le E_i$ by commutation.
 
+A useful contraction for the first term is
+$$
+ \|R_i h B\|_2^2\le \|R_i B\|_2^2
+$$
+for every $B$. In fact $R_i^2=I-E_i$ commutes with $h$, so $hR_i^2 h\le R_i^2$. We will use this to keep track of the loss from the diagonal of $E_i$.
 
-Let $V_i$ retain just the $i$-edges of $K$. These are supported on the insensitive slots. The contraction estimate on $R_i$ gives $V_i^2\le Q_i$. Since $\sum_i\tau R_iV_i=\sum_i\tau V_i^2=m_1$,
+### The unweighted trace
+
+Applying Cauchy–Schwarz directly against the whole of $R_i$ would give a cost of order $\sqrt{\lambda n}$. Instead let $V_i$ retain just the $i$-edges of $K$. These are supported on the insensitive slots and $V_i^2\le Q_i$. Since $\sum_i\tau R_iV_i=\sum_i\tau V_i^2=m_1$,
 $$
  \sum_i\tau(Q_i-R_iV_i)=M,\qquad
- \sum_i\|R_i-V_i\|_2^2 =a-D+M\le1.501\Gamma .
+ \sum_i\|R_i-V_i\|_2^2=a-D+M.
 $$
-Here $a-D\le3dt\le1.5\Gamma$ and $M\le2\lambda$.
-In $\sum_i\tau X_iR_i h$ we may therefore replace $R_i$ by $V_i$ at cost at most $\sqrt{(2/3)1.501\lambda\Gamma}$. The part $\sum_i\tau L_i X_i V_i h$ costs at most $\sqrt{(2/9)\lambda a}$ since $\sum_i\|V_i h L_i\|_2^2\le a$.
+Subtract the trace $\tau Q_i X_i V_i h$ for now. By cyclicity and $Q_ib_i^{1/2}=Q_i$,
+$$
+ \tau X_iR_i h-\tau Q_i X_i V_i h
+ =\tau X'_i (R_i h b_i^{1/2}-V_i h Q_i).
+$$
+On the columns in $Q_i$ the right factor is $(R_i-V_i)hQ_i$. On the remaining columns it is $R_i h L_i/\sqrt3$. Hence its total squared norm is at most
+$$
+ \begin{aligned}
+ \sum_i\|R_i-V_i\|_2^2+\tfrac13\sum_i\|R_i L_i\|_2^2
+ &=a-D+M+\tfrac13(a-D+D_I)\\
+ &\le 1.614\,\Gamma .
+ \end{aligned}
+$$
+Here $D\ge S$ and $M+D_I\le2\phi$. By (7) this bounds the sum of differences in absolute value by $1.038\,\xi$.
 
 It remains to control $\tau Q_i X_i V_i h$. Put $W(x,y)=1/(1+\rho(x,y))$. Entrywise multiplication by $W$ contracts the operator norm. Indeed if $B=W\circ A$, where $\circ$ denotes entrywise multiplication, then
 $$
- (1+n/2)B=A+\tfrac12\sum_i Z_i B Z_i .
+ (1+n/2)B=A+\tfrac12\sum_i Z_i B Z_i.
 $$
-Taking norms gives $\|B\|\le\|A\|$. With $\mathbf J$ the all-ones matrix we have
+Taking norms gives $\|B\|\le\|A\|$. With $\mathbf 1$ the all-ones matrix,
 $$
- Q_i X_i V_i=(W-\mathbf J)\circ(Q_i R_i V_i).
+ Q_i X_i V_i=(W-\mathbf 1)\circ(Q_i R_i V_i).
 $$
-In fact, in the entry at $(x,y)$ the only possible intermediate point is $y^i$. The coordinate crossing from $x$ to $y^i$ requires $x_i=y_i$, hence $\rho(x,y^i)=1+\rho(x,y)$. Inside the trace against symmetric $h$ take the symmetric part of $Q_i R_i V_i$ and subtract $Q_i$, invisible to $W-\mathbf J$. The resulting matrix is negative semidefinite, since
-$|\langle Q_i v,R_i V_i v\rangle|\le\|Q_i v\|^2$. Its absolute trace is $\tau(Q_i-R_i V_i)$. Moving the entrywise multiplier onto $h$ costs at most a factor two in operator norm. This bounds the remaining sum by $2M$. In total,
+In the entry at $(x,y)$ the only possible intermediate vertex is $y^i$. A crossing from $x$ to $y^i$ requires $x_i=y_i$, hence $\rho(x,y^i)=1+\rho(x,y)$. Inside the trace against symmetric $h$ take the symmetric part of $Q_i R_i V_i$ and subtract $Q_i$, invisible to $W-\mathbf 1$. The result is negative semidefinite since
+$|\langle Q_i v,R_i V_i v\rangle|\le\|Q_i v\|^2$. Its absolute trace, normalized, is $\tau(Q_i-R_i V_i)$. Moving the entrywise multiplier onto $h$ costs at most a factor two in operator norm. Summing gives a cost at most $2M$ and completes the first estimate in (6).
+
+### Weighting by sensitivity
+
+By the definition of $g$,
 $$
- \left|\sum_i\tau X_i R_i h\right|
- \le\sqrt{(2/3)1.501\lambda\Gamma}+\sqrt{(2/9)\lambda a}+2M
- \le1.752\sqrt{\lambda\Gamma}.
+ \sum_i\|g b_i^{1/2}\|_2^2=n\tau g^2 b=n\tau gz\le3a .
+$$
+Write $\tau g X_i R_i h=\tau X'_i R_i h g b_i^{1/2}$. Using the contraction above, we have
+$$
+ \begin{aligned}
+ \sum_i\|R_i h g b_i^{1/2}\|_2^2
+ &\le\sum_i\big(\|g b_i^{1/2}\|_2^2-\tau g^2 b_i E_i\big)\\
+ &\le 3a-\tfrac13\tau g^2 E
+ \le 3(a-D)+2J\le3.63\Gamma+2J.
+ \end{aligned}
+$$
+The penultimate inequality uses $(3I-g)^2\ge0$. By (7) the weighted sum costs at most
+$$
+ \sqrt{\tfrac23\phi(3.63\Gamma+2J)}
+ \le 1.556\,\xi+\phi+J/3.
 $$
 
-For $0\le g\le3z$ use $n\tau g^2\le9a$. The direct estimate now suffices,
+To handle the commutator, observe that in each sensitive row $T_i$ vanishes at distances less than two, so $|T_i(x,y)|\le|R_i(x,y)|/2$ there. On the other rows use $|T_i(x,y)|\le|R_i(x,y)|$. Since the squared row lengths of $R_i$ are at most one,
 $$
- \left|\sum_i\tau g X_i R_i h\right|
- \le\sqrt{(2/3)\lambda\cdot9a}\le\sqrt{15}\sqrt{\lambda\Gamma}.
+ \sum_i\|gT_i\|_2^2\le\sum_i\|g b_i^{1/2}\|_2^2\le3a\le6\Gamma.
 $$
-Commuting $h$ and $R_i$ in the second term in (5) costs at most
-$\tfrac L2\sqrt{9a\cdot16\lambda}\le\tfrac L2\sqrt{360\lambda\Gamma}$
-by (1), (2), the grade-block bound $\|[h,R_i]\|_2\le L\|[K,R_i]\|_2$, and $\|g T_i\|_2^2\le\tau g^2$, the latter by row lengths.
+Lemma 2 gives $\sum_i\|[h,R_i]\|_2^2\le(D-S)/16=\psi/8$. The commutator term therefore costs at most $\tfrac12\sqrt{6\Gamma\psi/8}\le.435\,\upsilon$. This proves the second estimate in (6). $\square$
 
-Finally
-$$
- (I-2L_i/3)R_i^2
- = I-2L_i/3-E_i/3-2Q_iE_i/3 .
-$$
-The last term costs at most $(2/3)\|g\|D_I$ in the sum against $g,h$, since $E_i$ commutes with $h$ and $-E_i\le E_i h\le E_i$. Substitution in (5) gives both claims of (6). $\square$
+## 5. Combining the two tests
 
-
-## 5. Two incompatible consequences
-
-Assume $\lambda\le10^{-6}\Gamma$. Take $h(0)=1$, and suppose $F(j)\ge0$ for nonnegative $j$ and
+Take $h(0)=1$ and $|h(j+2)-h(j)|\le1/4$. Suppose that $F$ is nonnegative on nonnegative even integers and
 $$
- 0\le l(j):=j F(j)/n\le1/10.
+ 0\le l(j):=jF(j)/n\le1/20 .
 $$
-Let $G$ be the odd primitive of $l$ with the same difference convention. By (4) and the first estimate in (6),
+Let $G$ be the odd primitive of $l$ in the convention of §3. Put
+$\mathcal T=d\tau(F(|K|)-3G(|K|))$.
+Use (4) and the first estimate of (6) with the combined test $h-3l$, which is bounded by $1.15$ in absolute value and has primitive $F-3G$. The estimate scales by linearity. Since $l(0)=0$, $\tau E l\ge0$ and $nl(K)=KF$,
 $$
- \left|3S h(0)+3d\tau F(|K|)-2n\tau z h-\tau E h\right|
- \le5.28\sqrt{\lambda\Gamma}.
+ S+\mathcal T
+ \le\tfrac23 n\tau z h-2\tau z KF+\tfrac13\tau E h+1.15 C_0.
 $$
-Apply this to the combined test $h-3l$, whose norm is at most $13/10$, with primitive $F-3G$. Since $l(0)=0$ and $\tau E l\ge0$, this gives
+Next use the weighted estimate. Since $gb=z$, it gives
 $$
- 3S+3d\tau(F(|K|)-3G(|K|))
- \le2n\tau z h-6\tau z KF+\tau E h+6.864\sqrt{\lambda\Gamma}.
+ n\tau z h\le\tau g KF+\tfrac13\tau g E h+C_1 .
 $$
-Now use the second estimate in (6) with $g=z/b$, where division is pointwise. It is admissible since $1/3\le b\le1$. As $gb=z$,
+The first term is at most $3\tau z KF$ because $KF$ is positive semidefinite. Also
 $$
- 2n\tau z h\le2\tau g KF+\tfrac23\tau g E h+2C_L\sqrt{\lambda\Gamma}.
+ \tau E h+\tfrac23\tau g E h\le D+\tfrac23\tau gE=3D-\tfrac23 J .
 $$
-The first term is at most $6\tau z KF$ because $KF$ is positive semidefinite. Also $\tau(I+2g/3)E h\le3D$. Combining and using $D-S\le2\lambda$ gives
+The resulting coefficient of $J$ cancels the one in $C_1$. Altogether
 $$
- 3d\tau(F(|K|)-3G(|K|))\le(6.870+2C_L)\sqrt{\lambda\Gamma}.
+ \begin{aligned}
+ \mathcal T
+ &\le 2\psi-\tfrac29J+1.15C_0+\tfrac23 C_1\\
+ &\le 2.235\,\xi+.29\,\upsilon+5.27\,\phi+2\psi .
+ \end{aligned}
+$$
+Here $1.15(2M+2D_I/3)+4D_I/3\le4.6\phi$ by $M+D_I\le2\phi$. Now $\xi^2+\upsilon^2=\lambda\Gamma$ and $207\lambda\le\sqrt{\lambda\Gamma}$, so
+$$
+ d\tau(F(|K|)-3G(|K|))
+ \le(2.254+5.27/207)\sqrt{\lambda\Gamma}\le 2.29\sqrt{\lambda\Gamma}.
  \tag{8}
 $$
-Thus any short positive test $F$ whose binomial average exceeds three times that of $G$ gives a quantitative improvement. The local multiplier is what permits the cancellation of $\tau z KF$ without assuming its value.
+Thus it suffices to construct a test with a large positive binomial average. The weighting by sensitivity permits the cancellation of $\tau z KF$ without estimating that correlation separately.
 
-## 6. A triangular test
+## 6. Eight widths and a second moment
 
-Suppose $n\ge10^8$ and $d\le\sqrt n/100$. Set $m=\lfloor\sqrt n/12\rfloor$. For $j\ge0$ choose
-$$
- h(2j)=\begin{cases}
- 1&j<m,\\
- -1/2&j=m,\\
- -1&m<j<2m,\\
- 0&j\ge2m .
- \end{cases}
-$$
-Extend evenly. The values of $F(2j)$ in the same four ranges are
-$2j,2m-3/2,4m-2j-1,0$.
-In particular $0\le l\le 8m^2/n\le1/10$. We have
-$$
- A_0:=\sum_{j>0}F(2j)=2m^2-m-1/2\ge0.013n,
- \qquad \sum_{j>0}jF(2j)\le m A_0 .
-$$
-For the first estimate use $m\ge0.083\sqrt n$, and for the second pair $j$ with $2m-j$. Hence $G(k)\le 2\sum_{j>0}l(2j)\le4m A_0/n$ for $k\ge0$.
+Take $\sqrt n\ge40000$ and $1\le d\le0.0009\sqrt n$. By Wallis [4, §4], $\beta\le\sqrt{(n+1)/(2\pi)}\le0.4\sqrt n$. Thus (3), $S\le2d\beta$ and $t\le\beta$ give $a\le2\Gamma$ and $a-S\le1.2\Gamma$. Our aim is to contradict (8) if $\lambda\le\Gamma/43000$.
 
+### A family of tests
 
-For $r=n\bmod 2$, the central probability $\Pr(U=r)$ is at least $1/\sqrt{2(n+1)}$. Indeed $\binom{2j}j4^{-j}\ge1/(2\sqrt j)$ for $j\ge1$ follows by induction from the ratio $(2j+1)/(2j+2)\ge\sqrt{j/(j+1)}$. In odd dimension the central probability equals that in the next even dimension. For $u=r+2j'$ with $0\le u\le0.35\sqrt n$, the relative mass at $u$ is at least
+Use the eight consecutive integers
 $$
- \frac{\Pr(U=u)}{\Pr(U=r)}=
- \prod_{i=0}^{j'-1}\frac{n-r-2i}{n+r+2i+2}
- \ge 1-\sum_{i=0}^{j'-1}\frac{4i+2r+2}{n}
+ m=\lfloor0.111\sqrt n\rfloor+1,\ldots,\lfloor0.111\sqrt n\rfloor+8 .
+$$
+Each satisfies $0.111\sqrt n\le m\le0.1112\sqrt n$. For $j\ge0$ the even test and its odd primitive at one width are given by the table.
+
+| Range | $h_m(2j)$ | $F_m(2j)$ |
+|---|---:|---:|
+| $0\le j<m$ | $1$ | $2j$ |
+| $j=m$ | $-1/2$ | $2m-3/2$ |
+| $m<j<2m$ | $-1$ | $4m-2j-1$ |
+| $j\ge2m$ | $0$ | $0$ |
+
+The increment of $F_m$ is the sum of the two adjacent test values, including at the three transitions. Define $l_m(2j)=2j F_m(2j)/n$ and let $G_m$ be its odd primitive. Then $0\le n l_m(2j)\le4m^2$, using $j(2m-j)\le m^2$. In particular $l_m\le1/20$.
+
+Average all four functions over the eight widths to give $h,F,l,G$. The average has $h(0)=1$, $|h|\le1$ and
+$$
+ |h(2j+2)-h(2j)|\le1/4 .
+$$
+Indeed the negative jumps at a fixed nonnegative $j$ have total magnitude at most $3/2+1/2=2$ across the widths, and the positive jump occurs for at most one width and costs one. Evenness gives the other half. All primitive and multiplication identities are linear, so this is an admissible test. The averaging controls the jumps without reducing the following uniform estimate at each width.
+
+### The part of the primitive still missing
+
+Fix one width and write $f_j=F_m(2j)$, $l_j=l_m(2j)$ and $g_j=G_m(2j)$. For $j\ge1$,
+$$
+ g_j=2\sum_{i<j}l_i+l_j,\qquad
+ g_* =2\sum_{i\ge1}l_i.
+$$
+The crude estimate $g_j\le g_*$ loses too much. Put $w_0=0$ and $w_j=g_*-g_j\ge0$ for $j>0$. With $A_i=\sum_{j\ge1}j^i f_j$,
+$$
+ ng_*=4A_1,\qquad n\sum_j w_j=4A_2-2A_1 . \tag{9}
+$$
+In the latter sum $l_i$ occurs once with weight one and $i-1$ times with weight two. Pairing $j$ with $2m-j$ in the table and summing powers gives
+$$
+ \begin{aligned}
+ A_0&=2m^2-m-\tfrac12,\qquad A_1=2m^3-\tfrac32m^2,\\
+ A_2&=\tfrac73m^4-\tfrac73m^3+\tfrac23m^2-\tfrac16m.
+ \end{aligned}
+$$
+Consequently $A_0\ge0.02463 n$, $A_1\le m A_0$ and $A_2\ge1.14m^2 A_0$ since $m\ge1000$.
+
+### Paying for the binomial weights
+
+Write $r=n\bmod 2$. For $u=r+2s$, $s\ge0$ an integer with $u\le n$, the exact ratio gives
+$$
+ \frac{\Pr(U=u)}{\Pr(U=r)}
+ =\prod_{i=0}^{s-1}\frac{n-r-2i}{n+r+2i+2}
+ \ge1-\sum_{i=0}^{s-1}\frac{4i+2r+2}{n}
  \ge1-\frac{u^2}{2n}.
 $$
-Thus $\Pr(U=u)\ge0.65/\sqrt n$ in this range. It contains every $u=d+2j$ with $F(2j)>0$. Symmetry gives
-$$
- \tau(F(|K|)-3G(|K|))
- \ge (1.30-12m/\sqrt n)A_0/\sqrt n
- \ge0.0039\sqrt n .
-$$
-The triangular slope has $L=3/4$, so $6.870+2C_L<30$. Consequently (8) implies
-$$
- \lambda\ge (3\cdot0.0039/30)^2\Gamma>10^{-7}\Gamma.
- \tag{9}
-$$
-This estimate uses just the triangular test. A small smoothing gives the stronger stated result.
+We have $\sqrt n\,\Pr(U=r)\ge0.795$. For an elementary check put $b_k=\binom{2k}k4^{-k}$. The sequence $4k b_k^2$ is increasing by the ratio $(2k+1)/(2k+2)$ for $b_{k+1}/b_k$, and at $k=50$ it exceeds $1.265$ by integer multiplication. Apply this at $k=n/2$ in even dimension or $k=(n+1)/2$ in odd dimension, using $\Pr(U=r)=b_k$ in both cases.
 
-### Smoothing the slope
-
-Average $h(j+2r)$ and $F(j+2r)$ over $-10\le r\le10$, obtaining $\widetilde h,\widetilde F$. The former is even, equals one at zero and has Lipschitz constant at most $1/21$ by telescoping. The latter is odd with the correct increments. It is nonnegative for positive arguments since it is unchanged near zero and outside that range it averages nonnegative values. The support ends by $4m+20$ and the height is at most $2m$, so $0\le j\widetilde F(j)/n\le1/10$.
-
-The positive half-mass $\widetilde A=\sum_{j>0}\widetilde F(2j)$ satisfies $\widetilde A\ge A_0-100\ge0.013n$. Indeed averaging a pair of translates by $2r,-2r$ for $0\le r\le10$ loses $r^2$ from $A_0$ by summing the omitted values $2,\ldots,2r$ in steps of two and the introduced values $0,-2,\ldots,-2r+2$. The positive half first moment is unchanged since twice this moment is the full first moment and the full mass is zero. Thus
+The sampling point $u=d+2j$ exists for every $1\le j\le2m$ and has $u^2\le4.04j^2+0.000101 n$ by the square of $0.2j-0.01\sqrt n$. Therefore
 $$
- \sum_{j>0}j\widetilde F(2j)\le mA_0\le1.001m\widetilde A .
+ 2\sqrt n\,\Pr(U=d+2j)
+ \ \ge\ 1.5898-3.22j^2/n\ \ge\ 1.428. \tag{10}
 $$
-For the central probability use the slightly stronger lower bound $\sqrt{2/(\pi(n+2))}$. For even $n=2a$ this follows by integrating $\sin^{2a}x\ge\sin^{2a+1}x$ over $[0,\pi/2]$. The two integrals are $\pi w_a/2$ and $1/((2a+1)w_a)$ by integration by parts with $w_a=\binom{2a}a4^{-a}$. For odd $n$ pass to $n+1$. The result is at least $0.796/\sqrt n$, giving at least $0.74/\sqrt n$ after the same ratio estimate as before. The expanded support still satisfies $d+4m+20\le0.35\sqrt n$. Hence, with $\widetilde G$ formed from $\widetilde F$ by the rule in §5,
+Use the first bound on $f_j$, the second on $w_j$. Both vanish outside the indicated positive range and at zero. At positive $j$ the mass of $|K|/2$ is $2\Pr(U=d+2j)$. We have $g_j+w_j\le g_*$ everywhere. By (9) and symmetry,
 $$
- \tau(\widetilde F(|K|)-3\widetilde G(|K|))
- \ge (1.48-1.001)\widetilde A/\sqrt n
- \ge0.0062\sqrt n .
+ \begin{aligned}
+ n\sqrt n\,\tau(F_m(|K|)-3G_m(|K|))
+ &\ge 1.5898n A_0-3.22 A_2 -12\sqrt n A_1
+                +3(1.428)(4A_2-2A_1)\\
+ &=1.5898n A_0+13.916 A_2-(12\sqrt n+8.568) A_1\\
+ &\ge0.45n A_0 .
+ \end{aligned}
 $$
-As $6.870+2C_{1/21}<16$, (8) excludes $\lambda\le10^{-6}\Gamma$. The argument therefore gives $\lambda>10^{-6}\Gamma$ without any initial restriction on $\lambda$.
+For the last step use $1.5898+13.916(1.14)(0.111)^2-12.0003(0.1112)>0.45$. Averaging over the widths now shows
+$$
+ d\tau(F(|K|)-3G(|K|))\ge0.01108\Gamma .
+$$
+This contradicts (8) under the proposed small loss, since $43000(0.01108)^2>2.29^2$. We have proved $\lambda>\Gamma/43000$ throughout this range.
 
 ## 7. Completing the uniform estimate
 
-Return to the original dimension $n$. The cases $n=1$ or $d>\sqrt n$ follow from $\operatorname{AS}(f)\le n$. Otherwise pad with one unused variable if necessary to give dimension $n'\in\{n,n+1\}$ of the same parity as $d$. Padding preserves average sensitivity. Evaluate (3) in dimension $n'$.
-
-By the Wallis bound [4, §4], $\beta\le\sqrt{(n+2)/(2\pi)}$. Also
+Return to the initial dimension $n$. If $n=1$ or $d>\sqrt n$, the trivial bound $a\le n$ suffices. Otherwise add an unused bit if necessary, giving $n'\in\{n,n+1\}$ of the same parity as $d$. Neither degree nor average sensitivity changes. In the notation of (3), evaluated at $n'$, let $c=5/\sqrt{2\pi}$. Then
 $$
- S+3dt\le5d\beta-3d\,\mathbb E\min(U_+,d).
+ S+3dt\le5d\beta-3d\,\mathbb E\min(U_+,d)
+ \le c d\sqrt{n'+1}-d\max\{1.5,0.9d\}. \tag{11}
 $$
-The subtracted term is at least $1.5d$. In even dimension a positive value is at least two, $d$ is at least two, and the total positive probability is at least $1/4$. In odd dimension the probability is $1/2$ and the minimum positive value is one. For $n\ge2$ the deduction covers the rounding correction $2d(\sqrt{n+2}-\sqrt n)<1.18d$ and leaves more than $0.3d$. This suffices if $n'<10^8$, and the smoothed estimate of §6 suffices when $n'\ge10^8$ and $d\le\sqrt{n'}/100$.
+Indeed $\beta\le\sqrt{(n'+1)/(2\pi)}$ by Wallis. In odd dimension $U$ is positive with probability $1/2$. In even dimension it is positive with probability at least $1/4$ and then both $d$ and $U$ are at least two. This gives the first deduction. For the other, symmetry gives
+$$
+ \mathbb E\min(U_+,d)
+ =\frac d2-\frac12\sum_{j=1}^d\Pr(-j<U<j).
+$$
+The number of possible atoms in the sum, with repetitions, is $d(d-1)/2+\lfloor d/2\rfloor\le d^2/2$ by parity. Each has mass at most $0.8/\sqrt{n'}$ by the central Wallis bound $b_k\le1/\sqrt{\pi k}$, passing to the next even dimension if necessary. Since $d\le\sqrt{n'}$, the expectation is at least $0.3d$.
 
+The cost $c(\sqrt{n'+1}-\sqrt n)$ is at most $1.2$ for $n\ge2$. For $\sqrt{n'}\le100$ the deduction $1.5$ also covers $\sqrt n/43000$. For $100<\sqrt{n'}<40000$ the cost is below $0.2$, again leaving the required margin. For $\sqrt{n'}\ge40000$ and $d>0.0009\sqrt{n'}$ we have $0.9d\ge1.2+\sqrt n/43000$. In the remaining case §6 supplies the loss after the rounding has been paid. This proves
+$$
+ a\le(c-1/43000)d\sqrt n .
+$$
+Finally $\pi>3.14159265358$ gives $c<1.9947114021$, proving the rational bound as well. $\square$
 
-In the remaining range $n'\ge10^8$ and $\sqrt{n'}/100<d\le\sqrt n$, there are at most $d-1$ atoms between $-d$ and $d$ exclusively. Each has mass at most $0.8/\sqrt{n'}$ by the central Wallis bound. Thus $\Pr(U\ge d)\ge0.10$, so the subtraction is at least $0.3d^2\ge0.003d\sqrt{n'}$. This pays for the rounding with more than the required margin. Finally $\pi>3.14159265358$ [4, accompanying proof] gives the rational weakening in the theorem. $\square$
+## 8. Reproduction and proof status
 
-## 8. Checks and scope
+The [Lean 4.33.1 source](https://github.com/phyous/average-sensitivity-lean/tree/6d1ced92616165f32fe1ad73cf8bd9fcddb82395) proves the rational upper bound in the Big O Speedrun model for $1\le d\le n$. This includes the matrix estimates and the scalar argument. In §7 the formal version uses deductions of $1.25d$ and $5d^2/8$, which still cover the rounding. The theorem with $\pi$ on the left side of the final comparison uses the written proof above.
 
-The new argument is a restriction on jointly approaching equality in the trace estimate and in the spatial count. It does not improve either input as a standalone inequality for arbitrary matrices. The numerical subtraction in Theorem 1 is conservative.
+The earlier [paper submission](https://github.com/bigospeedrun/site/issues/46) used a weaker test. The [Lean submission](https://github.com/bigospeedrun/verifier/issues/483) supersedes its saving. The submitted proof passed local kernel replay. The competition reports its own grading separately.
 
-Run `python3 check.py` and `python3 stress.py`. The first verifies the numerical margins, binomial identities and both test profiles. The second constructs the actual matrices of the proof on small cubes in an integer-weight model and checks the local trace identity at individual vertices. See the review for limits of the tests and contributions to the error bounds.
+The accompanying scripts check the constants, binomial profiles and small weighted polynomial examples. The [review](https://github.com/phyous/math/blob/main/studies/grading/review.md) gives the exact commands, test scope and changes that make the tests fail.
 
 ## References
 

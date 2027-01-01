@@ -75,9 +75,10 @@ def run(n, d):
         LX2 += norm2(aux * L[:, None])
     verify(np.diag(total), np.diag(K @ F))
     verify(D - S, 2 * U)
-    assert comm <= 8 * (D - S) + 1e-10
+    assert comm <= 4 * (D - S) + 1e-10
     slack = 1.5 * (n - tau(K @ K)) - S / 2 - AS
     tau0 = slack - (D - S) / 2 - DI
+    assert X2 + 2 * LX2 <= 2 * tau0 / 3 + 1e-10
     assert X2 <= 2 * tau0 / 3 + 1e-10 and LX2 <= 2 * tau0 / 9 + 1e-10
 
 

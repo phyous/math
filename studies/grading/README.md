@@ -2,7 +2,7 @@
 
 [Study guide](GUIDE.md) · [Paper](paper.md) · [PDF](../../docs/papers/grading.pdf) · [Review](review.md) · [Lean](../../formal/Grading.lean)
 
-For polynomial thresholds on the Boolean cube the average sensitivity is at most (5/√(2π) − 10⁻⁶) times the degree times √n. An identity tested near the center of the spectrum rules out approaching equality in two earlier bounds together.
+For a degree d polynomial on n bits, the average number of bits that flip its sign when reversed is at most (5/√(2π) − 1/43,000) d√n. Eight closely spaced tests force a gap between two earlier estimates.
 
 ## Reproduce the checks
 
@@ -12,10 +12,10 @@ From the repository root, run `python3 scripts/replay.py grading` and `lean form
 python3 check.py && python3 stress.py && uv run --python 3.12 challenge.py
 ```
 
-Exact arithmetic covers 19 weighted cubes, all individual diagonal entries in the localized identity, 1,225 spectral identities and 30,430 profile steps. A separate numerical implementation tests 288 models.
+Exact checks cover 7,260 entry costs, 713,008 binomial steps and 19 weighted cubes. An independent numerical test covers 288 further examples. Eighteen false variants failed.
 
 The optimal universal coefficient is unknown. Even majority requires a limiting coefficient of about 0.798, while this upper bound is about 1.995.
 
-StudyGrading checks the cancellation of the two estimates and the final implication from the smoothed test to a saving of 10⁻⁶. The matrix inequalities, test averages and uniform comparison are proved in writing.
+StudyGrading checks three scalar steps. The separate complete Lean proof linked in §8 gives the rational coefficient for every polynomial in the competition model. It has passed local kernel replay.
 
 The paper is a research draft by Philip Youssef with OpenAI Codex. Review and novelty assessment are internal. The study manifest covers research inputs, computational sources, the paper and the review.
