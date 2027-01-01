@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#rainflow) · [Full paper](../../docs/papers/rainflow.pdf) · [Source](../../studies/rainflow/paper.md) · [Lean](../../formal/Rainflow.lean)
 
-**57 · Fatigue monitoring · Significant · 15/20** · Research draft awaiting independent review
+**59 · Fatigue monitoring · Significant · 15/20** · Research draft awaiting independent review
 
 A small load cycle can finish inside a much bigger one. Even after many more readings, the monitor needs to remember which cycles are still open. We counted exactly how many histories a later reading can tell apart.
 

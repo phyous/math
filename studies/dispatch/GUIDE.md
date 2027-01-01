@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dispatch) · [Full paper](../../docs/papers/dispatch.pdf) · [Source](../../studies/dispatch/paper.md) · [Lean](../../formal/Dispatch.lean)
 
-**116 · Delivery scheduling · Significant · 13/20** · Research draft awaiting independent review
+**118 · Delivery scheduling · Significant · 13/20** · Research draft awaiting independent review
 
 Line up the parcels from farthest to nearest. Give each one to the drone that could finish it soonest, counting time it will spend on earlier trips. Any drone that can handle the first delivery can handle every shorter one. That order is what makes the guarantee work. Chandran, Gajjala, Mehra and Rahul proved the 61.81% bound for drones in 2024 and asked whether it could be improved.
 

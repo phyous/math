@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#kerr) · [Full paper](../../docs/papers/kerr.pdf) · [Source](../../studies/kerr/paper/verification.tex) · [Lean](../../studies/kerr/formal)
 
-**123 · Gravitational waves · Significant · 13/20** · Research draft awaiting independent review
+**125 · Gravitational waves · Significant · 13/20** · Research draft awaiting independent review
 
 A small object circling a spinning black hole loses angular momentum as it sends out gravitational waves. Castillo and coauthors calculated the first ten numbers in one part of that prediction and expected a formula behind them. The formula contains twelve unknown numbers. Their series, with the zero for a circular orbit, gives eleven conditions. We derived all twelve from the motion itself. The result matches their ten numbers and predicts what comes next.
 

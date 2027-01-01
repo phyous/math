@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#fibers) · [Full paper](../../docs/papers/fibers.pdf) · [Source](../../studies/fibers/paper.md) · [Lean](../../formal/Fibers.lean)
 
-**53 · Flow control · Significant · 15/20** · Research draft awaiting independent review
+**55 · Flow control · Significant · 15/20** · Research draft awaiting independent review
 
 In three dimensions, accumulated strain grows on the scale of the inverse square of permitted excursion. In the plane, distinct responses for aspect ratios about 1.58 and 2.45 require an additional logarithmic factor. A uniform estimate covers nearly matching shapes.
 

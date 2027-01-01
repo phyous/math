@@ -160,6 +160,24 @@ python3 check.py &&
 python3 challenge.py
 ```
 
+### [Mathematical relativity](studies/horizon/README.md)
+
+`horizon` · Exact tests compare angular costs on 1,320 spherical and 2,320 anisotropic paths. They include null motion and different ways of allocating the same travel budget.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Computational fluid dynamics](studies/mesh/README.md)
+
+`mesh` · Three exact seventh-order calculations compare two forms of advection and check velocity scaling, energy balance and transfer into the octave. A rational certificate passes 17 of 25 upper enclosures for three interacting shears.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Probability](studies/mixing/README.md)
 
 `mixing` · Compares 60 power norms, 12 total variation values and 12 information measurements with a solvable reflected model. A separate integration checks 42 height and time pairs before exit.

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pump) · [Full paper](../../docs/papers/pump.pdf) · [Source](../../studies/pump/paper.md) · [Lean](../../formal/Pump.lean)
 
-**112 · Stochastic thermodynamics · Significant · 14/20** · Research draft awaiting independent review
+**114 · Stochastic thermodynamics · Significant · 14/20** · Research draft awaiting independent review
 
 Imagine a particle hopping between four places. Changing how easy each hop is can produce a steady flow around loops. If we must pick the barrier settings before we know which flow is wanted, the pattern of links determines how many settings to prepare.
 

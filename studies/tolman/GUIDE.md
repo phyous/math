@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#tolman) · [Full paper](../../docs/papers/tolman.pdf) · [Source](../../studies/tolman/paper.md) · [Lean](../../formal/Tolman.lean)
 
-**74 · Interfacial thermodynamics · Significant · 14/20** · Research draft awaiting independent review
+**76 · Interfacial thermodynamics · Significant · 14/20** · Research draft awaiting independent review
 
 The model contains a term that vanishes on every flat profile. Its coefficient sets the leading curvature correction for spherical droplets. At 300 K, two trial lengths of −0.90 and −0.55 Å both pass a smallness check with ratios below 0.057 at five tested radii.
 

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#dissipation) · [Full paper](../../docs/papers/dissipation.pdf) · [Source](../../studies/dissipation/paper.md) · [Lean](../../formal/Dissipation.lean)
 
-**38 · Nonequilibrium physics · Significant · 16/20** · Research draft awaiting independent review
+**40 · Nonequilibrium physics · Significant · 16/20** · Research draft awaiting independent review
 
 Play a recording of a tiny machine backwards. If you can tell which way time runs, the machine is producing entropy. A sensor might record a particular stop, a switch between stops, or both. A switch can end one interval and start the next. Counting both intervals in full can overstate the evidence. A sensor that clicks at a switch without saying which way it went still records a switch, so its readings count half. In a simple three-stop example, treating those clicks as stops would double the true rate.
 

@@ -62,6 +62,7 @@ import formal.Hall
 import formal.Heading
 import formal.Heatmodes
 import formal.Helicity
+import formal.Horizon
 import formal.Horizons
 import formal.Icarotation
 import formal.Incidence
@@ -80,6 +81,7 @@ import formal.Lotterygap
 import formal.Magnet
 import formal.Massscan
 import formal.Matroid
+import formal.Mesh
 import formal.Mixing
 import formal.Mobius
 import formal.Motions

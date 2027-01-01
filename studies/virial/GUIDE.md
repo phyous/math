@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#virial) · [Full paper](../../docs/papers/virial.pdf) · [Source](../../studies/virial/paper.md) · [Lean](../../formal/Virial.lean)
 
-**44 · Quantum mechanics · Significant · 16/20** · Research draft awaiting independent review
+**46 · Quantum mechanics · Significant · 16/20** · Research draft awaiting independent review
 
 The failure persists for arbitrarily many levels above the first energy test as the degree of the trap increases. For each fixed trap with a strictly positive leading form, a weighted energy estimate proves that every fixed set of averages eventually approaches the physical set.
 

@@ -1964,5 +1964,56 @@ def draw(k, p, q, elem, point, glint, path, oval):
             glint(position(v), y, 7, cc)
             label(681, y + 7, a, cc, 22, "end", True)
         label(360, 306, "Log₁₀ of exponent saving · higher is better", white, 20)
+    elif k == "mesh":
+
+        def mxy(i):
+            g = i / 1000
+            hval = 71 * g * g
+            v = (
+                4
+                / 3
+                * (3 * hval * (24 * g + 3 * hval / 4) + 2 * 12 * g * 0.17 + 0.17**2)
+            )
+            return 95 + 22.75 * (i - 1), 254 - 700 * v
+
+        for t in [0, 0.1, 0.2, 0.3]:
+            yaxis = 254 - 700 * t
+            rule(yaxis, 87, 657)
+            label(72, yaxis + 6, f"{t:g}", white, 18, "end")
+        for i in [1, 5, 10, 15, 20, 25]:
+            label(mxy(i)[0], 282, f"{i / 1000:.3f}", white, 18)
+        path([(87, 135), (657, 135)], white, 2, 1, dash)
+        label(98, 126, "Threshold  0.17", white, 19, "start")
+        for i, cc in [(120, p), (385, q)]:
+            glint(i, 16, 5, cc)
+            label(
+                i + 14,
+                23,
+                ("Passes" if cc == p else "Inconclusive"),
+                cc,
+                20,
+                "start",
+                True,
+            )
+        for i in range(1, 26):
+            glint(*mxy(i), 5, p if i <= 17 else q)
+        label(370, 315, "Shear amplitude", white, 20)
+    elif k == "horizon":
+
+        def hxy(t):
+            return 88 + 8.75 * t, 252 - 26 * t**0.5
+
+        for v in (0, 2, 4, 6, 8):
+            yref = 252 - 26 * v
+            label(65, yref + 6, v, white, 18, "end")
+            rule(yref, 79, 661)
+        label(85, 24, "Time after crossing", p, 20, "start", True)
+        path([hxy((j / 32) ** 2) for j in range(257)], p, 3)
+        for v in (1, 4, 16, 36, 64):
+            xh, yh = hxy(v)
+            path([(xh, yh), (xh, 252)], q, 1.5, 0.72, dash)
+            glint(xh, yh, 5, q)
+            label(xh, 280, v, white, 18)
+        label(366, 314, "How much earlier the trip crosses (D)", white, 20)
     else:
         raise ValueError(k)

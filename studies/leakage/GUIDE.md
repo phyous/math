@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#leakage) · [Full paper](../../docs/papers/leakage.pdf) · [Source](../../studies/leakage/paper.md) · [Lean](../../formal/Leakage.lean)
 
-**95 · Energy storage · Significant · 14/20** · Research draft awaiting independent review
+**97 · Energy storage · Significant · 14/20** · Research draft awaiting independent review
 
 Using a leaky store early can leave too little for a peak that the other stores cannot cover. Instead of sending the timing of every peak, a planner can send rounded totals for the energy used when each pair of stores changes priority.
 
