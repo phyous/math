@@ -1,0 +1,146 @@
+[
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 1597,
+    "sha256": "19cd0263819023ff02cc8c35af9c83a6510167ea5727a114bd19d2f0d59606f0"
+  },
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 1889,
+    "sha256": "c6de78b46ed65a63c5dc9caea6027e872553eade93bc4dbdd7f52597a2fa635b"
+  },
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 2241,
+    "sha256": "5d118d1a6d35d3e4c13a097945b4a2dcbc64f048cb01cddf5fd654763054c7d3"
+  },
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 2435,
+    "sha256": "07722ce4cbc367cca1a19411ccd50678649028a13d651d2a6cc8904017ea9433"
+  },
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 3178,
+    "sha256": "84e245cf7f74dc4ea9df8ed51d05c5b2c2dc5ab638797c7c14f747fbca5ed721"
+  },
+  {
+    "region": "Philippines",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=5.8&maxlatitude=20.5&minlongitude=116&maxlongitude=130&orderby=magnitude",
+    "received": 322,
+    "sha256": "405b986c541e9328fbb08285ff5bcea01fa7071681873a887a4a0c77ffceb985"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 1035,
+    "sha256": "dc8e830356b92ffc9224823eb751954ec07f33c5a89dad4ae5e9f5e6d7e1e965"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 1707,
+    "sha256": "57e50eae439258d0ceac339e42e2f25ac5c8c6138c5776d266d8f4bcb186239d"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 1119,
+    "sha256": "81bca86867e67b200079b60043cc15981d199cf8fd33342a8b7c064e67a6379d"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 1294,
+    "sha256": "ebb427908e877ee395faaf1129f9f703b91341e5800e117bc6d52118bbd9e9c1"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 1228,
+    "sha256": "3619b423fe1226f1320c682a585bbefe5980e0664ec9beacadcd48d2c36ef420"
+  },
+  {
+    "region": "Alaska",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=47&maxlatitude=66&minlongitude=-180&maxlongitude=-146&orderby=magnitude",
+    "received": 111,
+    "sha256": "166c2f1f47cb46096f55918fa32722734e7b5e0b4cf226d57c08b097980ede76"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 2005,
+    "sha256": "e0cd6c3b8ae3e6e5d2f9feac2d8d36620f01254ba91893165e98fb94e743db36"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 2388,
+    "sha256": "d96b54d6da42a746c111b40f81a492c45571a19fcbdaf7cd7548539c6ab5c47c"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 2611,
+    "sha256": "2c6ee904e513a23118392d390bda40ba38234cbd0b2dc316ea732c748e04c33f"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 4947,
+    "sha256": "d54804c0f56b9eac72b67ac798ca9cf63ca0f595337c017193f0580a48196f42"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 4222,
+    "sha256": "fea424d80daf8e4df649d487d1175227190a0b6a69c001ef932e152f00ea67ae"
+  },
+  {
+    "region": "Andes",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=-46&maxlatitude=-5&minlongitude=-82&maxlongitude=-66&orderby=magnitude",
+    "received": 291,
+    "sha256": "5c504d5e1f41a163ae6322f6530be3d8ac3595d9f0e397a1d2d3380769a548b5"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 2373,
+    "sha256": "5492172fa7b111ccaf13cac4e7d9c7fb74148bdb76ee336964c156a0e6e9ed37"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 2914,
+    "sha256": "d56707f212cf5321013d6eb0d39de57306d45a2818cdcf33d39668bde7586ac4"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 3882,
+    "sha256": "e62b93413ca4a8c1dc13f00e0da871deddd8fb70f9739be5ec96835979522013"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 5741,
+    "sha256": "ee5baebe4445ef91266fcbf2843aa7b333179430ed75891d0bf6286a25dddc2b"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 4886,
+    "sha256": "8bbc4eae494371dbb447fbabca352787f7816c9bad0b709d22b24417a13a0bba"
+  },
+  {
+    "region": "SWPacific",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=-12&maxlatitude=-2&minlongitude=145&maxlongitude=170&orderby=magnitude",
+    "received": 486,
+    "sha256": "183c55d8a181208185d76a51fb7543d760b3f58846a24b642a1c05f18f861b6d"
+  }
+]

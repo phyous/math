@@ -234,7 +234,7 @@ def make():
 <section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-body">
 <div class="intro">
-<div class="kicker">Open research <span>·</span> December 2026</div>
+<div class="kicker">Open research <span>·</span> January 2027</div>
 <h1 id="hero-title">Math in<br> the <em>Wild.</em></h1>
 <p>How far can a path through a cube go if its edges must be crossed in order? Can noise make two quantum states seem easier to tell apart? Explore {significant} significant findings and {minor} minor ones, each with its paper, evidence and limits.</p>
 <div class="links"><a href="#studies" class="button">Explore the studies {ico("down")}</a>{pdf("collection", "Collected papers")}</div>

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#cavity) · [Full paper](../../docs/papers/cavity.pdf) · [Source](../../studies/cavity/paper/paper.tex) · [Lean](../../formal/Cavity.lean)
 
-**115 · Quantum chaos · Minor** · Research draft awaiting independent review
+**119 · Quantum chaos · Minor** · Research draft awaiting independent review
 
 Yes. Where waves overlap, they can cancel. We simulated a detector on a curved surface. At 790 spots, all six nearby frequencies gave a strong enough reading on their own. At 594 of those same spots, a carefully chosen mixture fell below half the expected reading.
 

@@ -1,0 +1,146 @@
+[
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 1285,
+    "sha256": "52bcf08e8c4646161fa3a398fa8d7ff4852ac27f170b0e1c2636168f567379f6"
+  },
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 1197,
+    "sha256": "20ce781dcc2f36e7dcd1c3e1ffad1a5e820c21a15969519b0769411f8a106fd1"
+  },
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 1532,
+    "sha256": "fbaba08a223fb5e47606adee987725c4cac56fcd71f820e6015a91161bd8ca25"
+  },
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 2819,
+    "sha256": "f47bd15afbf3caeea4c11ff667fc43daced260001ac580dfa0c163d92bdbdbfe"
+  },
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 2249,
+    "sha256": "c00d7a8eca856c916adb232a14c747fe7793f23265f0e7269848c6103cf1c28c"
+  },
+  {
+    "region": "Japan",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=30.145&maxlatitude=41.278&minlongitude=129.792&maxlongitude=142.119&orderby=magnitude",
+    "received": 123,
+    "sha256": "cf2105b6912796ff48833bd2a51e79086145ee6da13775769c2d9b937b68b535"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 584,
+    "sha256": "82ba7fdc70accef91d21b8c06c7105e8fd6793d7d8231b252ba35b36333b78c1"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 676,
+    "sha256": "371ef9ac23c2b02af9b69c1fff9afe4bf2b112a78b58200e8523a0269939133b"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 1300,
+    "sha256": "28eabc2467b71e938b292c6aa34a51469729039ab7e8e6e301d02bd0f0ac7bf8"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 3547,
+    "sha256": "34ce30eeea9b896ff2cf8fd48656872ce6fb735c8e2a9ff30ca4faf24714f3d1"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 1439,
+    "sha256": "e7605f927daeb7450b0969c3bf6db39cc62af597175e6309ab9193baeccf66ed"
+  },
+  {
+    "region": "Indonesia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=-7.537&maxlatitude=5.703&minlongitude=95.142&maxlongitude=107.051&orderby=magnitude",
+    "received": 84,
+    "sha256": "cb37ecf8cb2e6c511d899749b987b9d25b98c972588d441ae0a71657d5395056"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 745,
+    "sha256": "0e49d733288dd968736cf7b56b89fa0c66c475bf0b66518a628f627b51374c86"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 785,
+    "sha256": "8e00ce29deaaed46f10376cd38536be1244f1e7a26dd2e6fe4d2d913913138fa"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 908,
+    "sha256": "0bc6342629d48d03c56500aa7ffb4c190b93073dec85597e22b26f92bf39a4de"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 1115,
+    "sha256": "f825aaf783be370a12f288a13dec27fa00a6b51a6b0a07cdd8e47b99501dc7cf"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 1066,
+    "sha256": "f19544de82383ebf24f34ffd83495d786bb4dc07d55ffed5eb007f7332e24a88"
+  },
+  {
+    "region": "SEAsia",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=20.633&maxlatitude=35.747&minlongitude=67.588&maxlongitude=99.000&orderby=magnitude",
+    "received": 141,
+    "sha256": "c61bd3832f34ec8f3ba2dc3a832f336831b94f639ec79a84c5975937268e6f26"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1975-01-01&endtime=1985-01-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 2210,
+    "sha256": "199ea9a1fd50b0c081822f49eb1a4521658ed097e62918eeebdc479d415cd101"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1985-01-01&endtime=1995-01-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 2045,
+    "sha256": "7f51c4d9d008606f949fd72b8962f91926997c0a5b27a1d99ebe1355cc1f6ed2"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=1995-01-01&endtime=2005-01-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 1797,
+    "sha256": "7d7417dfdde751ea2abe4b7b86d51cc3fcf7022ea10bf8e662dc76814dce5e71"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2005-01-01&endtime=2015-01-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 2691,
+    "sha256": "eba835de9fcc68adfdebcf1a13c9dd0610384e80ae3c002aade474bbf90798d5"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2015-01-01&endtime=2025-01-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 2719,
+    "sha256": "8df1bfdd6c412300391c8dd645e2172fe46698d6432174a5ce42b0a6c0ddee94"
+  },
+  {
+    "region": "NAmerica",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime=2025-01-01&endtime=2025-11-01&minmagnitude=4.5&minlatitude=12.383&maxlatitude=61.143&minlongitude=-145.547&maxlongitude=-46.318&orderby=magnitude",
+    "received": 191,
+    "sha256": "2fec8132727142b92a9ef29911a367a7b1bff4119422de93129efe90bbd5a9e2"
+  }
+]

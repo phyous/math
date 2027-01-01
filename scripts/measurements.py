@@ -1,7 +1,7 @@
 """Data diagrams for the subsequent studies. Drawn in the 720 by 330 cover frame."""
 
 from html import escape
-from math import log, log2
+from math import log, log2, log10
 
 white = "#fff7de"
 dash = 'stroke-dasharray="6 6"'
@@ -316,6 +316,87 @@ def draw(k, p, q, elem, point, glint, path, oval):
             ],
             "Distance lower bound after five steps",
             100,
+        )
+    elif k == "seismic":
+        label(360, 42, "Events passing both thresholds, out of 80", white, 23)
+        for i, (name, hits) in enumerate(
+            (
+                ("Earlier only", 66.016667),
+                ("Shuffled", 66.61754),
+                ("Including target", 78.75),
+                ("Shuffled", 79.319712),
+            )
+        ):
+            y = 91 + i * 52 + (10 if i >= 2 else 0)
+            c = p if i < 2 else q
+            label(195, y + 7, name, white, 20, "end")
+            box(214, y - 12, 380, 24, white, 0.1, 3)
+            box(214, y - 12, 380 * hits / 80, 24, c, 0.91 if i % 2 == 0 else 0.56, 3)
+            label(672, y + 7, f"{hits:.1f}", white, 22, "end", True)
+        path([(594, 67), (594, 280)], white, 1.5, 0.85)
+        label(214, 305, "0", white, 17)
+        label(594, 305, "80", white, 17)
+    elif k == "tomo":
+        label(360, 40, "Upper bound on the copy exponent", white, 23)
+        for x, tag, col in [(174, "Earlier results", p), (405, "New bound", q)]:
+            box(x - 12, 61, 16, 16, col, 1, 3)
+            label(x + 16, 76, tag, white, 19, "start")
+        for j, (name, a, b) in enumerate(
+            [
+                ("0.25", 1.98145, 1.64287),
+                ("0.50", 2.48145, 2.28574),
+                ("0.75", 2.95949, 2.92861),
+            ]
+        ):
+            y = 108 + 61 * j
+            label(100, y + 17, name, white, 21, "end", True)
+            for offset, value, c in [(0, a, p), (25, b, q)]:
+                box(130, y - 10 + offset, 442 * value / 3, 18, c, 0.94, 4)
+                label(661, y + 6 + offset, f"{value:.3f}", white, 18, "end")
+        label(
+            360, 305, "Rank scales as dimension to the power shown at left", white, 18
+        )
+    elif k == "eshelby":
+        label(360, 39, "Upper rigidity boundary for an aligned load", white, 23)
+
+        def ax(r):
+            return 105 + 181 * log10(r * 10)
+
+        def ay(s):
+            return 57 + 510 * (1 - s)
+
+        rows = [
+            (0.1, 0.998752),
+            (0.2, 0.995025),
+            (0.5, 0.969697),
+            (1, 0.888889),
+            (2, 0.673593),
+            (5, 0.756455),
+            (10, 0.880738),
+            (100, 0.993829),
+        ]
+        for v in (1, 0.9, 0.8, 0.7):
+            rule(ay(v), 90, 666)
+            label(76, ay(v) + 6, f"{v:.1f}", white, 17, "end")
+        path([(ax(r), ay(u)) for r, u in rows], q, 2.8)
+        for r, u in rows:
+            point(ax(r), ay(u), 5.4, p if r == 2 else q)
+            label(ax(r), 264, f"{r:g}", white, 18)
+        label(303, 224, "0.674", p, 20, "end", True)
+        label(363, 306, "Axial / transverse spread (log scale)", white, 19)
+    elif k == "workload":
+        label(360, 43, "Five visits needed, only four fit", white, 24)
+        for i in range(4):
+            x = 64 + 151 * i
+            box(x, 77, 139, 143, white, 0.08, 9)
+            for j in range(2):
+                cx = x + 36 + 67 * j
+                point(cx, 120, 13, p if j == 0 else q)
+                label(cx, 173, f"{0.98 * (2 * i + j):.2f}", white, 20)
+            path([(x + 37, 198), (x + 103, 198)], q, 2.2)
+        label(360, 256, "Possible start times in pairs", white, 20)
+        label(
+            360, 291, "Each visit lasts 1. Adjacent starts are 0.98 apart.", white, 18
         )
     else:
         raise ValueError(k)

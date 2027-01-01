@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Open-shop scheduling](studies/workload/README.md)
+
+`workload` · Exact checks cover 561 grid averages, 39,270 grids with gaps and a small matching experiment. A separate finite search replays 15 schedules with 12,960 operations and 150 exchanges.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Quantum information](studies/quadratures/README.md)
 
 `quadratures` · Checks 288 moment matrices, nine entropy slopes and 1,200 measurement comparisons. A separate calculation tests 400 variance identities and 1,395 perturbations of a two-mode example. Five wave calculations hold the moments fixed.
@@ -32,6 +41,24 @@ The papers and guide files document which assumptions are required. The [release
 uv run --python 3.12 check.py &&
 uv run --python 3.12 challenge.py &&
 python3 packets.py
+```
+
+### [Elasticity and geometric analysis](studies/eshelby/README.md)
+
+`eshelby` · Rational interval calculations enclose the optimized load boundaries at eight axial ratios. Direct volume and directional integrations agree for four boxes.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
+### [Quantum tomography](studies/tomo/README.md)
+
+`tomo` · Checks 56 simulated prefix trees and 408 compressed blocks, builds exact harmonic bases through ten sites, verifies 363 weighted Pauli identities and brackets the exponent constants with rational bounds.
+
+```sh
+uv run --python 3.12 check.py &&
+uv run --python 3.12 challenge.py
 ```
 
 ### [Online scheduling and migration](studies/stepwise/README.md)
@@ -105,6 +132,18 @@ uv run --python 3.12 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Statistical seismology](studies/seismic/README.md)
+
+`seismic` · Replays both alignments on 87,986 earthquakes in eight regions, simulates independent magnitudes, shuffles and recomputes the scores, and checks all 5,040 orderings of seven marks.
+
+```sh
+c++ -std=c++17 -O3 -fPIC -shared scores.cpp -o scores.so &&
+uv run --python 3.12 check.py &&
+uv run --python 3.12 regions.py &&
+uv run --python 3.12 challenge.py events.csv &&
+python3 exchange.py
 ```
 
 ### [Mechanism design](studies/tradewelfare/README.md)

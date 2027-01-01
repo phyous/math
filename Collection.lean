@@ -25,6 +25,7 @@ import formal.Dispatch
 import formal.Dissipation
 import formal.Dustscreen
 import formal.Echo
+import formal.Eshelby
 import formal.Faircuts
 import formal.Fixture
 import formal.Flight
@@ -83,6 +84,7 @@ import formal.Rossby
 import formal.Scaffolds
 import formal.Scar
 import formal.Scatter
+import formal.Seismic
 import formal.Shadow
 import formal.Shaping
 import formal.Shearlayers
@@ -104,6 +106,7 @@ import formal.Thaw
 import formal.Tides
 import formal.Timetable
 import formal.Tolman
+import formal.Tomo
 import formal.Tradewelfare
 import formal.Traffic
 import formal.Traps
@@ -116,5 +119,6 @@ import formal.Visible
 import formal.Warehouse
 import formal.Watch
 import formal.Waves
+import formal.Workload
 import studies.kerr.formal.Certificate
 import studies.kerr.formal.Publication

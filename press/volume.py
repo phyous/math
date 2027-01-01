@@ -51,7 +51,7 @@ def link(c, x, y, txt, url, col=green):
 
 def frame(c, i, tag):
     text(c, 55, 746, "MATH IN THE WILD     /     " + tag, 8.6, green, 0, True)
-    text(c, 557, 746, "DECEMBER  2026", 8.1, muted, 2)
+    text(c, 557, 746, "JANUARY  2027", 8.1, muted, 2)
     line(c, 55, 735, 557, 735, "#94ADA6")
     line(c, 55, 51, 557, 51)
     text(c, 55, 35, "Research drafts     /     Independent review pending", 8.2, muted)
@@ -116,7 +116,7 @@ def cover(c, description):
     c.circle(0, 0, 42, fill=1, stroke=0)
     c.restoreState()
     text(c, 52, 738, "THE RESEARCH COLLECTION", 9, mint, 0, True)
-    text(c, 560, 738, "DECEMBER  2026", 9, mint, 2)
+    text(c, 560, 738, "JANUARY  2027", 9, mint, 2)
     line(c, 52, 724, 560, 724, "#436067")
     serif(c, 50, 640, "Math in the", 64, ivory)
     serif(c, 358, 640, "Wild", 64, gold, True)
@@ -301,7 +301,7 @@ def bind(records, output, edition):
         {
             "/Title": "Math in the Wild | Collected studies",
             "/Author": "Philip Youssef with AI assistance",
-            "/Subject": f"{description}. Research drafts, December 2026.",
+            "/Subject": f"{description}. Research drafts, January 2027.",
             "/Creator": "ReportLab, Tectonic and pypdf",
         }
     )

@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#burnin) · [Full paper](../../docs/papers/burnin.pdf) · [Source](../../studies/burnin/paper.md) · [Lean](../../formal/Burnin.lean)
 
-**07 · Markov chain mixing · Significant** · Research draft awaiting independent review
+**10 · Markov chain mixing · Significant** · Research draft awaiting independent review
 
 The proof tracks how much of the noise from earlier steps survives in each direction. In a separate example we can pick a starting point so the average after ten steps is correct while the variance is still too small.
 

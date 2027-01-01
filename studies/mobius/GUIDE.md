@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#mobius) · [Full paper](../../docs/papers/mobius.pdf) · [Source](../../studies/mobius/paper.md) · [Lean](../../formal/Mobius.lean)
 
-**38 · Statistical physics · Significant** · Research draft awaiting independent review
+**42 · Statistical physics · Significant** · Research draft awaiting independent review
 
 On a Möbius strip, following the edge brings you back after two trips around the band. A loop along its center can close after one. Pruessner and Moloney measured the odds by simulation in 2003 and had no formula. Our counting rule keeps track of both kinds of loop, even if several separate loops survive the random cuts. We prove it for every mesh size. The percentages for a fine mesh are not proved. They require an unproved limit for the reflected counts.
 

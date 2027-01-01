@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#corner) · [Full paper](../../docs/papers/corner.pdf) · [Source](../../studies/corner/paper.md) · [Lean](../../formal/Corner.lean)
 
-**13 · Numerical integration · Significant** · Research draft awaiting independent review
+**17 · Numerical integration · Significant** · Research draft awaiting independent review
 
 Think of checking how a model looks from every possible angle. Some carefully chosen rotations can give exactly the same average as trying them all. We worked out how far one widely studied family of samples can go. Part of the answer was known. Heo and Xu settled three dimensions in 2001. Sawa and Xu, Bajnok, and Tanino and coauthors built many of the best rules. We add the upper limits in four or more dimensions and the missing rules in dimensions 25 to 27 and 46 to 52.
 
