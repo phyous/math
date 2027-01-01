@@ -1558,5 +1558,77 @@ def draw(k, p, q, elem, point, glint, path, oval):
                 i == 5,
             )
         label(360, 315, "Time exponent · lower is better", white, 20)
+    elif k == "duplex":
+        from math import acos, pi, sin
+
+        def orbitloss(e, h):
+            a = acos((1 - h) / (1 - e * h))
+            return 100 * (a - e * sin(a)) / pi
+
+        def xorb(h):
+            return 81 + 457 * h / 0.16
+
+        def yorb(v):
+            return 250 - 11.1 * v
+
+        for vv in (0, 5, 10, 15, 20):
+            rule(yorb(vv), 81, 538)
+            label(67, yorb(vv) + 6, f"{vv}%", white, 18, "end")
+        for tt in (0, 4, 8, 12, 16):
+            label(xorb(tt / 100), 278, f"{tt}%", white, 18)
+        for e, col in ((0, p), (0.6, q), (0.9, white)):
+            path(
+                [(xorb(j / 1000), yorb(orbitloss(e, j / 1000))) for j in range(161)],
+                col,
+                3,
+            )
+            for hh in (0.01, 0.04, 0.09, 0.16):
+                glint(xorb(hh), yorb(orbitloss(e, hh)), 4, col)
+            label(
+                554,
+                yorb(orbitloss(e, 0.16)) + 6,
+                "Circle" if not e else f"e = {e:.1f}",
+                col,
+                21,
+                "start",
+                True,
+            )
+        label(328, 312, "Cutoff as a fraction of drift speed", white, 20)
+    elif k == "crossing":
+        for i, (name, col) in enumerate((("Direction known", p), ("Unknown", q))):
+            x = 156 + 266 * i
+            box(x, 19, 22, 16, col, 1, 2)
+            label(x + 34, 34, name, col, 21, "start", True)
+        for j, (key, v) in enumerate(
+            (("Intact", 2), ("1 missing", 3), ("1 wrong", 4), ("Both", 5))
+        ):
+            y = 78 + 61 * j
+            label(160, y + 6, key, white, 21, "end")
+            for offset, m, colour in ((-12, v, p), (12, v + 2, q)):
+                box(181, y + offset - 9, m * 62, 18, colour, 1, 3)
+                label(194 + m * 62, y + offset + 7, m, colour, 20, "start", True)
+        label(360, 317, "Minimum number of axes", white, 20)
+    elif k == "noisy":
+
+        def ny(v):
+            return 256 - 11.0 * v
+
+        def nx(x):
+            return 85 + 584 * x / 0.95
+
+        for level in (0, 5, 10, 15, 20):
+            rule(ny(level), 85, 670)
+            label(66, ny(level) + 6, level, white, 18, "end")
+        for tick in (0, 0.2, 0.4, 0.6, 0.8, 0.95):
+            label(nx(tick), 281, f"{tick:g}", white, 18)
+        label(368, 315, "Energy input / dissipation threshold", white, 20)
+        path([(nx(i / 400), ny(1 / (1 - i / 400))) for i in range(381)], p, 3)
+        for j in range(20):
+            v = j / 20
+            glint(nx(v), ny(1 + 0.99 * v / (1.001 - v)), 5, q)
+        path([(118, 68), (149, 68)], p, 3)
+        label(165, 75, "Upper bound", p, 21, "start", True)
+        glint(133, 106, 5, q)
+        label(165, 113, "Energy cycle", q, 21, "start", True)
     else:
         raise ValueError(k)

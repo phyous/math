@@ -24,6 +24,15 @@ The papers and guide files document which assumptions are required. The [release
 
 ## Checks by study
 
+### [Stochastic fluid dynamics](studies/noisy/README.md)
+
+`noisy` · Exact rational Fourier tests check 612 output modes and detect 12 omitted terms. Nine adaptive probability trees test overlapping trial windows, with 30 offset checks. An energy cycle tests how close the waiting-time bound can be.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Fluid dynamics](studies/defect/README.md)
 
 `defect` · Rational arithmetic reconstructs 729 stresses exactly. A separate horizontal-vorticity calculation tests eight carrier frequencies and two resolutions. The surviving unit shear reaches 0.999696 at frequency 1,280.
@@ -355,6 +364,15 @@ python3 challenge.py
 python3 check.py
 ```
 
+### [General relativity](studies/crossing/README.md)
+
+`crossing` · Checks 1,288 four-axis lists, 25 exact derivative-word rank tests, 1,200 orientations, 150 constraint symmetries, 150 plane-wave coordinate changes and 316 erasure masks, including ambiguity below threshold.
+
+```sh
+python3 check.py &&
+python3 challenge.py
+```
+
 ### [Algorithms](studies/threeprice/README.md)
 
 `threeprice` · Exact rational interpolation checks 5,184 basis coefficients. An independent calculation rejects four near misses, and a relaxed numerical example comes within two hundred-billionths of the price ceiling.
@@ -446,6 +464,15 @@ python3 challenge.py
 
 ```sh
 python3 check.py
+```
+
+### [Celestial mechanics](studies/duplex/README.md)
+
+`duplex` · Inverts the Kepler time equation, checks two-ended phase cancellation, decodes trial numbers and tests exact finite probability tables.
+
+```sh
+python3 check.py &&
+python3 challenge.py
 ```
 
 ### [Solar system gravity](studies/belt/README.md)

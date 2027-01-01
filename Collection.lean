@@ -26,6 +26,7 @@ import formal.Crease
 import formal.Crescent
 import formal.Critical
 import formal.Crossbar
+import formal.Crossing
 import formal.Crystal
 import formal.Current
 import formal.Curvature
@@ -36,6 +37,7 @@ import formal.Diode
 import formal.Disjoint
 import formal.Dispatch
 import formal.Dissipation
+import formal.Duplex
 import formal.Dustscreen
 import formal.Echo
 import formal.Eshelby
@@ -77,6 +79,7 @@ import formal.Mobius
 import formal.Motions
 import formal.Multisite
 import formal.Neutrinos
+import formal.Noisy
 import formal.Oracle
 import formal.Orbitclock
 import formal.Orbitphase

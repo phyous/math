@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#current) · [Full paper](../../docs/papers/current.pdf) · [Source](../../studies/current/paper.md) · [Lean](../../formal/Current.lean)
 
-**18 · Nonequilibrium transport · Significant · 16/20** · Research draft awaiting independent review
+**19 · Nonequilibrium transport · Significant · 16/20** · Research draft awaiting independent review
 
 Among 15 low-energy configurations, 14 support a conducting cycle and one is isolated. The exact slow switching rates predict the current statistics, including the transition back to linear response at extremely small bias.
 

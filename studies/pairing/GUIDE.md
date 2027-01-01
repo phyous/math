@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · [Plain-English explanation](https://phyous.github.io/math/#pairing) · [Full paper](../../docs/papers/pairing.pdf) · [Source](../../studies/pairing/paper.md) · [Lean](../../formal/Pairing.lean)
 
-**07 · Econometric identification · Significant · 19/20** · Research draft awaiting independent review
+**08 · Econometric identification · Significant · 19/20** · Research draft awaiting independent review
 
 After choosing origins and a common unit, rich population variation identifies each type’s joint taste distribution. With smoothness and overlap, the optimal worst-case error from N preselected markets scales as N to the power −1/D for central distribution values, where D is the largest number of partner types.
 
